@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-10-25.1 · Developer updates | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="code-update_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="code-and-learning-update-2026-10-23.3">Code and learning update
+· 2026-10-23.3</h1>
+<p>This increment extends the existing desktop, models and run bundles.
+Original vendor notebooks, maintained laboratory applications and
+releases .1/.2 remain unchanged. It adds 41 metadata-driven kit
+scenarios and a separate three-family laboratory desktop; it does not
+implement real instrument drivers.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose and update rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>epics_lab/recipes.py</code></td>
+<td>Named controls, allowed values, formulas, limitations and executable
+expectations for every kit case. Change this first when a kit lesson
+changes.</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/workbench.py</code></td>
+<td>Named widgets and bounded example sequencing over the preserved
+Qt/CA desktop. Load only fills fields; Apply submits the recipe. STOP,
+selection changes and reopening cancel future recipe steps.</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>Three deterministic plant models, 62-PV contract, nine preset goals,
+units and equations. Physical capability differences must remain
+explicit.</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_ioc.py</code>, <code>lab_client.py</code>,
+<code>lab_ui.py</code></td>
+<td>Separate actual localhost CA server, client and Qt desktop. One
+ownership lock is shared with the kit IOC.</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/journal.py</code></td>
+<td>Bounded background command logging shared by both IOCs. A slow disk
+write does not run in the CA request/sampling loop. STOP remains
+available if logging fails.</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/client.py</code></td>
+<td>Rejects frozen GOOD publication using the source timestamp, while
+preserving wire PV values. Expected INVALID/STALE records remain
+inspectable.</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/recording.py</code></td>
+<td>Existing integrity-checked run format; new named result cards and
+ranges preserve pre-STOP observations.</td>
+</tr>
+<tr class="even">
+<td><code>tools/build_more_examples.py</code></td>
+<td>Generates both languages from the same metadata and adds practice
+pointers to inherited reference pages.</td>
+</tr>
+<tr class="odd">
+<td><code>tools/compile_expansion_status.py</code></td>
+<td>Requires current passing native receipts, source hashes, bundle
+integrity and current document hashes; writes the source→PV→test→manual
+matrix.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repairs-and-regression-evidence">Repairs and regression
+evidence</h2>
+<ol type="1">
+<li><strong>Case 17 invalid thermistor sample:</strong> the source is
+identified in <code>epics_lab/data/cases.json</code>. The synthetic
+model previously restored GOOD between samples without receiving a new
+valid conversion. It now retains the last sample’s INVALID quality until
+a valid conversion; a frozen invalid sample can still age to STALE.
+<code>tests/test_sample_quality.py</code> covers both transitions; case
+17’s named example exercises an endpoint and recovery.</li>
+<li><strong>Finite optical acquisition, case 38:</strong> a late visit
+may find acquisition already stopped and the last sample STALE. The
+explicit example can restart only when connected, fault mode normal and
+acquisition paused. Its final STALE is expected historical data. Tests
+include repeating the example from this state. This grants no automatic
+restart or hardware enable.</li>
+<li><strong>Publication stall during native case 24:</strong> the
+earlier failed receipt is retained under
+<code>evidence/kit-workbench-20261023-021718/</code>. It showed accepted
+input 500 with an unchanged older source timestamp. Journaling was moved
+off the sampling loop, and the client now rejects frozen GOOD
+timestamps. A targeted rerun reached the correct 4 m clamp. This is
+software mitigation and regression evidence; the exact filesystem
+scheduling cause was not independently proven.</li>
+<li><strong>Missing incoming snapshots:</strong> an example’s timeout is
+now checked even when no fresh snapshot arrives. It produces bounded
+failure evidence instead of waiting indefinitely.</li>
+<li><strong>Qt lesson/family rebuilding:</strong> retain each widget
+reference before detaching/deleting it. Earlier slot exceptions could
+leave the previous readback cards visible. Native validation captures Qt
+exceptions and verifies each selected case’s complete readback-card
+set.</li>
+<li><strong>Switching, STOP and read-only records:</strong> selection
+generations reject old in-flight frames; a lesson change drops queued
+writes and requests output STOP. STOP uses a priority queue after the
+current bounded CA operation. Reopening replaces sample buffers, clears
+the previous example result and blocks saving the historical view as a
+new run. Source errors or frozen GOOD data block a new example and
+further steps.</li>
+</ol>
+<p><code>evidence/kit-workbench-final-unit.log</code> preserves the
+91-test kit baseline bound into native receipts.
+<code>evidence/final-regressions.log</code> records the final expanded
+suite. <code>evidence/EXPANSION_STATUS.json</code> selects the current
+hash-bound kit/laboratory native receipts. Earlier interrupted and
+failed runs are retained rather than overwritten. Long thermal behavior
+is deterministic-model evidence; native CA checks preset delivery and
+short heating/disturbance response.</p>
+<h2 id="change-verify-and-rebuild">Change, verify and rebuild</h2>
+<p>From the release directory, edit metadata/model code and its affected
+regression first. Run the full unit suite, then the affected native
+workflow with no other IOC from this release active. For the current
+increment the acceptance scripts are
+<code>validate_kit_workbench.py</code> and
+<code>validate_lab_controls.py</code>. Rebuild with:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_docs.py <span class="at">--formats</span> md,html</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_docs.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/compile_expansion_status.py</span></code></pre></div>
+<p>Inspect screenshots and representative saved reports separately. The
+build receipt does not establish browser rendering, independent
+installation, fresh-user timing or physical acceptance. The new separate
+<code>STUDIO_SETUP_EN/ZH</code> manuals cover the three guided projects
+in Markdown, HTML, TeX, PDF and DOCX. Their build and final
+rendered-page reviews are under <code>evidence/studio-manuals/</code>;
+copied .1 all-case handbooks keep their original identity. No new
+portable ZIP is advertised.</p>
+<p>Next device work requires an exact board/module identity and verified
+electrical profile. WAGO mapping, model-specific SCPI/CAN/SNMP,
+camera/motion/acquisition services and scanner/analysis adapters retain
+their separate work packages in the comprehensive plan. A generic supply
+model is not a validated driver for an owned supply.</p>
+<h2 id="guided-studio-projects">Guided Studio projects</h2>
+<p><code>epics_lab/studio.py</code> extends the preserved LAB desktop
+with three complete experiments. <code>epics_lab/projects.py</code>
+implements fresh-source checks, acknowledged serialized phases, finite
+holds/deadlines, unique CA observations, STOP confirmation and derived
+CSV/SVG/HTML exports. QUICK and FULL use the same plant equations with
+different dwell times.
+<code>tools/validate_studio.py --project supply_sweep</code> (or
+<code>vacuum_cycle</code>, <code>thermal_response</code>) checks each
+actual native workflow separately. <code>Start_Lab_Studio.command</code>
+is the primary entry. Rebuild separate manuals with
+<code>tools/build_studio_manuals.py --render</code>, inspect the newly
+rendered pages, then rebuild the main site and status. Hardware
+commissioning remains unverified.</p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

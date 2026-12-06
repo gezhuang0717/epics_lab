@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-10-25.1 · 开发更新 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="code-update_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="代码与学习更新-2026-10-23.3">代码与学习更新 · 2026-10-23.3</h1>
+<p>本次扩展既有桌面、模型和运行记录格式。原厂笔记本、已维护的实验室程序及
+.1/.2 发布版保持不变。新增 41
+个由元数据驱动的套件示例，以及独立的三类实验室过程桌面；尚未实现实物仪器驱动。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>用途与更新规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>epics_lab/recipes.py</code></td>
+<td>每个套件案例的命名控件、允许值、公式、限制和可执行预期。套件课程变化时先改这里。</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/workbench.py</code></td>
+<td>在保留的 Qt/CA 桌面上建立命名控件与有界示例执行。Load 仅填写，Apply
+才提交请求；STOP、切换案例和重开记录会取消后续步骤。</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>三个确定性过程模型、62 个 PV
+接口、九个预设目标、单位和公式。不能隐去具体设备的能力差异。</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_ioc.py</code>, <code>lab_client.py</code>,
+<code>lab_ui.py</code></td>
+<td>独立的真实本机 CA 服务、客户端及 Qt 桌面，与套件 IOC
+共用所有权锁。</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/journal.py</code></td>
+<td>两种 IOC 共用的有界后台请求日志。慢磁盘写入不在 CA
+请求/采样循环中运行；日志故障时 STOP 仍可用。</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/client.py</code></td>
+<td>根据来源时间戳拒绝“GOOD 但发布已冻结”的快照，不改写线路 PV
+值；预期的 INVALID/STALE 记录仍可查看。</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/recording.py</code></td>
+<td>保留带完整性校验的运行格式；新增命名结果卡和范围，保留 STOP
+前的观察。</td>
+</tr>
+<tr class="even">
+<td><code>tools/build_more_examples.py</code></td>
+<td>同一元数据生成两种语言，并向沿用参考页加入实践入口。</td>
+</tr>
+<tr class="odd">
+<td><code>tools/compile_expansion_status.py</code></td>
+<td>要求当前原生检查成功、源码哈希吻合、运行包完整且文档哈希有效；生成来源→PV→测试→手册覆盖表。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="修复与回归证据">修复与回归证据</h2>
+<ol type="1">
+<li><strong>案例 17 热敏电阻无效采样：</strong> 来源记录在
+<code>epics_lab/data/cases.json</code>。旧合成模型未收到新的有效转换也会在采样间恢复
+GOOD；现保留 INVALID，直到真正出现有效转换。冻结的无效采样仍可老化到
+STALE。<code>tests/test_sample_quality.py</code> 验证两个转换，案例 17
+的命名示例包含端点与恢复。</li>
+<li><strong>案例 38 有限时长光学采集：</strong>
+较晚切入时，采集可能已停止、末次采样为
+STALE。仅在已连接、正常故障模式且采集暂停时，明确执行示例才允许重新采集；最终
+STALE
+属于预期历史数据。原生测试还会从该状态重复执行；不会自动重启或使能实物。</li>
+<li><strong>原生案例 24 发布停顿：</strong> 保留的失败收据位于
+<code>evidence/kit-workbench-20261023-021718/</code>，显示输入 500
+已接受，但来源时间戳仍旧。已把日志移出采样循环，并拒绝冻结 GOOD
+时间戳。针对性重试达到正确的 4 m
+裁剪值。这是软件缓解与回归证据，没有独立证明具体文件系统调度原因。</li>
+<li><strong>不再收到快照：</strong>
+即使没有新快照也会检查示例截止时间，产生有限的失败记录，不会一直等待。</li>
+<li><strong>Qt 案例/设备族重建：</strong>
+先保留控件对象引用，再脱离父对象并删除。此前槽函数异常可能使旧读回卡保留；现原生验证会捕获
+Qt 异常，并逐案例核对完整读回卡集合。</li>
+<li><strong>切换、STOP 与只读记录：</strong>
+课程代号拒绝旧的在途帧；切课丢弃排队写入并请求停止输出。STOP 在当前有界
+CA
+操作结束后优先处理。重开记录会替换采样缓冲、清除上次示例结果，并禁止把历史视图保存为新运行。来源错误或冻结的
+GOOD 数据会阻止启动新示例及后续步骤。</li>
+</ol>
+<p><code>evidence/final-regressions.log</code>
+是当前完整单元测试记录；<code>evidence/EXPANSION_STATUS.json</code>
+选择源码哈希吻合的套件/实验室原生收据。早先中断及失败运行仍保留。温控长时间轨迹属于确定性模型证据；原生
+CA 检查预设传递与短时加热/扰动响应。</p>
+<h2 id="修改验证与重建">修改、验证与重建</h2>
+<p>从发布目录开始，先修改元数据/模型及受影响的回归场景，执行完整单元测试，再运行受影响的原生流程；本版本不能同时运行另一
+IOC。本次验收脚本为 <code>validate_kit_workbench.py</code> 与
+<code>validate_lab_controls.py</code>。文档重建命令：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_docs.py <span class="at">--formats</span> md,html</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_docs.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/compile_expansion_status.py</span></code></pre></div>
+<p>截图和代表性保存报告需另行查看。构建收据不能证明浏览器渲染、独立安装、新用户计时或实物验收。新增独立
+Studio 安装手册提供 TeX/PDF/DOCX；原 .1 全案例长手册保留原有身份，新便携
+ZIP 尚未制作。</p>
+<p>下一项设备工作需要精确板卡/模块身份及经核实的电气配置。WAGO
+映射、具体型号
+SCPI/CAN/SNMP、相机/运动/采集服务、扫描器/分析适配仍按综合计划的独立工作包推进。通用电源模型不是所购物理电源的已验证驱动。</p>
+<h2 id="引导式-studio-项目">引导式 Studio 项目</h2>
+<p>主入口为
+<code>Start_Lab_Studio.command</code>。<code>epics_lab/studio.py</code>
+扩展保留的实验室桌面，提供电源扫描、真空循环和温度响应三个完整实验。<code>epics_lab/projects.py</code>
+实现新鲜来源检查、串行确认阶段、有界保持与超时、独立 CA 样本、STOP
+确认及 CSV/SVG/HTML 导出。QUICK 与 FULL
+使用相同过程方程，只改变保持时间。用
+<code>tools/validate_studio.py --project supply_sweep</code>（或
+<code>vacuum_cycle</code>、<code>thermal_response</code>）分别检查本机原生窗口流程。</p>
+<p>新增独立 <code>STUDIO_SETUP_EN/ZH</code> 手册包含
+Markdown、HTML、TeX、PDF 和 DOCX；构建与最终渲染审查记录在
+<code>evidence/studio-manuals/</code>。先用
+<code>tools/build_studio_manuals.py --render</code>
+构建并审查，再更新主网站与状态。原 .1
+全案例长手册保留原有身份；没有宣称新的便携 ZIP 或实物验收。91
+项套件基线日志保持不变，最终扩展回归记录为
+<code>evidence/final-regressions.log</code>。</p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

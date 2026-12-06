@@ -1,0 +1,33 @@
+Open http://127.0.0.1:8771/site/manuals_en.html
+127.0.0.1 - - [25/Oct/2026 18:11:42] "GET /integration/evidence/zero1-20261025-160045-196727/report.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:11:42] code 404, message File not found
+127.0.0.1 - - [25/Oct/2026 18:11:42] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Oct/2026 18:16:05] "GET /integration/diagrams/wago-bench.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:16:18] "GET /integration/diagrams/gas-line.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:33:35] "GET /integration/diagrams/system-overview.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:35:43] "GET /integration/diagrams/system-overview.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:36:22] "GET /integration/diagrams/iseg-paths.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:37:04] "GET /integration/diagrams/gas-line.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:38:15] "GET /integration/diagrams/system-overview.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:38:16] "GET /integration/diagrams/wago-bench.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:38:16] "GET /integration/diagrams/gas-line.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:38:17] "GET /integration/diagrams/iseg-paths.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:33] "GET /site/manuals_en.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:34] "GET /site/assets/site.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:34] "GET /site/assets/search-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:34] "GET /site/assets/site.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:54] "GET /manuals/exports/kit-15_EN.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:40:54] "GET /manuals/exports/kit-15_ZH.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:46:33] "GET /site/manuals_zh.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:46:33] "GET /site/assets/site.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:46:33] "GET /site/assets/search-data.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:46:33] "GET /site/assets/site.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:49:21] "GET /manuals/exports/device-wago_ZH.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:49:25] "GET /manuals/exports/device-wago_EN.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:49:45] "GET /site/manuals_en.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:49:46] "GET /site/assets/search-data.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:49:46] "GET /site/assets/site.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:49:46] "GET /site/assets/site.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Oct/2026 18:49:49] "GET /site/pv_en.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:50:40] "GET /outputs/studio-supply_sweep-20261025-181728-815521/project-report.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Oct/2026 18:50:40] "GET /outputs/studio-supply_sweep-20261025-181728-815521/project-trend.svg HTTP/1.1" 200 -

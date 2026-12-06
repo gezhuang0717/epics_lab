@@ -1,0 +1,6022 @@
+{
+  "schema_version": 1,
+  "project_id": "thermal_response",
+  "family": "THERMAL",
+  "profile": "QUICK",
+  "state": "FAILED",
+  "started_utc": 1792942005.2501361,
+  "maximum_duration_s": 166.0,
+  "source_evidence_class": "STUDIO_LOCALHOST_CA_SIM",
+  "initial_values": {
+    "MODE": "SIM",
+    "CONNECTED": 1,
+    "OUTPUT:ENABLE": 1,
+    "OUTPUT:ENABLED": 1,
+    "STOP": 0,
+    "STOP:ACK": 1,
+    "FAULT:MODE": 0,
+    "QUALITY": "GOOD",
+    "DATA:AGE": 0.0,
+    "TIMESTAMP": 1792942004.8585458,
+    "HEARTBEAT": 76,
+    "ERROR:TEXT": "",
+    "SETPOINT:CMD": 22.0,
+    "DISTURBANCE:CMD": 0.0,
+    "KP:CMD": 8.0,
+    "KI:CMD": 0.6,
+    "SETPOINT:ACK": 22.0,
+    "TEMP:RB": 22.0,
+    "HEATER:RB": 0.0,
+    "ERROR:RB": 0.0,
+    "INTEGRAL:RB": 0.0
+  },
+  "points": [
+    {
+      "phase_id": "baseline",
+      "title_en": "Record ambient baseline",
+      "title_zh": "\u8bb0\u5f55\u73af\u5883\u57fa\u7ebf",
+      "elapsed_s": 3.356037457997445,
+      "hold_duration_s": 3.310127166994789,
+      "nominal_hold_s": 2.0,
+      "source_hold_started": 1792942004.8585458,
+      "source_hold_duration_s": 3.297217845916748,
+      "samples": 6,
+      "means": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      },
+      "minima": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      },
+      "maxima": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      },
+      "last_values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      },
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "heat40",
+      "title_en": "Step to 40 degC",
+      "title_zh": "\u9636\u8dc3\u81f3 40 degC",
+      "elapsed_s": 19.454539375001332,
+      "hold_duration_s": 15.801554792000388,
+      "nominal_hold_s": 15.0,
+      "source_hold_started": 1792942008.4609694,
+      "source_hold_duration_s": 15.837234497070312,
+      "samples": 53,
+      "means": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 33.54748041540374,
+        "HEATER:RB": 73.28498253819969,
+        "ERROR:RB": 6.452519584596258
+      },
+      "minima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 22.60172446292292,
+        "HEATER:RB": 49.16210458367279,
+        "ERROR:RB": 1.011809568143839
+      },
+      "maxima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 38.98819043185616,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 17.39827553707708
+      },
+      "last_values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 38.98819043185616,
+        "HEATER:RB": 49.16210458367279,
+        "ERROR:RB": 1.011809568143839
+      },
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "cooling",
+      "title_en": "Apply cooling disturbance",
+      "title_zh": "\u65bd\u52a0\u51b7\u5374\u6270\u52a8",
+      "elapsed_s": 31.75162887499755,
+      "hold_duration_s": 12.15355649999401,
+      "nominal_hold_s": 12.0,
+      "source_hold_started": 1792942024.5011692,
+      "source_hold_duration_s": 12.121448040008545,
+      "samples": 60,
+      "means": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.20392258112113,
+        "HEATER:RB": 51.01061598980235,
+        "ERROR:RB": 0.7960774188788697
+      },
+      "minima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.0443525686691,
+        "HEATER:RB": 48.61222939992233,
+        "ERROR:RB": 0.6033059046059961
+      },
+      "maxima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.396694095394004,
+        "HEATER:RB": 51.79700953027301,
+        "ERROR:RB": 0.9556474313309025
+      },
+      "last_values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.396694095394004,
+        "HEATER:RB": 51.79700953027301,
+        "ERROR:RB": 0.6033059046059961
+      },
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "recover",
+      "title_en": "Remove cooling disturbance",
+      "title_zh": "\u6e05\u9664\u51b7\u5374\u6270\u52a8",
+      "elapsed_s": 44.20390200000111,
+      "hold_duration_s": 12.140618834004272,
+      "nominal_hold_s": 12.0,
+      "source_hold_started": 1792942036.9291716,
+      "source_hold_duration_s": 12.063863039016724,
+      "samples": 80,
+      "means": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.46429958291832,
+        "HEATER:RB": 42.502488756255964,
+        "ERROR:RB": -0.4642995829183237
+      },
+      "minima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.50312445774804,
+        "HEATER:RB": 37.27629376042805,
+        "ERROR:RB": -0.8103189393012684
+      },
+      "maxima": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.81031893930127,
+        "HEATER:RB": 51.325316087914224,
+        "ERROR:RB": 0.4968755422519635
+      },
+      "last_values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80737043929475,
+        "HEATER:RB": 37.27629376042805,
+        "ERROR:RB": -0.8073704392947505
+      },
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    }
+  ],
+  "trace": [
+    {
+      "timestamp": 1792942005.237658,
+      "elapsed_s": 0.04591029100265587,
+      "phase_id": "baseline",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 76,
+      "source_timestamp": 1792942004.8585458,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942005.3709598,
+      "elapsed_s": 0.21185337500355672,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 78,
+      "source_timestamp": 1792942005.0612278,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942005.5013702,
+      "elapsed_s": 0.35217720799846575,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 79,
+      "source_timestamp": 1792942005.1623955,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942005.6308532,
+      "elapsed_s": 0.49816858299891464,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 80,
+      "source_timestamp": 1792942005.263556,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942005.89222,
+      "elapsed_s": 0.6634627910025301,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 83,
+      "source_timestamp": 1792942005.5664215,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942006.027786,
+      "elapsed_s": 3.211485540996364,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 84,
+      "source_timestamp": 1792942005.7028594,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942008.515651,
+      "elapsed_s": 3.356037457997445,
+      "phase_id": "baseline",
+      "stage": "holding",
+      "source_heartbeat": 108,
+      "source_timestamp": 1792942008.1557636,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942008.651329,
+      "elapsed_s": 3.5152609159995336,
+      "phase_id": "heat40",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 109,
+      "source_timestamp": 1792942008.2595272,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0
+      }
+    },
+    {
+      "timestamp": 1792942008.779902,
+      "elapsed_s": 3.6529845830009435,
+      "phase_id": "heat40",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 111,
+      "source_timestamp": 1792942008.4609694,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 22.401265856327367,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 17.598734143672633
+      }
+    },
+    {
+      "timestamp": 1792942008.911547,
+      "elapsed_s": 3.792681958002504,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 112,
+      "source_timestamp": 1792942008.5622144,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 22.60172446292292,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 17.39827553707708
+      }
+    },
+    {
+      "timestamp": 1792942009.1737542,
+      "elapsed_s": 3.9622715410005185,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 115,
+      "source_timestamp": 1792942008.8648484,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 23.19610320106964,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 16.80389679893036
+      }
+    },
+    {
+      "timestamp": 1792942009.304121,
+      "elapsed_s": 4.104264415997022,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 116,
+      "source_timestamp": 1792942008.966171,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 23.393500715047445,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 16.606499284952555
+      }
+    },
+    {
+      "timestamp": 1792942009.4342039,
+      "elapsed_s": 4.246652374997211,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 117,
+      "source_timestamp": 1792942009.0673628,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 23.589846145183692,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 16.410153854816308
+      }
+    },
+    {
+      "timestamp": 1792942009.564379,
+      "elapsed_s": 4.389556624999386,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 118,
+      "source_timestamp": 1792942009.168548,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 23.785385904275223,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 16.214614095724777
+      }
+    },
+    {
+      "timestamp": 1792942009.693519,
+      "elapsed_s": 4.560677790999762,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 120,
+      "source_timestamp": 1792942009.3691838,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 24.170780528715795,
+        "HEATER:RB": 100.0,
+        "ERROR:RB": 15.829219471284205
+      }
+    },
+    {
+      "timestamp": 1792942012.404753,
+      "elapsed_s": 7.2368571249971865,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 147,
+      "source_timestamp": 1792942012.115513,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 29.102920752815965,
+        "HEATER:RB": 94.9964941139396,
+        "ERROR:RB": 10.897079247184035
+      }
+    },
+    {
+      "timestamp": 1792942012.5643241,
+      "elapsed_s": 7.4109266250015935,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 148,
+      "source_timestamp": 1792942012.2170594,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 29.26522580611723,
+        "HEATER:RB": 94.28503709916625,
+        "ERROR:RB": 10.734774193882771
+      }
+    },
+    {
+      "timestamp": 1792942012.700736,
+      "elapsed_s": 7.556445125002938,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 149,
+      "source_timestamp": 1792942012.318717,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 29.425744033266778,
+        "HEATER:RB": 93.64136073806888,
+        "ERROR:RB": 10.574255966733222
+      }
+    },
+    {
+      "timestamp": 1792942012.830873,
+      "elapsed_s": 7.701628125003481,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 151,
+      "source_timestamp": 1792942012.5206845,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 29.73886534151127,
+        "HEATER:RB": 92.36550101794113,
+        "ERROR:RB": 10.261134658488729
+      }
+    },
+    {
+      "timestamp": 1792942013.0907352,
+      "elapsed_s": 7.861365457996726,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 153,
+      "source_timestamp": 1792942012.723126,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 30.045170431603136,
+        "HEATER:RB": 91.13266432554236,
+        "ERROR:RB": 9.954829568396864
+      }
+    },
+    {
+      "timestamp": 1792942013.222943,
+      "elapsed_s": 8.00855720799882,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 155,
+      "source_timestamp": 1792942012.93125,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 30.352452623804812,
+        "HEATER:RB": 89.94269269370773,
+        "ERROR:RB": 9.647547376195188
+      }
+    },
+    {
+      "timestamp": 1792942013.36292,
+      "elapsed_s": 8.153471625002567,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 156,
+      "source_timestamp": 1792942013.0332484,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 30.500194047567884,
+        "HEATER:RB": 89.27628535628963,
+        "ERROR:RB": 9.499805952432116
+      }
+    },
+    {
+      "timestamp": 1792942013.495608,
+      "elapsed_s": 8.304399458000262,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 157,
+      "source_timestamp": 1792942013.1345522,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 30.64511189624844,
+        "HEATER:RB": 88.67177378024137,
+        "ERROR:RB": 9.35488810375156
+      }
+    },
+    {
+      "timestamp": 1792942013.625497,
+      "elapsed_s": 8.449201875002473,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 158,
+      "source_timestamp": 1792942013.2358358,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 30.788220654005006,
+        "HEATER:RB": 88.0809294136988,
+        "ERROR:RB": 9.211779345994994
+      }
+    },
+    {
+      "timestamp": 1792942013.7646132,
+      "elapsed_s": 8.591504582997004,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 160,
+      "source_timestamp": 1792942013.4376981,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 31.06819487066796,
+        "HEATER:RB": 86.91913338879199,
+        "ERROR:RB": 8.93180512933204
+      }
+    },
+    {
+      "timestamp": 1792942013.896669,
+      "elapsed_s": 8.745777374999307,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 161,
+      "source_timestamp": 1792942013.5389748,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 31.206076513585916,
+        "HEATER:RB": 86.34619255639062,
+        "ERROR:RB": 8.793923486414084
+      }
+    },
+    {
+      "timestamp": 1792942014.027304,
+      "elapsed_s": 11.297328291002486,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 162,
+      "source_timestamp": 1792942013.6396701,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 31.34146509321729,
+        "HEATER:RB": 85.77444386697876,
+        "ERROR:RB": 8.658534906782709
+      }
+    },
+    {
+      "timestamp": 1792942016.6714299,
+      "elapsed_s": 11.459786332998192,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 189,
+      "source_timestamp": 1792942016.3714664,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 34.43207815340555,
+        "HEATER:RB": 72.34090761758327,
+        "ERROR:RB": 5.5679218465944516
+      }
+    },
+    {
+      "timestamp": 1792942016.803555,
+      "elapsed_s": 11.606687457999215,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 190,
+      "source_timestamp": 1792942016.472668,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 34.527111753200565,
+        "HEATER:RB": 71.91191766668491,
+        "ERROR:RB": 5.472888246799435
+      }
+    },
+    {
+      "timestamp": 1792942016.933038,
+      "elapsed_s": 11.751175457997306,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 191,
+      "source_timestamp": 1792942016.5740383,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 34.62105418383849,
+        "HEATER:RB": 71.4845216982002,
+        "ERROR:RB": 5.378945816161512
+      }
+    },
+    {
+      "timestamp": 1792942017.059985,
+      "elapsed_s": 11.892076916003134,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 192,
+      "source_timestamp": 1792942016.6753628,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 34.71371595675945,
+        "HEATER:RB": 71.05999432159021,
+        "ERROR:RB": 5.286284043240549
+      }
+    },
+    {
+      "timestamp": 1792942017.186709,
+      "elapsed_s": 12.061008875003608,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 194,
+      "source_timestamp": 1792942016.8777149,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 34.89511466718617,
+        "HEATER:RB": 70.22453153266544,
+        "ERROR:RB": 5.104885332813829
+      }
+    },
+    {
+      "timestamp": 1792942017.4422982,
+      "elapsed_s": 12.202950457998668,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 196,
+      "source_timestamp": 1792942017.0801008,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.071768395509295,
+        "HEATER:RB": 69.40697435506588,
+        "ERROR:RB": 4.928231604490705
+      }
+    },
+    {
+      "timestamp": 1792942017.56739,
+      "elapsed_s": 12.341192833002424,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 197,
+      "source_timestamp": 1792942017.1803648,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.157538690966106,
+        "HEATER:RB": 69.00152221759782,
+        "ERROR:RB": 4.842461309033894
+      }
+    },
+    {
+      "timestamp": 1792942017.694293,
+      "elapsed_s": 12.499351500002376,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 199,
+      "source_timestamp": 1792942017.3828506,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.32732955082651,
+        "HEATER:RB": 68.21473192689362,
+        "ERROR:RB": 4.672670449173488
+      }
+    },
+    {
+      "timestamp": 1792942017.826578,
+      "elapsed_s": 12.639823999998043,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 200,
+      "source_timestamp": 1792942017.4920678,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.41711021753405,
+        "HEATER:RB": 67.84636047099276,
+        "ERROR:RB": 4.582889782465948
+      }
+    },
+    {
+      "timestamp": 1792942017.9638069,
+      "elapsed_s": 12.8126148750016,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 201,
+      "source_timestamp": 1792942017.595911,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.50121336838306,
+        "HEATER:RB": 67.4136562107524,
+        "ERROR:RB": 4.498786631616937
+      }
+    },
+    {
+      "timestamp": 1792942018.096171,
+      "elapsed_s": 12.958704208002018,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 203,
+      "source_timestamp": 1792942017.6971712,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.662063240127104,
+        "HEATER:RB": 66.63631997517214,
+        "ERROR:RB": 4.337936759872896
+      }
+    },
+    {
+      "timestamp": 1792942018.228162,
+      "elapsed_s": 13.098377333000826,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 204,
+      "source_timestamp": 1792942017.9000642,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.74084487284049,
+        "HEATER:RB": 66.26031482164524,
+        "ERROR:RB": 4.259155127159509
+      }
+    },
+    {
+      "timestamp": 1792942018.35466,
+      "elapsed_s": 13.238711790996604,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 205,
+      "source_timestamp": 1792942018.001286,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 35.81844030785169,
+        "HEATER:RB": 65.88873345590484,
+        "ERROR:RB": 4.181559692148312
+      }
+    },
+    {
+      "timestamp": 1792942018.6174772,
+      "elapsed_s": 13.411155957997835,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 208,
+      "source_timestamp": 1792942018.3051562,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.045097733438816,
+        "HEATER:RB": 64.79891749193368,
+        "ERROR:RB": 3.9549022665611844
+      }
+    },
+    {
+      "timestamp": 1792942018.746859,
+      "elapsed_s": 13.554089416000352,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 209,
+      "source_timestamp": 1792942018.4064355,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.11858557582435,
+        "HEATER:RB": 64.44352994374182,
+        "ERROR:RB": 3.8814144241756523
+      }
+    },
+    {
+      "timestamp": 1792942018.872548,
+      "elapsed_s": 13.699107790998823,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 210,
+      "source_timestamp": 1792942018.506724,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.1903525435357,
+        "HEATER:RB": 64.08918433186975,
+        "ERROR:RB": 3.8096474564642975
+      }
+    },
+    {
+      "timestamp": 1792942019.004978,
+      "elapsed_s": 13.843304458001512,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 211,
+      "source_timestamp": 1792942018.6069665,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.261108911231084,
+        "HEATER:RB": 63.744181265825766,
+        "ERROR:RB": 3.7388910887689164
+      }
+    },
+    {
+      "timestamp": 1792942019.134609,
+      "elapsed_s": 13.99373962500249,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 213,
+      "source_timestamp": 1792942018.8075361,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.39979395896984,
+        "HEATER:RB": 63.06531094267252,
+        "ERROR:RB": 3.6002060410301624
+      }
+    },
+    {
+      "timestamp": 1792942019.261819,
+      "elapsed_s": 14.139727125002537,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 214,
+      "source_timestamp": 1792942018.908811,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.468387294981625,
+        "HEATER:RB": 62.73316001417595,
+        "ERROR:RB": 3.531612705018375
+      }
+    },
+    {
+      "timestamp": 1792942019.525577,
+      "elapsed_s": 14.307477333000861,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 217,
+      "source_timestamp": 1792942019.212281,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.66826320619116,
+        "HEATER:RB": 61.74218797528084,
+        "ERROR:RB": 3.3317367938088367
+      }
+    },
+    {
+      "timestamp": 1792942019.6582441,
+      "elapsed_s": 14.45710641599726,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 218,
+      "source_timestamp": 1792942019.3135364,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.73310152457926,
+        "HEATER:RB": 61.41861851435663,
+        "ERROR:RB": 3.2668984754207386
+      }
+    },
+    {
+      "timestamp": 1792942019.789684,
+      "elapsed_s": 14.606844875001116,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 220,
+      "source_timestamp": 1792942019.5176332,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.86105246841602,
+        "HEATER:RB": 60.786438198113814,
+        "ERROR:RB": 3.1389475315839803
+      }
+    },
+    {
+      "timestamp": 1792942019.956244,
+      "elapsed_s": 14.744086040998809,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 221,
+      "source_timestamp": 1792942019.6191852,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.92336319178879,
+        "HEATER:RB": 60.46367803440769,
+        "ERROR:RB": 3.0766368082112123
+      }
+    },
+    {
+      "timestamp": 1792942020.089531,
+      "elapsed_s": 14.898681040998781,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 222,
+      "source_timestamp": 1792942019.720057,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 36.984377724751276,
+        "HEATER:RB": 60.15139969080224,
+        "ERROR:RB": 3.015622275248724
+      }
+    },
+    {
+      "timestamp": 1792942020.2228239,
+      "elapsed_s": 15.049658707997878,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 224,
+      "source_timestamp": 1792942019.9227953,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.10442104446832,
+        "HEATER:RB": 59.54603246754021,
+        "ERROR:RB": 2.8955789555316827
+      }
+    },
+    {
+      "timestamp": 1792942020.394979,
+      "elapsed_s": 15.355170000002545,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 226,
+      "source_timestamp": 1792942020.1393,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.228963218474064,
+        "HEATER:RB": 58.95921036816262,
+        "ERROR:RB": 2.771036781525936
+      }
+    },
+    {
+      "timestamp": 1792942020.868547,
+      "elapsed_s": 15.660710083000595,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 229,
+      "source_timestamp": 1792942020.486424,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.42098584034336,
+        "HEATER:RB": 57.92658711679501,
+        "ERROR:RB": 2.579014159656637
+      }
+    },
+    {
+      "timestamp": 1792942021.0403368,
+      "elapsed_s": 15.945911041002546,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 231,
+      "source_timestamp": 1792942020.7197409,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.54475677580164,
+        "HEATER:RB": 57.36648657068355,
+        "ERROR:RB": 2.4552432241983624
+      }
+    },
+    {
+      "timestamp": 1792942021.227312,
+      "elapsed_s": 16.109874499998114,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 233,
+      "source_timestamp": 1792942020.9285507,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.651884897844816,
+        "HEATER:RB": 56.71440141031313,
+        "ERROR:RB": 2.348115102155184
+      }
+    },
+    {
+      "timestamp": 1792942021.389468,
+      "elapsed_s": 16.2480803330036,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 234,
+      "source_timestamp": 1792942021.030387,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.70294928273293,
+        "HEATER:RB": 56.42664938181099,
+        "ERROR:RB": 2.2970507172670693
+      }
+    },
+    {
+      "timestamp": 1792942021.550377,
+      "elapsed_s": 16.40951654100354,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 236,
+      "source_timestamp": 1792942021.2388268,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.805157557080676,
+        "HEATER:RB": 55.88971671574675,
+        "ERROR:RB": 2.194842442919324
+      }
+    },
+    {
+      "timestamp": 1792942021.702246,
+      "elapsed_s": 16.5527309579993,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 237,
+      "source_timestamp": 1792942021.3403106,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.85378697215266,
+        "HEATER:RB": 55.618170551540665,
+        "ERROR:RB": 2.146213027847338
+      }
+    },
+    {
+      "timestamp": 1792942021.843423,
+      "elapsed_s": 16.706858582998393,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 239,
+      "source_timestamp": 1792942021.559777,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 37.95659746659532,
+        "HEATER:RB": 55.124975852005534,
+        "ERROR:RB": 2.043402533404681
+      }
+    },
+    {
+      "timestamp": 1792942021.989759,
+      "elapsed_s": 16.851304000003438,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 240,
+      "source_timestamp": 1792942021.661132,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 38.00291801528549,
+        "HEATER:RB": 54.810138481625486,
+        "ERROR:RB": 1.9970819847145123
+      }
+    },
+    {
+      "timestamp": 1792942024.6145222,
+      "elapsed_s": 19.454539375001332,
+      "phase_id": "heat40",
+      "stage": "holding",
+      "source_heartbeat": 266,
+      "source_timestamp": 1792942024.298204,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 38.98819043185616,
+        "HEATER:RB": 49.16210458367279,
+        "ERROR:RB": 1.011809568143839
+      }
+    },
+    {
+      "timestamp": 1792942024.811723,
+      "elapsed_s": 19.59807237500354,
+      "phase_id": "cooling",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 268,
+      "source_timestamp": 1792942024.5011692,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.04846374850057,
+        "HEATER:RB": 48.7948551343821,
+        "ERROR:RB": 0.9515362514994266
+      }
+    },
+    {
+      "timestamp": 1792942024.943737,
+      "elapsed_s": 19.741653083001438,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 269,
+      "source_timestamp": 1792942024.602556,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.04748289784826,
+        "HEATER:RB": 48.61222939992233,
+        "ERROR:RB": 0.952517102151738
+      }
+    },
+    {
+      "timestamp": 1792942025.076402,
+      "elapsed_s": 19.911329458002,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 270,
+      "source_timestamp": 1792942024.7038643,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.0466397141969,
+        "HEATER:RB": 48.677974981008255,
+        "ERROR:RB": 0.9533602858031003
+      }
+    },
+    {
+      "timestamp": 1792942025.208564,
+      "elapsed_s": 20.05728037499648,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 272,
+      "source_timestamp": 1792942024.9060543,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.045355341195695,
+        "HEATER:RB": 48.80609374884904,
+        "ERROR:RB": 0.9546446588043054
+      }
+    },
+    {
+      "timestamp": 1792942025.3356109,
+      "elapsed_s": 20.202654416003497,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 273,
+      "source_timestamp": 1792942025.0074189,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.04490628128879,
+        "HEATER:RB": 48.86875456288595,
+        "ERROR:RB": 0.9550937187112112
+      }
+    },
+    {
+      "timestamp": 1792942025.4674182,
+      "elapsed_s": 20.34339016600279,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 274,
+      "source_timestamp": 1792942025.108824,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.044583748651796,
+        "HEATER:RB": 48.93045776170342,
+        "ERROR:RB": 0.9554162513482041
+      }
+    },
+    {
+      "timestamp": 1792942025.7390091,
+      "elapsed_s": 20.51383637500112,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 277,
+      "source_timestamp": 1792942025.413832,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.0443525686691,
+        "HEATER:RB": 49.11010978351606,
+        "ERROR:RB": 0.9556474313309025
+      }
+    },
+    {
+      "timestamp": 1792942025.868903,
+      "elapsed_s": 20.640651916000934,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 278,
+      "source_timestamp": 1792942025.5156112,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.04451389839479,
+        "HEATER:RB": 49.1681212023789,
+        "ERROR:RB": 0.9554861016052101
+      }
+    },
+    {
+      "timestamp": 1792942028.184615,
+      "elapsed_s": 23.365527249996376,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 301,
+      "source_timestamp": 1792942027.8745487,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.07598975929623,
+        "HEATER:RB": 50.26990155593275,
+        "ERROR:RB": 0.9240102407037725
+      }
+    },
+    {
+      "timestamp": 1792942028.57549,
+      "elapsed_s": 23.542496708003455,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 305,
+      "source_timestamp": 1792942028.2788143,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.08570381390704,
+        "HEATER:RB": 50.41740191304209,
+        "ERROR:RB": 0.9142961860929617
+      }
+    },
+    {
+      "timestamp": 1792942028.930371,
+      "elapsed_s": 23.7151753750004,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 308,
+      "source_timestamp": 1792942028.5881407,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.093805280313106,
+        "HEATER:RB": 50.523357477660554,
+        "ERROR:RB": 0.9061947196868942
+      }
+    },
+    {
+      "timestamp": 1792942029.070975,
+      "elapsed_s": 23.850669457999174,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 309,
+      "source_timestamp": 1792942028.689231,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.09656764168044,
+        "HEATER:RB": 50.556660669438116,
+        "ERROR:RB": 0.9034323583195629
+      }
+    },
+    {
+      "timestamp": 1792942029.20789,
+      "elapsed_s": 23.997389124997426,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 311,
+      "source_timestamp": 1792942028.8924842,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.102286970240094,
+        "HEATER:RB": 50.62185040914349,
+        "ERROR:RB": 0.8977130297599061
+      }
+    },
+    {
+      "timestamp": 1792942029.3485792,
+      "elapsed_s": 24.14733204100048,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 312,
+      "source_timestamp": 1792942028.9932244,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.105199539010194,
+        "HEATER:RB": 50.65307131617965,
+        "ERROR:RB": 0.8948004609898064
+      }
+    },
+    {
+      "timestamp": 1792942029.483486,
+      "elapsed_s": 24.303567666000163,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 313,
+      "source_timestamp": 1792942029.0955958,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.108211954207505,
+        "HEATER:RB": 50.684731893582864,
+        "ERROR:RB": 0.8917880457924952
+      }
+    },
+    {
+      "timestamp": 1792942029.6211982,
+      "elapsed_s": 24.597858374996576,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 315,
+      "source_timestamp": 1792942029.298782,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.117558558466015,
+        "HEATER:RB": 50.775599330581755,
+        "ERROR:RB": 0.8824414415339845
+      }
+    },
+    {
+      "timestamp": 1792942029.8775868,
+      "elapsed_s": 24.741288457997143,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 317,
+      "source_timestamp": 1792942029.5069616,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.120812216348575,
+        "HEATER:RB": 50.80481937812537,
+        "ERROR:RB": 0.8791877836514246
+      }
+    },
+    {
+      "timestamp": 1792942030.0294259,
+      "elapsed_s": 24.911058750003576,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 319,
+      "source_timestamp": 1792942029.7276237,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.12788889928949,
+        "HEATER:RB": 50.86442126819208,
+        "ERROR:RB": 0.8721111007105122
+      }
+    },
+    {
+      "timestamp": 1792942030.169683,
+      "elapsed_s": 25.06173991599644,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 320,
+      "source_timestamp": 1792942029.829076,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.13120099252791,
+        "HEATER:RB": 50.8914337555025,
+        "ERROR:RB": 0.8687990074720915
+      }
+    },
+    {
+      "timestamp": 1792942030.443858,
+      "elapsed_s": 25.213679874999798,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 323,
+      "source_timestamp": 1792942030.1381152,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.141535435283195,
+        "HEATER:RB": 50.970095945877745,
+        "ERROR:RB": 0.8584645647168045
+      }
+    },
+    {
+      "timestamp": 1792942030.570038,
+      "elapsed_s": 25.35483295800077,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 324,
+      "source_timestamp": 1792942030.2393215,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.14499329990811,
+        "HEATER:RB": 50.99485248278311,
+        "ERROR:RB": 0.8550067000918915
+      }
+    },
+    {
+      "timestamp": 1792942030.7055008,
+      "elapsed_s": 25.506536957997014,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 325,
+      "source_timestamp": 1792942030.3408198,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.148496542272824,
+        "HEATER:RB": 51.01925853348376,
+        "ERROR:RB": 0.8515034577271763
+      }
+    },
+    {
+      "timestamp": 1792942030.8382301,
+      "elapsed_s": 25.650990415997512,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 326,
+      "source_timestamp": 1792942030.4422674,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.15203205723246,
+        "HEATER:RB": 51.04306241810091,
+        "ERROR:RB": 0.8479679427675393
+      }
+    },
+    {
+      "timestamp": 1792942030.967474,
+      "elapsed_s": 25.795858249999583,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 328,
+      "source_timestamp": 1792942030.643897,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.15915464706024,
+        "HEATER:RB": 51.08888953096758,
+        "ERROR:RB": 0.840845352939759
+      }
+    },
+    {
+      "timestamp": 1792942031.09814,
+      "elapsed_s": 25.946917041001143,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 329,
+      "source_timestamp": 1792942030.7451522,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.16277820206209,
+        "HEATER:RB": 51.11125239327132,
+        "ERROR:RB": 0.8372217979379073
+      }
+    },
+    {
+      "timestamp": 1792942031.22633,
+      "elapsed_s": 26.09732200000144,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 330,
+      "source_timestamp": 1792942030.846609,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.1664387825877,
+        "HEATER:RB": 51.13322905594287,
+        "ERROR:RB": 0.8335612174123028
+      }
+    },
+    {
+      "timestamp": 1792942031.493423,
+      "elapsed_s": 26.263504499998817,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 333,
+      "source_timestamp": 1792942031.1502762,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.17756157499019,
+        "HEATER:RB": 51.19603603065092,
+        "ERROR:RB": 0.8224384250098069
+      }
+    },
+    {
+      "timestamp": 1792942031.6238358,
+      "elapsed_s": 26.40470537499641,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 334,
+      "source_timestamp": 1792942031.251465,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.1813201589641,
+        "HEATER:RB": 51.216097849890055,
+        "ERROR:RB": 0.8186798410359017
+      }
+    },
+    {
+      "timestamp": 1792942031.750705,
+      "elapsed_s": 26.55093874999875,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 335,
+      "source_timestamp": 1792942031.3526392,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.185102660692536,
+        "HEATER:RB": 51.235726748812674,
+        "ERROR:RB": 0.8148973393074641
+      }
+    },
+    {
+      "timestamp": 1792942031.8802938,
+      "elapsed_s": 26.69617979099712,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 337,
+      "source_timestamp": 1792942031.553702,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.19268747204753,
+        "HEATER:RB": 51.2733954152443,
+        "ERROR:RB": 0.8073125279524689
+      }
+    },
+    {
+      "timestamp": 1792942032.013263,
+      "elapsed_s": 26.839430665997497,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 338,
+      "source_timestamp": 1792942031.6545808,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.196525937490804,
+        "HEATER:RB": 51.291731951841335,
+        "ERROR:RB": 0.8034740625091956
+      }
+    },
+    {
+      "timestamp": 1792942032.1434612,
+      "elapsed_s": 27.012082332999853,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 339,
+      "source_timestamp": 1792942031.7558205,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.2003991682396,
+        "HEATER:RB": 51.3098302759669,
+        "ERROR:RB": 0.7996008317604009
+      }
+    },
+    {
+      "timestamp": 1792942032.273818,
+      "elapsed_s": 27.151204957997834,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 341,
+      "source_timestamp": 1792942031.9582345,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.20820181791738,
+        "HEATER:RB": 51.344581682992036,
+        "ERROR:RB": 0.7917981820826228
+      }
+    },
+    {
+      "timestamp": 1792942032.532226,
+      "elapsed_s": 27.295345083002758,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 343,
+      "source_timestamp": 1792942032.1606143,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.216075615679614,
+        "HEATER:RB": 51.37777519631282,
+        "ERROR:RB": 0.783924384320386
+      }
+    },
+    {
+      "timestamp": 1792942032.662685,
+      "elapsed_s": 27.463121041000704,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 345,
+      "source_timestamp": 1792942032.362667,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.22400205549135,
+        "HEATER:RB": 51.40931636923148,
+        "ERROR:RB": 0.7759979445086529
+      }
+    },
+    {
+      "timestamp": 1792942032.791559,
+      "elapsed_s": 27.606700625001395,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 346,
+      "source_timestamp": 1792942032.4638875,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.22799566488343,
+        "HEATER:RB": 51.42472797147973,
+        "ERROR:RB": 0.77200433511657
+      }
+    },
+    {
+      "timestamp": 1792942032.9221718,
+      "elapsed_s": 27.789724082998873,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 347,
+      "source_timestamp": 1792942032.56493,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.23199611317147,
+        "HEATER:RB": 51.439582226169705,
+        "ERROR:RB": 0.7680038868285308
+      }
+    },
+    {
+      "timestamp": 1792942033.054423,
+      "elapsed_s": 27.888900958001614,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 348,
+      "source_timestamp": 1792942032.6662593,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.23602142501467,
+        "HEATER:RB": 51.454271452175426,
+        "ERROR:RB": 0.7639785749853303
+      }
+    },
+    {
+      "timestamp": 1792942033.184053,
+      "elapsed_s": 28.063685583001643,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 350,
+      "source_timestamp": 1792942032.8688238,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.24410503541313,
+        "HEATER:RB": 51.482416398427176,
+        "ERROR:RB": 0.7558949645868722
+      }
+    },
+    {
+      "timestamp": 1792942033.443778,
+      "elapsed_s": 28.21512820800126,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 352,
+      "source_timestamp": 1792942033.0713482,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.252231161484886,
+        "HEATER:RB": 51.50913640723232,
+        "ERROR:RB": 0.747768838515114
+      }
+    },
+    {
+      "timestamp": 1792942033.576768,
+      "elapsed_s": 28.35452562499995,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 354,
+      "source_timestamp": 1792942033.2738895,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.26039639425987,
+        "HEATER:RB": 51.534585456386736,
+        "ERROR:RB": 0.739603605740129
+      }
+    },
+    {
+      "timestamp": 1792942033.707731,
+      "elapsed_s": 28.502119500000845,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 355,
+      "source_timestamp": 1792942033.3750894,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.26448877663855,
+        "HEATER:RB": 51.546815984651644,
+        "ERROR:RB": 0.7355112233614491
+      }
+    },
+    {
+      "timestamp": 1792942033.834048,
+      "elapsed_s": 28.64733908299968,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 356,
+      "source_timestamp": 1792942033.4763258,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.26859020076559,
+        "HEATER:RB": 51.55875312784537,
+        "ERROR:RB": 0.7314097992344131
+      }
+    },
+    {
+      "timestamp": 1792942033.9671838,
+      "elapsed_s": 28.792013625003165,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 357,
+      "source_timestamp": 1792942033.5775266,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.27269705863477,
+        "HEATER:RB": 51.57035330339717,
+        "ERROR:RB": 0.727302941365231
+      }
+    },
+    {
+      "timestamp": 1792942034.095818,
+      "elapsed_s": 28.939291166003386,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 359,
+      "source_timestamp": 1792942033.7800758,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.28093502019076,
+        "HEATER:RB": 51.59270859361531,
+        "ERROR:RB": 0.7190649798092394
+      }
+    },
+    {
+      "timestamp": 1792942034.223022,
+      "elapsed_s": 29.111119166002027,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 360,
+      "source_timestamp": 1792942033.881351,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.285061832001276,
+        "HEATER:RB": 51.603427503096285,
+        "ERROR:RB": 0.7149381679987243
+      }
+    },
+    {
+      "timestamp": 1792942034.490401,
+      "elapsed_s": 29.270019875002617,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 363,
+      "source_timestamp": 1792942034.1842656,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.29742837721136,
+        "HEATER:RB": 51.633591423337904,
+        "ERROR:RB": 0.7025716227886392
+      }
+    },
+    {
+      "timestamp": 1792942034.6274009,
+      "elapsed_s": 29.406110791001993,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 364,
+      "source_timestamp": 1792942034.2889378,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.301710836863045,
+        "HEATER:RB": 51.64479486060933,
+        "ERROR:RB": 0.6982891631369554
+      }
+    },
+    {
+      "timestamp": 1792942034.76094,
+      "elapsed_s": 29.558279832999688,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 365,
+      "source_timestamp": 1792942034.39099,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.305886182114655,
+        "HEATER:RB": 51.65329231917161,
+        "ERROR:RB": 0.694113817885345
+      }
+    },
+    {
+      "timestamp": 1792942034.892447,
+      "elapsed_s": 29.713990832999116,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 367,
+      "source_timestamp": 1792942034.594511,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.31421658322985,
+        "HEATER:RB": 51.671140726745456,
+        "ERROR:RB": 0.6857834167701498
+      }
+    },
+    {
+      "timestamp": 1792942035.026828,
+      "elapsed_s": 29.863140374996874,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 368,
+      "source_timestamp": 1792942034.6961112,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.318376013712104,
+        "HEATER:RB": 51.67955756207771,
+        "ERROR:RB": 0.6816239862878959
+      }
+    },
+    {
+      "timestamp": 1792942035.1627069,
+      "elapsed_s": 30.013468791003106,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 369,
+      "source_timestamp": 1792942034.798057,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.32254976793655,
+        "HEATER:RB": 51.68797531931999,
+        "ERROR:RB": 0.6774502320634497
+      }
+    },
+    {
+      "timestamp": 1792942035.303005,
+      "elapsed_s": 30.1476520829965,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 371,
+      "source_timestamp": 1792942035.0064626,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.33108316904893,
+        "HEATER:RB": 51.703841511200665,
+        "ERROR:RB": 0.6689168309510691
+      }
+    },
+    {
+      "timestamp": 1792942035.4340532,
+      "elapsed_s": 30.297695957997348,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 372,
+      "source_timestamp": 1792942035.1076179,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.33522053363549,
+        "HEATER:RB": 51.71136074056963,
+        "ERROR:RB": 0.6647794663645072
+      }
+    },
+    {
+      "timestamp": 1792942035.566438,
+      "elapsed_s": 30.43934754100337,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 373,
+      "source_timestamp": 1792942035.2084715,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.33934327524208,
+        "HEATER:RB": 51.718489092036684,
+        "ERROR:RB": 0.6606567247579207
+      }
+    },
+    {
+      "timestamp": 1792942035.8281238,
+      "elapsed_s": 30.606702124998264,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 376,
+      "source_timestamp": 1792942035.5116212,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.35171903331329,
+        "HEATER:RB": 51.73893902305216,
+        "ERROR:RB": 0.6482809666867126
+      }
+    },
+    {
+      "timestamp": 1792942035.960036,
+      "elapsed_s": 30.760695625001972,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 377,
+      "source_timestamp": 1792942035.6127608,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.35584086478227,
+        "HEATER:RB": 51.745257191532346,
+        "ERROR:RB": 0.6441591352177269
+      }
+    },
+    {
+      "timestamp": 1792942036.090035,
+      "elapsed_s": 30.905843957996694,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 378,
+      "source_timestamp": 1792942035.7139492,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.35996041855719,
+        "HEATER:RB": 51.7513913736159,
+        "ERROR:RB": 0.6400395814428066
+      }
+    },
+    {
+      "timestamp": 1792942036.216039,
+      "elapsed_s": 31.050888707999547,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 380,
+      "source_timestamp": 1792942035.9159255,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.36816842797713,
+        "HEATER:RB": 51.76296752433135,
+        "ERROR:RB": 0.6318315720228682
+      }
+    },
+    {
+      "timestamp": 1792942036.345952,
+      "elapsed_s": 31.202700125002593,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 381,
+      "source_timestamp": 1792942036.0171251,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.372273102339825,
+        "HEATER:RB": 51.76845047677571,
+        "ERROR:RB": 0.6277268976601746
+      }
+    },
+    {
+      "timestamp": 1792942036.966017,
+      "elapsed_s": 31.75162887499755,
+      "phase_id": "cooling",
+      "stage": "holding",
+      "source_heartbeat": 387,
+      "source_timestamp": 1792942036.6226172,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": -0.3,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.396694095394004,
+        "HEATER:RB": 51.79700953027301,
+        "ERROR:RB": 0.6033059046059961
+      }
+    },
+    {
+      "timestamp": 1792942037.252486,
+      "elapsed_s": 32.063283165996836,
+      "phase_id": "recover",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 390,
+      "source_timestamp": 1792942036.9291716,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.4692682858933,
+        "HEATER:RB": 51.56490665328073,
+        "ERROR:RB": 0.5307317141067003
+      }
+    },
+    {
+      "timestamp": 1792942037.398626,
+      "elapsed_s": 32.21134208299918,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 391,
+      "source_timestamp": 1792942037.0326889,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.50312445774804,
+        "HEATER:RB": 51.325316087914224,
+        "ERROR:RB": 0.4968755422519635
+      }
+    },
+    {
+      "timestamp": 1792942037.547491,
+      "elapsed_s": 32.352423458003614,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 393,
+      "source_timestamp": 1792942037.2359633,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.5677545734049,
+        "HEATER:RB": 50.85143909085093,
+        "ERROR:RB": 0.43224542659510234
+      }
+    },
+    {
+      "timestamp": 1792942037.684084,
+      "elapsed_s": 32.51853833300265,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 394,
+      "source_timestamp": 1792942037.3376317,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.59918117978947,
+        "HEATER:RB": 50.622405409801274,
+        "ERROR:RB": 0.4008188202105316
+      }
+    },
+    {
+      "timestamp": 1792942037.817148,
+      "elapsed_s": 32.644333374999405,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 395,
+      "source_timestamp": 1792942037.4395268,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.63008836726487,
+        "HEATER:RB": 50.395497398736126,
+        "ERROR:RB": 0.36991163273513195
+      }
+    },
+    {
+      "timestamp": 1792942037.949257,
+      "elapsed_s": 32.7930874579979,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 397,
+      "source_timestamp": 1792942037.641735,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.68970157432849,
+        "HEATER:RB": 49.95112353145949,
+        "ERROR:RB": 0.3102984256715118
+      }
+    },
+    {
+      "timestamp": 1792942038.079285,
+      "elapsed_s": 32.94194504099869,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 398,
+      "source_timestamp": 1792942037.7428384,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.718667310399155,
+        "HEATER:RB": 49.733211813013654,
+        "ERROR:RB": 0.2813326896008448
+      }
+    },
+    {
+      "timestamp": 1792942038.342601,
+      "elapsed_s": 33.11286529099743,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 401,
+      "source_timestamp": 1792942038.046776,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.80246397893803,
+        "HEATER:RB": 49.096726407711785,
+        "ERROR:RB": 0.1975360210619712
+      }
+    },
+    {
+      "timestamp": 1792942038.4777951,
+      "elapsed_s": 33.26223041600315,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 402,
+      "source_timestamp": 1792942038.1481493,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.82934300056303,
+        "HEATER:RB": 48.88927249405115,
+        "ERROR:RB": 0.17065699943697155
+      }
+    },
+    {
+      "timestamp": 1792942038.608293,
+      "elapsed_s": 33.395784833002836,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 403,
+      "source_timestamp": 1792942038.2495513,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.855706619819564,
+        "HEATER:RB": 48.68462329768532,
+        "ERROR:RB": 0.1442933801804358
+      }
+    },
+    {
+      "timestamp": 1792942038.750287,
+      "elapsed_s": 33.562080041003355,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 405,
+      "source_timestamp": 1792942038.4561832,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.90784888562824,
+        "HEATER:RB": 48.28465394811182,
+        "ERROR:RB": 0.09215111437175949
+      }
+    },
+    {
+      "timestamp": 1792942038.911073,
+      "elapsed_s": 33.701008666001144,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 406,
+      "source_timestamp": 1792942038.563923,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.934216500506835,
+        "HEATER:RB": 48.0787910962703,
+        "ERROR:RB": 0.06578349949316475
+      }
+    },
+    {
+      "timestamp": 1792942039.043348,
+      "elapsed_s": 33.845894040998246,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 407,
+      "source_timestamp": 1792942038.6648228,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 39.95839052523159,
+        "HEATER:RB": 47.87183270702487,
+        "ERROR:RB": 0.04160947476840704
+      }
+    },
+    {
+      "timestamp": 1792942039.1780832,
+      "elapsed_s": 33.99356308300048,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 409,
+      "source_timestamp": 1792942038.8675797,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.00551985736118,
+        "HEATER:RB": 47.49164219431059,
+        "ERROR:RB": -0.0055198573611789925
+      }
+    },
+    {
+      "timestamp": 1792942039.308592,
+      "elapsed_s": 34.14051541600202,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 410,
+      "source_timestamp": 1792942038.9688597,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.02834999761361,
+        "HEATER:RB": 47.30468443314294,
+        "ERROR:RB": -0.0283499976136099
+      }
+    },
+    {
+      "timestamp": 1792942039.441094,
+      "elapsed_s": 34.28848304099665,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 411,
+      "source_timestamp": 1792942039.0701487,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.050717098558316,
+        "HEATER:RB": 47.12032038680741,
+        "ERROR:RB": -0.050717098558315854
+      }
+    },
+    {
+      "timestamp": 1792942039.573387,
+      "elapsed_s": 34.44289195800229,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 413,
+      "source_timestamp": 1792942039.2718084,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.09388859960266,
+        "HEATER:RB": 46.758517867547994,
+        "ERROR:RB": -0.09388859960265705
+      }
+    },
+    {
+      "timestamp": 1792942039.7104661,
+      "elapsed_s": 34.590326083001855,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 414,
+      "source_timestamp": 1792942039.3726256,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.114806482422665,
+        "HEATER:RB": 46.58287628046463,
+        "ERROR:RB": -0.11480648242266511
+      }
+    },
+    {
+      "timestamp": 1792942039.9718862,
+      "elapsed_s": 34.75960166600271,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 417,
+      "source_timestamp": 1792942039.6834896,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.17660825608259,
+        "HEATER:RB": 46.06359788400246,
+        "ERROR:RB": -0.1766082560825879
+      }
+    },
+    {
+      "timestamp": 1792942040.110021,
+      "elapsed_s": 34.907392125001934,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 418,
+      "source_timestamp": 1792942039.7847054,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.19586475714267,
+        "HEATER:RB": 45.885083236636056,
+        "ERROR:RB": -0.19586475714267237
+      }
+    },
+    {
+      "timestamp": 1792942040.242113,
+      "elapsed_s": 35.05711291600164,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 419,
+      "source_timestamp": 1792942039.8854363,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.21461823058291,
+        "HEATER:RB": 45.71919344619819,
+        "ERROR:RB": -0.2146182305829072
+      }
+    },
+    {
+      "timestamp": 1792942040.375807,
+      "elapsed_s": 35.20643541600293,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 420,
+      "source_timestamp": 1792942039.9869072,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.2331029145849,
+        "HEATER:RB": 45.55609915347838,
+        "ERROR:RB": -0.2331029145848973
+      }
+    },
+    {
+      "timestamp": 1792942040.5074408,
+      "elapsed_s": 35.35532824999973,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 422,
+      "source_timestamp": 1792942040.1893451,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.26878136704024,
+        "HEATER:RB": 45.234481125340096,
+        "ERROR:RB": -0.2687813670402406
+      }
+    },
+    {
+      "timestamp": 1792942040.63974,
+      "elapsed_s": 35.503929500002414,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 423,
+      "source_timestamp": 1792942040.2906396,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.28604642755953,
+        "HEATER:RB": 45.0770497019086,
+        "ERROR:RB": -0.28604642755953336
+      }
+    },
+    {
+      "timestamp": 1792942040.775101,
+      "elapsed_s": 35.653949082996405,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 424,
+      "source_timestamp": 1792942040.3920124,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.30294026269104,
+        "HEATER:RB": 44.9215308299601,
+        "ERROR:RB": -0.30294026269103824
+      }
+    },
+    {
+      "timestamp": 1792942040.910145,
+      "elapsed_s": 35.79330745799962,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 426,
+      "source_timestamp": 1792942040.5942593,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.33551724214404,
+        "HEATER:RB": 44.61659918668466,
+        "ERROR:RB": -0.3355172421440429
+      }
+    },
+    {
+      "timestamp": 1792942041.167375,
+      "elapsed_s": 35.94458874999691,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 428,
+      "source_timestamp": 1792942040.7966814,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.36665622703009,
+        "HEATER:RB": 44.320330252740675,
+        "ERROR:RB": -0.3666562270300915
+      }
+    },
+    {
+      "timestamp": 1792942041.29632,
+      "elapsed_s": 36.08945083300205,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 430,
+      "source_timestamp": 1792942040.9999826,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.39649857963034,
+        "HEATER:RB": 44.031212990261984,
+        "ERROR:RB": -0.3964985796303395
+      }
+    },
+    {
+      "timestamp": 1792942041.4246058,
+      "elapsed_s": 36.25957400000334,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 431,
+      "source_timestamp": 1792942041.1002898,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.41070555108414,
+        "HEATER:RB": 43.88893785717516,
+        "ERROR:RB": -0.410705551084142
+      }
+    },
+    {
+      "timestamp": 1792942041.552947,
+      "elapsed_s": 36.406946832998074,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 432,
+      "source_timestamp": 1792942041.20151,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.42470414952038,
+        "HEATER:RB": 43.75033905440898,
+        "ERROR:RB": -0.42470414952038027
+      }
+    },
+    {
+      "timestamp": 1792942041.684535,
+      "elapsed_s": 36.56467120799789,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 433,
+      "source_timestamp": 1792942041.3027334,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.438368236114535,
+        "HEATER:RB": 43.61255628493205,
+        "ERROR:RB": -0.4383682361145347
+      }
+    },
+    {
+      "timestamp": 1792942041.8221881,
+      "elapsed_s": 36.69423112500226,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 435,
+      "source_timestamp": 1792942041.5049844,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.46468687477911,
+        "HEATER:RB": 43.34279081255984,
+        "ERROR:RB": -0.46468687477911175
+      }
+    },
+    {
+      "timestamp": 1792942041.961096,
+      "elapsed_s": 36.84385412499978,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 436,
+      "source_timestamp": 1792942041.6066833,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.47743624877761,
+        "HEATER:RB": 43.21033509256067,
+        "ERROR:RB": -0.4774362487776074
+      }
+    },
+    {
+      "timestamp": 1792942042.0932631,
+      "elapsed_s": 36.98898233300133,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 437,
+      "source_timestamp": 1792942041.707963,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.489816813924776,
+        "HEATER:RB": 43.079327337967165,
+        "ERROR:RB": -0.48981681392477583
+      }
+    },
+    {
+      "timestamp": 1792942042.363946,
+      "elapsed_s": 37.14954500000022,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 440,
+      "source_timestamp": 1792942042.012042,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.525141936991986,
+        "HEATER:RB": 42.69784452308785,
+        "ERROR:RB": -0.5251419369919859
+      }
+    },
+    {
+      "timestamp": 1792942042.496147,
+      "elapsed_s": 37.302106499999354,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 441,
+      "source_timestamp": 1792942042.113552,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.536333745676515,
+        "HEATER:RB": 42.574146385530184,
+        "ERROR:RB": -0.5363337456765152
+      }
+    },
+    {
+      "timestamp": 1792942042.630116,
+      "elapsed_s": 37.453760290998616,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 443,
+      "source_timestamp": 1792942042.31659,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.557844987495834,
+        "HEATER:RB": 42.331434593047184,
+        "ERROR:RB": -0.5578449874958338
+      }
+    },
+    {
+      "timestamp": 1792942042.7613142,
+      "elapsed_s": 37.59879208300117,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 444,
+      "source_timestamp": 1792942042.417873,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.56814872826982,
+        "HEATER:RB": 42.212620360395306,
+        "ERROR:RB": -0.5681487282698185
+      }
+    },
+    {
+      "timestamp": 1792942042.892082,
+      "elapsed_s": 37.745208833002835,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 445,
+      "source_timestamp": 1792942042.519049,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.578163920701144,
+        "HEATER:RB": 42.09570055351928,
+        "ERROR:RB": -0.5781639207011438
+      }
+    },
+    {
+      "timestamp": 1792942043.022306,
+      "elapsed_s": 37.89451820799877,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 447,
+      "source_timestamp": 1792942042.7209866,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.59734076993074,
+        "HEATER:RB": 41.8669912975504,
+        "ERROR:RB": -0.5973407699307387
+      }
+    },
+    {
+      "timestamp": 1792942043.284389,
+      "elapsed_s": 38.06210287500289,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 449,
+      "source_timestamp": 1792942042.9233584,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.61550172302999,
+        "HEATER:RB": 41.644755045478654,
+        "ERROR:RB": -0.6155017230299933
+      }
+    },
+    {
+      "timestamp": 1792942043.415426,
+      "elapsed_s": 38.20951854099985,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 450,
+      "source_timestamp": 1792942043.0246139,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.624201667645075,
+        "HEATER:RB": 41.53575193000369,
+        "ERROR:RB": -0.6242016676450746
+      }
+    },
+    {
+      "timestamp": 1792942043.5443552,
+      "elapsed_s": 38.35467304100166,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 452,
+      "source_timestamp": 1792942043.225597,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.64072589389379,
+        "HEATER:RB": 41.323440121832874,
+        "ERROR:RB": -0.6407258938937872
+      }
+    },
+    {
+      "timestamp": 1792942043.676477,
+      "elapsed_s": 38.498780082998564,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 453,
+      "source_timestamp": 1792942043.3268294,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.64868247348396,
+        "HEATER:RB": 41.219263225046845,
+        "ERROR:RB": -0.6486824734839587
+      }
+    },
+    {
+      "timestamp": 1792942043.801676,
+      "elapsed_s": 38.64394045800145,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 454,
+      "source_timestamp": 1792942043.4279962,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.656393705636106,
+        "HEATER:RB": 41.11623557840289,
+        "ERROR:RB": -0.6563937056361056
+      }
+    },
+    {
+      "timestamp": 1792942043.929266,
+      "elapsed_s": 38.79189658300311,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 456,
+      "source_timestamp": 1792942043.6296816,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.671065777332785,
+        "HEATER:RB": 40.91480584712722,
+        "ERROR:RB": -0.6710657773327853
+      }
+    },
+    {
+      "timestamp": 1792942044.184021,
+      "elapsed_s": 38.95911933299794,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 458,
+      "source_timestamp": 1792942043.832075,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.6848764012937,
+        "HEATER:RB": 40.71924401477061,
+        "ERROR:RB": -0.6848764012936996
+      }
+    },
+    {
+      "timestamp": 1792942044.31404,
+      "elapsed_s": 39.107668457996624,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 459,
+      "source_timestamp": 1792942043.9332795,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.69144854799527,
+        "HEATER:RB": 40.62329706718232,
+        "ERROR:RB": -0.6914485479952717
+      }
+    },
+    {
+      "timestamp": 1792942044.4447901,
+      "elapsed_s": 39.25733454099827,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 461,
+      "source_timestamp": 1792942044.1357093,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.703945001377264,
+        "HEATER:RB": 40.43551267525694,
+        "ERROR:RB": -0.7039450013772637
+      }
+    },
+    {
+      "timestamp": 1792942044.5778592,
+      "elapsed_s": 39.41069966599753,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 462,
+      "source_timestamp": 1792942044.2369804,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.70987904135089,
+        "HEATER:RB": 40.343606884825704,
+        "ERROR:RB": -0.709879041350888
+      }
+    },
+    {
+      "timestamp": 1792942044.711551,
+      "elapsed_s": 39.53818825000053,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 463,
+      "source_timestamp": 1792942044.338299,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.715608591280876,
+        "HEATER:RB": 40.25298014865207,
+        "ERROR:RB": -0.7156085912808763
+      }
+    },
+    {
+      "timestamp": 1792942044.843186,
+      "elapsed_s": 39.68920691600215,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 465,
+      "source_timestamp": 1792942044.5404863,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.72643638169589,
+        "HEATER:RB": 40.07596157361399,
+        "ERROR:RB": -0.7264363816958905
+      }
+    },
+    {
+      "timestamp": 1792942044.976647,
+      "elapsed_s": 39.83909750000021,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 466,
+      "source_timestamp": 1792942044.6417925,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.731564934534525,
+        "HEATER:RB": 39.98921931029677,
+        "ERROR:RB": -0.731564934534525
+      }
+    },
+    {
+      "timestamp": 1792942045.233197,
+      "elapsed_s": 40.00544816599722,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 468,
+      "source_timestamp": 1792942044.8443024,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.741239809585515,
+        "HEATER:RB": 39.81952973489703,
+        "ERROR:RB": -0.7412398095855153
+      }
+    },
+    {
+      "timestamp": 1792942045.36466,
+      "elapsed_s": 40.15822104099789,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 470,
+      "source_timestamp": 1792942045.0467272,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.75016362647626,
+        "HEATER:RB": 39.65488175962904,
+        "ERROR:RB": -0.7501636264762581
+      }
+    },
+    {
+      "timestamp": 1792942045.496377,
+      "elapsed_s": 40.303215874999296,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 471,
+      "source_timestamp": 1792942045.1479647,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.754354499389436,
+        "HEATER:RB": 39.57434166167446,
+        "ERROR:RB": -0.7543544993894358
+      }
+    },
+    {
+      "timestamp": 1792942045.6221828,
+      "elapsed_s": 40.448303832999954,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 472,
+      "source_timestamp": 1792942045.2492347,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.75836935426945,
+        "HEATER:RB": 39.4949785712692,
+        "ERROR:RB": -0.7583693542694476
+      }
+    },
+    {
+      "timestamp": 1792942045.750726,
+      "elapsed_s": 40.593920125000295,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 474,
+      "source_timestamp": 1792942045.4514842,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.76586899251387,
+        "HEATER:RB": 39.339881665394735,
+        "ERROR:RB": -0.7658689925138731
+      }
+    },
+    {
+      "timestamp": 1792942045.8804219,
+      "elapsed_s": 40.73993383299967,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 475,
+      "source_timestamp": 1792942045.5527766,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.769371299139024,
+        "HEATER:RB": 39.26405610365374,
+        "ERROR:RB": -0.7693712991390242
+      }
+    },
+    {
+      "timestamp": 1792942046.13923,
+      "elapsed_s": 40.90454787499766,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 477,
+      "source_timestamp": 1792942045.7552245,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.7758786773512,
+        "HEATER:RB": 39.11569935528973,
+        "ERROR:RB": -0.7758786773512014
+      }
+    },
+    {
+      "timestamp": 1792942046.452775,
+      "elapsed_s": 41.21962608300237,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 480,
+      "source_timestamp": 1792942046.0584054,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.78443935734621,
+        "HEATER:RB": 38.90176542624183,
+        "ERROR:RB": -0.7844393573462085
+      }
+    },
+    {
+      "timestamp": 1792942046.5821939,
+      "elapsed_s": 41.361646040997584,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 482,
+      "source_timestamp": 1792942046.260609,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.789391710869396,
+        "HEATER:RB": 38.76445177360411,
+        "ERROR:RB": -0.7893917108693955
+      }
+    },
+    {
+      "timestamp": 1792942046.709623,
+      "elapsed_s": 41.511729165998986,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 483,
+      "source_timestamp": 1792942046.3618164,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.791651142047314,
+        "HEATER:RB": 38.69728047775068,
+        "ERROR:RB": -0.7916511420473142
+      }
+    },
+    {
+      "timestamp": 1792942046.836509,
+      "elapsed_s": 41.65838858299685,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 484,
+      "source_timestamp": 1792942046.4630075,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.79376749312419,
+        "HEATER:RB": 38.63114020647491,
+        "ERROR:RB": -0.7937674931241929
+      }
+    },
+    {
+      "timestamp": 1792942046.966322,
+      "elapsed_s": 41.80494845799694,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 486,
+      "source_timestamp": 1792942046.666166,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.797595859372386,
+        "HEATER:RB": 38.501523562420815,
+        "ERROR:RB": -0.797595859372386
+      }
+    },
+    {
+      "timestamp": 1792942047.097464,
+      "elapsed_s": 41.95177883299766,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 487,
+      "source_timestamp": 1792942046.7673588,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.79929869576696,
+        "HEATER:RB": 38.43827865940326,
+        "ERROR:RB": -0.7992986957669572
+      }
+    },
+    {
+      "timestamp": 1792942047.227809,
+      "elapsed_s": 42.10147433300153,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 488,
+      "source_timestamp": 1792942046.8685384,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80086893057481,
+        "HEATER:RB": 38.376132302724386,
+        "ERROR:RB": -0.8008689305748078
+      }
+    },
+    {
+      "timestamp": 1792942047.3610601,
+      "elapsed_s": 42.24251925000135,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 489,
+      "source_timestamp": 1792942046.9698021,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80231038215747,
+        "HEATER:RB": 38.3149109896775,
+        "ERROR:RB": -0.8023103821574722
+      }
+    },
+    {
+      "timestamp": 1792942047.619015,
+      "elapsed_s": 42.39265570799762,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 492,
+      "source_timestamp": 1792942047.273356,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80587614065394,
+        "HEATER:RB": 38.137023467111995,
+        "ERROR:RB": -0.8058761406539432
+      }
+    },
+    {
+      "timestamp": 1792942047.750273,
+      "elapsed_s": 42.53857470799994,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 493,
+      "source_timestamp": 1792942047.3745675,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.806821171395896,
+        "HEATER:RB": 38.079556742799916,
+        "ERROR:RB": -0.8068211713958959
+      }
+    },
+    {
+      "timestamp": 1792942047.880492,
+      "elapsed_s": 42.71253233299649,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 495,
+      "source_timestamp": 1792942047.5770867,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80835988918999,
+        "HEATER:RB": 37.96728616674552,
+        "ERROR:RB": -0.8083598891899868
+      }
+    },
+    {
+      "timestamp": 1792942048.011296,
+      "elapsed_s": 42.83832991599775,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 496,
+      "source_timestamp": 1792942047.6783698,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80895777632591,
+        "HEATER:RB": 37.91247453475087,
+        "ERROR:RB": -0.8089577763259115
+      }
+    },
+    {
+      "timestamp": 1792942048.143711,
+      "elapsed_s": 42.99201816599816,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 497,
+      "source_timestamp": 1792942047.7796488,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.809444180657096,
+        "HEATER:RB": 37.858533176885274,
+        "ERROR:RB": -0.8094441806570956
+      }
+    },
+    {
+      "timestamp": 1792942048.276125,
+      "elapsed_s": 43.14053433299705,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 498,
+      "source_timestamp": 1792942047.880882,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80982119485566,
+        "HEATER:RB": 37.80547636357336,
+        "ERROR:RB": -0.8098211948556582
+      }
+    },
+    {
+      "timestamp": 1792942048.537864,
+      "elapsed_s": 43.311277250002604,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 501,
+      "source_timestamp": 1792942048.1837924,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.81031893930127,
+        "HEATER:RB": 37.651758915824686,
+        "ERROR:RB": -0.8103189393012684
+      }
+    },
+    {
+      "timestamp": 1792942048.671607,
+      "elapsed_s": 43.44507858299767,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 502,
+      "source_timestamp": 1792942048.2850666,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.81028129529231,
+        "HEATER:RB": 37.60201502639409,
+        "ERROR:RB": -0.8102812952923131
+      }
+    },
+    {
+      "timestamp": 1792942048.8025868,
+      "elapsed_s": 43.59205804100202,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 504,
+      "source_timestamp": 1792942048.4875107,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.809912065947806,
+        "HEATER:RB": 37.50499142422775,
+        "ERROR:RB": -0.8099120659478061
+      }
+    },
+    {
+      "timestamp": 1792942048.932287,
+      "elapsed_s": 43.74378941600298,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 505,
+      "source_timestamp": 1792942048.588701,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80958458745952,
+        "HEATER:RB": 37.45768317070113,
+        "ERROR:RB": -0.8095845874595184
+      }
+    },
+    {
+      "timestamp": 1792942049.0673401,
+      "elapsed_s": 43.88979145800113,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 506,
+      "source_timestamp": 1792942048.6894197,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.809166861084776,
+        "HEATER:RB": 37.411378729290774,
+        "ERROR:RB": -0.8091668610847762
+      }
+    },
+    {
+      "timestamp": 1792942049.199105,
+      "elapsed_s": 44.062994749998325,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 508,
+      "source_timestamp": 1792942048.8918285,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80805688453779,
+        "HEATER:RB": 37.32056694429766,
+        "ERROR:RB": -0.8080568845377911
+      }
+    },
+    {
+      "timestamp": 1792942049.3298602,
+      "elapsed_s": 44.20390200000111,
+      "phase_id": "recover",
+      "stage": "holding",
+      "source_heartbeat": 509,
+      "source_timestamp": 1792942048.9930346,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 40.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.80737043929475,
+        "HEATER:RB": 37.27629376042805,
+        "ERROR:RB": -0.8073704392947505
+      }
+    },
+    {
+      "timestamp": 1792942049.4632,
+      "elapsed_s": 44.347172624999075,
+      "phase_id": "cool30",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 510,
+      "source_timestamp": 1792942049.0942397,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 40.0,
+        "TEMP:RB": 40.806598831953316,
+        "HEATER:RB": 37.23275928677298,
+        "ERROR:RB": -0.8065988319533162
+      }
+    },
+    {
+      "timestamp": 1792942049.7236428,
+      "elapsed_s": 44.49211541599652,
+      "phase_id": "cool30",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 513,
+      "source_timestamp": 1792942049.3967812,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.58037928118455,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.580379281184548
+      }
+    },
+    {
+      "timestamp": 1792942049.850676,
+      "elapsed_s": 44.66408433300239,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 514,
+      "source_timestamp": 1792942049.4980056,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.505299920937134,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.505299920937134
+      }
+    },
+    {
+      "timestamp": 1792942049.9802492,
+      "elapsed_s": 44.80864816599933,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 515,
+      "source_timestamp": 1792942049.5985231,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.431045070844156,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.431045070844156
+      }
+    },
+    {
+      "timestamp": 1792942050.1052318,
+      "elapsed_s": 44.96015079099743,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 517,
+      "source_timestamp": 1792942049.8010595,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.28233003617576,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.282330036175757
+      }
+    },
+    {
+      "timestamp": 1792942050.2352371,
+      "elapsed_s": 45.10624466599984,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 518,
+      "source_timestamp": 1792942049.9022396,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.2084872585165,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.208487258516499
+      }
+    },
+    {
+      "timestamp": 1792942050.4879959,
+      "elapsed_s": 45.25249416600127,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 520,
+      "source_timestamp": 1792942050.1046047,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 40.06169164383654,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -10.06169164383654
+      }
+    },
+    {
+      "timestamp": 1792942050.6173792,
+      "elapsed_s": 45.39258025000163,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 522,
+      "source_timestamp": 1792942050.3068366,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.916175008713026,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.916175008713026
+      }
+    },
+    {
+      "timestamp": 1792942050.747349,
+      "elapsed_s": 45.54077266599779,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 523,
+      "source_timestamp": 1792942050.4073348,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.844297747516876,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.844297747516876
+      }
+    },
+    {
+      "timestamp": 1792942050.876715,
+      "elapsed_s": 45.712997583003016,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 524,
+      "source_timestamp": 1792942050.5085196,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.77222078639558,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.772220786395579
+      }
+    },
+    {
+      "timestamp": 1792942051.0019588,
+      "elapsed_s": 45.85905445800017,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 525,
+      "source_timestamp": 1792942050.6096973,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.70044009276577,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.700440092765767
+      }
+    },
+    {
+      "timestamp": 1792942051.131865,
+      "elapsed_s": 46.00365454099665,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 527,
+      "source_timestamp": 1792942050.811619,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.55805173937253,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.55805173937253
+      }
+    },
+    {
+      "timestamp": 1792942051.387924,
+      "elapsed_s": 46.15708674999769,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 529,
+      "source_timestamp": 1792942051.0138137,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.41661876065943,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.416618760659432
+      }
+    },
+    {
+      "timestamp": 1792942051.518401,
+      "elapsed_s": 46.30812437499844,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 531,
+      "source_timestamp": 1792942051.215719,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.27652493664846,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.276524936648457
+      }
+    },
+    {
+      "timestamp": 1792942051.644296,
+      "elapsed_s": 46.45497287499893,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 532,
+      "source_timestamp": 1792942051.3169494,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.20670998702326,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.20670998702326
+      }
+    },
+    {
+      "timestamp": 1792942051.771177,
+      "elapsed_s": 46.6131755000024,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 533,
+      "source_timestamp": 1792942051.4182906,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.1371012160489,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.137101216048897
+      }
+    },
+    {
+      "timestamp": 1792942051.9166842,
+      "elapsed_s": 46.73985795799672,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 534,
+      "source_timestamp": 1792942051.519666,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 39.067750773913005,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -9.067750773913005
+      }
+    },
+    {
+      "timestamp": 1792942052.046466,
+      "elapsed_s": 46.91272775000107,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 536,
+      "source_timestamp": 1792942051.7212455,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.93068368316223,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.93068368316223
+      }
+    },
+    {
+      "timestamp": 1792942052.177212,
+      "elapsed_s": 47.05222937499639,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 537,
+      "source_timestamp": 1792942051.8225129,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.86224130450543,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.862241304505432
+      }
+    },
+    {
+      "timestamp": 1792942052.433998,
+      "elapsed_s": 47.19824900000094,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 540,
+      "source_timestamp": 1792942052.126091,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.65871930922995,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.658719309229951
+      }
+    },
+    {
+      "timestamp": 1792942052.5618901,
+      "elapsed_s": 47.36879779100127,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 541,
+      "source_timestamp": 1792942052.2273076,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.59141011148958,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.59141011148958
+      }
+    },
+    {
+      "timestamp": 1792942052.688583,
+      "elapsed_s": 47.490312832997006,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 542,
+      "source_timestamp": 1792942052.327932,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.52476423175831,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.524764231758311
+      }
+    },
+    {
+      "timestamp": 1792942052.824457,
+      "elapsed_s": 47.64499804100342,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 543,
+      "source_timestamp": 1792942052.4292996,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.457896870630506,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.457896870630506
+      }
+    },
+    {
+      "timestamp": 1792942052.953559,
+      "elapsed_s": 47.80163791600353,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 545,
+      "source_timestamp": 1792942052.632799,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.324473768617494,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.324473768617494
+      }
+    },
+    {
+      "timestamp": 1792942053.091764,
+      "elapsed_s": 47.939922083001875,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 546,
+      "source_timestamp": 1792942052.7338078,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.258650164314886,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.258650164314886
+      }
+    },
+    {
+      "timestamp": 1792942053.2298172,
+      "elapsed_s": 48.08959529099957,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 547,
+      "source_timestamp": 1792942052.8353288,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 38.192760262100194,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -8.192760262100194
+      }
+    },
+    {
+      "timestamp": 1792942053.4896362,
+      "elapsed_s": 48.26000258300337,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 550,
+      "source_timestamp": 1792942053.1387668,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.99740833326713,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.997408333267131
+      }
+    },
+    {
+      "timestamp": 1792942053.6282592,
+      "elapsed_s": 48.405158624998876,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 551,
+      "source_timestamp": 1792942053.2402573,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.93259652546992,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.9325965254699184
+      }
+    },
+    {
+      "timestamp": 1792942053.758199,
+      "elapsed_s": 48.55649895800161,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 553,
+      "source_timestamp": 1792942053.4426134,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.80415465426907,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.80415465426907
+      }
+    },
+    {
+      "timestamp": 1792942053.885526,
+      "elapsed_s": 48.729009290997055,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 554,
+      "source_timestamp": 1792942053.542972,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.740838575236495,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.740838575236495
+      }
+    },
+    {
+      "timestamp": 1792942054.024266,
+      "elapsed_s": 48.84795812499942,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 555,
+      "source_timestamp": 1792942053.6444623,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.67706633740222,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.677066337402223
+      }
+    },
+    {
+      "timestamp": 1792942054.1812491,
+      "elapsed_s": 48.99062416599918,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 557,
+      "source_timestamp": 1792942053.8558884,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.54504375547557,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.545043755475568
+      }
+    },
+    {
+      "timestamp": 1792942054.318638,
+      "elapsed_s": 49.15973679099989,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 558,
+      "source_timestamp": 1792942053.9581923,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.48156098015366,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.48156098015366
+      }
+    },
+    {
+      "timestamp": 1792942054.453714,
+      "elapsed_s": 49.29662649999955,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 560,
+      "source_timestamp": 1792942054.1627295,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.35541555332316,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.355415553323162
+      }
+    },
+    {
+      "timestamp": 1792942054.5919628,
+      "elapsed_s": 49.44580824999866,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 561,
+      "source_timestamp": 1792942054.263996,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.293341841871914,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.293341841871914
+      }
+    },
+    {
+      "timestamp": 1792942054.720417,
+      "elapsed_s": 49.59658762499748,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 562,
+      "source_timestamp": 1792942054.365437,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.23141269433905,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.231412694339049
+      }
+    },
+    {
+      "timestamp": 1792942054.974109,
+      "elapsed_s": 49.747070457997324,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 565,
+      "source_timestamp": 1792942054.6695063,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 37.04727851009203,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -7.047278510092028
+      }
+    },
+    {
+      "timestamp": 1792942055.107404,
+      "elapsed_s": 49.92064612499962,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 566,
+      "source_timestamp": 1792942054.7707283,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.98647700667573,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.986477006675727
+      }
+    },
+    {
+      "timestamp": 1792942055.234118,
+      "elapsed_s": 50.05448095800239,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 567,
+      "source_timestamp": 1792942054.8719718,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.92590839762485,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.925908397624852
+      }
+    },
+    {
+      "timestamp": 1792942055.364314,
+      "elapsed_s": 50.21213775000069,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 568,
+      "source_timestamp": 1792942054.9726539,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.865918538791426,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.865918538791426
+      }
+    },
+    {
+      "timestamp": 1792942056.388652,
+      "elapsed_s": 51.18223470800149,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 579,
+      "source_timestamp": 1792942056.0862982,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.218237477297485,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.218237477297485
+      }
+    },
+    {
+      "timestamp": 1792942056.530508,
+      "elapsed_s": 51.308995166000386,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 580,
+      "source_timestamp": 1792942056.1882288,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.16038449627636,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.160384496276357
+      }
+    },
+    {
+      "timestamp": 1792942056.661491,
+      "elapsed_s": 51.458459125002264,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 581,
+      "source_timestamp": 1792942056.2885215,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 36.10369105319343,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -6.10369105319343
+      }
+    },
+    {
+      "timestamp": 1792942056.7942111,
+      "elapsed_s": 51.61092325000209,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 583,
+      "source_timestamp": 1792942056.4907396,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.99007027070656,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.9900702707065605
+      }
+    },
+    {
+      "timestamp": 1792942056.922838,
+      "elapsed_s": 51.76123275000282,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 584,
+      "source_timestamp": 1792942056.5927966,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.933075370175025,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.933075370175025
+      }
+    },
+    {
+      "timestamp": 1792942057.0653481,
+      "elapsed_s": 51.91265987500083,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 585,
+      "source_timestamp": 1792942056.6940446,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.87676161683713,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.876761616837129
+      }
+    },
+    {
+      "timestamp": 1792942057.206054,
+      "elapsed_s": 52.039184415996715,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 587,
+      "source_timestamp": 1792942056.8999841,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.76292012351701,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.762920123517013
+      }
+    },
+    {
+      "timestamp": 1792942057.364459,
+      "elapsed_s": 52.211817582996446,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 588,
+      "source_timestamp": 1792942057.0081754,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.70348776182301,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.703487761823013
+      }
+    },
+    {
+      "timestamp": 1792942057.571069,
+      "elapsed_s": 52.51190483300161,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 590,
+      "source_timestamp": 1792942057.2480588,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.572626991303714,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.572626991303714
+      }
+    },
+    {
+      "timestamp": 1792942057.744082,
+      "elapsed_s": 55.275890124998114,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 592,
+      "source_timestamp": 1792942057.4646978,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 35.45552070632979,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": -5.455520706329793
+      }
+    },
+    {
+      "timestamp": 1792942060.647307,
+      "elapsed_s": 55.49065949999931,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 617,
+      "source_timestamp": 1792942060.259866,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 34.09401447626771,
+        "HEATER:RB": 2.5728954253720318,
+        "ERROR:RB": -4.094014476267709
+      }
+    },
+    {
+      "timestamp": 1792942060.813036,
+      "elapsed_s": 55.61343720799778,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 619,
+      "source_timestamp": 1792942060.4933107,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.99414109585687,
+        "HEATER:RB": 2.7991894706749036,
+        "ERROR:RB": -3.994141095856868
+      }
+    },
+    {
+      "timestamp": 1792942060.9522638,
+      "elapsed_s": 55.73839525000221,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 620,
+      "source_timestamp": 1792942060.5960293,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.95092804199495,
+        "HEATER:RB": 2.9103578950162685,
+        "ERROR:RB": -3.950928041994949
+      }
+    },
+    {
+      "timestamp": 1792942061.09759,
+      "elapsed_s": 55.89539366599638,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 622,
+      "source_timestamp": 1792942060.8192852,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.85822143603861,
+        "HEATER:RB": 3.0877870597773907,
+        "ERROR:RB": -3.858221436038612
+      }
+    },
+    {
+      "timestamp": 1792942061.253851,
+      "elapsed_s": 56.04101504100254,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 623,
+      "source_timestamp": 1792942060.92097,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.81665544784127,
+        "HEATER:RB": 3.236194828811648,
+        "ERROR:RB": -3.8166554478412706
+      }
+    },
+    {
+      "timestamp": 1792942061.389237,
+      "elapsed_s": 56.191881457998534,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 624,
+      "source_timestamp": 1792942061.0227957,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.77540282336164,
+        "HEATER:RB": 3.335542546207691,
+        "ERROR:RB": -3.775402823361638
+      }
+    },
+    {
+      "timestamp": 1792942061.5349581,
+      "elapsed_s": 56.35339829100121,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 626,
+      "source_timestamp": 1792942061.2266703,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.69391426453708,
+        "HEATER:RB": 3.5317968643771636,
+        "ERROR:RB": -3.693914264537078
+      }
+    },
+    {
+      "timestamp": 1792942061.672765,
+      "elapsed_s": 56.49596049999673,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 627,
+      "source_timestamp": 1792942061.3295226,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.653355408058296,
+        "HEATER:RB": 3.630193144452626,
+        "ERROR:RB": -3.653355408058296
+      }
+    },
+    {
+      "timestamp": 1792942061.804009,
+      "elapsed_s": 56.66376754100202,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 628,
+      "source_timestamp": 1792942061.4336772,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.612652563785474,
+        "HEATER:RB": 3.726355678760399,
+        "ERROR:RB": -3.612652563785474
+      }
+    },
+    {
+      "timestamp": 1792942061.95072,
+      "elapsed_s": 56.80568254100217,
+      "phase_id": "cool30",
+      "stage": "holding",
+      "source_heartbeat": 630,
+      "source_timestamp": 1792942061.6401665,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "SETPOINT:CMD": 30.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6
+      },
+      "values": {
+        "SETPOINT:ACK": 30.0,
+        "TEMP:RB": 33.53307910551045,
+        "HEATER:RB": 3.9219635256346734,
+        "ERROR:RB": -3.5330791055104527
+      }
+    }
+  ],
+  "stop_confirmed": true,
+  "evidence_boundary": "Controller derives observations from supplied snapshots; transport evidence belongs to Studio and the base recording; no hardware validation.",
+  "reason": "Client snapshot is stale (3.04 s)",
+  "finished_utc": 1792942065.802814,
+  "duration_s": 60.552440583000134
+}

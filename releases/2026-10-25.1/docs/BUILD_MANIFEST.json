@@ -1,0 +1,4277 @@
+{
+  "schema_version": "1.0",
+  "release": "2026-10-25.1",
+  "generated_utc": "2026-10-25T16:26:53.803841+00:00",
+  "case_count": 41,
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "formats_requested": [
+    "html",
+    "md"
+  ],
+  "export_scope": "all",
+  "export_languages": [
+    "en",
+    "zh"
+  ],
+  "free_bytes_before_build": 67733291008,
+  "inputs": [
+    {
+      "path": "epics_lab/data/cases.json",
+      "sha256": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c"
+    },
+    {
+      "path": "epics_lab/catalogue.py",
+      "sha256": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8"
+    },
+    {
+      "path": "epics_lab/model.py",
+      "sha256": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4"
+    },
+    {
+      "path": "epics_lab/recipes.py",
+      "sha256": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12"
+    },
+    {
+      "path": "epics_lab/workbench.py",
+      "sha256": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536"
+    },
+    {
+      "path": "epics_lab/lab_models.py",
+      "sha256": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f"
+    },
+    {
+      "path": "epics_lab/lab_ui.py",
+      "sha256": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70"
+    },
+    {
+      "path": "docs/principles.json",
+      "sha256": "fcea3e3877a9fd9d13585e7dd583536fc0552402ebc1bd26110243e4b1046a42"
+    },
+    {
+      "path": "tools/build_docs.py",
+      "sha256": "7be0c3e344b09884d65356f898e0c9340f62cf44dae8b7070e562d6a34438c6c"
+    },
+    {
+      "path": "tools/build_beginner.py",
+      "sha256": "13030d2a41fb594c4dbb2eafd4ae457c85ffd0d18a55ab7f9631d58fa7a49f47"
+    },
+    {
+      "path": "tools/build_more_examples.py",
+      "sha256": "1b03506c761527baf49cff0260a95bb2901aebc7f591b62e975224c7d04eff32"
+    },
+    {
+      "path": "docs/content/FIRST_STEPS_EN.md",
+      "sha256": "805470821afd8efacdcc8b5a14b19091d269b5a28ee08067931cfeee8fc0513b"
+    },
+    {
+      "path": "docs/content/FIRST_STEPS_ZH.md",
+      "sha256": "83423cd5bbcf722273fa94e367bf380457ac945d3fb13074825f28e7e296d685"
+    },
+    {
+      "path": "docs/content/HANDBOOK_EN.md",
+      "sha256": "badba0477ef08a0de04d5e669c08edc0b7b88e113e6e016171dfee08c6e0ded8"
+    },
+    {
+      "path": "docs/content/HANDBOOK_ZH.md",
+      "sha256": "2654d3a8c1c60fdae7ff4e0575547fabc556da3008f7d54bec292c88c73f9166"
+    },
+    {
+      "path": "docs/content/MORE_EXAMPLES_EN.md",
+      "sha256": "ad78932bb143d8788101f53f7a6df270781c4d37e1fa1ef0d1f7ebd651eeb0cf"
+    },
+    {
+      "path": "docs/content/MORE_EXAMPLES_ZH.md",
+      "sha256": "9d465f9b04124f112b94fcc446086d28b39a619078e233a42e08e2dd83c5279d"
+    },
+    {
+      "path": "docs/content/STUDIO_SETUP_EN.md",
+      "sha256": "35e4510d091cf64ed2906822879784709a89844fb532d5e2344402658cdea795"
+    },
+    {
+      "path": "docs/content/STUDIO_SETUP_ZH.md",
+      "sha256": "773508433c80da340740574bf4f3b40d3c75979ec8ec71af807356556e1663ec"
+    },
+    {
+      "path": "docs/ADAPTERS_EN.md",
+      "sha256": "b0402861252f3dfff48300def0d17373d23f70d6e8f63e527ed3043b9da2a358"
+    },
+    {
+      "path": "docs/ADAPTERS_ZH.md",
+      "sha256": "42766c776d34d4862f16ea17e32f4c77622aa47eeb421cc06523a6450d1193b9"
+    },
+    {
+      "path": "docs/UPDATE_EN.md",
+      "sha256": "b0ff7a4e43f440e298b9b8fb8120dd1e7a5d0ecc6c32aaaab109f7f784ec2780"
+    },
+    {
+      "path": "docs/UPDATE_ZH.md",
+      "sha256": "9fdbd4d59aedc31691725ffeda8c0c938778594197c7717399870eef0a0a0ec4"
+    },
+    {
+      "path": "epics_lab/projects.py",
+      "sha256": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09"
+    },
+    {
+      "path": "epics_lab/studio.py",
+      "sha256": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53"
+    },
+    {
+      "path": "tools/build_studio_manuals.py",
+      "sha256": "ccc4fd9f730e9afcc6f6d66ec80be2e828291e5d08e1a604ab4586b9583625a0"
+    },
+    {
+      "path": "tools/manual_content.py",
+      "sha256": "5ac7a0a0b5854575450d38fbb151e47a84badf504fe7bb9d0e2996f67b16dbc3"
+    },
+    {
+      "path": "tools/build_manual_library.py",
+      "sha256": "b5d12f6ca21789a8008b54c2711a41f8db7cc589b06fc8377b1b4fb3011c19ee"
+    },
+    {
+      "path": "tools/build_manual_index.py",
+      "sha256": "2f8537bee09dd53eeed60290123fb1ef5c54c91eeef908cd890c98fdaa7afb29"
+    },
+    {
+      "path": "manuals/CATALOGUE.json",
+      "sha256": "6632e09db87940add0988575f6d6213d2272eece105b928803c551c0d9f21e2c"
+    },
+    {
+      "path": "manuals/source/all_EN.md",
+      "sha256": "762338e7c67e3a66aa17fa20e4649614d26b59fa1bbacbb9ca0a5971e8f8f138"
+    },
+    {
+      "path": "manuals/source/all_ZH.md",
+      "sha256": "7e98fdf5c36333b462a82135edf3a403fdb9a48201fabf223360f339c293e65b"
+    },
+    {
+      "path": "manuals/source/commissioning_EN.md",
+      "sha256": "969ce1e450d2534ee3c284b1267f15714601029652d8918ea390bba1a4fcd387"
+    },
+    {
+      "path": "manuals/source/commissioning_ZH.md",
+      "sha256": "fdd1567311256966b207e7d851b90a8779671d84013c44476ca8791768d0d0e0"
+    },
+    {
+      "path": "manuals/source/developer_EN.md",
+      "sha256": "93778e8424049f1d3904e6796f7089894b7991ce978e227aa1b684ae7d2c3de0"
+    },
+    {
+      "path": "manuals/source/developer_ZH.md",
+      "sha256": "8984f583a9006e26e163c1ca8adcb8cd4e9b34688d3e931940eb88c36bdd16fd"
+    },
+    {
+      "path": "manuals/source/device-gauges_EN.md",
+      "sha256": "911e5241753216d0dd7a19a1c7a2f46b52a030c57ba4835e7e79d913497d0bbd"
+    },
+    {
+      "path": "manuals/source/device-gauges_ZH.md",
+      "sha256": "9c3816846348f6953bac3522b9ac0f920975e231155f16aab140ca8e13434068"
+    },
+    {
+      "path": "manuals/source/device-iseg_EN.md",
+      "sha256": "77ef18bb55460f9d63f5bca656e5f83a17b230629c0d86bbe70106b3b5fc90b3"
+    },
+    {
+      "path": "manuals/source/device-iseg_ZH.md",
+      "sha256": "fb4775533f1d24ea21879f7af5f36c2dff7aff5f8e0cbcdbc3bb58c44d2954ff"
+    },
+    {
+      "path": "manuals/source/device-mass-flow_EN.md",
+      "sha256": "67e886e8ea3041bbf063da7f5edd282a93e0ec50db2955a9cc6a785b56e84477"
+    },
+    {
+      "path": "manuals/source/device-mass-flow_ZH.md",
+      "sha256": "7a9b27cbf0cc051341fb81e193f3b5ac009981bb0655cd748aa64b4656464eda"
+    },
+    {
+      "path": "manuals/source/device-valves_EN.md",
+      "sha256": "2cb4d124adaa2d5e70e95efb990b18a05d69db096eed1d5645eec2f87364e0d1"
+    },
+    {
+      "path": "manuals/source/device-valves_ZH.md",
+      "sha256": "e3a9766228c58f5c94b387ebc48b4f930033e7f59d53e773fd4d8872dd4a964e"
+    },
+    {
+      "path": "manuals/source/device-wago_EN.md",
+      "sha256": "07c909ec39ef1a88e222a1684b62dce06dda1975caca6e38ec546cadab0bd6e3"
+    },
+    {
+      "path": "manuals/source/device-wago_ZH.md",
+      "sha256": "71b3f40ba91863023a126911471dcfb8e72dc361a59c5b2e3e525358f7da29a1"
+    },
+    {
+      "path": "manuals/source/fundamentals_EN.md",
+      "sha256": "063b31de88951a8d11416e8540152792fa87ccd6f45d6d6b2e0eead191b89536"
+    },
+    {
+      "path": "manuals/source/fundamentals_ZH.md",
+      "sha256": "d475076d5712378827dde46170f9f66ecdd4b4d518aab3db16ec7760c5a3f9b3"
+    },
+    {
+      "path": "manuals/source/future-installation_EN.md",
+      "sha256": "0d2a15ad4a43fa61738e760d5e37cc7f0111782960d42f11efe296d75b6cf1e6"
+    },
+    {
+      "path": "manuals/source/future-installation_ZH.md",
+      "sha256": "552793a93cc67a3f71797becdd8b60ac9b660350d06d23489483f4dbe9499552"
+    },
+    {
+      "path": "manuals/source/installation_EN.md",
+      "sha256": "d4b31c891040118753146f0f9b5cddc121738132dae8d15478603a03f12ab3f2"
+    },
+    {
+      "path": "manuals/source/installation_ZH.md",
+      "sha256": "c2c6af1f60d5968f6825ffba4c8e4809a48bdf77d048137b35f058084c3160f2"
+    },
+    {
+      "path": "manuals/source/kit-10_EN.md",
+      "sha256": "d18c8b4badd4e69ff56c492fe9d40404f2c08e0b50e492773ba5b7d6e2d3d693"
+    },
+    {
+      "path": "manuals/source/kit-10_ZH.md",
+      "sha256": "ad90aa5fa95dce62e58404db8f2810ccae519fc904d96298df5613d22c8d6911"
+    },
+    {
+      "path": "manuals/source/kit-11_EN.md",
+      "sha256": "d1b982c4e7c38d9ee4f3b7984029c7bf62f9e0bc554f9990417e5eceb314fbef"
+    },
+    {
+      "path": "manuals/source/kit-11_ZH.md",
+      "sha256": "985b396282278e902edb2095bcb62011fab2f19dffbfe1906acc8d12daba3638"
+    },
+    {
+      "path": "manuals/source/kit-12_EN.md",
+      "sha256": "21288d1c5e6df80c45c98921babf0892dbd30b60f1b5615cb71c08fb9fa8c781"
+    },
+    {
+      "path": "manuals/source/kit-12_ZH.md",
+      "sha256": "a7566fe73c7c195ea92664375c003a26f261e2bc694f8347db6925d55f102981"
+    },
+    {
+      "path": "manuals/source/kit-13_EN.md",
+      "sha256": "3e82c5b9e03181cba8d2602db555e1dfe99cbc38858c6aaa79beb7c78ac70915"
+    },
+    {
+      "path": "manuals/source/kit-13_ZH.md",
+      "sha256": "65f56e81dc5cacb9950abab6792ed154b829204e8448661104b711dd18d8122c"
+    },
+    {
+      "path": "manuals/source/kit-14_EN.md",
+      "sha256": "f100b5928fd2d8022e03acbeb08c7daef72e88a70c0011c4951e70a5e421c3da"
+    },
+    {
+      "path": "manuals/source/kit-14_ZH.md",
+      "sha256": "27e69cba87f525f0437ac9924107b306ee83b82f2b69ed5647f984304c934fde"
+    },
+    {
+      "path": "manuals/source/kit-15_EN.md",
+      "sha256": "517024c31b4b0e7d5854fe1ef6434af1887151b075bcbb16409761220de76b92"
+    },
+    {
+      "path": "manuals/source/kit-15_ZH.md",
+      "sha256": "5537f4feaaac4c8a11918b8ce832c5f846df30d530a37bc82035cf2923964b80"
+    },
+    {
+      "path": "manuals/source/kit-16_EN.md",
+      "sha256": "fa1cfa1ccaf7065597b871e0eb09d1fb7c76ceb8d01df39ac4703890cd6c6774"
+    },
+    {
+      "path": "manuals/source/kit-16_ZH.md",
+      "sha256": "bdc1572643b7a9ca1e2641b53656f0a73c49a971baf0072af7fc484a5442412d"
+    },
+    {
+      "path": "manuals/source/kit-17_EN.md",
+      "sha256": "c2bf90427047e094df0f648096b5d94df2228f8bd12ff5c50d621854274c2fd5"
+    },
+    {
+      "path": "manuals/source/kit-17_ZH.md",
+      "sha256": "deeaa4addc9b6e2446d515bbed787ad669c94103b259bfe32bad18bca051fc09"
+    },
+    {
+      "path": "manuals/source/kit-18_EN.md",
+      "sha256": "d745cf84fc355890ac77a4217fab46c65447d120812e256a3f0c42d3cb2b9c56"
+    },
+    {
+      "path": "manuals/source/kit-18_ZH.md",
+      "sha256": "f1f7b9522ec6363133bfa5be28bf47e53f74e3416d67a2f9d1a06febc2396a87"
+    },
+    {
+      "path": "manuals/source/kit-19_EN.md",
+      "sha256": "24f8b61baf8814d6f3c9f689388b5fc22f66fc33cf5fdf4dd86722f4ce2f4423"
+    },
+    {
+      "path": "manuals/source/kit-19_ZH.md",
+      "sha256": "f63a7c16c6cff20d8f50a25e9d52989c714bb861c513706090d51b317facf9f5"
+    },
+    {
+      "path": "manuals/source/kit-1_EN.md",
+      "sha256": "b06a1b1ad55f58e36f8c1a27d081b32b1db6696935562b847807ca02e5d9b60d"
+    },
+    {
+      "path": "manuals/source/kit-1_ZH.md",
+      "sha256": "1e968ba54812c5c0045ad8c62f3fde5cf4a18307cd954bcbb7fd51e5230f1e8a"
+    },
+    {
+      "path": "manuals/source/kit-20_EN.md",
+      "sha256": "8fa862f4feb61bb59165f4a7d512226b66d55eed692d87d72b1e1e9105114d57"
+    },
+    {
+      "path": "manuals/source/kit-20_ZH.md",
+      "sha256": "684c5efe3905fcf172cf93814d4fb8d4d29d8289c97b60353f9731affb0340a1"
+    },
+    {
+      "path": "manuals/source/kit-21_EN.md",
+      "sha256": "503350d027025e951a0c7f2732962baf8bf67d788b6f00caea48c9bc9ed43cbc"
+    },
+    {
+      "path": "manuals/source/kit-21_ZH.md",
+      "sha256": "40fdaf8a597d496d4aad1a84efc2c2edc1e9cfc943b1f372edfae59424591791"
+    },
+    {
+      "path": "manuals/source/kit-22_EN.md",
+      "sha256": "2a16552db33ffbc1c3d3b289d1aace7c7cdfb58cca30ca09e51cd7a4878fb5e4"
+    },
+    {
+      "path": "manuals/source/kit-22_ZH.md",
+      "sha256": "dd17874feeafc418047fa46756554b097494593f5146d75844e4bea1891172a8"
+    },
+    {
+      "path": "manuals/source/kit-23_EN.md",
+      "sha256": "9da3db5ac5ea810f11ae97df5f6328fc1f26c8f1ee5e8bccc0af5ccc6e3777a4"
+    },
+    {
+      "path": "manuals/source/kit-23_ZH.md",
+      "sha256": "0f629a42bd4f141bc6a1c32e61b488a37af9b463ad9642b3054e9290e43dcbdb"
+    },
+    {
+      "path": "manuals/source/kit-24_EN.md",
+      "sha256": "06f7b517786793633b081dee5e2c41f61ce56cf9bf153b7dad90bcf46dd7db5d"
+    },
+    {
+      "path": "manuals/source/kit-24_ZH.md",
+      "sha256": "cf1a0c9731ca5dc3c9cd2828e7a1c2ecb8499c289a7ecf4da284275d132d75c6"
+    },
+    {
+      "path": "manuals/source/kit-25_EN.md",
+      "sha256": "6e28aa8bd2507a79acd1f70774ba480874714be70eb1632b025970e427f18d23"
+    },
+    {
+      "path": "manuals/source/kit-25_ZH.md",
+      "sha256": "076441290fbe9daf244f5b900f83b80cd8b321726cd2821b5b9ec5f6d1b23ab2"
+    },
+    {
+      "path": "manuals/source/kit-26_EN.md",
+      "sha256": "8ed7acd996321392564b536c1cfaa990bda51bf5b0b7cdf976fed0512082bf2d"
+    },
+    {
+      "path": "manuals/source/kit-26_ZH.md",
+      "sha256": "9bdf3e5cb21e0fb0bba669b418bf936af04b9eb914728e65ce31382be8a2989c"
+    },
+    {
+      "path": "manuals/source/kit-27_EN.md",
+      "sha256": "dfab07a5c9952e2b38edba6811b5939bf1ee801909f396d71141273e88780190"
+    },
+    {
+      "path": "manuals/source/kit-27_ZH.md",
+      "sha256": "e440fb10b1e5b07f490b403b6a2daa4369597f84db77147ae5d12b95bffd6949"
+    },
+    {
+      "path": "manuals/source/kit-28_EN.md",
+      "sha256": "97cd0bc2d8a6777397dccafa7940cfbdd570b9765b7e709c91f244f83d671baf"
+    },
+    {
+      "path": "manuals/source/kit-28_ZH.md",
+      "sha256": "58ca1965a6fe674d0127abfb0af46814689c2d8ceb7315ce2676e2230cdda3b7"
+    },
+    {
+      "path": "manuals/source/kit-29_EN.md",
+      "sha256": "ee6e2f8c6597310c1ed3c23eb182dfbfb1e3e9d2266aef790b5f03331ddf0b54"
+    },
+    {
+      "path": "manuals/source/kit-29_ZH.md",
+      "sha256": "2da503109ff15e47918e62376581b386e7b502edd23bb81b88d231397433f839"
+    },
+    {
+      "path": "manuals/source/kit-2_EN.md",
+      "sha256": "c73074f6317861d91ff19bb5dd01abb31a34477ae82a54e468025536dc6d151d"
+    },
+    {
+      "path": "manuals/source/kit-2_ZH.md",
+      "sha256": "4edb8844129f4bd2cc2c2bc75518e5e52e655a4b601d41b1eccdf1026bc52250"
+    },
+    {
+      "path": "manuals/source/kit-30_EN.md",
+      "sha256": "1f4534b511fb918f878147e0601537f95a9c01a42495fd05cf6123cf333f7419"
+    },
+    {
+      "path": "manuals/source/kit-30_ZH.md",
+      "sha256": "2ac802aa6b87ea30dec7344fba0f9dba2843a07f39e309ffa3ef20f7d844cb4c"
+    },
+    {
+      "path": "manuals/source/kit-31_EN.md",
+      "sha256": "eb91f22f5c5f41cabbb62d76de1ea049fbea6b5ffb65660b3efb9f012cfb11d6"
+    },
+    {
+      "path": "manuals/source/kit-31_ZH.md",
+      "sha256": "b87f8c631870e818c50516c915fb125056ec4051670231e5ced0f4d3906f0f42"
+    },
+    {
+      "path": "manuals/source/kit-32_EN.md",
+      "sha256": "05f5c9ff16d81c2e5f0d1ba1318897217dfd74896efd738559355e9f711c45f5"
+    },
+    {
+      "path": "manuals/source/kit-32_ZH.md",
+      "sha256": "94df55c41b63a5ab5830845e7619e470b386969ad9acb71ff0fc8b1cbda13f63"
+    },
+    {
+      "path": "manuals/source/kit-33_EN.md",
+      "sha256": "c051f21923ee7cab8ffde48d5d27b4ce9589766fdc15b338c34fa2be626c91fb"
+    },
+    {
+      "path": "manuals/source/kit-33_ZH.md",
+      "sha256": "d0f81f41a69bec0025b9b3b9dfde431126761177faf88ac720c5644d523c75f5"
+    },
+    {
+      "path": "manuals/source/kit-34_EN.md",
+      "sha256": "2519186628001f29c3f218d9b9faeb1b16311c51b387f0c0cd96fad5cb15e4bd"
+    },
+    {
+      "path": "manuals/source/kit-34_ZH.md",
+      "sha256": "aa21f918c6a2ad087fc348039d6e01d440eb96c2d6aaf167c40c0d1998991e06"
+    },
+    {
+      "path": "manuals/source/kit-35_EN.md",
+      "sha256": "94c96bac4c0c44eaccd9a28569cbc3401f1b1d72383b8df58be328edad65c4cb"
+    },
+    {
+      "path": "manuals/source/kit-35_ZH.md",
+      "sha256": "d99c615ac1506876e388ffa127671d48c5313d8cf4c1ff08ca58530fe76fc1ac"
+    },
+    {
+      "path": "manuals/source/kit-36_EN.md",
+      "sha256": "ee393f454ab276cf2aba8eae57fefbce6f81f5e8e87260fdb7d5e59f340821e1"
+    },
+    {
+      "path": "manuals/source/kit-36_ZH.md",
+      "sha256": "cec604cf926e4655fd85739f2d97b4d3cd872722cffd02857d9180f8b72f3738"
+    },
+    {
+      "path": "manuals/source/kit-37_EN.md",
+      "sha256": "647dfa5e2f64dd67d5d4923c7de24f885445b5512d99792adafd6d39ea55cda9"
+    },
+    {
+      "path": "manuals/source/kit-37_ZH.md",
+      "sha256": "df6e4cb6db53adba14952d53d5b2f6f378edaaaaa33a2e28026bcf032afc4a2b"
+    },
+    {
+      "path": "manuals/source/kit-38_EN.md",
+      "sha256": "75cc96d400a72394cd2c9e22603a0cdd0d2154aad21a1e01d651eae840f76158"
+    },
+    {
+      "path": "manuals/source/kit-38_ZH.md",
+      "sha256": "a5f5dbdfec6e1afc6b256f1abbc2d23be8cb224093b75f85ee8e83115c0c2651"
+    },
+    {
+      "path": "manuals/source/kit-39_EN.md",
+      "sha256": "1de996b6070418506df612ded70701a7c6e2ca7a70b25a40d96f52fa5c8eafbf"
+    },
+    {
+      "path": "manuals/source/kit-39_ZH.md",
+      "sha256": "041117b8f5ff913ba7f6bad46bca4c1410ca5ed29f12b8e8b176a4051d4db483"
+    },
+    {
+      "path": "manuals/source/kit-40_EN.md",
+      "sha256": "022ad80363a45cdc243f37947702fd9f912493e43c343f72acd8db3fd241e81d"
+    },
+    {
+      "path": "manuals/source/kit-40_ZH.md",
+      "sha256": "2600ee43e74824ac2ef1963cca3a2e7ccf25c76b7f6b0b0020db684b8f5e4aad"
+    },
+    {
+      "path": "manuals/source/kit-41_EN.md",
+      "sha256": "e05c74132aca9813e996a28f2c63e1efa5a716023a160cc1738935d2c3e1d2f6"
+    },
+    {
+      "path": "manuals/source/kit-41_ZH.md",
+      "sha256": "36924e7f5327dc04a6c5aff9220d569f5336654924e0226215f3207859f62118"
+    },
+    {
+      "path": "manuals/source/kit-4_EN.md",
+      "sha256": "bfec7a95cd7ed93febebb8b3a6962d50b9164ecbc6480c799f74eb111a94687c"
+    },
+    {
+      "path": "manuals/source/kit-4_ZH.md",
+      "sha256": "eeb14bc7b49f722c71fae1f5e62402949196d5f42f03aeba85657c44163ee52b"
+    },
+    {
+      "path": "manuals/source/kit-5_EN.md",
+      "sha256": "e9d5506bf850df45549fcd1d32cb336e295835c9a32a33dbb62d01885c76bf71"
+    },
+    {
+      "path": "manuals/source/kit-5_ZH.md",
+      "sha256": "4a8ec929c98ee0f03e36fb26c20cc5e0794a9fe7f0679fcecfe5654e6f689f63"
+    },
+    {
+      "path": "manuals/source/kit-6_EN.md",
+      "sha256": "76b6bee08ee39066416c62051e18e143d1362ce2b7822a0274dc2fcb71f9fc4d"
+    },
+    {
+      "path": "manuals/source/kit-6_ZH.md",
+      "sha256": "7cd9c8ee8436fa58ba27a3b6d3b59d46c8b0628feb2a3ad048f61c397d7a29a2"
+    },
+    {
+      "path": "manuals/source/kit-7_EN.md",
+      "sha256": "9eea8229af4d07a7f27c67960fba1ea8dd09fc8ab4303fefa36d8067856712cc"
+    },
+    {
+      "path": "manuals/source/kit-7_ZH.md",
+      "sha256": "c2f79c0235bed2ff056ff0c5f8961555d12e575b9999ead04d3d6d74e2f8607c"
+    },
+    {
+      "path": "manuals/source/kit-8_EN.md",
+      "sha256": "65d4954f84f05432e3f310061c0ee897c08961107b3625e7a0dfb8de45db5ce7"
+    },
+    {
+      "path": "manuals/source/kit-8_ZH.md",
+      "sha256": "f2435740be10aa5e00a8f128e5415e973608817f6d96e032d1abe50b85c40a4d"
+    },
+    {
+      "path": "manuals/source/kit-9-1_EN.md",
+      "sha256": "218049ce465b3a23bdeda8effcce03ba4f3e752b912c15904636a9b5d6b43f9b"
+    },
+    {
+      "path": "manuals/source/kit-9-1_ZH.md",
+      "sha256": "5384492f36a1d7f3e594b7199e9ce8133f011019662b8b3093dc29a13db08951"
+    },
+    {
+      "path": "manuals/source/kit-9-2_EN.md",
+      "sha256": "ac6b6eed8ce394b2b9f7ea092a43c09c5264d9be18b1d6fdf9b9f85050a9908a"
+    },
+    {
+      "path": "manuals/source/kit-9-2_ZH.md",
+      "sha256": "14a56a582dcb4e5324b73bc52d7307b9c046fdf6fa1b6ed14f6fbc7f373ea9a8"
+    },
+    {
+      "path": "manuals/source/lab-supply_EN.md",
+      "sha256": "7798e6def1fb8c341e1181befb6300bcf6a51c29d4175dd2842d463868ae79ee"
+    },
+    {
+      "path": "manuals/source/lab-supply_ZH.md",
+      "sha256": "ec50b37eb04d1e8b403d086ccc783642c91f3e0b56dd7f8b7c4edb9bb4f1a72f"
+    },
+    {
+      "path": "manuals/source/lab-thermal_EN.md",
+      "sha256": "a03f9510200f02cf868458812fa1721f41c253b2e1c0f116858e885db399b750"
+    },
+    {
+      "path": "manuals/source/lab-thermal_ZH.md",
+      "sha256": "c808c797f669f22d91f0b988a9596893e6dbe2f7e571a0211ce02c7685a02ecb"
+    },
+    {
+      "path": "manuals/source/lab-vacuum_EN.md",
+      "sha256": "e8a5998492ffc99d1e59d98e5d10707faa844f4ed6db3d8f26393281439c5c38"
+    },
+    {
+      "path": "manuals/source/lab-vacuum_ZH.md",
+      "sha256": "cdf887d943b0333c25831ba6f44532253165315667c4bfd1b8474e5ccbb44ebf"
+    },
+    {
+      "path": "manuals/source/operation-recording_EN.md",
+      "sha256": "d6fc6889ff50dc2e17d225f3efa2dee35627f3b30f25301c6f438429940377d4"
+    },
+    {
+      "path": "manuals/source/operation-recording_ZH.md",
+      "sha256": "eec4fd8bcd840b6266ddae20aa68e483289e66248e31cf8a0582f6ab01409b10"
+    },
+    {
+      "path": "manuals/source/project-supply_sweep_EN.md",
+      "sha256": "680914d4c222a6819707690e912d35308cae60f4708bcfa75d5e793172536194"
+    },
+    {
+      "path": "manuals/source/project-supply_sweep_ZH.md",
+      "sha256": "fa3e4530dad1ccc39cd8b6f5a630d8e95d5b48de1494e09c4e4fdee2e645c4d5"
+    },
+    {
+      "path": "manuals/source/project-thermal_response_EN.md",
+      "sha256": "b03ba1b0ae058b28010d1ece2a7a2216470b06cf5ce9ee18b39d59bc54334232"
+    },
+    {
+      "path": "manuals/source/project-thermal_response_ZH.md",
+      "sha256": "0145f699f1ba69ebe8170c519f559d32ede71071c89b32bca2011dc2d2dddb89"
+    },
+    {
+      "path": "manuals/source/project-vacuum_cycle_EN.md",
+      "sha256": "50aff2b448f0f6bf97f916c488e817387be187635cab1704eed6c7fa585a295a"
+    },
+    {
+      "path": "manuals/source/project-vacuum_cycle_ZH.md",
+      "sha256": "452d5f3732f029e77959a7576093340b5b090f908f78d843b1e65943a8cc1c3e"
+    },
+    {
+      "path": "manuals/source/purchasing_EN.md",
+      "sha256": "43fffb89f79dd4809c3831140df1bb1e87879f6ff9139938d6dc798ed73e9e38"
+    },
+    {
+      "path": "manuals/source/purchasing_ZH.md",
+      "sha256": "76c9aee983691b0ee86afe04337282361790da131cb9992e7729013b6da48579"
+    },
+    {
+      "path": "manuals/source/reference_EN.md",
+      "sha256": "ffa85641243c18d603900c72e263dac3782d75d5b6c7c70c68c297a4dc0dd35f"
+    },
+    {
+      "path": "manuals/source/reference_ZH.md",
+      "sha256": "30cd8aeaa7739d15de7fb1b96d19cdcf6bc7f0486173a9e002216ea7a2e998ff"
+    },
+    {
+      "path": "manuals/source/server-mrtof_pressure_EN.md",
+      "sha256": "7a197e95506fcf4743dd5d06f5f09c31cc40e4133898bea056ad6e8f5a4da562"
+    },
+    {
+      "path": "manuals/source/server-mrtof_pressure_ZH.md",
+      "sha256": "225ff22365c5b381ace5e1fef1f644a535939657f1c5aa329a0b97993ab593f5"
+    },
+    {
+      "path": "manuals/source/server-spigrf_EN.md",
+      "sha256": "ec844a2a2cd4dfc449b123e8587fe003f55c3e4f176735783a89eeacc32215c0"
+    },
+    {
+      "path": "manuals/source/server-spigrf_ZH.md",
+      "sha256": "b2ce3d8c8e72cb366c3e1cd23e54b231b6103a7d39b276149c80ceb2136c85d3"
+    },
+    {
+      "path": "manuals/source/server-teslameter_EN.md",
+      "sha256": "ae0cc8a7a193f5ba86e469206965966ce94c38201f0577fdc60da0d8c8b6ac77"
+    },
+    {
+      "path": "manuals/source/server-teslameter_ZH.md",
+      "sha256": "a800c911ccb20ea136b6ca258a16224b72cbb0b77ae4c66ab5cedbae1d1312c2"
+    },
+    {
+      "path": "manuals/source/server-traprf_EN.md",
+      "sha256": "c9f6d3beae2370b319a4814b286efa09cef2a03c1896e8d573a51b8c89835d1d"
+    },
+    {
+      "path": "manuals/source/server-traprf_ZH.md",
+      "sha256": "a32cba50225a869e24b9acdacea013f4ce31fb7c8ca2650e552e82621308da22"
+    },
+    {
+      "path": "manuals/source/server-wago_collinear_EN.md",
+      "sha256": "e0f1e2f3f69501e8a37d0c0b4c34ffbab55402cb18f42116da313ab7883e89d7"
+    },
+    {
+      "path": "manuals/source/server-wago_collinear_ZH.md",
+      "sha256": "366737a1cebbc6617d6d68c9a6398b0de9e547f0bdf63861b58bd3f47cdcc228"
+    },
+    {
+      "path": "manuals/source/server-wago_collinear_hammer_EN.md",
+      "sha256": "0dcd81de54e0b155c77f79b737e6bd37c884a19c16dc8d4e5e0ee7fd97107bb0"
+    },
+    {
+      "path": "manuals/source/server-wago_collinear_hammer_ZH.md",
+      "sha256": "b63defc8e8df237fa5930d34a5b6d8808d7e3a375dbf1d7f6d779d17d1e30bd5"
+    },
+    {
+      "path": "manuals/source/server-wago_cooler_EN.md",
+      "sha256": "d3346887803568851617f7d31da72f68cd8cce50e93f2337112231cffa585795"
+    },
+    {
+      "path": "manuals/source/server-wago_cooler_ZH.md",
+      "sha256": "a716e3c7a29e3600ba4091b12be5a41fccdb4a8a56d3553c06472ad3acdbb292"
+    },
+    {
+      "path": "manuals/source/server-wago_frontend_EN.md",
+      "sha256": "a208f366a12665ccc7a11d4d5e26e1e30e10e26b4d45af530824fff8bdcb5992"
+    },
+    {
+      "path": "manuals/source/server-wago_frontend_ZH.md",
+      "sha256": "7ab7d7ac7c2dc809d7a915cec58d444e8ebc302f8faff76c039ab29649a230b9"
+    },
+    {
+      "path": "manuals/source/server-wago_igisol_gas_recycling_EN.md",
+      "sha256": "907de8b070274e829d2c7c88b0b606bd1c77a3842027e13836819e00bcd286d2"
+    },
+    {
+      "path": "manuals/source/server-wago_igisol_gas_recycling_ZH.md",
+      "sha256": "32e4b70b27c94afa9d182df64528677b1d61c3235e948da7e5f20abdf92a736f"
+    },
+    {
+      "path": "manuals/source/server-wago_mrtof_EN.md",
+      "sha256": "a84dcd73b1138ec13eccc3d0ecf54cdadcbdf98a72163ba74d0a0e42a48b2631"
+    },
+    {
+      "path": "manuals/source/server-wago_mrtof_ZH.md",
+      "sha256": "91a274f619c3890380ce6dbdacbd0a951d009ec227a0fabc294529fdee971171"
+    },
+    {
+      "path": "manuals/source/server-wago_trap_EN.md",
+      "sha256": "06d25d221d2dc55479a9a7c2a7851585e55eefcd652bc31c77f3cee5c66a48a9"
+    },
+    {
+      "path": "manuals/source/server-wago_trap_ZH.md",
+      "sha256": "786d727ae93073914b36e4d5d9f60c60de0219aca7ceab1cd137389e607939c1"
+    },
+    {
+      "path": "manuals/source/server-wago_vertical_EN.md",
+      "sha256": "857d3e18c70757366422d27446884a786ea17f8c188e6bd63be65c9d5373ca33"
+    },
+    {
+      "path": "manuals/source/server-wago_vertical_ZH.md",
+      "sha256": "42b6e97e1cf58db1127d2d6d5722809f3c84346686a446229c660a733cdd57c6"
+    },
+    {
+      "path": "manuals/source/start-here_EN.md",
+      "sha256": "c845d099312ac28ddad34863be364a07087c2f8481f56192b80e81464160f653"
+    },
+    {
+      "path": "manuals/source/start-here_ZH.md",
+      "sha256": "5edf221212ca67cef1a5d0ee6a494868c63c33acf2854700c3112c366ad61cf7"
+    },
+    {
+      "path": "manuals/source/system-build_EN.md",
+      "sha256": "0e23443bcb7fa1dc7ca87f6071843afb326ef5fdd430d7d8561966bd5e1936e6"
+    },
+    {
+      "path": "manuals/source/system-build_ZH.md",
+      "sha256": "3501df5c9dce42c94c5dc0977cfe785f95a62c431b8f10ab0f07903d512fbd57"
+    },
+    {
+      "path": "manuals/source/troubleshooting_EN.md",
+      "sha256": "7f38c462666d7e7fd5c6f7f6c9ba993ad9cdfd054a24f360096ec5550cfca1cd"
+    },
+    {
+      "path": "manuals/source/troubleshooting_ZH.md",
+      "sha256": "f1c0f9c0d5f5402414f201f6bf2ad3e1c00fbb27eb26f41d14320a880bf99713"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/generated/HANDBOOK_EN.md",
+      "bytes": 238874,
+      "sha256": "369fbbbdd4a52ada4047f556ac63af17e5320450dc1d75d588708ab95cc18331"
+    },
+    {
+      "path": "docs/generated/HANDBOOK_ZH.md",
+      "bytes": 204739,
+      "sha256": "57d7629edcdc944ee75d3e113799a1b6e917d5f6895e86ab8f8667992c652744"
+    },
+    {
+      "path": "docs/lessons/CASE_10_EN.md",
+      "bytes": 5144,
+      "sha256": "8a6894d8c1f6c441f6befab5a4c119aa6d081986ea1fd70adaa80045e7ddbcda"
+    },
+    {
+      "path": "docs/lessons/CASE_10_ZH.md",
+      "bytes": 4435,
+      "sha256": "001f292f596fbdbcc25dbdb24a731b62ac9def657ad1260bebffe9da2cb52c44"
+    },
+    {
+      "path": "docs/lessons/CASE_11_EN.md",
+      "bytes": 5157,
+      "sha256": "da887d1c2f4ef0126acbd5e64851c05dd8724793b976bdcf3429b8f7f224089b"
+    },
+    {
+      "path": "docs/lessons/CASE_11_ZH.md",
+      "bytes": 4440,
+      "sha256": "a065c8e190a434e303f3d2d43e89c797bf4ad72d067e519ec2358d439e05946c"
+    },
+    {
+      "path": "docs/lessons/CASE_12_EN.md",
+      "bytes": 5216,
+      "sha256": "ccd1e5a3f67655821767d697a47afe8090ab49c8fc5607a55c35585b749e0fbe"
+    },
+    {
+      "path": "docs/lessons/CASE_12_ZH.md",
+      "bytes": 4516,
+      "sha256": "3191953f516c1eea773e5e3e6bb420610c60c63d04697669e04ba9dcefce9c73"
+    },
+    {
+      "path": "docs/lessons/CASE_13_EN.md",
+      "bytes": 4844,
+      "sha256": "9cc852588b8c6a4610dcb5e37b3cf2fc419f600646e48d3030efa82faa41e8f2"
+    },
+    {
+      "path": "docs/lessons/CASE_13_ZH.md",
+      "bytes": 4182,
+      "sha256": "a99d82869ad377b2c20aa950322eb9d5a84ccd06da6bf06c5be1917f6cb627bc"
+    },
+    {
+      "path": "docs/lessons/CASE_14_EN.md",
+      "bytes": 4999,
+      "sha256": "ac81b1e4a18fa1b24b9527b83703876f4aab60c0d1b4acbf1334336e9b1e6673"
+    },
+    {
+      "path": "docs/lessons/CASE_14_ZH.md",
+      "bytes": 4326,
+      "sha256": "05da3b8022885ba2aecba0ffa462830a0fba4b0e5c6f5a0e06f6ecf5c846d02f"
+    },
+    {
+      "path": "docs/lessons/CASE_15_EN.md",
+      "bytes": 4955,
+      "sha256": "f3e368b9257222bd774acee0c6a448a048d613dd148291eae16ae84a8fb2e35f"
+    },
+    {
+      "path": "docs/lessons/CASE_15_ZH.md",
+      "bytes": 4261,
+      "sha256": "7e5e70d6083af9b76b4aef6d12458dd2934b6d57062903b4c2a7e00a1c800b7a"
+    },
+    {
+      "path": "docs/lessons/CASE_16_EN.md",
+      "bytes": 5002,
+      "sha256": "04d97f35633b916804a9e9e36bfb90a44e0c863d175227e375de3efeee0f9a7d"
+    },
+    {
+      "path": "docs/lessons/CASE_16_ZH.md",
+      "bytes": 4349,
+      "sha256": "7e143aed8e34dd20f186b39d241e1b18fd8d069ef5441079ccb54dd9661f239d"
+    },
+    {
+      "path": "docs/lessons/CASE_17_EN.md",
+      "bytes": 5304,
+      "sha256": "3c97ff76891b13478d5e94eac3ae8fbdd144d00fbb6b9b33c9779135b46c775f"
+    },
+    {
+      "path": "docs/lessons/CASE_17_ZH.md",
+      "bytes": 4609,
+      "sha256": "e85acf493ce85f18852223d86be1f8d4d9eb95db6c385035f1135e472e9fba79"
+    },
+    {
+      "path": "docs/lessons/CASE_18_EN.md",
+      "bytes": 5003,
+      "sha256": "97dce21738d4d894372a5fbee88ead94fabddb1cc166366b767ad532fc93be0e"
+    },
+    {
+      "path": "docs/lessons/CASE_18_ZH.md",
+      "bytes": 4328,
+      "sha256": "c3ac2921e7ee61ee2da2d578b3fc50d38061da16c579768a6d9c3b6b2cddbab8"
+    },
+    {
+      "path": "docs/lessons/CASE_19_EN.md",
+      "bytes": 4753,
+      "sha256": "bfdbe0a2566ca1bc446dd6211a13a58c6790482606bf031d0e3449af38daf9bc"
+    },
+    {
+      "path": "docs/lessons/CASE_19_ZH.md",
+      "bytes": 4076,
+      "sha256": "4bc8101900fe76cbc1db9147eb4b92867af3523e14123e4fd9bcd3d8dec1a622"
+    },
+    {
+      "path": "docs/lessons/CASE_1_EN.md",
+      "bytes": 5263,
+      "sha256": "5ad4fbb9b69fc6848a4458e068e274490906c1b9f75f9108887e0a996da4a462"
+    },
+    {
+      "path": "docs/lessons/CASE_1_ZH.md",
+      "bytes": 4554,
+      "sha256": "a81415c2e856ed5c9dbb5559840ad3326d7194ab6bd44dda50acef250561f006"
+    },
+    {
+      "path": "docs/lessons/CASE_20_EN.md",
+      "bytes": 4837,
+      "sha256": "8775b778e052ae2a0976342270b4cb0af0ce3185c96c2a4afacd229413a1909d"
+    },
+    {
+      "path": "docs/lessons/CASE_20_ZH.md",
+      "bytes": 4166,
+      "sha256": "c838932e847e301d8bd2e3859e9bb9213afff6a290776d9d8b30484c1389f70b"
+    },
+    {
+      "path": "docs/lessons/CASE_21_EN.md",
+      "bytes": 5219,
+      "sha256": "70b270d2b38ed8bba1f86199317a650d8be92cadd12c2804c07141acceb327e2"
+    },
+    {
+      "path": "docs/lessons/CASE_21_ZH.md",
+      "bytes": 4512,
+      "sha256": "4cd2b431867407221fdc532d54b57278462cabf58e6d4a91217041744984f147"
+    },
+    {
+      "path": "docs/lessons/CASE_22_EN.md",
+      "bytes": 5013,
+      "sha256": "c11b0f1b8617e3451b59b41dbb9d15ce89f8d011324da3a3adacfd818b0388a3"
+    },
+    {
+      "path": "docs/lessons/CASE_22_ZH.md",
+      "bytes": 4317,
+      "sha256": "6f192d3064c6e9e377a357176818d0f223076cf9ca53ee4bcc544eefd1d663d9"
+    },
+    {
+      "path": "docs/lessons/CASE_23_EN.md",
+      "bytes": 5095,
+      "sha256": "81d9a5b7410339f297345338e0aa41c6e744efde0260a5d7f9e91fc7d007b280"
+    },
+    {
+      "path": "docs/lessons/CASE_23_ZH.md",
+      "bytes": 4389,
+      "sha256": "1afa5526be24b6dcb404dd1fa989c965e9bd6a26880bf0811088d0e4817dbcfc"
+    },
+    {
+      "path": "docs/lessons/CASE_24_EN.md",
+      "bytes": 4990,
+      "sha256": "69c8f9da0821a4d71c6d3c8d5811dd80f419f67d6a8399c607e0efd217ef1eda"
+    },
+    {
+      "path": "docs/lessons/CASE_24_ZH.md",
+      "bytes": 4309,
+      "sha256": "aad55f7f8ce7f130a2da9a9669ed88efc3ea56dda96dc2cbf29b85d32416a957"
+    },
+    {
+      "path": "docs/lessons/CASE_25_EN.md",
+      "bytes": 4969,
+      "sha256": "367ae575b27c6a8dacc39ef8eea98448d63731d1f320ba2ac86c4ac573898b55"
+    },
+    {
+      "path": "docs/lessons/CASE_25_ZH.md",
+      "bytes": 4317,
+      "sha256": "f703150148b79366352d0b5542eb1f94cf047c1d394ddccc8eaa5e4e6c0bad65"
+    },
+    {
+      "path": "docs/lessons/CASE_26_EN.md",
+      "bytes": 4928,
+      "sha256": "f61d7e822466b573827ce3991d26404c854b339e6b68e7cc990a0ba6d77f1409"
+    },
+    {
+      "path": "docs/lessons/CASE_26_ZH.md",
+      "bytes": 4212,
+      "sha256": "aea718abc27ab8dc75dff8c141dc77d44b818230f789b5860587d4d3eaa81db7"
+    },
+    {
+      "path": "docs/lessons/CASE_27_EN.md",
+      "bytes": 4868,
+      "sha256": "06868d2af33def737eb1c5afc7d6090f2421795df168e11733d79cb9c60b26d8"
+    },
+    {
+      "path": "docs/lessons/CASE_27_ZH.md",
+      "bytes": 4133,
+      "sha256": "0787f3771fe8a226ef501c7dda95190d8b1b4f473fa780e7d97fe3b1ab1393d9"
+    },
+    {
+      "path": "docs/lessons/CASE_28_EN.md",
+      "bytes": 4777,
+      "sha256": "d8d17fd7395c0288abf892b278652fc2b086d933d30db2ccfffe6e7f1cf4ee20"
+    },
+    {
+      "path": "docs/lessons/CASE_28_ZH.md",
+      "bytes": 4063,
+      "sha256": "6113c22618630fbf3832b96a1ade7fc2159ee6c636086cea04a170a13701da4d"
+    },
+    {
+      "path": "docs/lessons/CASE_29_EN.md",
+      "bytes": 5204,
+      "sha256": "3928b449b238b85f96698e28fb0c4de9eeb713e23cbe2b107e57ae463c806bc0"
+    },
+    {
+      "path": "docs/lessons/CASE_29_ZH.md",
+      "bytes": 4457,
+      "sha256": "4c2572d54b15aac8b67fbe97d5b5c9b10fc4428a546cf1374cbc094db36bc701"
+    },
+    {
+      "path": "docs/lessons/CASE_2_EN.md",
+      "bytes": 5120,
+      "sha256": "a705a30ad7508ea308a8388cce72b215dd0a033386af17d590aa6e0725934ad8"
+    },
+    {
+      "path": "docs/lessons/CASE_2_ZH.md",
+      "bytes": 4357,
+      "sha256": "d321be8a825ec6a1caa69df9b38d12a68f777078524b55492bb07d579ed1d50f"
+    },
+    {
+      "path": "docs/lessons/CASE_30_EN.md",
+      "bytes": 4971,
+      "sha256": "2cd21095d788f720b618f120838793ccf67632994837433aa996e1492b53f270"
+    },
+    {
+      "path": "docs/lessons/CASE_30_ZH.md",
+      "bytes": 4231,
+      "sha256": "592069ec462b12f45ad8ef05d9db206d045a54096fac31f271c01f59c9ce980d"
+    },
+    {
+      "path": "docs/lessons/CASE_31_EN.md",
+      "bytes": 5172,
+      "sha256": "b902fc1b448eae86216f1c414428a40c092ab72808e3e8e5d3e302e43d9030f6"
+    },
+    {
+      "path": "docs/lessons/CASE_31_ZH.md",
+      "bytes": 4436,
+      "sha256": "4dce6042fec2a9a9fd7a9621a4c912aeec57773fd340a52aab69c6d9e086f8a4"
+    },
+    {
+      "path": "docs/lessons/CASE_32_EN.md",
+      "bytes": 5182,
+      "sha256": "2cf3baf757016e7ce9e33460d265746177e5eafa6a909a8b712149353c452e4f"
+    },
+    {
+      "path": "docs/lessons/CASE_32_ZH.md",
+      "bytes": 4448,
+      "sha256": "40881f92dbd0b9e1d7583898cd2ceb8cd53ff5748004de70e84175d1d5733e83"
+    },
+    {
+      "path": "docs/lessons/CASE_33_EN.md",
+      "bytes": 4801,
+      "sha256": "cb5158b3f1d75351af4d6842414130b796bf717e9c885a9f78a1da84e1282968"
+    },
+    {
+      "path": "docs/lessons/CASE_33_ZH.md",
+      "bytes": 4089,
+      "sha256": "1f4eabe0f72da312626074859f2f66cb973eeecd3e375794f3d31bdd5a7ef687"
+    },
+    {
+      "path": "docs/lessons/CASE_34_EN.md",
+      "bytes": 5199,
+      "sha256": "d25cf5d8e946c7852d227a71ab48df9d9eb3f0cd793123a59f4b11cb7fcfc68c"
+    },
+    {
+      "path": "docs/lessons/CASE_34_ZH.md",
+      "bytes": 4490,
+      "sha256": "2857d6f7535cd16cf441eff3cc95fe1b815de970659d7d99d4f40475ccf78479"
+    },
+    {
+      "path": "docs/lessons/CASE_35_EN.md",
+      "bytes": 5175,
+      "sha256": "bea0aa4081c3d66e328d5e0f10f8da3d1f7dcd17233984236870bcdf2c1652ee"
+    },
+    {
+      "path": "docs/lessons/CASE_35_ZH.md",
+      "bytes": 4465,
+      "sha256": "4838ee702a79295618862ec8546187ff8df011a41b6ab2d6ad62a61c2c00f5d0"
+    },
+    {
+      "path": "docs/lessons/CASE_36_EN.md",
+      "bytes": 5417,
+      "sha256": "52eb2a4799c8bb0762817ddc610648d9d5533285bee9e9f49d1b6db9fa7ec8b7"
+    },
+    {
+      "path": "docs/lessons/CASE_36_ZH.md",
+      "bytes": 4673,
+      "sha256": "fb1660aceb9b3e275aec820fb29ca428304eeeb75001024fa2ef268754ba45ad"
+    },
+    {
+      "path": "docs/lessons/CASE_37_EN.md",
+      "bytes": 5020,
+      "sha256": "dc44f7db9919939464b5b2b27bb55bb23a3f5efd71ddba78eed49b761963aa43"
+    },
+    {
+      "path": "docs/lessons/CASE_37_ZH.md",
+      "bytes": 4317,
+      "sha256": "0728cbadcf8f09660f02cbe5dfc65467bd58567cc8fe593bdfa3f5b052fe42a2"
+    },
+    {
+      "path": "docs/lessons/CASE_38_EN.md",
+      "bytes": 5486,
+      "sha256": "a3e7d588515214442dc380ccdf99119ade57949e54f0f96f95e94c454349aabb"
+    },
+    {
+      "path": "docs/lessons/CASE_38_ZH.md",
+      "bytes": 4763,
+      "sha256": "16c9162510be78ea19a93b97ce3496498f8abc9fd89ed09eaa0fa4d21857ccc0"
+    },
+    {
+      "path": "docs/lessons/CASE_39_EN.md",
+      "bytes": 4958,
+      "sha256": "ff6ba63b6eceaa227b22535382388ef27322f2e3b7c31dd1dd05a937a2c2d736"
+    },
+    {
+      "path": "docs/lessons/CASE_39_ZH.md",
+      "bytes": 4250,
+      "sha256": "c010ffade3ef6b17b5908fab34a9a6beec53ebd4ef9de23d7a0e2ff3a05b5de9"
+    },
+    {
+      "path": "docs/lessons/CASE_40_EN.md",
+      "bytes": 5353,
+      "sha256": "24f1a1549329f9a73bbbdd117a09ca13f5d3a6aea4a2dae8df0c2ab9429769fd"
+    },
+    {
+      "path": "docs/lessons/CASE_40_ZH.md",
+      "bytes": 4585,
+      "sha256": "68c343f86d4c88c400a9d81d8eb65c17444b71b1703f834162ca870af5b1d867"
+    },
+    {
+      "path": "docs/lessons/CASE_41_EN.md",
+      "bytes": 5725,
+      "sha256": "03b42139bb759a154172cb98ff348fa87f4ccf4c87775f3551db082a0daf2524"
+    },
+    {
+      "path": "docs/lessons/CASE_41_ZH.md",
+      "bytes": 4921,
+      "sha256": "e8f48bdb7808a0cc798fbc1a88e975bd62c99c49ca64a2669c2c4b2f2cdd4b2c"
+    },
+    {
+      "path": "docs/lessons/CASE_4_EN.md",
+      "bytes": 4933,
+      "sha256": "00d7f34b1c99939a258dda72f27b378cc5126aefb7496abf2b09e3ca32dc38c2"
+    },
+    {
+      "path": "docs/lessons/CASE_4_ZH.md",
+      "bytes": 4212,
+      "sha256": "5cdb99bec2abb872eb5def5d76a58089b5d33519c998fcdee3120b848ac8c17c"
+    },
+    {
+      "path": "docs/lessons/CASE_5_EN.md",
+      "bytes": 5067,
+      "sha256": "a4f20352284f6a1c2831da931d61cda133c27b484be59e16fb8743f6d62a0dbd"
+    },
+    {
+      "path": "docs/lessons/CASE_5_ZH.md",
+      "bytes": 4327,
+      "sha256": "17778f2a6b6ea133e7e6f238fc58d84c99ca226598add6af81bd76567e503355"
+    },
+    {
+      "path": "docs/lessons/CASE_6_EN.md",
+      "bytes": 5214,
+      "sha256": "8cae1b869148e447f234216a98be1c53b7730e1335e3a381fba5d3a0aaabcf33"
+    },
+    {
+      "path": "docs/lessons/CASE_6_ZH.md",
+      "bytes": 4481,
+      "sha256": "b0946c07b8bfce5b1423cfe924a16db926752894ccce0e1298d8f7d376def8d7"
+    },
+    {
+      "path": "docs/lessons/CASE_7_EN.md",
+      "bytes": 5091,
+      "sha256": "ece8c6fb3429b0a47dbf116102fc8a4a5dfa3224452f2ab8e91c82c8c152a595"
+    },
+    {
+      "path": "docs/lessons/CASE_7_ZH.md",
+      "bytes": 4369,
+      "sha256": "4c64f319beaf3a2b335077e5ef0a6e6b0cdcbd2df85ea1a43b234241d978176f"
+    },
+    {
+      "path": "docs/lessons/CASE_8_EN.md",
+      "bytes": 5147,
+      "sha256": "ad6290e2ef6bf2d5f14b35bbe9bc3c340e7739efb813f6aa852291a22ffc7733"
+    },
+    {
+      "path": "docs/lessons/CASE_8_ZH.md",
+      "bytes": 4383,
+      "sha256": "a90ddd15265f9fddb7afa269083f7c79c46935ed69b75708b2a65c6a6481f750"
+    },
+    {
+      "path": "docs/lessons/CASE_9-1_EN.md",
+      "bytes": 4889,
+      "sha256": "25616be169034b22711ec06485a24e57b9b75e40cb88143378ffc08d1303eb01"
+    },
+    {
+      "path": "docs/lessons/CASE_9-1_ZH.md",
+      "bytes": 4144,
+      "sha256": "18975076d5e82157182f79012df6fb936bfe16ed3bfdca024be935a3171aa4dc"
+    },
+    {
+      "path": "docs/lessons/CASE_9-2_EN.md",
+      "bytes": 5127,
+      "sha256": "ddd42d3f8b04ed13f5370e3f789147538369a99512409dbcef781641462464b7"
+    },
+    {
+      "path": "docs/lessons/CASE_9-2_ZH.md",
+      "bytes": 4359,
+      "sha256": "2cbb9a52c7e4d9b8e777db9f8b1290d73b975ae37b5b1de0bd7c1500ff3363ad"
+    },
+    {
+      "path": "site/adapters_en.html",
+      "bytes": 19920,
+      "sha256": "92d1682d745932ec13377adca0906dbd19220a51f112882b7a43ecd3a3128dac"
+    },
+    {
+      "path": "site/adapters_zh.html",
+      "bytes": 18326,
+      "sha256": "212041d118704f55cfc06ea6c5b33a803dd5a9256f2dcd6074fd969ad66a2f6e"
+    },
+    {
+      "path": "site/connections_en.html",
+      "bytes": 2141,
+      "sha256": "d4f2743c2d98fd099db4df1bc7997ad079d02cfd6bbb72d73996cc708a541c38"
+    },
+    {
+      "path": "site/connections_zh.html",
+      "bytes": 2010,
+      "sha256": "714b62806154fbc375182449141a70792dad89f0876766ec05c0a9e41610f3c8"
+    },
+    {
+      "path": "site/developer_en.html",
+      "bytes": 2746,
+      "sha256": "8c5f0d58f7b5953103565dfd75e5f9460545cd2ce0185fad52604ef8c988ce05"
+    },
+    {
+      "path": "site/developer_zh.html",
+      "bytes": 2548,
+      "sha256": "6ef6174e128b330fa19ec1493fe88c96882cd04a4b1e26755dc3edb9dac7ab01"
+    },
+    {
+      "path": "site/devices_en.html",
+      "bytes": 7001,
+      "sha256": "5f262a503eef35006e3e99461a3c24a988442ab77ffa023b57b1403c83661eb2"
+    },
+    {
+      "path": "site/devices_zh.html",
+      "bytes": 6889,
+      "sha256": "c064058da9364c2f2023e3ed08ec5ee24a753387afda3b86dd1d7ae61cf05598"
+    },
+    {
+      "path": "site/downloads_en.html",
+      "bytes": 44608,
+      "sha256": "d68ff81ed8059cf6eb58139b29435bf3ff0f84dffade356ea81576b0578cec2d"
+    },
+    {
+      "path": "site/downloads_zh.html",
+      "bytes": 44281,
+      "sha256": "4a75cfa0042285fcb41334151c2f9dcec7b77736e9f525baf7c6e8308ad31221"
+    },
+    {
+      "path": "site/evidence_en.html",
+      "bytes": 7183,
+      "sha256": "c4056a145f998e7adea18b10c86ceb1afc296512e930b2276977a2c5c3631574"
+    },
+    {
+      "path": "site/evidence_zh.html",
+      "bytes": 6877,
+      "sha256": "07380e48eb49aae6c5321b6cf381e3b617956f5da917b8dc55b99634501e439b"
+    },
+    {
+      "path": "site/first-steps_en.html",
+      "bytes": 10476,
+      "sha256": "7c3be6e584c7dfbc7fd52ce70baf903bf7baaa78e21d9a79e8b88c0baca1f8ec"
+    },
+    {
+      "path": "site/first-steps_zh.html",
+      "bytes": 10241,
+      "sha256": "2b6217b19305df04303801672b638d7d2c8a27547888a3efa3c40ae1a9b64eea"
+    },
+    {
+      "path": "site/handbook_en.html",
+      "bytes": 26714,
+      "sha256": "18734fa100bd3e97b8d2ccac21ba510b06338f54c1d0dee87004fabb486352a6"
+    },
+    {
+      "path": "site/handbook_zh.html",
+      "bytes": 23106,
+      "sha256": "d492b62313745d4f7db06352dffd117f7afb1dde4f6961ad5e33f937a5444cfe"
+    },
+    {
+      "path": "site/home_en.html",
+      "bytes": 4159,
+      "sha256": "9fc1339d4bc007e7d8e79ba549ac41ec0460947f92cf7f3adc4f3c4702c430f2"
+    },
+    {
+      "path": "site/home_zh.html",
+      "bytes": 4025,
+      "sha256": "e2dab9591277c08b80ae3f0f4fdb8baf5951edda3ac3633ebb8c3141bf22c6f4"
+    },
+    {
+      "path": "site/lab-practice_supply_en.html",
+      "bytes": 10026,
+      "sha256": "10a20377d07c3c994e6484dc5914228aad75da124318342376ad393c47dc44ee"
+    },
+    {
+      "path": "site/index.html",
+      "bytes": 547,
+      "sha256": "4c29641f967690eac291a95d82ab7dc40f09082681f2d395123e55b16872297e"
+    },
+    {
+      "path": "site/lab-practice_supply_zh.html",
+      "bytes": 9545,
+      "sha256": "1bad7d29b0108b7348677ef5fed35066cd1a4216773eee04af05f8d29cc6bfac"
+    },
+    {
+      "path": "site/lab-practice_thermal_en.html",
+      "bytes": 10574,
+      "sha256": "c0cb11a4cc2e3fd020515dd2a9b115020603f4d3afd8efd9dd5e8e4267cb8677"
+    },
+    {
+      "path": "site/lab-practice_thermal_zh.html",
+      "bytes": 9971,
+      "sha256": "428b05af2e99a876a9beccbe5780649dc10bc8170846dbd14e52a073a95bb18f"
+    },
+    {
+      "path": "site/lab-practice_vacuum_en.html",
+      "bytes": 9758,
+      "sha256": "24a4076d4d9a06979bfebda3f09a5290ec4b19e6bf563089bc158ca848d62789"
+    },
+    {
+      "path": "site/lab-practice_vacuum_zh.html",
+      "bytes": 9327,
+      "sha256": "28b88509c1eadc15dfea5b6e135b3ab158e2172bea101ca73654b849630aff65"
+    },
+    {
+      "path": "site/lesson-10_en.html",
+      "bytes": 8505,
+      "sha256": "2ac0fb4175aa693290e99fc73c755717bb7efeb972fe0181060b9ac3294f72cb"
+    },
+    {
+      "path": "site/lesson-10_zh.html",
+      "bytes": 7689,
+      "sha256": "6625d795e4da0ac8a2b7bb6bcd554ec3a858ac04c4103fc2b1ffc7f9a217b5bc"
+    },
+    {
+      "path": "site/lesson-11_en.html",
+      "bytes": 8550,
+      "sha256": "b15fbcba59748f56b4ef8c14ebe60d12c4ec309ce93b2ec37ce314f5f1a5d594"
+    },
+    {
+      "path": "site/lesson-11_zh.html",
+      "bytes": 7698,
+      "sha256": "0a1aae07fb66e4ba48b6899a093c0e8738feb2377b2a4f72cba87aaa8fcf4f97"
+    },
+    {
+      "path": "site/lesson-12_en.html",
+      "bytes": 8530,
+      "sha256": "b2fba5973a2dfddca0a4cf6990f590491c5ce84363e3bbdd606caa9f248fd5dc"
+    },
+    {
+      "path": "site/lesson-12_zh.html",
+      "bytes": 7717,
+      "sha256": "186cfeb551abfe7c8dc9495d98f73898467a6fabe49e723a44899f76e1654a0c"
+    },
+    {
+      "path": "site/lesson-13_en.html",
+      "bytes": 8142,
+      "sha256": "e415e96beb5f786be39ad0b09b9057a0d1f928b0587a800a4fbe18300f8e315a"
+    },
+    {
+      "path": "site/lesson-13_zh.html",
+      "bytes": 7363,
+      "sha256": "13f6ca73c0270629c816ec52a4c49316233c53f76b99ec8043ab7e1a62e9d6ce"
+    },
+    {
+      "path": "site/lesson-14_en.html",
+      "bytes": 8362,
+      "sha256": "a837a6efff8b217aadebd1db556687467c3e3bb386110198fb5352d94319ee29"
+    },
+    {
+      "path": "site/lesson-14_zh.html",
+      "bytes": 7576,
+      "sha256": "c41c93a6dde5a6988c21ef9f8623c3fb16845c8bc2c52c5af67237b8a193c6f4"
+    },
+    {
+      "path": "site/lesson-15_en.html",
+      "bytes": 8253,
+      "sha256": "b63059c089f45885f2879c0ee8f0126060f39519bb74d6f0eb43e6a378815763"
+    },
+    {
+      "path": "site/lesson-15_zh.html",
+      "bytes": 7436,
+      "sha256": "d42fdfcbad8a3062b8f7bb998a70616028bfa8eba41d4c723e9474be5a52489b"
+    },
+    {
+      "path": "site/lesson-16_en.html",
+      "bytes": 8383,
+      "sha256": "8ce23b4c9770d193c52aa62e20abfffb8a8c16606542740e69aa0b6f117b2e28"
+    },
+    {
+      "path": "site/lesson-16_zh.html",
+      "bytes": 7621,
+      "sha256": "7284fd3c1bd089ae08e4f49a220e31eaf3898bc1f63fb72db1acb7e885ebeae9"
+    },
+    {
+      "path": "site/lesson-17_en.html",
+      "bytes": 9064,
+      "sha256": "45f3ea0cbc0ba1580e9fbabfde7e39dd49fb27c16fb098569c8e9201f5ea4e96"
+    },
+    {
+      "path": "site/lesson-17_zh.html",
+      "bytes": 8243,
+      "sha256": "d0b0fb15cb11ce2e0b3094faec71487b000f5a5516dd9e7838ceb6c38ea13f88"
+    },
+    {
+      "path": "site/lesson-18_en.html",
+      "bytes": 8369,
+      "sha256": "766b4e34457235492f8f9469dad057cfe645aaf948bec0df5643efca9c57e102"
+    },
+    {
+      "path": "site/lesson-18_zh.html",
+      "bytes": 7585,
+      "sha256": "20f04d94eca5719cda834389f369cd00983bf7117203bcb65c6cbcf067d9ac49"
+    },
+    {
+      "path": "site/lesson-19_en.html",
+      "bytes": 7983,
+      "sha256": "2dd62e4b9a547b83e735f6e1012c5e15ce76b54d7774bfdd317f20aacc5e05e6"
+    },
+    {
+      "path": "site/lesson-19_zh.html",
+      "bytes": 7195,
+      "sha256": "13dadd7a8fc65948bcace3a433a0a9afae077ebfafa5e197ffae10636595f307"
+    },
+    {
+      "path": "site/lesson-1_en.html",
+      "bytes": 8632,
+      "sha256": "fc28c39dd6d222329508b37cc6f4b68ab7ebe65538e44172eac4fbecc2f47823"
+    },
+    {
+      "path": "site/lesson-1_zh.html",
+      "bytes": 7795,
+      "sha256": "1c5ee02344daa5a7225ce9736048e1c34181103f38c9a579f97fb2f4922e4b85"
+    },
+    {
+      "path": "site/lesson-20_en.html",
+      "bytes": 8167,
+      "sha256": "3d860ac921ba12f23900523416149c10b12c31a6bcc0c4d76d399c86712f4975"
+    },
+    {
+      "path": "site/lesson-20_zh.html",
+      "bytes": 7371,
+      "sha256": "3e3c96dff64560f90ce858a5b2a391c3994d69616a9aa5fb2c912e3590e054af"
+    },
+    {
+      "path": "site/lesson-21_en.html",
+      "bytes": 8690,
+      "sha256": "dd0ecd1c36b4d4df7aaf349050844ea4de7f3a6bc619bbec5ac31c4be24b3cec"
+    },
+    {
+      "path": "site/lesson-21_zh.html",
+      "bytes": 7865,
+      "sha256": "132db34bfd9db30605d230300874ca0caf58f3062cdbda0b28857b633d540aed"
+    },
+    {
+      "path": "site/lesson-22_en.html",
+      "bytes": 8337,
+      "sha256": "8697aabc1a46793422807ca04618c4fcf3f9f7d6b7446a7c2c4b7ddde9bdb8ec"
+    },
+    {
+      "path": "site/lesson-22_zh.html",
+      "bytes": 7524,
+      "sha256": "6958661f1b8adfc1634f4e6d3b0a3b7b9f2f7fe08b8ab74d17279d3e722762d1"
+    },
+    {
+      "path": "site/lesson-23_en.html",
+      "bytes": 8458,
+      "sha256": "0e6e959fe3dfbe1bb95732233383fe1968983d1131b7e796a47dc789500c0f4b"
+    },
+    {
+      "path": "site/lesson-23_zh.html",
+      "bytes": 7637,
+      "sha256": "df894c71a794cadd8c2db4f5cfab52f199d0130d37dc8d30358d0e5064a60a93"
+    },
+    {
+      "path": "site/lesson-24_en.html",
+      "bytes": 8294,
+      "sha256": "3d42d7842969dbab773f2226cd4b5a49b23b8f5c44154c0f36f2d582bee4994c"
+    },
+    {
+      "path": "site/lesson-24_zh.html",
+      "bytes": 7496,
+      "sha256": "a46e09c006dacffca7e569169be5ff2c9e1b75c585f2138bde4301ea2b73561c"
+    },
+    {
+      "path": "site/lesson-25_en.html",
+      "bytes": 8211,
+      "sha256": "e0cf93a29f3e80b20078855c09b17f34cd72f938b4d69fcec46705a5bb8b12af"
+    },
+    {
+      "path": "site/lesson-25_zh.html",
+      "bytes": 7434,
+      "sha256": "33ff363dee99b25c8dc9327701971d423417d3f0246d2e8f1333d8285d665eb2"
+    },
+    {
+      "path": "site/lesson-26_en.html",
+      "bytes": 8228,
+      "sha256": "5cd39eaa34fdbd38063f4072453e205f8a87277996d2d3d21d4f744a6a662438"
+    },
+    {
+      "path": "site/lesson-26_zh.html",
+      "bytes": 7399,
+      "sha256": "e2e332d184cd67c7f1ccf18d629f1430fe891a451f003e0204f7d05396079d62"
+    },
+    {
+      "path": "site/lesson-27_en.html",
+      "bytes": 8123,
+      "sha256": "216ca336c5849b59b2d931d6cf157dc69001e26c1b741bac3cd7b8b624d44cde"
+    },
+    {
+      "path": "site/lesson-27_zh.html",
+      "bytes": 7252,
+      "sha256": "7a768c0050c974ae55d99db459c4d98c3a9fb554aa0dcaf61937e15b36f0b663"
+    },
+    {
+      "path": "site/lesson-28_en.html",
+      "bytes": 8017,
+      "sha256": "601380f3a540899135cffb317075d6f7ed8f20becb46cff1fffbe44230e1a31e"
+    },
+    {
+      "path": "site/lesson-28_zh.html",
+      "bytes": 7188,
+      "sha256": "52428bb0d8ec675be9ac54e218d645a7b9676bcb0b63af24d9e7a728bb2510fd"
+    },
+    {
+      "path": "site/lesson-29_en.html",
+      "bytes": 8723,
+      "sha256": "648856af59133ed744f713867eecfa772ac7c0461cb93ee0512e4a51da85c933"
+    },
+    {
+      "path": "site/lesson-29_zh.html",
+      "bytes": 7875,
+      "sha256": "604ad4fc58bf5e600e269de1caa47559def303abaca679a0b1a17bfe6cac7f35"
+    },
+    {
+      "path": "site/lesson-2_en.html",
+      "bytes": 8538,
+      "sha256": "c1a5ec55f2cb83d8a6206d6da1aecdb5caee46f60f3deac68f8f92d4d81fa846"
+    },
+    {
+      "path": "site/lesson-2_zh.html",
+      "bytes": 7668,
+      "sha256": "be4ae0323b90f0a7260c9454728e657332e949c8bce260a8b8cd25ac589995e2"
+    },
+    {
+      "path": "site/lesson-30_en.html",
+      "bytes": 8454,
+      "sha256": "705b635402ce2f01dece0071e2dd2d15104bb4144e91627043f4c02b728df906"
+    },
+    {
+      "path": "site/lesson-30_zh.html",
+      "bytes": 7585,
+      "sha256": "7acfbecb4bfc4d9dff02327fbe312a1e65f017cabbf236107dce3f0caeb84939"
+    },
+    {
+      "path": "site/lesson-31_en.html",
+      "bytes": 8695,
+      "sha256": "c9b6f36941756b63d43172408fcbab5496c892ab22d69bcf9f700c5186f1d6ae"
+    },
+    {
+      "path": "site/lesson-31_zh.html",
+      "bytes": 7848,
+      "sha256": "d1230f26bc5b438c47f6acdc5c18812b8e053906c4062719adc9b521c65e0e00"
+    },
+    {
+      "path": "site/lesson-32_en.html",
+      "bytes": 8565,
+      "sha256": "03ff10484f57a4bc17eaf5d008126cb4bd946b244d0327149e3409bc9bf70dd9"
+    },
+    {
+      "path": "site/lesson-32_zh.html",
+      "bytes": 7710,
+      "sha256": "c2fde1a49515db31a2611d27cb67a6f85753512db5b362b73e36ea84c8f2f8fd"
+    },
+    {
+      "path": "site/lesson-33_en.html",
+      "bytes": 8045,
+      "sha256": "7163b12b552aa9e9d43b1fd97e1ddc66ede3d9e63904d8ef2f394fad714acdc3"
+    },
+    {
+      "path": "site/lesson-33_zh.html",
+      "bytes": 7202,
+      "sha256": "9a8667c62df28e937f36591622787224086c553068f432253d3999e3aa48eb59"
+    },
+    {
+      "path": "site/lesson-34_en.html",
+      "bytes": 8570,
+      "sha256": "1002c41e0aa766583f67d4668cbb363c583f364b69e3664a12869ed4045b3058"
+    },
+    {
+      "path": "site/lesson-34_zh.html",
+      "bytes": 7752,
+      "sha256": "cd2330255e04c8ded1f2aa5b3db749098c48a09e62e475be11a86263a920bbe6"
+    },
+    {
+      "path": "site/lesson-35_en.html",
+      "bytes": 8473,
+      "sha256": "0d4827eeaaa704f4f950a87c1ed795b58562288f0a9d5af93329f9bb103bb920"
+    },
+    {
+      "path": "site/lesson-35_zh.html",
+      "bytes": 7659,
+      "sha256": "882af89ec50ff5f716ca234c44a7d514f9e6d4f1d376824733203acfa81accc3"
+    },
+    {
+      "path": "site/lesson-36_en.html",
+      "bytes": 8796,
+      "sha256": "b7adeca3a199516f8942bde75040a4345fd2e516e65a15b4f30aeeef23ef856b"
+    },
+    {
+      "path": "site/lesson-36_zh.html",
+      "bytes": 7933,
+      "sha256": "996a9acbf53e343f3da35138a9af14f27839ea52436d7e04d2395229616ac68d"
+    },
+    {
+      "path": "site/lesson-37_en.html",
+      "bytes": 8332,
+      "sha256": "92c92b1cc430b9629ae9535b6a268a4f61b5dc130dd1974b3e8fb88f70edb50d"
+    },
+    {
+      "path": "site/lesson-37_zh.html",
+      "bytes": 7524,
+      "sha256": "7d3f8057663108c1ecb4cb7b667fb440a8de91399f3a142b78f50eafef3dd2ad"
+    },
+    {
+      "path": "site/lesson-38_en.html",
+      "bytes": 9104,
+      "sha256": "98a2154512ab38194e981c0bc9513ae9d07e4a7a73840a0f55472b7425e0487e"
+    },
+    {
+      "path": "site/lesson-38_zh.html",
+      "bytes": 8262,
+      "sha256": "eb1f67b5801d19fa7f9eb6a1b18737d835ec18881c45a2f123433d10ddbda756"
+    },
+    {
+      "path": "site/lesson-39_en.html",
+      "bytes": 8196,
+      "sha256": "d2ccc3c5841aaf1f4ed1d351333e44019f6f33ed713e645894bbdce817d46b9d"
+    },
+    {
+      "path": "site/lesson-39_zh.html",
+      "bytes": 7375,
+      "sha256": "eb0559c5ffaf0228195bdc14560001c8e51b7d4c77aed09ab574763379c2eb48"
+    },
+    {
+      "path": "site/lesson-40_en.html",
+      "bytes": 8916,
+      "sha256": "bce8c08d37f9435946136a2d1f68334197fdb07c7b57331e27b517681ebbc5ec"
+    },
+    {
+      "path": "site/lesson-40_zh.html",
+      "bytes": 8025,
+      "sha256": "0eae6904ec065e1d0e34bf34d6e5089b8bec019aa9a6817202fff704ad9f2498"
+    },
+    {
+      "path": "site/lesson-41_en.html",
+      "bytes": 9346,
+      "sha256": "7588a6563c73d1dc9a7272018547ba8278c24e91953f60b2f4edfc9befb7fb24"
+    },
+    {
+      "path": "site/lesson-41_zh.html",
+      "bytes": 8399,
+      "sha256": "b14b185cebf0d953c22d0d35b26a05852a2bf7355c7105dea8d9ed4bb1c211d0"
+    },
+    {
+      "path": "site/lesson-4_en.html",
+      "bytes": 8077,
+      "sha256": "c459723f4b0d44901e91fd6f02e321fe97542f20812c1175163bfec6e5f7b7fb"
+    },
+    {
+      "path": "site/lesson-4_zh.html",
+      "bytes": 7249,
+      "sha256": "c0abfefa419cc5e7b2d92e76724222c2fa0aa40f0e5e5f8a5a81416ac0d89ede"
+    },
+    {
+      "path": "site/lesson-5_en.html",
+      "bytes": 8306,
+      "sha256": "89793224fdf9cd0ad9a62a3b51a93dce9ae54f476da828697e0cc763263f9b71"
+    },
+    {
+      "path": "site/lesson-5_zh.html",
+      "bytes": 7449,
+      "sha256": "f3f3ce88438f2788abd69fe1ba0d56930ba0722503fbc511599ea8a219ddfeb8"
+    },
+    {
+      "path": "site/lesson-6_en.html",
+      "bytes": 8572,
+      "sha256": "994d2a2fd73850fe19f5a448126f83618455ced4d5fe4daf459c7aa1ccc27e8d"
+    },
+    {
+      "path": "site/lesson-6_zh.html",
+      "bytes": 7726,
+      "sha256": "6c9c127e46beca9892db058dcfed0d49d471892c99f156856b4bf184b836e412"
+    },
+    {
+      "path": "site/lesson-7_en.html",
+      "bytes": 8449,
+      "sha256": "bfa1d7e865ea0bce7fea044110fa18d3533579b20fcf8592c3f314fb3a672e33"
+    },
+    {
+      "path": "site/lesson-7_zh.html",
+      "bytes": 7614,
+      "sha256": "1080bc7f0c6376e9faa5f8b8ef5dda62c6aa17f617b9408d92319643550f90c2"
+    },
+    {
+      "path": "site/lesson-8_en.html",
+      "bytes": 8515,
+      "sha256": "f613d7d3fe5588c166bb98c8c489651c8f7d435eb73ca6f4b6686cc9ca2f7678"
+    },
+    {
+      "path": "site/lesson-8_zh.html",
+      "bytes": 7628,
+      "sha256": "13e38e1c8cb6bd736a7a7f051f757d27ce092b464a155cf8e564a58986d6cb50"
+    },
+    {
+      "path": "site/lesson-9-1_en.html",
+      "bytes": 8122,
+      "sha256": "96554de9f62863746c234d5d2501a8c63653e5dcd8bf00d3f6f5d5ddf6b6a8e0"
+    },
+    {
+      "path": "site/lesson-9-1_zh.html",
+      "bytes": 7266,
+      "sha256": "97ced2a198615a07d53be0099f50ba1d7370d930f40c447610e0ec4119189be9"
+    },
+    {
+      "path": "site/lesson-9-2_en.html",
+      "bytes": 8600,
+      "sha256": "433865147d3e809221fe259ae1607714a1dc26e42270f8bf569011ddd6f69cfd"
+    },
+    {
+      "path": "site/lesson-9-2_zh.html",
+      "bytes": 7719,
+      "sha256": "ff4516103bb0a47b655772ba7687aec5a684ffe31857b667cb5aa07683cd4bf1"
+    },
+    {
+      "path": "site/lessons_en.html",
+      "bytes": 14582,
+      "sha256": "ac4b74b0d14adf150589f91db31649affe34b336ccd17a265b7f7f97298cebfb"
+    },
+    {
+      "path": "site/lessons_zh.html",
+      "bytes": 14293,
+      "sha256": "2b360cbc774c87146d82f8cfd3d06ca234b6902c3221761983690e3b385cadab"
+    },
+    {
+      "path": "site/more-examples_en.html",
+      "bytes": 22495,
+      "sha256": "d6942157f01217967cf54396723301c4b5870fccb190f638af0ae44db0c30cfd"
+    },
+    {
+      "path": "site/more-examples_zh.html",
+      "bytes": 21050,
+      "sha256": "788f6eeadca93efcf71ae44714547f08c61e79ca7e9b735f374806164ae25856"
+    },
+    {
+      "path": "site/practice_10_en.html",
+      "bytes": 10115,
+      "sha256": "cfbb3eab9bde735c2bdf2d7f7ef2ff655e72910d8c9c356b46842b69d805f909"
+    },
+    {
+      "path": "site/practice_10_zh.html",
+      "bytes": 9445,
+      "sha256": "0788613de0b87eb2c704dff8f6eb5b14f949778a43f4099d9a88cb17cb72a04a"
+    },
+    {
+      "path": "site/practice_11_en.html",
+      "bytes": 10125,
+      "sha256": "b0d3607f1407eab65f57844be2c0524e08852313c3cead0aa310a40078c4cda2"
+    },
+    {
+      "path": "site/practice_11_zh.html",
+      "bytes": 9445,
+      "sha256": "6103a20038c39450411968b3aee3c41bcf32892b535c02f19885fa46054dee0b"
+    },
+    {
+      "path": "site/practice_12_en.html",
+      "bytes": 10586,
+      "sha256": "1028b914add0f7bc78fecc24538e3fda27d7f2a178824e57eeb753dd3bbb1cde"
+    },
+    {
+      "path": "site/practice_12_zh.html",
+      "bytes": 9903,
+      "sha256": "3c89c97945f6d610da78ab8ee94b682972f195d84e6fdfd3cae6391c17cf71bb"
+    },
+    {
+      "path": "site/practice_13_en.html",
+      "bytes": 9469,
+      "sha256": "3f2ebe7e7990bf60fa9a8c84e77d5651e7582c955f9939c25c2e91f4b3f262f9"
+    },
+    {
+      "path": "site/practice_13_zh.html",
+      "bytes": 8825,
+      "sha256": "04289a40979247b6999332dc843fcaf6ea1b93e028c423dddf57dd59bd4019d9"
+    },
+    {
+      "path": "site/practice_14_en.html",
+      "bytes": 10111,
+      "sha256": "5e303a58d83d7af19d31a10b4955edef5004bfc36037357cf2f9aa2987c114a2"
+    },
+    {
+      "path": "site/practice_14_zh.html",
+      "bytes": 9409,
+      "sha256": "5a0dcc32eec482c5ce20248e79a80dcdeedcb6cd0f75417993566d53f9dcc873"
+    },
+    {
+      "path": "site/practice_15_en.html",
+      "bytes": 10623,
+      "sha256": "de49ee5d42fcbe550d1abd89a5d5a95161c0970454449ae26a0a0a46375efad4"
+    },
+    {
+      "path": "site/practice_15_zh.html",
+      "bytes": 9893,
+      "sha256": "b43a340870284c37dbea05f01820d70964d7bc9e68e134624e44e8d41151d606"
+    },
+    {
+      "path": "site/practice_16_en.html",
+      "bytes": 9744,
+      "sha256": "a90935d68c74e384cbf5c19187fba04485d81654d5e9d2553eadc5396a291a7b"
+    },
+    {
+      "path": "site/practice_16_zh.html",
+      "bytes": 9116,
+      "sha256": "0282993fbd2906f1ad01f44f87b8ceb3acb8b1bd5f5ecd5df6cbb867174f5644"
+    },
+    {
+      "path": "site/practice_17_en.html",
+      "bytes": 10505,
+      "sha256": "3a290a310842152c0a0ec9da297bf627e4015c062c5994f8bd94e76b33950b1b"
+    },
+    {
+      "path": "site/practice_17_zh.html",
+      "bytes": 9720,
+      "sha256": "3eb6ce1cd2ab474da4c925644623a4728809e674c2a0e0af81a39814179ac456"
+    },
+    {
+      "path": "site/practice_18_en.html",
+      "bytes": 9664,
+      "sha256": "20f8d65fceceb023670cc4c51b1d1bdec8697a40319ae16e4bc27ecafe4a0cd7"
+    },
+    {
+      "path": "site/practice_18_zh.html",
+      "bytes": 8976,
+      "sha256": "c618f4b96cdd5de60c40c13e75bfbb873203dd23cac2b8f1ddc22f7069f65807"
+    },
+    {
+      "path": "site/practice_19_en.html",
+      "bytes": 9393,
+      "sha256": "2b73ccf72e42005be18f1e5556d73b725021dade204a738d61deae2f428a3975"
+    },
+    {
+      "path": "site/practice_19_zh.html",
+      "bytes": 8752,
+      "sha256": "df74bdb7b44090c0bf7528819ea9a680b174beac2450cde7e73417de0fc00853"
+    },
+    {
+      "path": "site/practice_1_en.html",
+      "bytes": 9851,
+      "sha256": "df5a8eb6bd5d1da03f2588a13648c24264e15423727912e72fc409fd0acf7b0b"
+    },
+    {
+      "path": "site/practice_1_zh.html",
+      "bytes": 9278,
+      "sha256": "f748b6aad34795423c1b4251762914de42fec9851028758899bf6ab4028545b4"
+    },
+    {
+      "path": "site/practice_20_en.html",
+      "bytes": 9552,
+      "sha256": "5c68f7a599f59f38a8250c8a2529a707f6be01afbab0f5961e19ce25882c2efd"
+    },
+    {
+      "path": "site/practice_20_zh.html",
+      "bytes": 8877,
+      "sha256": "689392b17871f3ef5be79c9b2a39082190f2a3da84c66cb1f17037b504d58ba6"
+    },
+    {
+      "path": "site/practice_21_en.html",
+      "bytes": 11014,
+      "sha256": "5d34df003dc5e2903930abd81b5a50dfe3ba3817c2299450e2e3b809ed361dc3"
+    },
+    {
+      "path": "site/practice_21_zh.html",
+      "bytes": 10369,
+      "sha256": "2aa883f0634fa00e4c9f1e38af81a114690af90c1de93e9a52773eeb1e095e5d"
+    },
+    {
+      "path": "site/practice_22_en.html",
+      "bytes": 10212,
+      "sha256": "fcf2e15477f18f944ea445b2c0f7a7a6ee4a0ca04d8f3a6a2e135dc5134090e9"
+    },
+    {
+      "path": "site/practice_22_zh.html",
+      "bytes": 9582,
+      "sha256": "ca7c9ff3d767c25892c4eb5fb0ce52eabce501d4653de9d26bb4e47f7bcd02b7"
+    },
+    {
+      "path": "site/practice_23_en.html",
+      "bytes": 10078,
+      "sha256": "0e95942e967a1981699bfefbc7ca5ee0305cceb76580a9639096bf763d850e94"
+    },
+    {
+      "path": "site/practice_23_zh.html",
+      "bytes": 9431,
+      "sha256": "d20ef2615a1871a38e167546628fa519f82af50add28a9baaa5dce98c875a196"
+    },
+    {
+      "path": "site/practice_24_en.html",
+      "bytes": 9617,
+      "sha256": "5c0046fab5357782cd6a9cf6fa6d3a8dea9fdbd10296130f9f2a45774e3a21ff"
+    },
+    {
+      "path": "site/practice_24_zh.html",
+      "bytes": 8958,
+      "sha256": "b7d558ef2954ed481925ae9a3ded14fe5aa0b3f82c15cabb7365a2b329c7f699"
+    },
+    {
+      "path": "site/practice_25_en.html",
+      "bytes": 10001,
+      "sha256": "6d777ccb6149f7adb4e6357f6050cfa5351426d11611b7aba84dd24126ba903e"
+    },
+    {
+      "path": "site/practice_25_zh.html",
+      "bytes": 9190,
+      "sha256": "4da04f9e0ea03a6b250ae7c0dd5e783add586b305538353ee30f009bccc34a27"
+    },
+    {
+      "path": "site/practice_26_en.html",
+      "bytes": 9843,
+      "sha256": "03e404e4c79cfe6cb14891aa46128ade227c422248da9ac3f5e40fe80c197947"
+    },
+    {
+      "path": "site/practice_26_zh.html",
+      "bytes": 9185,
+      "sha256": "aa3632cbd67c791f3669dc4d3ca83acfe6d04a810f6d4a468fc5fc01188baa33"
+    },
+    {
+      "path": "site/practice_27_en.html",
+      "bytes": 9349,
+      "sha256": "e0306fe092a58f303c05e3d433c83b650fcf9898d1e4504117049c14621029c8"
+    },
+    {
+      "path": "site/practice_27_zh.html",
+      "bytes": 8560,
+      "sha256": "0471849e4f946d171c2ed6bcd47f14d82bfe53caedbce83f5390ccbba6aad798"
+    },
+    {
+      "path": "site/practice_28_en.html",
+      "bytes": 9361,
+      "sha256": "6e5d2a2f5cc342a797cd8eb82c2ee00ce1133d693875d8e8460615de365dca0d"
+    },
+    {
+      "path": "site/practice_28_zh.html",
+      "bytes": 8693,
+      "sha256": "fb9ca6e5751eb56a14a1ccde49cbdf6443ee66eb45d72cd218f59d1a01f92f45"
+    },
+    {
+      "path": "site/practice_29_en.html",
+      "bytes": 10503,
+      "sha256": "d4171319b78ea68d303563bda054489498109b8c91930614b0ceaadbd6691b22"
+    },
+    {
+      "path": "site/practice_29_zh.html",
+      "bytes": 9832,
+      "sha256": "978f00b6d6b9a80d51e8d3e5f5dadb2deccabc74c3786ea10d79be4ba7a8460a"
+    },
+    {
+      "path": "site/practice_2_en.html",
+      "bytes": 10339,
+      "sha256": "da030642548513ecce08ccc97a7d3683f5d848118c4ec5a769d0c99bd562971f"
+    },
+    {
+      "path": "site/practice_2_zh.html",
+      "bytes": 9816,
+      "sha256": "7bf652c112f5aa126cee652896bb5aa766dfa42df4b093b962e617b27aa1b3be"
+    },
+    {
+      "path": "site/practice_30_en.html",
+      "bytes": 9670,
+      "sha256": "4d68797b903b92feb9b75f0fa299faff3b9853c5ed322a8a567d81e285bb9459"
+    },
+    {
+      "path": "site/practice_30_zh.html",
+      "bytes": 8863,
+      "sha256": "f60ad47a1663aec79c8db3bc32e19a51f5ccecbbd9f5fd076fc6d8d5f5b5cf48"
+    },
+    {
+      "path": "site/practice_31_en.html",
+      "bytes": 9758,
+      "sha256": "d1bdd8d0a9baca641198781b8133783162a567e4c40d7bc623cc7bc7635cb71c"
+    },
+    {
+      "path": "site/practice_31_zh.html",
+      "bytes": 8971,
+      "sha256": "4aaaaea57c7eaf1d8860c74961117839486a66d05b5cad3bca8a0b137e44cade"
+    },
+    {
+      "path": "site/practice_32_en.html",
+      "bytes": 9987,
+      "sha256": "e87f0035cf14685740140f20bd747623066d11c3a764769ac93a0b5fd1859e22"
+    },
+    {
+      "path": "site/practice_32_zh.html",
+      "bytes": 9314,
+      "sha256": "a9bbb9efb8cebf8a040a4da34238adb0d67b686ef6b8461fb0f335e1cb7adddf"
+    },
+    {
+      "path": "site/practice_33_en.html",
+      "bytes": 9299,
+      "sha256": "82ad4e1be5a3c3c16f20c5c7bfd2feb19fbd29d9c8f49c9372e1b8e9fc890715"
+    },
+    {
+      "path": "site/practice_33_zh.html",
+      "bytes": 8661,
+      "sha256": "fd95bb4192426a74800239ba91af37749bc6602f2f697ed0236a1fca374d930c"
+    },
+    {
+      "path": "site/practice_34_en.html",
+      "bytes": 10474,
+      "sha256": "453f8123e357f32ec3850e37fe486492dc033a30facc883fd5ca567fe9491927"
+    },
+    {
+      "path": "site/practice_34_zh.html",
+      "bytes": 9789,
+      "sha256": "180ed26e141940dea1d3515d1d30762fe8e94f1fd5d318c94d6c17e4149ccdcb"
+    },
+    {
+      "path": "site/practice_35_en.html",
+      "bytes": 10355,
+      "sha256": "51e91bd84a14a2113caa57b04db102dcacb9c862239df4e322e922a6c6864f3a"
+    },
+    {
+      "path": "site/practice_35_zh.html",
+      "bytes": 9700,
+      "sha256": "4512e934f70eb516552855109067b0ea336f13c805861d7daf2e70da7c10d110"
+    },
+    {
+      "path": "site/practice_36_en.html",
+      "bytes": 10473,
+      "sha256": "3d3848eef8a9adb40e9b1e7361a07b94f62e79598c965d3c1fc182c0892a1987"
+    },
+    {
+      "path": "site/practice_36_zh.html",
+      "bytes": 9788,
+      "sha256": "c26e3b0bcb2ae73d377c348a15916e9b767e8ecada3f795890dbdbc30a66c590"
+    },
+    {
+      "path": "site/practice_37_en.html",
+      "bytes": 10584,
+      "sha256": "65bc726cfe7b720033e892afb92b58fde4cb6fa3a033e2102ed5d79e12832e8c"
+    },
+    {
+      "path": "site/practice_37_zh.html",
+      "bytes": 9934,
+      "sha256": "3f6b6475f13a416885da64d7ba4f9d3929a1ab2f37db9e3f86d3c1289b54ebca"
+    },
+    {
+      "path": "site/practice_38_en.html",
+      "bytes": 12093,
+      "sha256": "1e38ac9b230a03c96a398669183886650dcbd37fe9d1bea1bcad0a151d172794"
+    },
+    {
+      "path": "site/practice_38_zh.html",
+      "bytes": 11183,
+      "sha256": "29482078b3d2ca14073d14d9dc016e7a269b34bb01f1cc204460ce009694ae8d"
+    },
+    {
+      "path": "site/practice_39_en.html",
+      "bytes": 9389,
+      "sha256": "c2d0be614a4b558294d3f37be47ce5af66952e26a2e29f538d0e0cd1b6116528"
+    },
+    {
+      "path": "site/practice_39_zh.html",
+      "bytes": 8738,
+      "sha256": "67ed09187e0412218012fdd1347e731669beb398ae117326705c246e8dd161c4"
+    },
+    {
+      "path": "site/practice_40_en.html",
+      "bytes": 10558,
+      "sha256": "2da8264213bfef8af1046ef1c027446331b125aa2fed9c35310fe5b1d04f1beb"
+    },
+    {
+      "path": "site/practice_40_zh.html",
+      "bytes": 9781,
+      "sha256": "a6563aba5688b9aaa1a1557471c2e3d5a901b66651157062cf3e300578c9885d"
+    },
+    {
+      "path": "site/practice_41_en.html",
+      "bytes": 12464,
+      "sha256": "64ff077455f06c3be550a09a690062e01bb9aceedb9b6a8d06e0455c8d706c81"
+    },
+    {
+      "path": "site/practice_41_zh.html",
+      "bytes": 11679,
+      "sha256": "32030ca5b1989c2ca2284c8b94e397de6d7409455010fbb79f529a223b0c492f"
+    },
+    {
+      "path": "site/practice_4_en.html",
+      "bytes": 9337,
+      "sha256": "4eebc03bab4cf4551df780c453a27bb2afc5d5feb6539362da5470e4908bb777"
+    },
+    {
+      "path": "site/practice_4_zh.html",
+      "bytes": 8740,
+      "sha256": "aa4c8ed244af81622e029671eb839fcb0e9cb60774843cbad8d15a0e148ec90d"
+    },
+    {
+      "path": "site/practice_5_en.html",
+      "bytes": 9645,
+      "sha256": "30a6a8945e46ace002d2f1f16d527c6d20037566a30217873c66fdec223bb2ac"
+    },
+    {
+      "path": "site/practice_5_zh.html",
+      "bytes": 8989,
+      "sha256": "c3117937f9771d7cb1b57d728a74c514f5f1ea777fac475c02a48e5953c9b31c"
+    },
+    {
+      "path": "site/practice_6_en.html",
+      "bytes": 10049,
+      "sha256": "b23ba6a58c07d8fb707304f9bab3171db47c22263d421956ab0563701c4151d5"
+    },
+    {
+      "path": "site/practice_6_zh.html",
+      "bytes": 9404,
+      "sha256": "6af099cb34b909e06a79a5ae7179f188da15b29385dc3f6b41f00480f32fee4d"
+    },
+    {
+      "path": "site/practice_7_en.html",
+      "bytes": 10081,
+      "sha256": "ca9c0271dbee1b90b61b85f241f15dc8589258f1de612ca17df6744d639d3cad"
+    },
+    {
+      "path": "site/practice_7_zh.html",
+      "bytes": 9444,
+      "sha256": "d0dc3c1fc7c9e4a19bed5e880cba114dbe54ed14058fb05ef0363d519175dab2"
+    },
+    {
+      "path": "site/practice_8_en.html",
+      "bytes": 10186,
+      "sha256": "06e5a3178eda18007e66c0401188646b364f6fc4eac71657688d9534a3560f80"
+    },
+    {
+      "path": "site/practice_8_zh.html",
+      "bytes": 9500,
+      "sha256": "aa300a734262868bb7f900c65db6e7540a55fb107c07537f0090b6baeb73dd69"
+    },
+    {
+      "path": "site/practice_9-1_en.html",
+      "bytes": 10270,
+      "sha256": "787cc662c2357117672d2af17aa705e0868bc12ede6f5e6ee04adcc49fc66021"
+    },
+    {
+      "path": "site/practice_9-1_zh.html",
+      "bytes": 9587,
+      "sha256": "b11988315c9a6d462b9376e77d3850a492cf6af0b0f7e35002d684301bae460f"
+    },
+    {
+      "path": "site/practice_9-2_en.html",
+      "bytes": 9824,
+      "sha256": "d4dbc7cd8547e25a6ec00a562d6653e37325e6cdcf3adbe5f2edb676633b3538"
+    },
+    {
+      "path": "site/practice_9-2_zh.html",
+      "bytes": 9206,
+      "sha256": "2940d9570a366cce800f2ab166409ccb03716a1ebf71dca6c62d7625b0f9e1f8"
+    },
+    {
+      "path": "site/pv_en.html",
+      "bytes": 13724,
+      "sha256": "b53d0fee94d09a338d6a5c28d68e33acc5b1b0a07b7df803938f87771c2ef0c3"
+    },
+    {
+      "path": "site/pv_zh.html",
+      "bytes": 13626,
+      "sha256": "69cf0bc4536622051a4142aa3ed46b94c1daca6178e53682a9a4228fbadfb546"
+    },
+    {
+      "path": "site/studio-setup_en.html",
+      "bytes": 1942,
+      "sha256": "f0aa09fc09727ea41cb3060c7b8f6253a08b8eb3a4c7982ceed8fff2cd55ab14"
+    },
+    {
+      "path": "site/troubleshooting_en.html",
+      "bytes": 2448,
+      "sha256": "004d1859b558c0c690f0e0bbab17a416f4c0e6efae377aa9c9ca35e829f97262"
+    },
+    {
+      "path": "site/studio-setup_zh.html",
+      "bytes": 1833,
+      "sha256": "c111c36222997bbb194cd4bdb6c821d7647b2b55038908769f892f779dba770c"
+    },
+    {
+      "path": "site/code-update_en.html",
+      "bytes": 9907,
+      "sha256": "d15ca834685e05afb0912d0c1b27ae2bcba517660595aa4131a2cd8e6ec887d3"
+    },
+    {
+      "path": "site/troubleshooting_zh.html",
+      "bytes": 2278,
+      "sha256": "bc89987371190be949f5bd82f83829832633e155066547abb8099d85ecfe2753"
+    },
+    {
+      "path": "site/code-update_zh.html",
+      "bytes": 9071,
+      "sha256": "b80ada1bdcf6dbcba2b03e1583a45c0c3569dcae9160d22c22c8ddd50fde8e92"
+    },
+    {
+      "path": "site/manuals_en.html",
+      "bytes": 44620,
+      "sha256": "605765df43af252fbc13f203e939392eef25e9e2cc453ca262261a8c07722852"
+    },
+    {
+      "path": "site/manuals_zh.html",
+      "bytes": 44288,
+      "sha256": "3f6e0531cd118d24df43e71f1818215e546c7f2560e179d1546e06720397739c"
+    },
+    {
+      "path": "site/assets/connection_concept.svg",
+      "bytes": 2344,
+      "sha256": "ccd45cee3330f1f56ed8ae7aca0e5da9cc50fc9ef51e957da9c3e51cde42ecf2"
+    },
+    {
+      "path": "site/assets/first-lesson.png",
+      "bytes": 308293,
+      "sha256": "0806debb109f2a2394e1614cbab5eb6c56ca81f0220f4fee88b7fbab63bda76e"
+    },
+    {
+      "path": "site/assets/search-data.js",
+      "bytes": 287433,
+      "sha256": "68f691d23c77f3d52b37652f9d3542a3fa791482f8ff2b33b869df5dd7cd2320"
+    },
+    {
+      "path": "site/assets/site.css",
+      "bytes": 4123,
+      "sha256": "b8bd7e07d8fe15c6568ab4812410ca722f296273fe43cb97f0314508bf5e59c4"
+    },
+    {
+      "path": "site/assets/site.js",
+      "bytes": 1238,
+      "sha256": "6367ff6c4452b636d416c05b28a712289714bb8a21797bc686d710af327b16c8"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_EN.docx",
+      "bytes": 122245,
+      "sha256": "2f40a0a8794516d7771b66e1e28d6e2be9d64941db7a4cee01839eb6184df8ea"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_EN.pdf",
+      "bytes": 467054,
+      "sha256": "31e02aa1f55ceb1a11ae05a993a2afb935aa74f8d37a8ec612ebde682be60c23"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_EN.tex",
+      "bytes": 315104,
+      "sha256": "d5dff4d27fd6f6213f98e341c683da2737cf6821abe735611789b52081d3d157"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.docx",
+      "bytes": 116569,
+      "sha256": "ca57fa9d46353ac0bbdf3b4421d21f9ea633a3862c35e1fe3ef5d931ac175e20"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.pdf",
+      "bytes": 655231,
+      "sha256": "949d1c00ab649b39fc39a1b637ebaf5085076e68bde73fcd28c2cd5c4df47ddb"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.tex",
+      "bytes": 283549,
+      "sha256": "0cb741c4af06f872e412b4d550d1a754e346299aca2b361824e33622fe539e43"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_EN.docx",
+      "bytes": 264545,
+      "sha256": "c78037c564b020ff364483b157c854edcbda7190abeca9c4441278d063501adc"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_EN.pdf",
+      "bytes": 448530,
+      "sha256": "6492dfabe17998c9aff98c6f1e3ac7553b4f0ea62ae77b788eae395b6d65b5e0"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_EN.tex",
+      "bytes": 42022,
+      "sha256": "526044c4cf7a317fdf6a4d620c324ec1252399b216678fa2e7d09fa169cae8e4"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_ZH.docx",
+      "bytes": 254905,
+      "sha256": "3404bed2774b0c38cfb2f4186caf853239e34b1791a0dfcfa9495846cb82a1ae"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_ZH.pdf",
+      "bytes": 584945,
+      "sha256": "b2b2783c590e30d7480f1786443a3f335b1be8675d3a06cb806039db14a70eb3"
+    },
+    {
+      "path": "docs/exports/STUDIO_SETUP_ZH.tex",
+      "bytes": 38933,
+      "sha256": "7ef24efb141b8a1901f6efcb8d0d87223a0820c32bfa7be4cb4b177c8441fd23"
+    },
+    {
+      "path": "manuals/exports/start-here_EN.md",
+      "bytes": 10003,
+      "sha256": "e49c864df8ed8098e7e594fe9020dcaefdd491916d61112133f9af5adeebda42"
+    },
+    {
+      "path": "manuals/exports/start-here_EN.html",
+      "bytes": 20023,
+      "sha256": "d3034a695f04493cb5b3ed208b1c66f9bfad0c615aca9689d0f0d7b3bc4543e8"
+    },
+    {
+      "path": "manuals/exports/start-here_EN.tex",
+      "bytes": 17562,
+      "sha256": "1ceea41216350211513eeed03c3ec292c5481f3ef31d417b56039a9d9900ac71"
+    },
+    {
+      "path": "manuals/exports/start-here_EN.pdf",
+      "bytes": 100676,
+      "sha256": "29096c1d838ed8e0e23c868f38e4ce04f77cf53d525dd0c2b4505fd9a5d11ceb"
+    },
+    {
+      "path": "manuals/exports/start-here_EN.docx",
+      "bytes": 16063,
+      "sha256": "6ae1a278f675f9aadd39f73ec92c3c81c18588b7e1165a892d85188f8297e96e"
+    },
+    {
+      "path": "manuals/exports/start-here_ZH.md",
+      "bytes": 9628,
+      "sha256": "56cdad5c514bf0a18b69a8fc4e56e3490e2daf696e267de313dd75a8b66ea88e"
+    },
+    {
+      "path": "manuals/exports/start-here_ZH.html",
+      "bytes": 19549,
+      "sha256": "6e97b48d89550438d91a7e71f522c65106f8350e96e044b54e5e81a14eff9e7b"
+    },
+    {
+      "path": "manuals/exports/start-here_ZH.tex",
+      "bytes": 17363,
+      "sha256": "bc1511e7f8a059ca7feabc5612b825e8178c1c8d7aa1b26d173a1aaa237fe62d"
+    },
+    {
+      "path": "manuals/exports/start-here_ZH.pdf",
+      "bytes": 223160,
+      "sha256": "4bbd86e8afe6a72eb08a1ca9c49f67fbcc71af3efbb21cc67eb4c726b32987e2"
+    },
+    {
+      "path": "manuals/exports/start-here_ZH.docx",
+      "bytes": 16497,
+      "sha256": "aac89f9f6fea14bca2170f7ec070046dc7aa994f66bc7934ea3492e68e0ec028"
+    },
+    {
+      "path": "manuals/exports/kit-15_EN.md",
+      "bytes": 13001,
+      "sha256": "2cbc85aa478ca780688e3d2577c4f4f1646c6a460a6c65e5d67b1a382f81f791"
+    },
+    {
+      "path": "manuals/exports/kit-15_EN.html",
+      "bytes": 23686,
+      "sha256": "834b46d9a7dbe74afb651a673cce77f1f75b40cbef51f8978f2e15581af6a481"
+    },
+    {
+      "path": "manuals/exports/kit-15_EN.tex",
+      "bytes": 22918,
+      "sha256": "ae12cf0a9279065d78f09d151b53000c4507f01844748766542285b6dcb51c32"
+    },
+    {
+      "path": "manuals/exports/kit-15_ZH.md",
+      "bytes": 11443,
+      "sha256": "a624fab544ced8dffc35c9637d8cde4296f44ae90a8395ca504aae2829875452"
+    },
+    {
+      "path": "manuals/exports/kit-15_ZH.html",
+      "bytes": 21744,
+      "sha256": "671b5ccd4c0f39491452fb9f71329409c5d6a7bc1de1143a2547a052fe72282a"
+    },
+    {
+      "path": "manuals/exports/kit-15_ZH.tex",
+      "bytes": 21402,
+      "sha256": "13a9fbd2ac8edfb4a44eda6c2200e2918da31b339cbd972dac17a8e5ecf2a1fe"
+    },
+    {
+      "path": "manuals/exports/kit-15_EN.pdf",
+      "bytes": 108620,
+      "sha256": "5ac9f7dd3b952a684ecfef29ca58b2f69f583ba052f9275527e78da1e3842753"
+    },
+    {
+      "path": "manuals/exports/kit-15_EN.docx",
+      "bytes": 18557,
+      "sha256": "74591d09063e1b01d5983fb0af04ac0ca5a97685971e866d721cc9b52d0e416c"
+    },
+    {
+      "path": "manuals/exports/kit-15_ZH.pdf",
+      "bytes": 228959,
+      "sha256": "1dd2701f70985e21e2e2f83d16ced40baaf9b566ac6e9c758fa3c8a0886c57c4"
+    },
+    {
+      "path": "manuals/exports/kit-15_ZH.docx",
+      "bytes": 18827,
+      "sha256": "a126730afe56577c927db3a828f6973302a99af4752731bf49bdc36554951e0e"
+    },
+    {
+      "path": "manuals/exports/installation_ZH.md",
+      "bytes": 5662,
+      "sha256": "8b0f52d73cbdc538e9b7b5ad0058b570053e752a3614e92d7eafc8bb256df984"
+    },
+    {
+      "path": "manuals/exports/installation_EN.md",
+      "bytes": 6624,
+      "sha256": "50ccb3acd3dff54af947e5026a4eb5fa7a2f70d6323bdd78f0bb1b70903cca96"
+    },
+    {
+      "path": "manuals/exports/installation_ZH.html",
+      "bytes": 17341,
+      "sha256": "c64dd7bd1b250f6a8e520163a539365b2fb4b6944852a23742fb3a2f554b499d"
+    },
+    {
+      "path": "manuals/exports/installation_EN.html",
+      "bytes": 18423,
+      "sha256": "525ca2722fbb72d2938aae9df443ad272251ba8b28f1ac3429a234dd47998e30"
+    },
+    {
+      "path": "manuals/exports/installation_ZH.tex",
+      "bytes": 14306,
+      "sha256": "85fb56d8587c8a0bde35d1b1f9fa0ccd334cd631ddef40a25be6fd6068d24a89"
+    },
+    {
+      "path": "manuals/exports/installation_EN.tex",
+      "bytes": 15190,
+      "sha256": "7280b5272e310fb400ac0ed92d265ccfe670ac35ea75872f7de824a0885322b3"
+    },
+    {
+      "path": "manuals/exports/fundamentals_EN.tex",
+      "bytes": 7922,
+      "sha256": "47c057c3bc604badca61032341f0ea7f3e3a23439ccb971ac117160fcb58fb69"
+    },
+    {
+      "path": "manuals/exports/fundamentals_EN.md",
+      "bytes": 3762,
+      "sha256": "7089c9ce758e94b06ec24348a4637efa6c74db0790223813e7b9fb1836cf77bb"
+    },
+    {
+      "path": "manuals/exports/fundamentals_EN.html",
+      "bytes": 433107,
+      "sha256": "ef6ef566c9ef3905b067a85c512b7cf689b4e36522ce423aef5a5d22628d79f0"
+    },
+    {
+      "path": "manuals/exports/installation_ZH.pdf",
+      "bytes": 159793,
+      "sha256": "fdaf10cbec706ad1d78960c1c5ff18c57a338da9258cca02b87415281711f785"
+    },
+    {
+      "path": "manuals/exports/installation_ZH.docx",
+      "bytes": 15264,
+      "sha256": "bd48f604128eb0863923de7ced41e8cf951acd6bd6f1c1254b3b6260e9c88ea0"
+    },
+    {
+      "path": "manuals/exports/fundamentals_EN.pdf",
+      "bytes": 410596,
+      "sha256": "df5cb7059f7ecac81bc40967a62effd19ea84c735d9d85830ad2a3284d11c781"
+    },
+    {
+      "path": "manuals/exports/fundamentals_EN.docx",
+      "bytes": 251438,
+      "sha256": "550129cfb838c279d9aceb67ba0118862dedfb39bca9f4d6119e135e464b6b79"
+    },
+    {
+      "path": "manuals/exports/fundamentals_ZH.md",
+      "bytes": 3095,
+      "sha256": "f358e11f878f6a70ca8e2feec944572697b4d411c8426782e717fb5c001abc98"
+    },
+    {
+      "path": "manuals/exports/fundamentals_ZH.html",
+      "bytes": 421671,
+      "sha256": "ac65e172dfaac6d3a6bea320726efe6049815e7502dac5cd687ab08494c63105"
+    },
+    {
+      "path": "manuals/exports/fundamentals_ZH.tex",
+      "bytes": 7239,
+      "sha256": "ebe446f8f934af2bd7b6ec4636267073f98980d4eba6bb1ab7c8ee45809b9967"
+    },
+    {
+      "path": "manuals/exports/operation-recording_EN.md",
+      "bytes": 7502,
+      "sha256": "ebd6eacc9699ba926789c360cbb32846e835ffcf884cdc0572d9ee5d8df59b8a"
+    },
+    {
+      "path": "manuals/exports/fundamentals_ZH.pdf",
+      "bytes": 455436,
+      "sha256": "f86a684dad142c465f00d329e03107958713a016338c9499ddbd322f20623351"
+    },
+    {
+      "path": "manuals/exports/operation-recording_EN.html",
+      "bytes": 13713,
+      "sha256": "bb50170459b6da61e2307b01b9d92d6f85563db52343178cadd3116c41c1fdd3"
+    },
+    {
+      "path": "manuals/exports/operation-recording_EN.tex",
+      "bytes": 12357,
+      "sha256": "2fb29aec251d4701b6af4252fced9e36381c10961a98201f336bc5c7c86df78e"
+    },
+    {
+      "path": "manuals/exports/fundamentals_ZH.docx",
+      "bytes": 241727,
+      "sha256": "587debe813d043a6e444a37b0d45cb693232f091e1d607109aa26272a6ad9460"
+    },
+    {
+      "path": "manuals/exports/operation-recording_EN.pdf",
+      "bytes": 84122,
+      "sha256": "12c4077a7d5104aa804a72e35536443e76a492ce9a79070608396aa01e66b794"
+    },
+    {
+      "path": "manuals/exports/operation-recording_EN.docx",
+      "bytes": 14888,
+      "sha256": "6587675753381826ae3794f397886d487f9620e0fc6eaa9fef22cca8860033c8"
+    },
+    {
+      "path": "manuals/exports/operation-recording_ZH.md",
+      "bytes": 6343,
+      "sha256": "bdf918732b603751b5d842b49f1a1ba348f24a8056f7468bdb0ba00e90d9b656"
+    },
+    {
+      "path": "manuals/exports/operation-recording_ZH.html",
+      "bytes": 12246,
+      "sha256": "8d73c7ec25c9ad891bf80ee8c39af7e004dd153ed207e760179cc652efb4f4b3"
+    },
+    {
+      "path": "manuals/exports/operation-recording_ZH.tex",
+      "bytes": 11182,
+      "sha256": "d7bf8ad66918d3b7edbde82371fc075938993b5d84401b272ba2212f2fb5825c"
+    },
+    {
+      "path": "manuals/exports/reference_EN.md",
+      "bytes": 6322,
+      "sha256": "a10b8cf1b6085568dc694fd146bec0ad989551f7cb3d6a0fb6d8ddb3ebc2b1ff"
+    },
+    {
+      "path": "manuals/exports/reference_EN.html",
+      "bytes": 17714,
+      "sha256": "a3dd0512b1db55c41c5744474eb39924b508beded469d723e5c0648af1e51563"
+    },
+    {
+      "path": "manuals/exports/reference_EN.tex",
+      "bytes": 15637,
+      "sha256": "20f0f51c210825e2f67d45f9dd6d6bdfc21c6b9ff13c552f60b926454f9f49b3"
+    },
+    {
+      "path": "manuals/exports/operation-recording_ZH.pdf",
+      "bytes": 180969,
+      "sha256": "d2d8b0e529597fbc120d547f8e780e621311db4e3056cda5277b532705bcb61b"
+    },
+    {
+      "path": "manuals/exports/reference_EN.pdf",
+      "bytes": 84697,
+      "sha256": "eeda06832352829af52911120e6adecf5b5db03f177ab00efdb10097062d9b98"
+    },
+    {
+      "path": "manuals/exports/operation-recording_ZH.docx",
+      "bytes": 15014,
+      "sha256": "8d556c06253bf29b7d4017944a47db64c232aae0a8f7b0609191d4cfc8ffd82f"
+    },
+    {
+      "path": "manuals/exports/reference_EN.docx",
+      "bytes": 14717,
+      "sha256": "d1ed639868f042d099c511124430d1c1d3a9dc2e0d49c56b576a9d57a8df2612"
+    },
+    {
+      "path": "manuals/exports/reference_ZH.md",
+      "bytes": 5938,
+      "sha256": "aeaafb4928d0a0ff3e8fdd82b4947f9a01454c121a68c8ba4ca88749ed5cf339"
+    },
+    {
+      "path": "manuals/exports/reference_ZH.html",
+      "bytes": 17231,
+      "sha256": "f18fbcb758c521d5f066c236d75360167244f6759d20a05d251e7bac392b0166"
+    },
+    {
+      "path": "manuals/exports/reference_ZH.tex",
+      "bytes": 15336,
+      "sha256": "53a08ceaf6d43b9926cf38d1b8a9425ad5f9659edae117628fe1752f29d73139"
+    },
+    {
+      "path": "manuals/exports/developer_EN.md",
+      "bytes": 14489,
+      "sha256": "ab48488577f34d5c164035330d56331b07e1e6f5663ff4f6671adc4119aa4613"
+    },
+    {
+      "path": "manuals/exports/developer_EN.html",
+      "bytes": 25278,
+      "sha256": "6bda6b84ef26e202a9919ba1e55421f557f9ebdc26565328e6e0b9aba4e950f4"
+    },
+    {
+      "path": "manuals/exports/developer_EN.tex",
+      "bytes": 23465,
+      "sha256": "ef422c3acdb55e35c65e869db19e502bd53d9734bdf34f81d212f41623c48cdc"
+    },
+    {
+      "path": "manuals/exports/reference_ZH.pdf",
+      "bytes": 135037,
+      "sha256": "1e52eb523cf72c9d7f762edb814b3226ce82c65a3c0c90d94e4478f6c60981bd"
+    },
+    {
+      "path": "manuals/exports/developer_EN.pdf",
+      "bytes": 100993,
+      "sha256": "ab7765764a9e908aeaaececaab545d0304e704168b7d99d509d08acbbe4ceddc"
+    },
+    {
+      "path": "manuals/exports/reference_ZH.docx",
+      "bytes": 14935,
+      "sha256": "4973d9a670b4a52cc1643caf74d4f75b9c5cfb0b4db7e04448d70616bef8cf41"
+    },
+    {
+      "path": "manuals/exports/developer_EN.docx",
+      "bytes": 17963,
+      "sha256": "92c25177e5ad5a986192f58bf3e992036158e4e3f64ec9c1dd919b183e63ffa2"
+    },
+    {
+      "path": "manuals/exports/installation_EN.pdf",
+      "bytes": 88269,
+      "sha256": "ea4b891d254ff34a3646b7c3753ce86345d3d7cd80e9d5799add8ae4c49314ed"
+    },
+    {
+      "path": "manuals/exports/installation_EN.docx",
+      "bytes": 15134,
+      "sha256": "08ecc286877218f10ff92df70ca87586739f027ecde8b6fa9ee9e715bc6b5428"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_EN.md",
+      "bytes": 3825,
+      "sha256": "0f03abd8fb83d3745f8bdbd2028ed26adbcd9027c5e93446418458aeb39f3fef"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_EN.html",
+      "bytes": 9090,
+      "sha256": "71eddbc82326eff1d7d1ae391a3640f70260c310e9c9592c3a94f0c4f4db7175"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_EN.tex",
+      "bytes": 7948,
+      "sha256": "83e92b8edb640f669046f4155ef3e25d5afb677fac0e8d8874b6d5cc8ca488c7"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_EN.pdf",
+      "bytes": 73411,
+      "sha256": "f3e447e94a5aeacf40641e77f475adc2f1da9d1321157fa5f86f22299dd8e887"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_EN.docx",
+      "bytes": 13078,
+      "sha256": "b88e6d285b51087bd7be3b9b01fe8d2e9724358bda1c9d5652c87201c4dfc7d0"
+    },
+    {
+      "path": "manuals/exports/commissioning_EN.md",
+      "bytes": 4565,
+      "sha256": "3b37ac5229ecc719d9fbae3cfdcc7fd3b22507570d0fcb445ace9c4c5dd80f4e"
+    },
+    {
+      "path": "manuals/exports/commissioning_EN.html",
+      "bytes": 10339,
+      "sha256": "b48cc3cac0991bb5d7a40cea0a94be9912db1191513fb95dc4a3be343d7c963e"
+    },
+    {
+      "path": "manuals/exports/commissioning_EN.tex",
+      "bytes": 9131,
+      "sha256": "7c69e5ff6a4072fff3fc2bf8eea0b59875c86a7d0b8bc9776617d95b7d43d81d"
+    },
+    {
+      "path": "manuals/exports/commissioning_EN.pdf",
+      "bytes": 75289,
+      "sha256": "3cdbd6778d0d0ce24806268acb4076343315b832ce941182710e614097d9158f"
+    },
+    {
+      "path": "manuals/exports/commissioning_EN.docx",
+      "bytes": 13347,
+      "sha256": "5ef0dd42781a02e3f47d805b846ad243d1c47b911ecaa3ce445e554deed61af0"
+    },
+    {
+      "path": "manuals/exports/developer_ZH.md",
+      "bytes": 12566,
+      "sha256": "45b3b5d04c23733399d1c185f55f33a061c4d554e4b4329ad4fd5ab3aba2393c"
+    },
+    {
+      "path": "manuals/exports/developer_ZH.html",
+      "bytes": 23150,
+      "sha256": "14aac7db02c60dd41642bd7ad1b22b6c3801609d94f11c5908231cc7620ba0cc"
+    },
+    {
+      "path": "manuals/exports/developer_ZH.tex",
+      "bytes": 21375,
+      "sha256": "a65d4651e344bd8b646e5104aa4630c790bc8c5202b04dea6e924b1a2830b4e9"
+    },
+    {
+      "path": "manuals/exports/kit-1_EN.md",
+      "bytes": 12643,
+      "sha256": "69425207609f9af3a640836561549df56dbb26298e010921767ec2b776a39105"
+    },
+    {
+      "path": "manuals/exports/kit-1_EN.html",
+      "bytes": 23273,
+      "sha256": "5b25ce054e970e1a6badc762cf060070608dfb74eaa0bac7f9b8868f0ac1cdfd"
+    },
+    {
+      "path": "manuals/exports/kit-1_EN.tex",
+      "bytes": 22505,
+      "sha256": "186636b6c6f2222f841308342d74acbbe39ef14da39e96866035f5d08bf8b286"
+    },
+    {
+      "path": "manuals/exports/developer_ZH.pdf",
+      "bytes": 230175,
+      "sha256": "ef60a4f8a7c4e9923cb3698824c74ad58ef59d4d9e573e7ff305bab3691a9cce"
+    },
+    {
+      "path": "manuals/exports/developer_ZH.docx",
+      "bytes": 18349,
+      "sha256": "d354a6d4334ff723ec53133071212c6f1c2ef1fa2f72010f044fce5240bffa9c"
+    },
+    {
+      "path": "manuals/exports/kit-1_EN.pdf",
+      "bytes": 105613,
+      "sha256": "aba6ed179aeb542a68b980361d493a4d10fd4cad58c5b74f1737a6dce0558549"
+    },
+    {
+      "path": "manuals/exports/kit-1_EN.docx",
+      "bytes": 18394,
+      "sha256": "1e2c6d49519762cb01ec307205b675b841a02c4a2d6c0b741a77bb6a3765306c"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_ZH.md",
+      "bytes": 3168,
+      "sha256": "65893cf12155826983d66ee4a844ea6a711e5338395dabba308970544bbc8718"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_ZH.html",
+      "bytes": 8317,
+      "sha256": "827c043dec71064a017fc9f06492cd0aa1a34865a0389f115fc3710b07ea4e93"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_ZH.tex",
+      "bytes": 7334,
+      "sha256": "908bcdbc1eb4c83070003656de8b2a1c0b97ab0b5ad2dc65b6fb15d19895833d"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_ZH.pdf",
+      "bytes": 126593,
+      "sha256": "d5b12edd5de3336d8e538d2647ce8586b82db68ec9643ad2502e67f5ffe95b61"
+    },
+    {
+      "path": "manuals/exports/kit-2_EN.md",
+      "bytes": 12974,
+      "sha256": "a059b3961ce1e2487417f0786fbb2e5c9106aa030a867eec7d1cc6a4d86e9400"
+    },
+    {
+      "path": "manuals/exports/kit-2_EN.html",
+      "bytes": 23924,
+      "sha256": "e09ddc6e46141af4d5a65fb02ae0a105eb12990373339d4008a91102395c8c92"
+    },
+    {
+      "path": "manuals/exports/kit-2_EN.tex",
+      "bytes": 22912,
+      "sha256": "107efdf7c56fa1b0e50c606c25b0dfbeef34736944a955b3ce4b68ec91ea64e8"
+    },
+    {
+      "path": "manuals/exports/troubleshooting_ZH.docx",
+      "bytes": 13214,
+      "sha256": "9defd31e0eae366eb00571f78ead1fdee4f4c037524ff2333b75a4a46a85e4c8"
+    },
+    {
+      "path": "manuals/exports/kit-2_EN.pdf",
+      "bytes": 105739,
+      "sha256": "7a5ed3acc62f076950973658fa0b5817534822ed684dc7f472b0292220bb1c3b"
+    },
+    {
+      "path": "manuals/exports/kit-2_EN.docx",
+      "bytes": 18385,
+      "sha256": "401f342ca49694cc8d52ac789ea330e53c43fadf3c51ae9d3b180011e04a1f00"
+    },
+    {
+      "path": "manuals/exports/commissioning_ZH.md",
+      "bytes": 3750,
+      "sha256": "0000366828681f8c63369c19c1f0597abbc86f85f4adcf774fe75acb8b2404a7"
+    },
+    {
+      "path": "manuals/exports/commissioning_ZH.html",
+      "bytes": 9277,
+      "sha256": "6aef9dddcf81d9b6bafbbaab98dabac0022686aeea9545e26b353ad8af24738e"
+    },
+    {
+      "path": "manuals/exports/commissioning_ZH.tex",
+      "bytes": 8268,
+      "sha256": "3be7b37b26a6e3974d77dc83a24466c9eeaac936c2e333bc39c323227b35066d"
+    },
+    {
+      "path": "manuals/exports/kit-4_EN.html",
+      "bytes": 22035,
+      "sha256": "fe7f08d56bd5aa4e042d9240a1d9287de8be665e79799c704cc313676eb1f64a"
+    },
+    {
+      "path": "manuals/exports/kit-4_EN.tex",
+      "bytes": 21594,
+      "sha256": "976f082385d0b0bfef96f3272b26c39b5e0e1ce29f7fc0cfb96497463f065f71"
+    },
+    {
+      "path": "manuals/exports/kit-4_EN.md",
+      "bytes": 11851,
+      "sha256": "9d20077821df087bdc499ea01d7eca5f4cdcbf6ba6b6bcd3e6706df93a7a2cc5"
+    },
+    {
+      "path": "manuals/exports/commissioning_ZH.pdf",
+      "bytes": 126949,
+      "sha256": "6d52a455b0faf8318caf82d26d66eed7493bf3bd56f844f023de239c64e351ae"
+    },
+    {
+      "path": "manuals/exports/commissioning_ZH.docx",
+      "bytes": 13398,
+      "sha256": "6283be598c7e96b66d80968bc2dea0699f218c7b44f976f8e1aa976d872f2620"
+    },
+    {
+      "path": "manuals/exports/kit-1_ZH.md",
+      "bytes": 11224,
+      "sha256": "90738f7351a69104c90f4a43e552fd074ca8dbba2f073f56bfc64e2b30494408"
+    },
+    {
+      "path": "manuals/exports/kit-4_EN.pdf",
+      "bytes": 104093,
+      "sha256": "aed6d260a4f8ca430fa641381f4747ad197887750f95591485f9d3e2ff41c916"
+    },
+    {
+      "path": "manuals/exports/kit-1_ZH.html",
+      "bytes": 21502,
+      "sha256": "b1c525de29797ff368633047abeb6694d9dd65ffca23d1c59a352e10f111945a"
+    },
+    {
+      "path": "manuals/exports/kit-1_ZH.tex",
+      "bytes": 21115,
+      "sha256": "aa397a1c2389b37bfafb7743fce278523263e5e548cc0b2de73e24092cd211f1"
+    },
+    {
+      "path": "manuals/exports/kit-4_EN.docx",
+      "bytes": 17930,
+      "sha256": "5d0b4c06a0359f2015e376f1cc7595390354d59f7ec075a273f6a7b508da6ae8"
+    },
+    {
+      "path": "manuals/exports/kit-5_EN.md",
+      "bytes": 12159,
+      "sha256": "83b9da97b371c165a5ca4625639a79c6a92e4709bbb53023b6afe0a4c323443c"
+    },
+    {
+      "path": "manuals/exports/kit-1_ZH.pdf",
+      "bytes": 226480,
+      "sha256": "1924ed39508492c3ec4df4f77913b5b8c19e8fdde2a9f44758501b1a00ebfa0d"
+    },
+    {
+      "path": "manuals/exports/kit-5_EN.html",
+      "bytes": 22542,
+      "sha256": "146628b088b6cc8fac3df1ffba2a6a3448f4b2a1dfe4f48298303e281fca27dc"
+    },
+    {
+      "path": "manuals/exports/kit-1_ZH.docx",
+      "bytes": 18581,
+      "sha256": "20cedd1565c8249d666d1427459ef7765fe4d707047eb6e00b62968590c9b870"
+    },
+    {
+      "path": "manuals/exports/kit-5_EN.tex",
+      "bytes": 21958,
+      "sha256": "3814b54d26d0cc833f815f5c5d6fe0a7d77c44cdf040931b6bdb22ba43f15577"
+    },
+    {
+      "path": "manuals/exports/kit-2_ZH.md",
+      "bytes": 11516,
+      "sha256": "4b69ae0b500b8574a5633afc0da8a0b8aac1c9c3fd0e54f4bbe49ef0226d6def"
+    },
+    {
+      "path": "manuals/exports/kit-5_EN.pdf",
+      "bytes": 105659,
+      "sha256": "e999b105fd358d5586f386aef71670aaa81050fd868a2997bb67df91a260864e"
+    },
+    {
+      "path": "manuals/exports/kit-2_ZH.html",
+      "bytes": 22108,
+      "sha256": "f9bb81a020a3e17d73dac3fd5180f1107d030839a7b18739f4553478a05d75d1"
+    },
+    {
+      "path": "manuals/exports/kit-5_EN.docx",
+      "bytes": 18112,
+      "sha256": "36ccfbafb25326e3de89c6009744ac4cdd5f76a431e969c5ca95a38ab205eaba"
+    },
+    {
+      "path": "manuals/exports/kit-2_ZH.tex",
+      "bytes": 21509,
+      "sha256": "c44eb7699195d9fa9c190d0a0ecefba04eccd2332291321f3e6cb967081e2af4"
+    },
+    {
+      "path": "manuals/exports/kit-2_ZH.pdf",
+      "bytes": 226549,
+      "sha256": "4c9d6b845ab730bb008604e4d5fab00412cb8ae0a7e9c34700522389db70aea7"
+    },
+    {
+      "path": "manuals/exports/kit-6_EN.md",
+      "bytes": 12979,
+      "sha256": "fb75e1e8ef5b2108b01535c74d49d803e2f1559618916b5213431a8df3e93a53"
+    },
+    {
+      "path": "manuals/exports/kit-6_EN.html",
+      "bytes": 23678,
+      "sha256": "791e1ca6122bba2ff1554a297257bdfce9f8dd63a701a54449bb1fef9c1bec13"
+    },
+    {
+      "path": "manuals/exports/kit-2_ZH.docx",
+      "bytes": 18637,
+      "sha256": "6db73744baf61764d970df803d3a8247467b66a96faca4bfdf9c467cfd5f53f2"
+    },
+    {
+      "path": "manuals/exports/kit-6_EN.tex",
+      "bytes": 22828,
+      "sha256": "742b59aa2ef283820d1428da0f5a2fa54a69c38a069ce31d2f38336e4aee99d3"
+    },
+    {
+      "path": "manuals/exports/kit-4_ZH.md",
+      "bytes": 10385,
+      "sha256": "8bbab2d264f9bb255ce85d17c553e7798da99784d23db57471ecda12d800bec3"
+    },
+    {
+      "path": "manuals/exports/kit-4_ZH.html",
+      "bytes": 20219,
+      "sha256": "a6fbc14af27a08e16f1ea4997a583fcd03817177acec5e84c3f0795f97ef0d52"
+    },
+    {
+      "path": "manuals/exports/kit-4_ZH.tex",
+      "bytes": 20187,
+      "sha256": "f5941427e8051313a8011413bb619dc51ed5c3df8e435cb40cf585db6b488da8"
+    },
+    {
+      "path": "manuals/exports/kit-6_EN.pdf",
+      "bytes": 107476,
+      "sha256": "f5be64616ada6b7b085b18572832c70d41f1d0cccc1f6a0d6d1a4a779323c0b9"
+    },
+    {
+      "path": "manuals/exports/kit-6_EN.docx",
+      "bytes": 18414,
+      "sha256": "e7b18c638f45dd01ef352080ee989514f14f38924164ee76c026967c24f6de2e"
+    },
+    {
+      "path": "manuals/exports/kit-7_EN.md",
+      "bytes": 12888,
+      "sha256": "6ead339d2bed39b6bb4cce5ca62c1082cd6fb6545ff00bf8e074fc556863ab81"
+    },
+    {
+      "path": "manuals/exports/kit-4_ZH.pdf",
+      "bytes": 220956,
+      "sha256": "f428dc772c2d2071327480b96c0fcb78314eda21452023e4ad9e590ffd3bec53"
+    },
+    {
+      "path": "manuals/exports/kit-7_EN.html",
+      "bytes": 23587,
+      "sha256": "5357d0b5a8d6e3b49a06c90cc5160867dff5982fc2f60d9e592a685e5b1687ae"
+    },
+    {
+      "path": "manuals/exports/kit-7_EN.tex",
+      "bytes": 22737,
+      "sha256": "0022330fa5e47885053ce77456fd69b81e9b3f230083ec74f127cc00c8d5f8b6"
+    },
+    {
+      "path": "manuals/exports/kit-4_ZH.docx",
+      "bytes": 18083,
+      "sha256": "fc15ebda1dc89c6c71285250f459a7f675383dd0f414697042a4c298b6c87c65"
+    },
+    {
+      "path": "manuals/exports/kit-5_ZH.md",
+      "bytes": 10639,
+      "sha256": "8ad80929f7d9411b84cb34062dc8e57e58e43f72245e5c25549476072aff50b6"
+    },
+    {
+      "path": "manuals/exports/kit-5_ZH.html",
+      "bytes": 20629,
+      "sha256": "b917e4ecf795ab5a4b2cf6d098b92c8dbc984ce68049adb80820e99e362bd299"
+    },
+    {
+      "path": "manuals/exports/kit-5_ZH.tex",
+      "bytes": 20483,
+      "sha256": "b4ae9ac2f00e49c1fc3c6e8a0a7508716619275ac2f74d52ac1c18029ef93616"
+    },
+    {
+      "path": "manuals/exports/kit-7_EN.pdf",
+      "bytes": 106595,
+      "sha256": "6dc2a95f216a76a525f4d59d6d2cc9c75dfd69840976c3951d9141fef7dde9d4"
+    },
+    {
+      "path": "manuals/exports/kit-7_EN.docx",
+      "bytes": 18369,
+      "sha256": "38062ac8e6a78f919ca69b53ef32d85daf967978a301e148804ccbc9034ecdbe"
+    },
+    {
+      "path": "manuals/exports/kit-8_EN.html",
+      "bytes": 23768,
+      "sha256": "e6c510317172f0662cb48d268ab6c83d3d1b77c165db26d4bc67318911190f36"
+    },
+    {
+      "path": "manuals/exports/kit-8_EN.md",
+      "bytes": 13024,
+      "sha256": "3bdfe2695290e0e44937bba6c803774fc4aeafc260e313517a5f10388460fe1d"
+    },
+    {
+      "path": "manuals/exports/kit-8_EN.tex",
+      "bytes": 22943,
+      "sha256": "c0e14788ac8f8f6e596120e042282aab32d2f2b711b030e0cd6218ca7dbd751d"
+    },
+    {
+      "path": "manuals/exports/kit-5_ZH.pdf",
+      "bytes": 220681,
+      "sha256": "6f33d255e7ed172fab601e93dc78183f898ffe8042301cfa5f415c41f5f8f8df"
+    },
+    {
+      "path": "manuals/exports/kit-5_ZH.docx",
+      "bytes": 18336,
+      "sha256": "b6bcf04487d49483c298884a6ed7fe0a88c4a0cc473ba3124abcdc31cfdc1e17"
+    },
+    {
+      "path": "manuals/exports/kit-6_ZH.md",
+      "bytes": 11441,
+      "sha256": "70fef2b06f23688585f831472634f3d75d78b88a8b30172e4ee9bd9c692e754c"
+    },
+    {
+      "path": "manuals/exports/kit-8_EN.pdf",
+      "bytes": 107828,
+      "sha256": "dcb52d91deabf0f87bbb625efa14b2c15666fa22bb178175aba3d01fe7c7da8d"
+    },
+    {
+      "path": "manuals/exports/kit-6_ZH.html",
+      "bytes": 21765,
+      "sha256": "d349976e4c40fbd15b9cafa86065c08afab35889bfdd4c8c81a38c99c787b393"
+    },
+    {
+      "path": "manuals/exports/kit-6_ZH.tex",
+      "bytes": 21333,
+      "sha256": "ef330f5dbf06569e13bb4115114810defb59711c2555215aafec821d22dd4e92"
+    },
+    {
+      "path": "manuals/exports/kit-8_EN.docx",
+      "bytes": 18444,
+      "sha256": "144d2e78527b9bc9f476ba80ea7e00008a8b5a280f18f63ecb02f7f00ceac330"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_EN.md",
+      "bytes": 12507,
+      "sha256": "2bab42b44044e823a4b68cbea18125af2ef3e6cb1be5ba90415255eb2cef3b9a"
+    },
+    {
+      "path": "manuals/exports/kit-6_ZH.pdf",
+      "bytes": 231192,
+      "sha256": "e18074c1fd10b3322d97f31e780bd438fd2511770918fd4958d0bc49a6bada4f"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_EN.html",
+      "bytes": 23008,
+      "sha256": "a2eb7da043842f9f0564640c55ec444a15163866f61e91d20759fbb04f7cab09"
+    },
+    {
+      "path": "manuals/exports/kit-6_ZH.docx",
+      "bytes": 18746,
+      "sha256": "784ebb66078e4d29ab109d58a7244ef90a1a3813a3c42fc9a4580d3589b965e1"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_EN.tex",
+      "bytes": 22381,
+      "sha256": "ed8ea08d6cb2ba75749651c8b7dd3c507935e392ae751fa9edb6cfda579bf7cc"
+    },
+    {
+      "path": "manuals/exports/kit-7_ZH.md",
+      "bytes": 11369,
+      "sha256": "35ec3e5acdb1179cdffae5a2f7e6885fc99c742298c1d21d7c79270019fb5da7"
+    },
+    {
+      "path": "manuals/exports/kit-7_ZH.html",
+      "bytes": 21693,
+      "sha256": "fcc003a543fbaecf082d6e73c2b74cdb527f6aa09f76d2cb09bfd3e7cb0ebcac"
+    },
+    {
+      "path": "manuals/exports/kit-7_ZH.tex",
+      "bytes": 21261,
+      "sha256": "a5bc36c4039c1de5cf4b9e15f03e99d583ba2504746d1986adf72618a6e5d21e"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_EN.pdf",
+      "bytes": 106825,
+      "sha256": "5fd96dae0d0f4a8dbbc70b0c6d048b9433914aa0bf179d870ecf799caed87d69"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_EN.docx",
+      "bytes": 18296,
+      "sha256": "82c6bb5883e7bf259cd97cf23e3ba6ddfcf746a02d27337369ce6f9c02570d48"
+    },
+    {
+      "path": "manuals/exports/kit-7_ZH.pdf",
+      "bytes": 231105,
+      "sha256": "508b530440bdafc541ca8d42739d9c7a41ec4bfa7dd9dabb06e2f782e0f89982"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_EN.md",
+      "bytes": 12325,
+      "sha256": "7f0246b83d8366f610addc998ec482dd0ba41fc233efcb3fc0ea08289447009f"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_EN.html",
+      "bytes": 23015,
+      "sha256": "015555d5f5416547be5d4cadd1104e98a5261309c1525869a46986b56048c6ed"
+    },
+    {
+      "path": "manuals/exports/kit-7_ZH.docx",
+      "bytes": 18665,
+      "sha256": "0b542e693a0014bd874ba3dfb8404a3fa9e30605b60a53b086eff5bc06b98ba6"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_EN.tex",
+      "bytes": 22163,
+      "sha256": "176f9dc2caff2b27cd192ea770e3ff07b99aaf4bd7c577c06d34641f04f4ad70"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_EN.pdf",
+      "bytes": 106819,
+      "sha256": "e8ef6b9174d003a60896a4cdba28120fdebc2a2eacd25390ba3fb7ca003b040b"
+    },
+    {
+      "path": "manuals/exports/kit-8_ZH.md",
+      "bytes": 11427,
+      "sha256": "9ede6a1e4461131a987cd6b9c63fcf0f960c4b85030a3fe867c243c57a6e2d71"
+    },
+    {
+      "path": "manuals/exports/kit-8_ZH.html",
+      "bytes": 21799,
+      "sha256": "a26f84b1bd814e3764fd65da7d37ceb5f6f226431019c1a94adf27d6bb6a66de"
+    },
+    {
+      "path": "manuals/exports/kit-8_ZH.tex",
+      "bytes": 21343,
+      "sha256": "d4131742780ab26c08dde1cefff51429a084c752b0e2d1429e22786f59f4284e"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_EN.docx",
+      "bytes": 18272,
+      "sha256": "cc02f5acacab05a1777cc83d4966d5f3f96d2a65d7053cf909ca8040db2d54b4"
+    },
+    {
+      "path": "manuals/exports/kit-10_EN.md",
+      "bytes": 12963,
+      "sha256": "0810ba57dc8225fc1f1269fe1dbf3f7e62ec9971880580b0b1041a025c10ab49"
+    },
+    {
+      "path": "manuals/exports/kit-10_EN.html",
+      "bytes": 23700,
+      "sha256": "3b962c19683ef279cd1b75a0c9337a4941285b504fc71c27b456cadc14b52a72"
+    },
+    {
+      "path": "manuals/exports/kit-8_ZH.pdf",
+      "bytes": 233090,
+      "sha256": "575fa43f48737b4a521da0b5831cbb2f4327d3a283f83ff7db253ec576ad0c35"
+    },
+    {
+      "path": "manuals/exports/kit-10_EN.tex",
+      "bytes": 22833,
+      "sha256": "3e08f901c08cf9779383b61b3abda49bf690620f74a744715da34541075b7c08"
+    },
+    {
+      "path": "manuals/exports/kit-8_ZH.docx",
+      "bytes": 18703,
+      "sha256": "07ed83ca76b102167fe6cdb216cbc4b6a85bc424b80fc692645a59b3f0ebd860"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_ZH.md",
+      "bytes": 10939,
+      "sha256": "7ba1457127ef1eb4d5b8519dd3eb2107b4e88baa95eb60a44de52008c8e3ab31"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_ZH.html",
+      "bytes": 21084,
+      "sha256": "3ae0b7e3534828016c48519ec0389d9bd972a276f05a5200c60dfb30b1c9e0ce"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_ZH.tex",
+      "bytes": 20871,
+      "sha256": "2439b50940bb1cb0214e3a912fef557ab2b148db27efa889c60f411f836a6320"
+    },
+    {
+      "path": "manuals/exports/kit-10_EN.pdf",
+      "bytes": 108103,
+      "sha256": "0257742add3f46fdf70f91789134d6758f71e7e67380dc1713b328c1fec9ac37"
+    },
+    {
+      "path": "manuals/exports/kit-10_EN.docx",
+      "bytes": 18434,
+      "sha256": "c0e08b8f85b2717f773ed52bc69d23e0bb8a043fcb97fdcac0065c006391d17f"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_ZH.pdf",
+      "bytes": 227059,
+      "sha256": "cbd2e2d96ed91bf984697f50dc4e865be6f8ca458d2cbbef40281f3d88d7ba34"
+    },
+    {
+      "path": "manuals/exports/kit-11_EN.md",
+      "bytes": 12948,
+      "sha256": "68380710513d83b43b58f9a1fc6d5dd36864b34c989801e1a2b02ed344c31c61"
+    },
+    {
+      "path": "manuals/exports/kit-9-1_ZH.docx",
+      "bytes": 18540,
+      "sha256": "15344031047df6d365666e2656fb49a11b37c465f98f9197b5e1f4f4a37e871d"
+    },
+    {
+      "path": "manuals/exports/kit-11_EN.html",
+      "bytes": 23661,
+      "sha256": "0491098732e4b1ae03e0501bd4e56dfb35e4b0d95ef6acb4a20c1fb725aa8660"
+    },
+    {
+      "path": "manuals/exports/kit-11_EN.tex",
+      "bytes": 22825,
+      "sha256": "0a333fcb3c06789d0ea36db2b09aa7fe90d989edae3b71620f1fa98e82381685"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_ZH.md",
+      "bytes": 10802,
+      "sha256": "27f654e6eb0b1b075ce91b70630761e8f5973dd37b179b2b5577dbc4252f963c"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_ZH.html",
+      "bytes": 21129,
+      "sha256": "866cccc90722ff28f4bda0f2f348111a3b18f9f89b37de6e9f2bdec31c96c126"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_ZH.tex",
+      "bytes": 20690,
+      "sha256": "2b77e138a43b03527589e807eb0714b7e377247e7feb63a88bd8f4bb141cf18a"
+    },
+    {
+      "path": "manuals/exports/kit-11_EN.pdf",
+      "bytes": 108034,
+      "sha256": "a6331a4fd0ce930dd2e37104ac0bb85a6ec6386139abe042600504674abcda94"
+    },
+    {
+      "path": "manuals/exports/kit-11_EN.docx",
+      "bytes": 18445,
+      "sha256": "b91111846dbe6a6b37187c66c65698751f9189f39646bfe1e8edcd62c084c593"
+    },
+    {
+      "path": "manuals/exports/kit-12_EN.md",
+      "bytes": 13208,
+      "sha256": "09e9b888386d2a0e495064078626edcef0c31741523a3bf1908fc8ff88af6fdc"
+    },
+    {
+      "path": "manuals/exports/kit-12_EN.html",
+      "bytes": 23873,
+      "sha256": "fffef05072a87033b87898c1e5b41f6c7f76adb4a2529498eab446ada93a8553"
+    },
+    {
+      "path": "manuals/exports/kit-12_EN.tex",
+      "bytes": 23148,
+      "sha256": "2093306dad10a885cf14825725d58622e37222dbe9dca823923f457c02882302"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_ZH.pdf",
+      "bytes": 224573,
+      "sha256": "dbcaf60796f7ed4e4fee9365d83e4a307d33ce6f0ed2f675edb125070cf6e84b"
+    },
+    {
+      "path": "manuals/exports/kit-9-2_ZH.docx",
+      "bytes": 18478,
+      "sha256": "757380bf4aa2e2a290a0424991c09360de1fa23c719c9d55f8405744a154d1d0"
+    },
+    {
+      "path": "manuals/exports/kit-10_ZH.md",
+      "bytes": 11421,
+      "sha256": "1de32b93b8c2a502860e9dd481dad8dc72901003dfd4c4f19ccc55580d2df4cf"
+    },
+    {
+      "path": "manuals/exports/kit-12_EN.pdf",
+      "bytes": 108443,
+      "sha256": "4ddac81bda4f5459aecf25462b2629e8523d0a5daaca7c9e02e660bb326064ee"
+    },
+    {
+      "path": "manuals/exports/kit-10_ZH.html",
+      "bytes": 21762,
+      "sha256": "526e6955bd829ca456fb098e72356223a8c909cfe03eb82efc433d604f978afd"
+    },
+    {
+      "path": "manuals/exports/kit-12_EN.docx",
+      "bytes": 18644,
+      "sha256": "c43ef6949cecfe2182f33d5bf3ce0b88c9d97def365fd3a9f53cd16d4ddbaefd"
+    },
+    {
+      "path": "manuals/exports/kit-10_ZH.tex",
+      "bytes": 21323,
+      "sha256": "7353308a6ef8d9d85c8c6e2a86d02f07141a0a8024c61c28c77e85141a10bd5c"
+    },
+    {
+      "path": "manuals/exports/kit-10_ZH.pdf",
+      "bytes": 233602,
+      "sha256": "54f0c2ac97fdf83d286b0e758567b05110462164c6f8cd940dd65751a28466c5"
+    },
+    {
+      "path": "manuals/exports/kit-13_EN.md",
+      "bytes": 12139,
+      "sha256": "9579f704529e8fd9cb87f54459b8766d38fd5e77cd962fb48a10e580832e2fa9"
+    },
+    {
+      "path": "manuals/exports/kit-13_EN.html",
+      "bytes": 22430,
+      "sha256": "e22a3c843c9008300943f3141562df01f75550fd293d10edff98faf91da4ff20"
+    },
+    {
+      "path": "manuals/exports/kit-10_ZH.docx",
+      "bytes": 18730,
+      "sha256": "9bde1b4b4c8be518f20e9ad6a1aac2ade9afb7544e62763fac0db63e93d63e42"
+    },
+    {
+      "path": "manuals/exports/kit-13_EN.tex",
+      "bytes": 21900,
+      "sha256": "3424c7cb14fd0b945ab5496c2f1dd71f24f8ce8d1a126ff0d318b6b80317a67a"
+    },
+    {
+      "path": "manuals/exports/kit-11_ZH.html",
+      "bytes": 21745,
+      "sha256": "ff57bcf0fe546a27333dde7a8a1f0e68256ea33737f1cda25250b413f068db72"
+    },
+    {
+      "path": "manuals/exports/kit-11_ZH.md",
+      "bytes": 11426,
+      "sha256": "aa24caa1f54a414f377d241415c848a70c0d9a6151534bb82b02ba245d24b52e"
+    },
+    {
+      "path": "manuals/exports/kit-11_ZH.tex",
+      "bytes": 21330,
+      "sha256": "0f41ff98b4bbace282d40770bc69adc1948ecc21a064000356c029bd6663ccd5"
+    },
+    {
+      "path": "manuals/exports/kit-13_EN.pdf",
+      "bytes": 107990,
+      "sha256": "32c3806b17848238dac1d686e3ab3a9988a996e5c75b473aafa685100826b7b2"
+    },
+    {
+      "path": "manuals/exports/kit-13_EN.docx",
+      "bytes": 18153,
+      "sha256": "0d0f7c8790f357632025603fea7f15488432c1b998c7f953e46e3458b161f38c"
+    },
+    {
+      "path": "manuals/exports/kit-14_EN.md",
+      "bytes": 12839,
+      "sha256": "a30cbbea2271bc0f9cbd328842be2956c9b4c97d56c35d934a14eb6b2582e7df"
+    },
+    {
+      "path": "manuals/exports/kit-14_EN.html",
+      "bytes": 23546,
+      "sha256": "86b3403036083db37b287d35544dc6e46015dad6f5ccc6b07593a02a093f492f"
+    },
+    {
+      "path": "manuals/exports/kit-14_EN.tex",
+      "bytes": 22751,
+      "sha256": "16653aba22302cc67b950394dadebdecc904e1233056771e2bd8633dca7b9933"
+    },
+    {
+      "path": "manuals/exports/kit-11_ZH.pdf",
+      "bytes": 232221,
+      "sha256": "0abb66f78bc0df26f13f5f13b4a4dbbe6be62783cc8e3ee9a022e5b70c20d4f4"
+    },
+    {
+      "path": "manuals/exports/kit-11_ZH.docx",
+      "bytes": 18737,
+      "sha256": "b0a9131564fd5b177b6e0a17cf4844b6ebf302690733358406d93bfc544010f1"
+    },
+    {
+      "path": "manuals/exports/kit-12_ZH.html",
+      "bytes": 21974,
+      "sha256": "787ead3019bf16366a022f82c127f6a5aac1ba2b2a26d950dca0e40f176fa10d"
+    },
+    {
+      "path": "manuals/exports/kit-12_ZH.md",
+      "bytes": 11672,
+      "sha256": "d2f7cb34252509544d5706c6bdf6764927b5d61051edcd4677ac88024c2aff51"
+    },
+    {
+      "path": "manuals/exports/kit-12_ZH.tex",
+      "bytes": 21646,
+      "sha256": "cdadea12906846663f707b1eb8b1eff041313eabe1350f7acf74e45d0757c6fa"
+    },
+    {
+      "path": "manuals/exports/kit-14_EN.pdf",
+      "bytes": 107651,
+      "sha256": "458f07b0431f146ffa7e901bb0f9862e4420643a557b921dd6d290d18425f4d6"
+    },
+    {
+      "path": "manuals/exports/kit-14_EN.docx",
+      "bytes": 18448,
+      "sha256": "e916287059f12993b38d1f84939d1e94e9ef0b44a5ff050aad74003e5fe3fed5"
+    },
+    {
+      "path": "manuals/exports/kit-16_EN.md",
+      "bytes": 12270,
+      "sha256": "314a7628d39faa2bcbf4270cbd6e0391b264fc492d19507728096d7026d3cce8"
+    },
+    {
+      "path": "manuals/exports/kit-16_EN.html",
+      "bytes": 22695,
+      "sha256": "9d3a36b16bda8eca682c7451deea035f668c0bcbe60d10dd5ff6c482b7d8202d"
+    },
+    {
+      "path": "manuals/exports/kit-16_EN.tex",
+      "bytes": 22094,
+      "sha256": "62622f3832658265262e8bb12511b61f1449cb15d47ef8b5896b4225fc725108"
+    },
+    {
+      "path": "manuals/exports/kit-12_ZH.pdf",
+      "bytes": 227809,
+      "sha256": "9b9f22b506661c13a4f4bc5c5cc533e45cc764f839d5f7ccdd6f0498cd97429b"
+    },
+    {
+      "path": "manuals/exports/kit-12_ZH.docx",
+      "bytes": 18958,
+      "sha256": "99f2749f6bcaa4952d8023db483e68fafed93963bf62270d256dfeb6c0170bcb"
+    },
+    {
+      "path": "manuals/exports/kit-13_ZH.md",
+      "bytes": 10690,
+      "sha256": "61e0bb1c63229b32b1b7a3e3885d6f60b897d4948353a7be84e22cb9bcd7ab32"
+    },
+    {
+      "path": "manuals/exports/kit-13_ZH.html",
+      "bytes": 20600,
+      "sha256": "53a581a1f8c6baec55d348f847cab65c2c85724b7a85e0ce5562b7a28415f9ae"
+    },
+    {
+      "path": "manuals/exports/kit-13_ZH.tex",
+      "bytes": 20532,
+      "sha256": "5ade6334be0b8892a6f54df383db0674e938b718b9452b97c57fe0db573ff8c8"
+    },
+    {
+      "path": "manuals/exports/kit-16_EN.pdf",
+      "bytes": 107823,
+      "sha256": "cc3bc45f66909aeca19ed06313139fa96238872a2b07c8eaac4d5a6a6f164a19"
+    },
+    {
+      "path": "manuals/exports/kit-16_EN.docx",
+      "bytes": 18309,
+      "sha256": "8ff1f5ffeee856d7b32ff2fc388d2209299e4dc4bfbe3d58da3d3260bdc91bb1"
+    },
+    {
+      "path": "manuals/exports/kit-17_EN.md",
+      "bytes": 13297,
+      "sha256": "9469ac833c5a325d01788fc10b34426e28f0c9b341ac98290fb26019d81dd8c9"
+    },
+    {
+      "path": "manuals/exports/kit-17_EN.html",
+      "bytes": 24359,
+      "sha256": "93102fd3d20598a9aecfa1cf95137ec1f1fc9dc23070afb60297fdca876f5bec"
+    },
+    {
+      "path": "manuals/exports/kit-17_EN.tex",
+      "bytes": 23187,
+      "sha256": "3787980f1968a3daf2871a05befc41931a149283b493422d9907ef8478f7a3f1"
+    },
+    {
+      "path": "manuals/exports/kit-13_ZH.pdf",
+      "bytes": 229931,
+      "sha256": "1771afb4dfaf38d96eda5bc66457d5ede695135ef50ce531fc3fe85585564210"
+    },
+    {
+      "path": "manuals/exports/kit-13_ZH.docx",
+      "bytes": 18337,
+      "sha256": "216aae4738e245d5b11ceb1ebc6bf042974dd2b87d1b7c9acd14f428c2e30720"
+    },
+    {
+      "path": "manuals/exports/kit-14_ZH.html",
+      "bytes": 21615,
+      "sha256": "7152c25358c284d08f6210aab22023b756b710f72983b0bb8fcdc01c1bae1f08"
+    },
+    {
+      "path": "manuals/exports/kit-14_ZH.md",
+      "bytes": 11299,
+      "sha256": "b5d8e8051e2274ddeb84cc5cbd22a81d1820bb69dab7f45d48200624c2a2df94"
+    },
+    {
+      "path": "manuals/exports/kit-14_ZH.tex",
+      "bytes": 21256,
+      "sha256": "6b470ca429530ab913999cd91d378e872843e5ca9ca48b326936dae7a9f5693e"
+    },
+    {
+      "path": "manuals/exports/kit-17_EN.pdf",
+      "bytes": 109834,
+      "sha256": "fe302cc13d7be454e9e64ae9b1846455c4839d4e3ec722d4dc416cdf07700424"
+    },
+    {
+      "path": "manuals/exports/kit-17_EN.docx",
+      "bytes": 18801,
+      "sha256": "07ef2a41ecb3f8a8bd6a48ec99598129bea12d62140a643cc9cf6fc2ffaa08bb"
+    },
+    {
+      "path": "manuals/exports/kit-18_EN.tex",
+      "bytes": 22078,
+      "sha256": "848a03abd6d3e319ff981eea27e5537399a1ca0a91961114fec1b10decb7ca34"
+    },
+    {
+      "path": "manuals/exports/kit-18_EN.md",
+      "bytes": 12263,
+      "sha256": "f3feb934dd63d4f5b0560e58c8b8d09e1c167c8aeb48d6b316fe8c5730a47a2f"
+    },
+    {
+      "path": "manuals/exports/kit-18_EN.html",
+      "bytes": 22649,
+      "sha256": "41a1f56ec938ab3726ee20fe9b7acf63d74559430da9a4df9010496d70f9688c"
+    },
+    {
+      "path": "manuals/exports/kit-14_ZH.pdf",
+      "bytes": 226186,
+      "sha256": "45ac218aec1de193bb90f5da3e3210d07e54ab5d331d67259ac6d0c2edbff1f0"
+    },
+    {
+      "path": "manuals/exports/kit-14_ZH.docx",
+      "bytes": 18591,
+      "sha256": "3ac3eb2413bfce64d83ea389af2561e0b561f66b0a1666b684c252aa9b62f9fa"
+    },
+    {
+      "path": "manuals/exports/kit-16_ZH.html",
+      "bytes": 20907,
+      "sha256": "4fdebc14b028a502611566832cbd94a642a1fdd3c185e47be57e572f472fcc29"
+    },
+    {
+      "path": "manuals/exports/kit-16_ZH.md",
+      "bytes": 10843,
+      "sha256": "18c4463ec833acafe8fcfbbbae32b182b0abc7af1934b5c28d5914ed530f7815"
+    },
+    {
+      "path": "manuals/exports/kit-16_ZH.tex",
+      "bytes": 20744,
+      "sha256": "c3a6cb18a56d32fc537f4a2ee2fa66df62a96631814f43045eb019575cff8747"
+    },
+    {
+      "path": "manuals/exports/kit-18_EN.pdf",
+      "bytes": 107397,
+      "sha256": "6c3ec77fc3c1313aab983a9a18a7496435cf8e8a04047b9a4522554cb906952f"
+    },
+    {
+      "path": "manuals/exports/kit-18_EN.docx",
+      "bytes": 18255,
+      "sha256": "ea0805c35cd8abd7779f907f6e07a78f914065c820a6e4a892ba073fb90cbc24"
+    },
+    {
+      "path": "manuals/exports/kit-16_ZH.pdf",
+      "bytes": 227816,
+      "sha256": "560fc632bbc67db3ff10a32c50f876a59132d7745c07ffc4a7eb7c8ccc28c216"
+    },
+    {
+      "path": "manuals/exports/kit-19_EN.md",
+      "bytes": 11813,
+      "sha256": "2d647fc55fed039fd6dca27babb24cbaf23384e84216967749bc56567c4ba1bd"
+    },
+    {
+      "path": "manuals/exports/kit-19_EN.html",
+      "bytes": 21976,
+      "sha256": "c7b41a1bc2327be8f0a8c6ad8b56009c1de03588b450086a0957f91c7aa1b79d"
+    },
+    {
+      "path": "manuals/exports/kit-19_EN.tex",
+      "bytes": 21582,
+      "sha256": "6f2aaf99a8c264629b065ce20274c7dfe2ba51b3300862bf8eafeb379aa36473"
+    },
+    {
+      "path": "manuals/exports/kit-16_ZH.docx",
+      "bytes": 18483,
+      "sha256": "674e574f9385d6ece85d8fb217c4941f3193263029674ab265b5ca2f021b82d4"
+    },
+    {
+      "path": "manuals/exports/kit-17_ZH.md",
+      "bytes": 11694,
+      "sha256": "6958ac5e82d1e504c271867ca1871bada6c394d0e34c9c63182f24f5ad38fac1"
+    },
+    {
+      "path": "manuals/exports/kit-17_ZH.html",
+      "bytes": 22352,
+      "sha256": "174b0ee82cc146feb3a772229da3cc23783c5670aa9caa2da88df5a886af26ed"
+    },
+    {
+      "path": "manuals/exports/kit-17_ZH.tex",
+      "bytes": 21658,
+      "sha256": "0b6cd82f21d726ff3681c7fcafc52ebb856a0905dc58e504bbd56e15aa186e56"
+    },
+    {
+      "path": "manuals/exports/kit-19_EN.pdf",
+      "bytes": 106331,
+      "sha256": "65b1cdaef1f72ae7d8dd12193b7e19cdb87ca6578ed246ebda34d21db2ae30b8"
+    },
+    {
+      "path": "manuals/exports/kit-19_EN.docx",
+      "bytes": 17973,
+      "sha256": "dd753b3c515c8f845b800564053f91741ff8c26d9d27f0b2d61ba45f878986f7"
+    },
+    {
+      "path": "manuals/exports/kit-20_EN.md",
+      "bytes": 12163,
+      "sha256": "4d5e64b4f0603df064d0218ce6201fdbf8b9242d0693d33365bc7bf3a59c4006"
+    },
+    {
+      "path": "manuals/exports/kit-20_EN.html",
+      "bytes": 22486,
+      "sha256": "20434d88f0176d0b5c28da3934268b1bec133c9b7446f51724dc016533c3abd7"
+    },
+    {
+      "path": "manuals/exports/kit-20_EN.tex",
+      "bytes": 21934,
+      "sha256": "8fe430d5859026d8710d0b4d9aa6253b02a6e33a43bb8a0d71c993594e68b1de"
+    },
+    {
+      "path": "manuals/exports/kit-17_ZH.pdf",
+      "bytes": 230496,
+      "sha256": "e85ab2abb3146f16086f9b222d6a2186edf738fb3466dd6351cd199598885a08"
+    },
+    {
+      "path": "manuals/exports/kit-17_ZH.docx",
+      "bytes": 19022,
+      "sha256": "2e547fae7d83bf61edf7a38c98ad4a707fe58fd9ed013ae03f8c88c1c7f91a7f"
+    },
+    {
+      "path": "manuals/exports/kit-18_ZH.md",
+      "bytes": 10765,
+      "sha256": "a9b91ada5d83cbd6f902be7e87c5b3620240f4f1bbab97f640d8ebcb40106ea7"
+    },
+    {
+      "path": "manuals/exports/kit-18_ZH.html",
+      "bytes": 20755,
+      "sha256": "df97ff2376f7c702b70aba1c618ae79dd56b1f89032cddb463e958eec58b6342"
+    },
+    {
+      "path": "manuals/exports/kit-18_ZH.tex",
+      "bytes": 20628,
+      "sha256": "6b868c67ea47d71c1e42aacc32fb2b33ecaf8abb76305114feb76e6daa4be96a"
+    },
+    {
+      "path": "manuals/exports/kit-20_EN.pdf",
+      "bytes": 107151,
+      "sha256": "e80f4dc40b2eb2b715e510832deffd2a519bf37063c468707d7f1a1bf78cc06b"
+    },
+    {
+      "path": "manuals/exports/kit-20_EN.docx",
+      "bytes": 18166,
+      "sha256": "3db76c33aa6028f99e5523b76521bfa1d9de9a9107117df6ed2e0edd6e249acc"
+    },
+    {
+      "path": "manuals/exports/kit-18_ZH.pdf",
+      "bytes": 229586,
+      "sha256": "c564877de556eac4e01bb73471c1ea215abc64b2b4989d70e5c36fece6c9821a"
+    },
+    {
+      "path": "manuals/exports/kit-18_ZH.docx",
+      "bytes": 18428,
+      "sha256": "e7254cf3546e8fe2ee825ad8a084560dd0a61063dc54bfc7b49d646b8511f029"
+    },
+    {
+      "path": "manuals/exports/kit-21_EN.md",
+      "bytes": 13618,
+      "sha256": "7e2711eea8b42503ee8be3105a2729137068801a7d546ea3bbd98e88419a854b"
+    },
+    {
+      "path": "manuals/exports/kit-21_EN.html",
+      "bytes": 24704,
+      "sha256": "274ead76b5cc73749094f812aa8f032ecb78ac9c90510e19019951da14585de7"
+    },
+    {
+      "path": "manuals/exports/kit-21_EN.tex",
+      "bytes": 23607,
+      "sha256": "a49381cf8c5da1caa4218df41f9c78b7fe04edf22a30759b9602d8637f5c3832"
+    },
+    {
+      "path": "manuals/exports/kit-21_EN.pdf",
+      "bytes": 108476,
+      "sha256": "7420ced083e3b5b76d6fda8c549c911c94597e7e3b4bf90f7b5e37ef000a4c76"
+    },
+    {
+      "path": "manuals/exports/kit-19_ZH.md",
+      "bytes": 10353,
+      "sha256": "9061314bb7d69f0b2527667def0826e997ae8dd19060768f087b8715e6d76cd7"
+    },
+    {
+      "path": "manuals/exports/kit-19_ZH.html",
+      "bytes": 20150,
+      "sha256": "ff2e6b261610c4b9436fc189b6e6c174d212f020369d550ac69cf14156c57748"
+    },
+    {
+      "path": "manuals/exports/kit-19_ZH.tex",
+      "bytes": 20179,
+      "sha256": "20a88bbf6f9fda2e1a671de6d772770d144d378bef7d0e6caf92051a53196a81"
+    },
+    {
+      "path": "manuals/exports/kit-21_EN.docx",
+      "bytes": 18853,
+      "sha256": "2272e272df7dd20e00dd1a74baec6d6a96297fdad8f5d27cae8f3020fe2801c8"
+    },
+    {
+      "path": "manuals/exports/kit-19_ZH.pdf",
+      "bytes": 225637,
+      "sha256": "2697eca86ac866f9990c5969adc74c5bc95bd40cc70442e14fc34a555b3796a5"
+    },
+    {
+      "path": "manuals/exports/kit-19_ZH.docx",
+      "bytes": 18179,
+      "sha256": "a53c84de38cdc40401edb8a4ccd41416edac773a9d6844c0cf799ec610066cf8"
+    },
+    {
+      "path": "manuals/exports/kit-22_EN.md",
+      "bytes": 12957,
+      "sha256": "9d5ad5bbd9663757546dde34fd5a7efee629549d8fb76ac7c524a7641f007ba0"
+    },
+    {
+      "path": "manuals/exports/kit-22_EN.html",
+      "bytes": 23603,
+      "sha256": "ed9a56dbf53726caed53690016fb75a05476f3103a2e73462b737823e75520b0"
+    },
+    {
+      "path": "manuals/exports/kit-22_EN.tex",
+      "bytes": 22830,
+      "sha256": "603a40683e5395debcfdd5758a122fbd22f15918e499dc4956f79e54ab53bda2"
+    },
+    {
+      "path": "manuals/exports/kit-20_ZH.md",
+      "bytes": 10687,
+      "sha256": "ecc5b81c1a00c527d215a4d6137ae419ba3c822a7aebb27a0bec83bb22319cc7"
+    },
+    {
+      "path": "manuals/exports/kit-22_EN.pdf",
+      "bytes": 108416,
+      "sha256": "6ad852711d359aa28561b827120adb9bed852c72fae15359c4aac5688a5652af"
+    },
+    {
+      "path": "manuals/exports/kit-20_ZH.html",
+      "bytes": 20621,
+      "sha256": "5a3b9a82e9ccb40900c0836ebfa9025b9f4fa2679f917e01919537b6b8a82572"
+    },
+    {
+      "path": "manuals/exports/kit-20_ZH.tex",
+      "bytes": 20537,
+      "sha256": "1af2efea99299d827193413f08ee863e463d75cf61fc65daa6a84e162cc7b0eb"
+    },
+    {
+      "path": "manuals/exports/kit-20_ZH.pdf",
+      "bytes": 229410,
+      "sha256": "07fb4711bf603965e2d75d4ae7ee466b7447d899959e04cb590f35e5ab948f46"
+    },
+    {
+      "path": "manuals/exports/kit-22_EN.docx",
+      "bytes": 18529,
+      "sha256": "6b26c5859369003eaa2ebb29e8b79b4b51fb950317ca171f0bc0bc9af860e57c"
+    },
+    {
+      "path": "manuals/exports/kit-20_ZH.docx",
+      "bytes": 18355,
+      "sha256": "9360c72c9d58330ed8bcf2f95e738302a5be132d902afaced28a9dcd57d6f4be"
+    },
+    {
+      "path": "manuals/exports/kit-23_EN.md",
+      "bytes": 12882,
+      "sha256": "f76c23401847e1cd59e55ed65501490b697c825cc68e1af181266b14a3e9d5bc"
+    },
+    {
+      "path": "manuals/exports/kit-23_EN.html",
+      "bytes": 23588,
+      "sha256": "684cd54523a94a1f893a56137a9b2a34862b39590b39b3a2cefd42e3eb9b539b"
+    },
+    {
+      "path": "manuals/exports/kit-23_EN.tex",
+      "bytes": 22746,
+      "sha256": "a76126625da8f24eb5cca9fb254fecf0d0ee3a182aaf3dac27547bf5dc395db9"
+    },
+    {
+      "path": "manuals/exports/kit-21_ZH.md",
+      "bytes": 12116,
+      "sha256": "4dfa38cbf7898554a29d5d1950ebe5dc8150155c0574c8a48e63a2780fb6c1a4"
+    },
+    {
+      "path": "manuals/exports/kit-21_ZH.html",
+      "bytes": 22804,
+      "sha256": "3fbf8744d05d49746c84c00d2572d9e5c7e3d4d105d884114deb9975737cd2d7"
+    },
+    {
+      "path": "manuals/exports/kit-21_ZH.tex",
+      "bytes": 22135,
+      "sha256": "48d88a187eee0a3196b4cba5495ee3e236d415fd9a6a6dd67e3be0bc54e3506f"
+    },
+    {
+      "path": "manuals/exports/kit-23_EN.pdf",
+      "bytes": 108362,
+      "sha256": "95633cebb010bb9403f9dba34ec8a926602e7159d02132401facb41d3d15c54e"
+    },
+    {
+      "path": "manuals/exports/kit-21_ZH.pdf",
+      "bytes": 233589,
+      "sha256": "c1df2819ac6f3b7ab26a4cc80713e0aacb656843058d00213dfdb663256b9152"
+    },
+    {
+      "path": "manuals/exports/kit-23_EN.docx",
+      "bytes": 18397,
+      "sha256": "a8ea3513e1b772a0de99f265abb438a23cda0edee0d9207b2e332ec2861d78d5"
+    },
+    {
+      "path": "manuals/exports/kit-21_ZH.docx",
+      "bytes": 19092,
+      "sha256": "b28c097177aa6f9ee745deb62b12889b35144a8253cd7559950bb36088851c9f"
+    },
+    {
+      "path": "manuals/exports/kit-24_EN.md",
+      "bytes": 12332,
+      "sha256": "77b52007bcee576826fab42d57295625ef24ff2af53abc0648525b9e4520ca13"
+    },
+    {
+      "path": "manuals/exports/kit-24_EN.html",
+      "bytes": 22762,
+      "sha256": "55955db6a210779e1f6477723c1cd858c774308ca0207a70fe7362d62d34f20d"
+    },
+    {
+      "path": "manuals/exports/kit-24_EN.tex",
+      "bytes": 22126,
+      "sha256": "7af9441a3fa886b9908c608698da3e46f3b51e52351165f81008938e909c69f9"
+    },
+    {
+      "path": "manuals/exports/kit-22_ZH.md",
+      "bytes": 11481,
+      "sha256": "90ba84dfe614052ff320c9b8884a7bb98bae900e3a67c1b4fa64dbdc045fb687"
+    },
+    {
+      "path": "manuals/exports/kit-22_ZH.html",
+      "bytes": 21743,
+      "sha256": "23fd441e788fa4a749f6136a6591b87ece3e699912c99781bf127fa00f9cc6b5"
+    },
+    {
+      "path": "manuals/exports/kit-22_ZH.tex",
+      "bytes": 21374,
+      "sha256": "0728e52255169d60c610dd2f93ca695997d1fed5e6902a2d056962644bc9672f"
+    },
+    {
+      "path": "manuals/exports/kit-24_EN.pdf",
+      "bytes": 108835,
+      "sha256": "98299c8c2c8c4edeab02bec68a6b327a2ed7d1d54042f06f256cd76afc3cfbed"
+    },
+    {
+      "path": "manuals/exports/kit-22_ZH.pdf",
+      "bytes": 230838,
+      "sha256": "96aa0b6544a5278d59726aa8cab83180928a7ab2a8073d86763765e1f9aea249"
+    },
+    {
+      "path": "manuals/exports/kit-24_EN.docx",
+      "bytes": 18237,
+      "sha256": "6971e4216abc6ef8de93a6b2fa6ce553a03a8c15fa7d6ce1789cf45f5afab2b3"
+    },
+    {
+      "path": "manuals/exports/kit-22_ZH.docx",
+      "bytes": 18770,
+      "sha256": "85eb90f18d3d198ad6cb48e01a373a533ab9bd84280aa92c6320909f893d1583"
+    },
+    {
+      "path": "manuals/exports/kit-25_EN.md",
+      "bytes": 12461,
+      "sha256": "92d852bcdb4d02ee10041f749a62fa8c603edc941a061ae2d60e31d3e59d954d"
+    },
+    {
+      "path": "manuals/exports/kit-25_EN.html",
+      "bytes": 22884,
+      "sha256": "383eb746ac07b961765cd52b2ce7adf47f8c378c1d8d8ba04a9c0ffed754848c"
+    },
+    {
+      "path": "manuals/exports/kit-25_EN.tex",
+      "bytes": 22296,
+      "sha256": "ced0882c3be52cafc158874bfcc7b6163d78f46bd10fd5d4199e7f548bb8b4c9"
+    },
+    {
+      "path": "manuals/exports/kit-23_ZH.md",
+      "bytes": 11373,
+      "sha256": "6c48567ae008203e7ed96b8cde7442efffe2f41255056d9f41ed04a79d1df576"
+    },
+    {
+      "path": "manuals/exports/kit-23_ZH.html",
+      "bytes": 21699,
+      "sha256": "eef062faa4e4abb7697092b2509ba5f41a8666acbfd5124f0a4ffbea698650a7"
+    },
+    {
+      "path": "manuals/exports/kit-23_ZH.tex",
+      "bytes": 21278,
+      "sha256": "73b01806e11a8431b85cbfe5d20479118dcbd4a95dc9eb95d7e4ca1859858498"
+    },
+    {
+      "path": "manuals/exports/kit-25_EN.pdf",
+      "bytes": 107188,
+      "sha256": "b5b47f9f18325d1d43735192504c0574b3737f8e210068e788a457734304b3cc"
+    },
+    {
+      "path": "manuals/exports/kit-23_ZH.pdf",
+      "bytes": 230628,
+      "sha256": "c1cf0eba1b8ff3bf15c4f08aee72ad7f3787cfa33b41658804ba4b36c157c060"
+    },
+    {
+      "path": "manuals/exports/kit-25_EN.docx",
+      "bytes": 18243,
+      "sha256": "4437b34c34babba5cad8d2c97882e1d3cef1307c0a9170e29941604d99b31680"
+    },
+    {
+      "path": "manuals/exports/kit-23_ZH.docx",
+      "bytes": 18691,
+      "sha256": "a3ba33556b5b766d9726351d75151ea8b0d6b8f2731ce596e793cdcd45b3e173"
+    },
+    {
+      "path": "manuals/exports/kit-24_ZH.md",
+      "bytes": 10851,
+      "sha256": "c4267475c818284b7b40b671b8540a47a0ba6bed481bdb56b6c26ae58d9fea2b"
+    },
+    {
+      "path": "manuals/exports/kit-26_EN.md",
+      "bytes": 12657,
+      "sha256": "bff41b5e5d62949da0867d9c10a8c39228f7f83fafa3076153088ae72c144e40"
+    },
+    {
+      "path": "manuals/exports/kit-24_ZH.html",
+      "bytes": 20904,
+      "sha256": "c4225407475f58553be6a94d231a909ad47073784660317d869f33b5df0eb727"
+    },
+    {
+      "path": "manuals/exports/kit-26_EN.html",
+      "bytes": 23131,
+      "sha256": "253380676d111eaa306fc2ae3070278c64f1aace0436b940e342d35e71cbecaa"
+    },
+    {
+      "path": "manuals/exports/kit-24_ZH.tex",
+      "bytes": 20730,
+      "sha256": "84cdc50a6bb909306a3b7adaa79ff067d2733312daa1035738f25eb40e12b444"
+    },
+    {
+      "path": "manuals/exports/kit-26_EN.tex",
+      "bytes": 22428,
+      "sha256": "bef7082a0cbefe2d64e7a46628ba2eb609fe238d29360bd7183f8d0ab596809f"
+    },
+    {
+      "path": "manuals/exports/kit-26_EN.pdf",
+      "bytes": 106700,
+      "sha256": "873f2d3017da113132c65f6cf064085a5e61a123700b922d9592daf46c6c83b0"
+    },
+    {
+      "path": "manuals/exports/kit-24_ZH.pdf",
+      "bytes": 224871,
+      "sha256": "bb7a7b0ddb1ae7d3b1d832903f13c887e69f1a874743811f46439c16397b8767"
+    },
+    {
+      "path": "manuals/exports/kit-24_ZH.docx",
+      "bytes": 18414,
+      "sha256": "e26ba42cd93c1f0b8673f02991a1019f6d6e7aeff548cd4b678671bab4351517"
+    },
+    {
+      "path": "manuals/exports/kit-26_EN.docx",
+      "bytes": 18246,
+      "sha256": "095689cb489ab51a9a069678ef485d26857a61338e3284c5a44aaf836c366e42"
+    },
+    {
+      "path": "manuals/exports/kit-25_ZH.md",
+      "bytes": 10882,
+      "sha256": "8061fec0655ffdd6ec412603a3fdcb8d533121df52afc844c5673f9c8d1cf645"
+    },
+    {
+      "path": "manuals/exports/kit-27_EN.md",
+      "bytes": 11871,
+      "sha256": "897654a2734ad9ec9a751d7bb628ff0dcda3a09f1bfad04eacbf9150a6e27a69"
+    },
+    {
+      "path": "manuals/exports/kit-25_ZH.html",
+      "bytes": 20896,
+      "sha256": "9767c186a546575b5cab385c1d1d23aaa970af9a722cea6ab36bd84e027fae54"
+    },
+    {
+      "path": "manuals/exports/kit-27_EN.html",
+      "bytes": 22069,
+      "sha256": "ba714126d59c64ea7ebead9b07a80f5dd1414f05cb6338b2ee951afbcf4d116f"
+    },
+    {
+      "path": "manuals/exports/kit-25_ZH.tex",
+      "bytes": 20786,
+      "sha256": "0c7354d8e1112cfb7d914272bdd7410593f209f9a75971089d601a5afab964b3"
+    },
+    {
+      "path": "manuals/exports/kit-27_EN.tex",
+      "bytes": 21665,
+      "sha256": "e450b70517279dc5cf35f299252525baf724340561ddb1c876875b029245ed3a"
+    },
+    {
+      "path": "manuals/exports/kit-27_EN.pdf",
+      "bytes": 107076,
+      "sha256": "ad19c76e04f61fa234a247f299187f54eb1423eb4c062724c7cbf95df264f95e"
+    },
+    {
+      "path": "manuals/exports/kit-25_ZH.pdf",
+      "bytes": 229625,
+      "sha256": "c898787a3cea06063ebb670e61e7f2d2d0ea0c290b761c804de58243df3094a8"
+    },
+    {
+      "path": "manuals/exports/kit-25_ZH.docx",
+      "bytes": 18423,
+      "sha256": "aa7a27de55713d01426a80b0d5ad152e729c15c5e419ab2707cf555bbc46921c"
+    },
+    {
+      "path": "manuals/exports/kit-27_EN.docx",
+      "bytes": 18012,
+      "sha256": "e614bd3232b0457009e6707fdd209c5cb887e85eee88504ce5e3696fd372d978"
+    },
+    {
+      "path": "manuals/exports/kit-26_ZH.md",
+      "bytes": 11123,
+      "sha256": "69301b72e96ea43eec72d99844282501d50ed57f847e35ee49780acef8cf5119"
+    },
+    {
+      "path": "manuals/exports/kit-28_EN.md",
+      "bytes": 11797,
+      "sha256": "ae3ec94566e13350588b7edb2006f0f497394ff9710f5435a9d36e18d405cb9d"
+    },
+    {
+      "path": "manuals/exports/kit-26_ZH.html",
+      "bytes": 21224,
+      "sha256": "8fa3c702c47f4eaad43a5a663df3dffec084afa22e5ac4efe5c5195e01f37f9e"
+    },
+    {
+      "path": "manuals/exports/kit-28_EN.html",
+      "bytes": 21984,
+      "sha256": "ab06fca6bf91b3da2bb1002254024f99830679249b3d2c6c5f90b0b61c4abfa0"
+    },
+    {
+      "path": "manuals/exports/kit-26_ZH.tex",
+      "bytes": 20987,
+      "sha256": "7f28c74eaa82ea29f8c9e7245fc75e771b8dfe3f0e2f09ee8f14e4aaff606a12"
+    },
+    {
+      "path": "manuals/exports/kit-28_EN.tex",
+      "bytes": 21570,
+      "sha256": "042bbe9efadbb8202e6ae7d04c46b39eecab593ca09270b720eb9e62173c1ddc"
+    },
+    {
+      "path": "manuals/exports/kit-28_EN.pdf",
+      "bytes": 106671,
+      "sha256": "1313bf7d9bbf51b62d8f4adea5ed271c0619ce6b3c4811b5c97d17c0525971b6"
+    },
+    {
+      "path": "manuals/exports/kit-26_ZH.pdf",
+      "bytes": 228169,
+      "sha256": "d65c3a9bbff4a580ff060ae80da7ce83cc54f5ad9aa1706d7b148a2f60c5f4e9"
+    },
+    {
+      "path": "manuals/exports/kit-26_ZH.docx",
+      "bytes": 18454,
+      "sha256": "8d2abc2ab6c9c40df85f66faabeb2b4ec65cb84afa005749ff092a6888cba6b9"
+    },
+    {
+      "path": "manuals/exports/kit-28_EN.docx",
+      "bytes": 17953,
+      "sha256": "bb2368a950a960a5ff3d9bd22c451d824522ddbcc24de6100b3b2ee984b6d1b3"
+    },
+    {
+      "path": "manuals/exports/kit-29_EN.md",
+      "bytes": 12861,
+      "sha256": "942d10b8eb63d3de4805300ebbb5cff8c4a419bd604adeed1014da094dfe8ff7"
+    },
+    {
+      "path": "manuals/exports/kit-27_ZH.md",
+      "bytes": 10255,
+      "sha256": "31409abd29100ad868daf530d7088203ee3d1db624299909a4ef66baf96402e8"
+    },
+    {
+      "path": "manuals/exports/kit-27_ZH.html",
+      "bytes": 20041,
+      "sha256": "03b36727043a54e4b66719a60ba4f9296c4a0a9ef5532e77b11696549b3cbf2c"
+    },
+    {
+      "path": "manuals/exports/kit-29_EN.html",
+      "bytes": 23735,
+      "sha256": "9e4b058206c8b699cda4834bea6bc0f7ff5bd63917f7bf20f725b2f764b82eb0"
+    },
+    {
+      "path": "manuals/exports/kit-27_ZH.tex",
+      "bytes": 20079,
+      "sha256": "6d503233b9eaf809a2eb1f981153cfc4ba6a41dcee37e2907c6e30e9a77da882"
+    },
+    {
+      "path": "manuals/exports/kit-29_EN.tex",
+      "bytes": 22936,
+      "sha256": "6775261f7e36dafbc7ba794bcf7050b0fe6708e2b203c32906988e6a4780297d"
+    },
+    {
+      "path": "manuals/exports/kit-27_ZH.pdf",
+      "bytes": 224422,
+      "sha256": "27534a046eb442ad9e98029142b28ffd77d20dff1380ec452ba69b0eeb6bf551"
+    },
+    {
+      "path": "manuals/exports/kit-29_EN.pdf",
+      "bytes": 110229,
+      "sha256": "2e09a51e483d672f0a613562a9fd22f39c73c882cb1ce0bdebf98ef49051f68a"
+    },
+    {
+      "path": "manuals/exports/kit-27_ZH.docx",
+      "bytes": 18075,
+      "sha256": "4b2a68e06856c1ca9747740c3272a2926eb81f13be991cbdeda71f81bbf3b71a"
+    },
+    {
+      "path": "manuals/exports/kit-29_EN.docx",
+      "bytes": 18540,
+      "sha256": "ba144721557ab8a0d35843a91c1a1f4e97bdd2a3a442b5f7f3ebe7a5f040d5a9"
+    },
+    {
+      "path": "manuals/exports/kit-28_ZH.md",
+      "bytes": 10290,
+      "sha256": "913b70028c2d618bea1e00a3d997e176298b476337dd6afeb023b64717621360"
+    },
+    {
+      "path": "manuals/exports/kit-30_EN.md",
+      "bytes": 12205,
+      "sha256": "d45ed6356f9ee59702c17fa00b416f6589a72ef99f50b4d5c34ba346ee346589"
+    },
+    {
+      "path": "manuals/exports/kit-28_ZH.html",
+      "bytes": 20077,
+      "sha256": "933819f9d1cd5fd5d9b3a04f17fc8a1d1725c46e5de8c990959081be16fe281e"
+    },
+    {
+      "path": "manuals/exports/kit-30_EN.html",
+      "bytes": 22704,
+      "sha256": "e30b5c3f678db945c607deb1db0a66270610fe3548ed0bad3ced7568c9185d12"
+    },
+    {
+      "path": "manuals/exports/kit-28_ZH.tex",
+      "bytes": 20110,
+      "sha256": "f67e00ecc8612881967c4c894c8c49dd1aa4893066efb6977d1a087e9b40075d"
+    },
+    {
+      "path": "manuals/exports/kit-30_EN.tex",
+      "bytes": 22127,
+      "sha256": "1e5a21ac507b9bfc58139a8e01329f79fcf6310f40511b8a10e409ec5a93c3ae"
+    },
+    {
+      "path": "manuals/exports/kit-28_ZH.pdf",
+      "bytes": 228057,
+      "sha256": "38a32fccb72dbac78b9b5897707a76f5415d5954c05d3e6e834901bbcfb56a40"
+    },
+    {
+      "path": "manuals/exports/kit-30_EN.pdf",
+      "bytes": 107887,
+      "sha256": "a4083cea300c7c4623ed83b526715a09234708844f5755a6ca482abd99199a81"
+    },
+    {
+      "path": "manuals/exports/kit-28_ZH.docx",
+      "bytes": 18146,
+      "sha256": "b06bae0e366a75ec74565dd5e271432cb116346bb1e7aae312242f95a495567c"
+    },
+    {
+      "path": "manuals/exports/kit-30_EN.docx",
+      "bytes": 18140,
+      "sha256": "222f0cbf4cae1559b45a530a97b759a8608108985fb33fd37596388d3512b27d"
+    },
+    {
+      "path": "manuals/exports/kit-29_ZH.md",
+      "bytes": 11296,
+      "sha256": "97c7bb16fb7d8463cb9bdb2df9267632922086c9deb5ec1f638f5b4438b2e522"
+    },
+    {
+      "path": "manuals/exports/kit-31_EN.md",
+      "bytes": 12438,
+      "sha256": "241b408ceb0ecaf61d3ae34c008ff0f942698121637a411787c01c072d68bdee"
+    },
+    {
+      "path": "manuals/exports/kit-29_ZH.html",
+      "bytes": 21789,
+      "sha256": "5eb6d3674f16c9f15533bc07a7f1083f3b65e2636936da94caf5d165b97c0900"
+    },
+    {
+      "path": "manuals/exports/kit-31_EN.html",
+      "bytes": 23068,
+      "sha256": "932cde04e9fbcc8c8517679a231cd86e23d1b124b53feb64d7936ce4fa79c135"
+    },
+    {
+      "path": "manuals/exports/kit-29_ZH.tex",
+      "bytes": 21348,
+      "sha256": "e03f293aed62e60986683f0dfa9741332fd8a97b0720b9ded2844e13635e2661"
+    },
+    {
+      "path": "manuals/exports/kit-31_EN.tex",
+      "bytes": 22267,
+      "sha256": "90679e01acddcf34a196d08a8bea9a023fa47ff4fd23948e6b31870f01681467"
+    },
+    {
+      "path": "manuals/exports/kit-29_ZH.pdf",
+      "bytes": 228262,
+      "sha256": "a4e6c706c9f7fdd1e15eb05adbe4da01045fb7aacad275035570004f8cd200bb"
+    },
+    {
+      "path": "manuals/exports/kit-31_EN.pdf",
+      "bytes": 110750,
+      "sha256": "0393ce9e43af6731f8b55a064dc02491736acb0cb98afd44791e28be0469b319"
+    },
+    {
+      "path": "manuals/exports/kit-29_ZH.docx",
+      "bytes": 18768,
+      "sha256": "c843b1e962970550004e6e19681255dd5ae3c4d5eb24c68d7b8601feb408b717"
+    },
+    {
+      "path": "manuals/exports/kit-31_EN.docx",
+      "bytes": 18326,
+      "sha256": "9c9fd8b66a5db265c67286f0f60a4623d63c44ff0cecdc751e97211508a03d6c"
+    },
+    {
+      "path": "manuals/exports/kit-30_ZH.md",
+      "bytes": 10553,
+      "sha256": "7de4abeadcceee04f986a3859343a914d669a634cfc183f92acdaa1c7e62284a"
+    },
+    {
+      "path": "manuals/exports/kit-32_EN.md",
+      "bytes": 12561,
+      "sha256": "df4b859b3027252d7e74fccbbc58504a6faa31220b3d3b5668ecfd29baa8c74e"
+    },
+    {
+      "path": "manuals/exports/kit-30_ZH.html",
+      "bytes": 20637,
+      "sha256": "101234b5afae888c0dd915802d59ffc1de18061d9c17b23c35941cd8ff6e0c80"
+    },
+    {
+      "path": "manuals/exports/kit-32_EN.html",
+      "bytes": 23159,
+      "sha256": "af411b281c7e55d04e3f2fe3f5d9db4e07e6a3cb3d7d603892a9c86a71c32ce5"
+    },
+    {
+      "path": "manuals/exports/kit-30_ZH.tex",
+      "bytes": 20514,
+      "sha256": "6a52b3955789e1b3ff4a61ac9812f05b4a5edf64b2031c0eaa86696db742d98f"
+    },
+    {
+      "path": "manuals/exports/kit-32_EN.tex",
+      "bytes": 22404,
+      "sha256": "7324bd7d7f1d365e65355cafa36683a6780971348fcbda32f05a6ec8f0deeae1"
+    },
+    {
+      "path": "manuals/exports/kit-30_ZH.pdf",
+      "bytes": 227743,
+      "sha256": "d90a4cf12e78082c363f11320d1a2011253dd645f7c11dd285eb4cb53370f871"
+    },
+    {
+      "path": "manuals/exports/kit-32_EN.pdf",
+      "bytes": 107318,
+      "sha256": "509380858a65ef7c66632a79817fa1420b58ec7523242eb9ec2f0bdbbd0f6afc"
+    },
+    {
+      "path": "manuals/exports/kit-30_ZH.docx",
+      "bytes": 18248,
+      "sha256": "34ba0024bf24857a55aa0018b791430bbfbded5dd44bf3f6853b06c374e9ddcc"
+    },
+    {
+      "path": "manuals/exports/kit-32_EN.docx",
+      "bytes": 18390,
+      "sha256": "5eb5b3e748543a89fb33d4506685d15de0caf06b6c27ddc30a746623c0501333"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_ZH.md",
+      "bytes": 9041,
+      "sha256": "9d0f21f7a7b64a4ddf775bd5f8e514533d1b4a6face5f364b4e9479beb1279a7"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_EN.md",
+      "bytes": 10374,
+      "sha256": "cfb855029150a472f2402cdf3ae28ab74e55cabbe4017a347afb905f4160cd87"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_EN.html",
+      "bytes": 20170,
+      "sha256": "ad012adee4abb991d68d714d482a154789bcd4a1fbf135aee7c96261ff435527"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_ZH.html",
+      "bytes": 18583,
+      "sha256": "48ef849edf8b6d51a25826822e5a0474ff8388f02030ad1d4595185f2db494a8"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_ZH.tex",
+      "bytes": 15918,
+      "sha256": "47dfde32fe5aa0eb668314bb5b5f6b9271011b367543809e613e6836c3906897"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_EN.tex",
+      "bytes": 17225,
+      "sha256": "ae451514f9fe13ab8fcadbfddfd5758bbd032c197e71c68f077de9f24599b5b0"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_EN.pdf",
+      "bytes": 95842,
+      "sha256": "bd604d6cd441f2eb66923f77d7b1e69aab5d9b97218491872cbd5bb5dad7936f"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_ZH.pdf",
+      "bytes": 205203,
+      "sha256": "75099638f7891e9243d9f82796783a53970b50c3ca1100d6edca191a14e69e9b"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_ZH.docx",
+      "bytes": 17208,
+      "sha256": "4906f8501cd13aa14cf244c2296da68d19a39311a3118202808c4ff24d56f087"
+    },
+    {
+      "path": "manuals/exports/project-vacuum_cycle_EN.docx",
+      "bytes": 17057,
+      "sha256": "b66f1809d884d1d28737e6363723fd1e3f662acdbcd16180a54bcccd41405fc2"
+    }
+  ],
+  "export_commands": [],
+  "rendered_page_review": "not established by generator; see separate visual QA record",
+  "hardware_acceptance": "unverified",
+  "fresh_user_acceptance": "unmeasured",
+  "increment_scope": "2026-10-25.1 named kit examples and laboratory model controls, EN/ZH Markdown/HTML plus separate new Studio setup manuals; inherited .1 handbook TeX/PDF/DOCX bytes retained as reference editions. Studio export/render evidence is recorded separately."
+}

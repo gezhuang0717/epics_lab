@@ -1,0 +1,7 @@
+file "local_templates/ai_smooth.template"{pattern
+{P,  R,    PORT,  OFFSET, BITS, EGUL,   EGUF,    PREC,    SCAN,  FLNK}
+{Pressure:,     Offline:LowerRaw,  Offline_AI,     8, 15,     0,     10,    4,    ".5 second", "Pressure:Offline:Lower NMS PP"}
+{Pressure:,     Offline:UpperRaw,  Upstairs_Ground_AI,     0, 15,     0,     10,    4,    ".5 second", "Pressure:Offline:Upper NMS PP"}
+{Pressure:,     Offline:HighPressureHeRaw, Upstairs_Ground_AI,     3, 15,     0,     10,  4,    ".5 second", "Pressure:Offline:HighPressureHe"}
+{Pressure:,     Offline:HeRaw,   Offline_AI,     10, 15,     0,    10,    4,    ".5 second", "Pressure:Offline:He NMS PP"}
+}

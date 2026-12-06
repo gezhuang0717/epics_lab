@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference / 参考 | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-23.2 · Simulator documentation</small></a>
+<a id="language-switch" href="handbook_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="first-steps_en.html">First experiment</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><p><a href="first-steps_en.html">Begin the 10-minute lesson →</a></p><h1 id="epics-laboratory-simulator-handbook">EPICS Laboratory Simulator
+Handbook</h1>
+<p>Release 2026-10-23.1. This handbook helps a learner run a virtual
+experiment, understand the signals, save evidence and prepare a later
+physical test. The package contains a portable catalogue for 41 source
+cases. Case 3 is absent from the supplied inventory. L001 combines cases
+1 and 6 on one screen while retaining each case’s own PV prefix.</p>
+<p>The current program uses synthetic devices. A successful command,
+simulator test or generated manual cannot establish electrical behavior
+or connected-device performance. Current test results belong in the
+release validation records; the procedures below are instructions to
+reproduce a result, not a claim that a fresh user or physical device has
+passed.</p>
+<h2 id="start-here-and-the-first-experiment">1 Start Here and the first
+experiment</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>Use a computer with Python 3.12 and the dependencies listed by this
+release. No sensor board, breadboard or Downloads source folder is
+required for simulation. Keep this release directory together when
+sharing it. The offline website opens at <code>site/index.html</code>
+and contains lesson pages, PV search and downloads.</p>
+<p>On macOS, open <code>Start_Simulator.command</code> to use the launch
+helper. It checks <code>.venv</code>, the project runtime and an
+installed Python 3.12; it does not install dependencies. From the
+release directory, you can also activate the selected Python environment
+and run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab validate-config examples/sim.json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/sim.json <span class="at">--desktop</span></span></code></pre></div>
+<p>Read the environment report before continuing. The configured
+simulator listens on loopback interface <code>127.0.0.1</code>, using
+Channel Access server port 6064 and repeater port 6065. Only one
+training instance may own these ports. If a port is occupied, close the
+previous training instance or identify its owner before restarting. The
+program must give an actionable conflict message.</p>
+<h3 id="complete-l001">Complete L001</h3>
+<ol type="1">
+<li>Choose L001, the combined dual-colour LED and button lesson, then
+click Start simulation. Confirm the visible mode is SIM and the
+connection is healthy.</li>
+<li>Observe the inactive output state. Click Enable outputs. Choose Case
+1 and suffix RED:SET, enter 25 and click Apply request. Choose
+GREEN:SET, enter 75 and apply it. Compare each request with its
+acknowledgement in the table.</li>
+<li>Enable the case 6 indicators if required. Use the simulated press
+and release control three times, with enough time between presses for
+the configured debounce interval. Observe button state and the event
+count. A synthetic press is a simulator input, not a keyboard event from
+an attached board.</li>
+<li>Click Save run and choose a new clearly named output folder. Click
+Open results and check its timestamps, configuration, evidence class and
+scalar samples. Use Reopen run to read the bundle without enabling
+outputs.</li>
+<li>Click STOP and check the stopped acknowledgement and inactive output
+state. Click Stop simulation when finished.</li>
+</ol>
+<p>The case 1 prefix is <code>TRAIN:SIM:KIT:1:</code>. Case 6 uses
+<code>TRAIN:SIM:KIT:6:</code>. Do not substitute a lesson-specific
+prefix. <code>RED:SET</code> and <code>GREEN:SET</code> are percent-duty
+requests. <code>RED:ACK</code> and <code>GREEN:ACK</code> report
+simulated driver state. They are not optical brightness measurements.
+Case 6 <code>EVENT:COUNT</code> counts accepted synthetic events;
+<code>BUTTON:STATE</code> reports its simulated state.</p>
+<h3 id="reproduce-the-channel-access-actions">Reproduce the Channel
+Access actions</h3>
+<p>With the simulator running, start another Python process in the
+release environment. Set discovery before importing the client:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>os.environ.update({</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_ADDR_LIST&quot;</span>: <span class="st">&quot;127.0.0.1:6064&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_AUTO_ADDR_LIST&quot;</span>: <span class="st">&quot;NO&quot;</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_SERVER_PORT&quot;</span>: <span class="st">&quot;6064&quot;</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_REPEATER_PORT&quot;</span>: <span class="st">&quot;6065&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> caproto.sync.client <span class="im">import</span> read, write</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>led <span class="op">=</span> <span class="st">&quot;TRAIN:SIM:KIT:1:&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>button <span class="op">=</span> <span class="st">&quot;TRAIN:SIM:KIT:6:&quot;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;ENABLE&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;RED:SET&quot;</span>, <span class="dv">25</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;GREEN:SET&quot;</span>, <span class="dv">75</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(led <span class="op">+</span> <span class="st">&quot;RED:ACK&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(led <span class="op">+</span> <span class="st">&quot;GREEN:ACK&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>write(button <span class="op">+</span> <span class="st">&quot;SIM:PRESS&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>write(button <span class="op">+</span> <span class="st">&quot;SIM:PRESS&quot;</span>, <span class="dv">0</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(button <span class="op">+</span> <span class="st">&quot;EVENT:COUNT&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;STOP&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<p>Repeat the recording independently of the desktop save action:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab record <span class="at">--seconds</span> 5 <span class="at">--output</span> runs/first-virtual-run</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab report runs/first-virtual-run</span></code></pre></div>
+<p>Use a new output directory for each run. Keep recording failure
+visible if the directory cannot be written or storage becomes
+unavailable. A report reopens recorded data; it must not replay
+commands.</p>
+<h3 id="expected-observations-and-worked-example">Expected observations
+and worked example</h3>
+<p>PWM duty percent = 100 × on time / period. At 2000 Hz, the period is
+0.5 ms. A 25 percent request corresponds to an ideal on time of 0.125 ms
+per period. This calculation explains the command; it does not prove a
+real output waveform. A packed source colour byte 128 maps to about 50.2
+percent using 100 × 128 / 255.</p>
+<p>For the button, write down the starting event count and compare the
+change after three accepted presses. A rapidly repeated transition
+inside the debounce policy may be ignored. A polling input cannot
+promise capture of arbitrarily short pulses. Preserve the configured
+debounce value with the result.</p>
+<h3 id="b1-connection-concept-and-provisional-equipment">B1 connection
+concept and provisional equipment</h3>
+<p>Simulation connections are desktop client → localhost Channel Access
+IOC → synthetic backend. The editable bilingual drawing is
+<code>docs/diagrams/connection_concept.svg</code>.</p>
+<p>The later physical BOM is provisional: identified board, identified
+dual-colour LED/module, verified current-limiting components, identified
+button/module, jumpers, suitable power source and measurement equipment.
+Exact models, values and voltages have not been verified. The source
+case 1 mentions BCM17 and BCM18; case 6 mentions BCM17, BCM18 and BCM27.
+These overlap. Their notebooks must not be combined as physical wiring
+without a newly allocated profile.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Connection field</th>
+<th>Required physical record</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Board and module</td>
+<td>Exact model, revision, connector labels and photographs</td>
+</tr>
+<tr class="even">
+<td>Supply and reference</td>
+<td>Approved voltage, current budget and ground/reference path</td>
+</tr>
+<tr class="odd">
+<td>LED channels</td>
+<td>Polarity, common anode/cathode, resistor and driver
+calculations</td>
+</tr>
+<tr class="even">
+<td>Button input</td>
+<td>Active level, pull resistor, input limit and debounce behavior</td>
+</tr>
+<tr class="odd">
+<td>Pin numbering</td>
+<td>Both BCM number and board physical pin verified against exact-board
+documentation</td>
+</tr>
+<tr class="even">
+<td>Observation</td>
+<td>Measured waveform or visible state, instrument and declared
+tolerance</td>
+</tr>
+</tbody>
+</table>
+<p>Do not fill missing physical pin numbers from a generic board
+assumption. If a resistor is needed, the basic design relation is R ≥
+(supply voltage − forward voltage − driver drop) / selected current,
+using verified values and component ratings. This is a design method,
+not an approved component selection.</p>
+<h2 id="installation-and-environment-troubleshooting">2 Installation and
+environment troubleshooting</h2>
+<p>Keep the new Python 3.12 environment separate from existing PyQt
+applications. The release dependency lock is the authority for tested
+versions. A general setup on a computer that already has Python 3.12
+is:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span></code></pre></div>
+<p>Installing dependencies may need network access. A copied virtual
+environment is not a portable installer. Use the package files and
+dependency record to create an environment on the receiving computer. A
+project-local launch helper may choose an already installed compatible
+environment, but that convenience does not make the owner’s environment
+part of the portable distribution.</p>
+<p>If Python cannot import caproto, run the import using the same
+executable that starts the program. If the desktop dependency is
+unavailable, the terminal IOC and recorder remain separately testable.
+If no PV is discovered, confirm that an IOC is running, mode is SIM, the
+loopback address and ports match and automatic external discovery is
+disabled. A running process is not proof of successful PV communication;
+read a known PV.</p>
+<p>If a stale or disconnected state appears, inspect
+<code>QUALITY</code>, <code>CONNECTED</code>, <code>AGE</code>,
+<code>TIMESTAMP</code>, <code>ERROR:CODE</code> and
+<code>ERROR:TEXT</code>. Check the simulator fault selection before
+inspecting network settings. If the application cannot record, select an
+existing writable project folder, check free space and preserve the
+error message. Do not silently discard a failed recording.</p>
+<p>macOS is the first validation target. Read the current validation
+record for the actual tested OS and runtime. Linux, Pi and Windows need
+their own installation and workflow records before being advertised as
+tested.</p>
+<h2 id="electronics-interfaces-and-epics-fundamentals">3 Electronics
+interfaces and EPICS fundamentals</h2>
+<p>An IOC publishes process variables, or PVs. A client reads, monitors
+or writes a PV through Channel Access. A backend produces device state.
+The desktop is a client; its displayed value must include quality and
+age. The simulator is useful for learning these boundaries without
+equipment.</p>
+<p>Keep four meanings separate. A request is the value a user asks for.
+A driver acknowledgement is the accepted backend state. A sample is the
+backend’s input observation. An independent physical measurement comes
+from suitable equipment and a documented method. A successful network
+write cannot substitute for the last of these.</p>
+<p>Digital interfaces carry states or transitions. PWM changes on-time
+fraction. ADC converts an analog voltage to a finite code. I²C uses
+addressed devices sharing clock and data, SPI uses clock/data and device
+selection, UART carries framed bytes, and 1-wire identifies devices on a
+shared data line. Their electrical rules depend on exact equipment. The
+lesson catalogue records source settings as observations, not approved
+wiring.</p>
+<p>The common metadata includes mode, connection, quality, timestamps,
+age, heartbeat, error text, sampling interval, stale threshold and
+acquisition enable. Output cases also expose explicit enable, stop,
+enabled state, stopped acknowledgement and readback meaning. A paused or
+frozen source must not publish a fresh successful timestamp. Large
+images, event streams and waveforms belong in suitable files/services;
+PVs carry controls, summaries and references.</p>
+<p>The simulation fault values are <code>normal</code>,
+<code>disconnect</code>, <code>freeze</code> and <code>malformed</code>.
+<code>SIM:INPUT</code> provides a synthetic numeric input,
+<code>SIM:PRESS</code> provides a synthetic digital transition and
+<code>SIM:DELAY</code> injects a bounded delay. Check the generated PV
+reference for type, range and case meaning. Synthetic sensor values are
+not calibrated measurements.</p>
+<h2 id="experiment-operation-connections-and-principles">4 Experiment
+operation connections and principles</h2>
+<p>Use the generated lesson pages for all 41 source cases. Each contains
+the learning principle, source provenance, interface, source pin/address
+observations, physical verification questions, PV list, guided
+simulation exercises and separate acceptance records. The course groups
+digital/PWM, ADC, environmental/I²C, framed inputs, ranging, displays
+and motion without hiding individual cases.</p>
+<p>Every physical wire table must include source terminal, destination
+terminal, pin numbering scheme, signal direction, voltage domain, wire
+label and verification evidence. Separate power from logic connections
+and show the driver stage explicitly where required. Do not join source
+notebook wiring profiles simply because the simulator can run all cases
+together. Repeated GPIO numbers and the MPU6050/DS1307 0x68 collision
+require a new allocation.</p>
+<p>The optical teaching fields in case 38 are synthetic. Their
+heart-rate and oxygen validity flags remain false; they are not
+physiological measurements. Flame and gas teaching inputs are synthetic
+threshold exercises and do not establish protective functions. Motion
+position based on commanded steps stays labelled commanded, because real
+steps can be missed.</p>
+<h2 id="device-protocol-and-pv-reference">5 Device protocol and PV
+reference</h2>
+<p>The portable authority is <code>epics_lab/data/cases.json</code>.
+Tables in the lesson pages and website are generated from it. Production
+laboratory PV names and endpoints do not belong in the training
+configuration. The two namespace forms are
+<code>TRAIN:SIM:KIT:&lt;case&gt;:</code> and the reserved future
+<code>TRAIN:HW:KIT:&lt;case&gt;:</code>. This release rejects an
+unsupported hardware configuration.</p>
+<p>Suffixes use uppercase spelling. Units and configured limits
+accompany numeric fields. Never infer an output-enable command for every
+instrument model; capability differences belong in an adapter’s explicit
+model profile. Physical WAGO integration requires the exact controller,
+ordered terminals, register map and process image. A generic Modbus
+example is not a commissioned map.</p>
+<p>The IOC owns a bounded request stream. A late response cannot
+acknowledge a newer command. Restart and reconnect do not replay
+output-enable or motion commands. Each physical connection will have one
+owner and serialized bounded operations. Current simulator behavior and
+future physical guarantees require their own validation records.</p>
+<h2 id="recording-scans-and-analysis-workflows">6 Recording scans and
+analysis workflows</h2>
+<p>A run bundle should identify its schema/release, configuration,
+source catalogue hash, command history, UTC times, quality, scalar
+samples, events and any raw-file references. Preserve integer
+identifiers when acquisition formats require them. A report must read
+the bundle without issuing device commands. Keep original acquisition
+formats when integrating existing scanners or studios.</p>
+<p>For a simple teaching scan, choose one bounded request variable,
+state its limits, list the intended values and record acknowledgement
+plus quality at every point. Stop on invalid, stale or disconnected data
+according to the declared procedure. A synthetic curve demonstrates
+workflow only; it does not validate instrument calibration or a
+scientific inference.</p>
+<p>Mulberry, PyMassScanner, TrapLab, Cloudberry and GSI studios retain
+their own interfaces and environments. Later integration uses documented
+adapters or versioned file bundles. A numerical model can publish
+bounded job status without becoming a physical controller. Use the local
+laboratory catalogue and work packages to choose the next specific
+adapter family.</p>
+<h2 id="developer-updates-testing-and-release">7 Developer updates
+testing and release</h2>
+<p>Preserve original sources and earlier releases. Update a named
+working release inside the project. Record the original reference, hash,
+changed behavior, regression scenario and affected lesson for each
+repair. Do not run imported startup scripts or notebook cells merely to
+inspect them. Legacy examples may contain output writes at
+import/startup.</p>
+<p>Run tests affected by code changes, then regenerate the relevant
+documentation. The documentation build command is:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tools/build_docs.py</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tools/build_docs.py <span class="at">--formats</span> md,html,tex,docx,pdf</span></code></pre></div>
+<p>The default creates editable Markdown and the offline site. Pandoc
+creates the export sources and DOCX; XeLaTeX creates PDF. Export command
+logs and file hashes are retained under <code>docs/</code>. Generated
+files are not automatically visually accepted: render PDF/DOCX, inspect
+every page, record the review and correct layout defects before
+delivery. Check site navigation, PV search and language switching using
+a browser with local assets only.</p>
+<p>Track source inspection, implementation, model behavior, IOC/client
+integration, UI workflow, both languages, every format and hardware
+evidence independently. A source inventory, a passing unit test and an
+operator-observed physical result establish different things. Preserve
+failures and untested scope. A previous working release remains
+available until its successor passes its declared scope.</p>
+<p>Fresh-user acceptance is still to be measured: first virtual result
+within 15 minutes after dependencies are installed, mode identified
+within 5 seconds, saved files found within 1 minute and injected
+disconnect recovered within 3 minutes using the guide. Configuration
+reopening must cause no unintended command. Record tester, platform,
+timings, coaching and failures before claiming these targets were
+met.</p>
+<h2 id="physical-commissioning-and-maintenance">8 Physical commissioning
+and maintenance</h2>
+<p>Physical commissioning is a later independent track. Start with one
+identified board, one input and a low-energy output after its wiring and
+electrical profile are verified. An unidentified module does not prevent
+simulator development. Record exact model/revision, firmware/library
+versions, wiring, supply, input/output levels, driver stages, bus
+allocation and approved limits before enabling a physical backend.</p>
+<p>For each test, record operator/date, configuration and source hashes,
+independent reference instrument, expected result, tolerance,
+observation and evidence file. Test inactive startup, explicit enable,
+request/readback relation, STOP, disconnect and restart under a bounded
+procedure. Compare real observations with the approved criterion; a
+software acknowledgement alone cannot close a physical test.</p>
+<p>Maintain a connection revision and calibration record. After
+replacing a module, changing a power source or rewiring a bus, recheck
+the affected profile and tests. Keep the initial as-built record and
+later changes rather than overwriting history. Do not publish
+credentials, private endpoints or licensed raw sources through the
+documentation site.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>caproto official documentation:
+https://caproto.github.io/caproto/v1.2.0/</li>
+<li>EPICS Modbus documentation:
+https://epics-modbus.readthedocs.io/en/latest/</li>
+<li>Qt for Python documentation: https://doc.qt.io/qtforpython-6/</li>
+</ul>
+</main></div><footer>2026-10-23.2 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

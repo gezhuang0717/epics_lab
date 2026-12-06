@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BASICS_ZH</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="assets/manual.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#epics电子学与树莓派相机基础"
+id="toc-epics电子学与树莓派相机基础">EPICS电子学与树莓派相机基础</a>
+<ul>
+<li><a href="#先看整个系统" id="toc-先看整个系统">1
+先看整个系统</a></li>
+<li><a href="#epics是什么" id="toc-epics是什么">2 EPICS是什么</a></li>
+<li><a href="#一个数值如何到达屏幕" id="toc-一个数值如何到达屏幕">3
+一个数值如何到达屏幕</a></li>
+<li><a href="#第一张真实软件截图" id="toc-第一张真实软件截图">4
+第一张真实软件截图</a></li>
+<li><a href="#电脑与终端基础" id="toc-电脑与终端基础">5
+电脑与终端基础</a></li>
+<li><a href="#安装学习软件" id="toc-安装学习软件">6
+安装学习软件</a></li>
+<li><a href="#另外学习epics-base" id="toc-另外学习epics-base">7
+另外学习EPICS Base</a></li>
+<li><a href="#远程epics之前的网络基础"
+id="toc-远程epics之前的网络基础">8 远程EPICS之前的网络基础</a></li>
+<li><a href="#电压电流电阻与功率" id="toc-电压电流电阻与功率">9
+电压电流电阻与功率</a></li>
+<li><a href="#ground地是什么" id="toc-ground地是什么">10
+Ground地是什么</a></li>
+<li><a href="#v与5-v分别做什么" id="toc-v与5-v分别做什么">11 3.3 V与5
+V分别做什么</a></li>
+<li><a href="#rx-tx-ra及其他标记" id="toc-rx-tx-ra及其他标记">12 RX TX
+RA及其他标记</a></li>
+<li><a href="#线材连接器与面包板" id="toc-线材连接器与面包板">13
+线材连接器与面包板</a></li>
+<li><a href="#gpio编号输入与输出" id="toc-gpio编号输入与输出">14
+GPIO编号输入与输出</a></li>
+<li><a href="#i2c-spi-uart-单总线-adc与pwm"
+id="toc-i2c-spi-uart-单总线-adc与pwm">15 I2C SPI UART 单总线
+ADC与PWM</a></li>
+<li><a href="#准备raspberry-pi-os" id="toc-准备raspberry-pi-os">16
+准备Raspberry Pi OS</a></li>
+<li><a href="#先区分csi相机与usb摄像头"
+id="toc-先区分csi相机与usb摄像头">17 先区分CSI相机与USB摄像头</a></li>
+<li><a href="#逐步连接csi相机" id="toc-逐步连接csi相机">18
+逐步连接CSI相机</a></li>
+<li><a href="#检测预览并保存第一张图" id="toc-检测预览并保存第一张图">19
+检测预览并保存第一张图</a></li>
+<li><a href="#以后如何把相机接入epics"
+id="toc-以后如何把相机接入epics">20 以后如何把相机接入EPICS</a></li>
+<li><a href="#有顺序地测量和排错" id="toc-有顺序地测量和排错">21
+有顺序地测量和排错</a></li>
+<li><a href="#每节图文课程必须展示什么"
+id="toc-每节图文课程必须展示什么">22 每节图文课程必须展示什么</a></li>
+<li><a href="#继续扩展基础课程" id="toc-继续扩展基础课程">23
+继续扩展基础课程</a></li>
+<li><a href="#来源与证据界限" id="toc-来源与证据界限">24
+来源与证据界限</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="epics电子学与树莓派相机基础">EPICS电子学与树莓派相机基础</h1>
+<p><a href="LEARNING_PATH_ZH.html">学习路线</a> · <a
+href="EXAMPLES_ZH.html">96张练习卡</a> · <a
+href="RESOURCES_ZH.html">资源目录</a> · <a
+href="BASICS_EN.html">English</a></p>
+<p>本手册从接第一根线、输入第一条终端命令之前开始，帮助零基础使用者理解各部分的作用，安装学习软件，识别电气及接口标签，并正确准备树莓派相机。每读一节，只执行适用于已核实设备的步骤，并保存相应证据。下列命令是给学习者的操作说明；编写本手册时没有在树莓派上执行。</p>
+<h2 id="先看整个系统">1 先看整个系统</h2>
+<figure>
+<img src="assets/epics-path.svg" alt="EPICS数据路径与独立电气连接" />
+<figcaption aria-hidden="true">EPICS数据路径与独立电气连接</figcaption>
+</figure>
+<p>电脑上的画面是操作界面。IOC通过网络提供有名字的数据；后端与模拟设备或已识别实物通信；实物还有自己的供电及电气接口。在Mac上安装EPICS，不会让Mac具有树莓派GPIO，也不会自动安装远端Pi上的相机，更不能证明实物工作正常。</p>
+<p>首先分清四件事：<strong>哪台电脑运行界面，哪台运行IOC，用什么接口接到设备，谁给设备供电</strong>。模拟时可能都在一台电脑里，实验室中则可能分布在多个机箱中。</p>
+<h2 id="epics是什么">2 EPICS是什么</h2>
+<p>EPICS全称是 <strong>Experimental Physics and Industrial Control
+System</strong>，通常译为实验物理与工业控制系统。它是一组用于分布式监视和控制的工具与约定。<strong>IOC</strong>是Input/Output
+Controller，即输入输出控制器，在软件中表现为服务器进程。<strong>客户端</strong>可以是GUI、记录器或命令行程序。<strong>PV</strong>是Process
+Variable，即过程变量，是一个有名字的通道，例如温度或LED占空比请求。</p>
+<p><strong>Channel Access（CA）</strong>和
+<strong>pvAccess（PVA）</strong>是EPICS网络协议。本项目第一版教学软件用caproto提供CA；这不代表包含所有EPICS功能或设备驱动。EPICS网络负责监督控制，精确脉冲时序往往由专用电子学或固件完成。参见<a
+href="https://docs.epics-controls.org/en/latest/getting-started/EPICS_Intro.html">官方入门</a>和<a
+href="https://epics-controls.org/about-epics/">EPICS概述</a>。</p>
+<h2 id="一个数值如何到达屏幕">3 一个数值如何到达屏幕</h2>
+<p>传感器数据经过：物理量 → 传感器信号 → 接口/驱动 → IOC中的PV →
+客户端显示 →
+保存数据。控制输出则从客户端请求开始，返回驱动确认；独立仪器测量是另一条路径。</p>
+<p>例如，<code>TRAIN:SIM:KIT:1:RED:SET = 25</code>请求25%的模拟占空比。<code>RED:ACK = 25</code>表示模拟后端接受并更新了模型状态，并不能证明真实LED发光，也不能证明示波器测到了25%占空比。名字中的<code>SIM</code>很重要。</p>
+<p>先学三种动作：<strong>读取</strong>得到数值；<strong>写入</strong>向允许的通道提出请求；<strong>监视</strong>接收更新。数值必须结合单位、时间、数据年龄、质量和连接状态理解。来源停止更新后，保留下来的旧数值仍可能看起来合理。</p>
+<h2 id="第一张真实软件截图">4 第一张真实软件截图</h2>
+<figure>
+<img
+src="../../releases/2026-10-23.1/evidence/desktop-20261023-002019/first-lesson.png"
+alt="实际原生模拟器截图，包含模式、控件和记录数值" />
+<figcaption
+aria-hidden="true">实际原生模拟器截图，包含模式、控件和记录数值</figcaption>
+</figure>
+<p>这是此前捕获的原生模拟器画面，不是绘制的界面，也不是硬件照片。请找出SIM标记、课程选择、启动模拟、使能、STOP、请求值、确认值、质量、保存及输出位置。结合课程指南，把每个操作与预期观察对应起来。完成同样任务后保存自己的截图；拍摄本手册页面不能代替实际软件证据。</p>
+<h2 id="电脑与终端基础">5 电脑与终端基础</h2>
+<p>终端用于运行命令。命令由程序名和参数组成；例如<code>--config examples/sim.json</code>告诉程序读取哪份配置。<strong>工作目录</strong>决定相对路径从哪里开始。macOS/Linux中的<code>cd</code>切换目录，<code>pwd</code>显示当前目录，<code>ls</code>列出文件。<strong>路径</strong>定位文件或目录，包含空格的路径需要加引号。</p>
+<p><strong>Python解释器</strong>运行Python代码；<strong>虚拟环境</strong>隔离项目依赖。使用<code>python -m pip</code>，可以明确把软件包装入所选择的解释器。<strong>PATH</strong>帮助终端寻找可执行程序，不是Python包清单。示例中的<code>$</code>、<code>%</code>、<code>&gt;&gt;&gt;</code>通常是提示符，不应一并复制。<code>Ctrl+C</code>请求中断前台软件，不能当成经过实测的物理停止。</p>
+<h2 id="安装学习软件">6 安装学习软件</h2>
+<p>安装有不同路线。先使用小型模拟学习包；EPICS
+Base作为后续独立路线；相机软件则安装在Pi上。</p>
+<p>在所有者的Mac上，从项目目录打开<code>releases/2026-10-23.1/Start_Simulator.command</code>，脚本会选择已有兼容环境。在另一台电脑上，按相应操作系统的官方方式安装Python
+3.12，在<strong>解压后的发布目录</strong>打开终端，然后执行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab validate-config examples/first_lesson.json</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/first_lesson.json <span class="at">--desktop</span></span></code></pre></div>
+<p>上面的<code>source</code>适用于macOS/Linux终端；Windows有自己的激活方法，本版支持状态也需要单独验证。从别的电脑复制虚拟环境不等于可移植安装。不要用<code>sudo pip</code>强行修改系统Python。caproto的<a
+href="https://caproto.github.io/caproto/v1.2.0/">官方文档</a>说明Python
+CA工具包；本项目的锁定文件指定本版依赖。</p>
+<p>预期结果：<code>doctor</code>报告所选解释器与依赖；配置校验确认SIM配置有效；桌面打开。选择L001，启动模拟，明确使能输出，设置允许范围内的占空比，模拟按下/松开按键，保存新运行，停止后重新打开。只有安装成功，不能算这条流程验收通过。</p>
+<h2 id="另外学习epics-base">7 另外学习EPICS Base</h2>
+<p>EPICS
+Base是传统IOC采用的C/C++核心工具包，安装需要兼容编译工具和选定的Base版本。Linux/macOS按<a
+href="https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html">官方安装说明</a>，Windows按<a
+href="https://docs.epics-controls.org/en/latest/getting-started/installation-windows.html">独立说明</a>。Linux包管理命令不能直接当作macOS命令。</p>
+<p>完成兼容构建后，还需让PATH包含对应体系结构的可执行文件。<code>softIoc</code>打开IOC命令环境；<code>caget</code>、<code>caput</code>、<code>camonitor</code>是CA客户端工具。安装本项目Python依赖，不保证同时安装了这些程序。教学数据库应放在新建的本地训练目录里，不要为试命令而启动继承来的实验室IOC脚本。本补充手册不宣称已安装或测试EPICS
+Base。</p>
+<h2 id="远程epics之前的网络基础">8 远程EPICS之前的网络基础</h2>
+<p><code>localhost</code>或<code>127.0.0.1</code>表示本机。IP地址定位网络端点；<strong>端口</strong>区分端点上的服务。<strong>主机名</strong>需要解析成地址。以太网和Wi-Fi承载网络流量，名称本身不能说明传感器的电气接口。</p>
+<p>本教学配置使用明确发现设置及本机6064/6065端口；其他EPICS系统可能用默认或不同设置。必须匹配实际配置，不能盲目抄端口。第一课保持本机运行。PV连接失败可能因为IOC未启动、前缀/地址/端口错误、重复实例或网络规则，不足以证明传感器损坏。SSH中的相机预览与Pi桌面上的显示条件也不同。</p>
+<h2 id="电压电流电阻与功率">9 电压电流电阻与功率</h2>
+<p><strong>电压V</strong>是两点之间的电势差，单位伏特；<strong>电流I</strong>是通路中电荷流动的速率，单位安培；<strong>电阻R</strong>限制电流，单位欧姆。电阻满足<code>V = I × R</code>，电功率为<code>P = V × I</code>。</p>
+<p>标称5 V、3 A的电源表示其规定的供电能力，并不是强迫每个负载流过3
+A。实际电流由负载、线路和电源行为共同决定。模块允许的供电范围、耗流和信号电平限制是不同规格。</p>
+<p>计算示例，不是已批准接线值：假设电源3.3 V、LED正向压降2.0
+V、选择电流2
+mA，则<code>R = (3.3 - 2.0) / 0.002 = 650 ohm</code>。选择邻近标准值，例如680
+ohm，会改变估算电流。必须先核实真实LED或模块的极性、是否已有电阻、压降、GPIO限制及驱动行为。</p>
+<h2 id="ground地是什么">10 Ground地是什么</h2>
+<p>小型直流电路中的
+<strong>GND</strong>通常是选定的电压参考和电流返回路径。说“3.3
+V”时必须说明相对于哪个参考点。缺少所需参考或返回通路的信号线，可能产生无意义或不稳定读数。</p>
+<p>电路地、电源负端、屏蔽层、机壳和保护接地是不同角色，不能处处互换。已核实的非隔离低压UART连接通常需要共同信号参考；对于隔离设备或独立接地的实验室系统，不能任意短接地线而破坏隔离。颜色不能单独证明线的功能。</p>
+<h2 id="v与5-v分别做什么">11 3.3 V与5 V分别做什么</h2>
+<figure>
+<img src="assets/voltage-and-uart.svg"
+alt="电源电压与信号电平是不同规格" />
+<figcaption aria-hidden="true">电源电压与信号电平是不同规格</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>标签</th>
+<th>应核实的含义</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3V3 / 3.3V电源</td>
+<td>在电流预算内供给兼容负载的稳压电源轨</td>
+<td>当作无限功率电源</td>
+</tr>
+<tr class="even">
+<td>5V电源 / USB VBUS</td>
+<td>电源轨；允许电流取决于电源和连接</td>
+<td>接到3.3 V信号输入</td>
+</tr>
+<tr class="odd">
+<td>GPIO高/低</td>
+<td>相对于参考点的逻辑状态</td>
+<td>认为所有控制器电平相同</td>
+</tr>
+<tr class="even">
+<td>VCC / VDD / VIN</td>
+<td>与具体器件有关的供电或输入标记</td>
+<td>认为必定是5 V</td>
+</tr>
+<tr class="odd">
+<td>GND / 0V</td>
+<td>电路规定的参考和返回</td>
+<td>认为必定是保护接地</td>
+</tr>
+</tbody>
+</table>
+<p>树莓派排针GPIO信号使用3.3 V电平；专用5 V供电针脚不代表GPIO输入可承受5
+V。应核对准确板卡的<a
+href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">官方硬件资料</a>。以5
+V供电的传感器仍可能需要信号电平转换；有些模块自带，有些没有。必须核对双向信号，也要核对上拉电阻所接电压。</p>
+<p>不能用GPIO信号脚直接给电机或继电器线圈供电。其电流和开关特性需要合适驱动与供电安排；这属于电气设计，EPICS软件不能替代。</p>
+<h2 id="rx-tx-ra及其他标记">12 RX TX RA及其他标记</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>标记</th>
+<th>入门含义</th>
+<th>连接原则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TX / TXD</td>
+<td>从被标记端发送数据</td>
+<td>核实后连接对端兼容RX</td>
+</tr>
+<tr class="even">
+<td>RX / RXD</td>
+<td>在被标记端接收数据</td>
+<td>连接对端兼容TX</td>
+</tr>
+<tr class="odd">
+<td>RA / RA0</td>
+<td>不是统一接口名称</td>
+<td>查准确板卡资料，不能猜作TX、电源或地</td>
+</tr>
+<tr class="even">
+<td>SDA / SCL</td>
+<td>I2C数据/时钟</td>
+<td>核对上拉电平和地址</td>
+</tr>
+<tr class="odd">
+<td>MOSI / MISO / SCLK / CS</td>
+<td>常见SPI信号名</td>
+<td>以控制器为参考定义方向，并核对器件命名</td>
+</tr>
+<tr class="even">
+<td>A0 / ADC</td>
+<td>常见模拟通道或针脚名称</td>
+<td>含义、量程、分辨率取决于具体器件</td>
+</tr>
+<tr class="odd">
+<td>PWM</td>
+<td>定时开关输出方法</td>
+<td>不自动等于连续可调模拟电压</td>
+</tr>
+<tr class="even">
+<td>D+ / D-</td>
+<td>常见USB接口中的差分数据线</td>
+<td>不是UART的RX/TX跳线</td>
+</tr>
+</tbody>
+</table>
+<p>UART两端还必须匹配波特率、数据位、校验和停止位。“9600
+8N1”只是示例，并非所有模块的设置。USB转UART适配器负责接口转换，也有自己的逻辑电平规格。跳帽可能只改变供电输出，并不改变全部信号电平，必须读准确型号说明。TTL/CMOS
+UART、RS-232和RS-485是不同的电气接口。</p>
+<h2 id="线材连接器与面包板">13 线材连接器与面包板</h2>
+<p>跳线连接端子；FFC排线传送多路规定接点；USB线有标准定义的供电和数据结构。公头/母头描述机械接触形式。从正面、背面或焊接面观察时，针脚可能镜像；应根据文件中的1脚标记计数，不能只从照片左边数。</p>
+<p>面包板内部把若干孔连通，电源轨可能中间断开，左右电源轨也可能独立。断电后用合适的通断检查理解手上板子的真实结构。线表必须记录起点端子、终点端子、功能、方向、电压域、线标和核实证据。</p>
+<p>仅供充电或损坏的USB线可能能供电却无法传输数据。USB-A、USB-B、Micro-USB、USB-C是连接器类别；外形不能单独证明速度、功率能力或设备协议。Pi电源及相机排线不能只凭“插得进去”来选。</p>
+<h2 id="gpio编号输入与输出">14 GPIO编号输入与输出</h2>
+<p><strong>物理针脚号</strong>表示连接器上的位置，<strong>BCM/GPIO号</strong>表示控制器信号，两种编号不同。应查准确板卡后同时记录。电源与GND针脚不是普通可配置GPIO。</p>
+<p>输入用于观察信号，输出用于驱动信号。悬空输入缺少确定默认状态，适用时用上拉/下拉电阻建立默认状态。<strong>低有效</strong>表示低电平对应动作被触发。<strong>消抖</strong>处理机械触点造成的快速多次变化。输入允许的最高电压，与识别逻辑高的阈值不是同一规格。</p>
+<h2 id="i2c-spi-uart-单总线-adc与pwm">15 I2C SPI UART 单总线
+ADC与PWM</h2>
+<p>I2C让带地址的设备共享数据和时钟；同总线上地址重复需要解决。SPI常用时钟、方向明确的数据和片选。UART是异步分帧串行通信。1-wire是独立协议，名称不代表无需电源或参考连接。USB有自己的主机/设备角色、信号和枚举过程。</p>
+<p>ADC把允许范围内的模拟输入转换为整数码。按一种理想单极性换算约定，N位ADC可写为<code>电压 ≈ code × Vref / (2^N - 1)</code>；真实器件的参考电压、传递函数、输入范围及校准都很重要。教学夹具0..255的范围不能代替真实ADC分辨率。</p>
+<p>PWM改变每周期导通时间比例。频率为<code>f</code>时，周期<code>T = 1/f</code>，占空比<code>D = 导通时间/T</code>。2
+kHz、25%的示例中，周期0.5 ms，导通0.125
+ms；它仍是开关波形，不自动等于恒定0.825
+V，滤波和负载响应是另外的问题。</p>
+<h2 id="准备raspberry-pi-os">16 准备Raspberry Pi OS</h2>
+<p>记录准确Pi型号、合适电源、存储介质和相机型号。树莓派单板电脑、Pi
+Pico微控制器及Arduino的电气与软件要求不同。使用<a
+href="https://www.raspberrypi.com/documentation/computers/getting-started.html">官方入门指南</a>及Raspberry
+Pi
+Imager选择支持的系统。写入系统镜像会破坏目标存储上的数据，必须识别正确设备并先保留所需文件。</p>
+<p>在支持的配置流程中设置主机名、用户和网络，不要把凭据放进手册截图。启动后记录系统版本与板卡型号，分清自己是在Pi桌面操作还是通过SSH远程连接。以下是<strong>在Pi上而不是Mac上</strong>执行的只读识别命令：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /proc/device-tree/model</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-m</span></span></code></pre></div>
+<p>这些命令确定环境，不证明相机可用。Pi系统的相机软件包与Mac的模拟器环境应独立管理。</p>
+<h2 id="先区分csi相机与usb摄像头">17 先区分CSI相机与USB摄像头</h2>
+<p>树莓派CSI相机使用特定排线连接器及驱动栈。USB摄像头通过USB连接，不能把其线接到CSI接口。显示器排线接口与相机接口也不会因为外形接近就可互换。</p>
+<p>官方相机配置中，Pi 4及以前的旗舰板卡使用标准15接点相机接口，Pi
+5和Zero使用较小的22接点板端接口，需要相应相机线。其他板卡、转接板和第三方相机有各自要求。按照<a
+href="https://www.raspberrypi.com/documentation/accessories/camera.html">官方相机硬件指南</a>核对接点数、间距、排线类型和方向。</p>
+<h2 id="逐步连接csi相机">18 逐步连接CSI相机</h2>
+<ol type="1">
+<li>拍下准确Pi名称、相机标识和两端连接器；操作卡扣前先确定线材正确。</li>
+<li>正常关机并拔掉电源，考虑其他可能的供电来源，按合适防静电方法拿取相机。</li>
+<li>找到资料指定的相机接口，并按说明操作卡扣；不能拔掉卡扣，也不能强塞不匹配排线。</li>
+<li>将排线平直插入到规定深度。接点朝向取决于具体板卡和相机资料，“蓝面永远朝某方向”不是通用规则。</li>
+<li>锁好卡扣，确认插入平正且牢固，并安排应力释放；Pi端和相机端都要检查。</li>
+<li>恢复供电，启动支持的系统，再按下一节确认检测到的设备。</li>
+</ol>
+<p>本补充手册中的概念图不是连接器方向实拍。最终实物课程还需要准确设备、排线两端及安装前后的照片。</p>
+<h2 id="检测预览并保存第一张图">19 检测预览并保存第一张图</h2>
+<p>现代Raspberry Pi
+OS资料使用<code>rpicam-*</code>工具。旧<code>raspistill</code>/<code>raspivid</code>及原版Picamera教程对应另一套已过时的栈。参见<a
+href="https://www.raspberrypi.com/documentation/computers/camera_software.html">当前软件指南</a>。</p>
+<p>在已连接支持的CSI相机的Pi上执行：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-hello</span> <span class="at">--list-cameras</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-hello</span> <span class="at">--timeout</span> 5000</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> camera-results</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-still</span> <span class="at">--output</span> camera-results/first-camera.jpg</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> camera-results/first-camera.jpg</span></code></pre></div>
+<p>预期结果为相机身份/模式清单、适用显示环境中的预览，以及可以打开的非空JPEG。仅进程退出或文件名出现不能证明图像质量，还要检查焦点、方向、曝光和目标场景。无桌面远程环境的预览条件不同，必要时按官方说明使用无预览选项，不能仅因没有桌面窗口就判断传感器故障。</p>
+<p>如果命令缺失，先核实系统及版本，再查支持的包安装流程。支持的Raspberry
+Pi
+OS路线使用<code>sudo apt update</code>，然后<code>sudo apt install rpicam-apps</code>；这是Pi
+OS的包管理命令，不用于macOS。<a
+href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">官方Picamera2手册</a>介绍当前Python相机路线，按对应系统采用其支持的软件包。不能仅因旧教程要求，就向已工作的系统栈混入来源不明的pip相机包。</p>
+<p>USB摄像头应走对应Linux/UVC/V4L2支持路线，CSI命令不自动适用。接入设备变化后，设备节点和选择序号可能变化，应记录实际身份，不能认为第一个序号永远代表同一台相机。</p>
+<h2 id="以后如何把相机接入epics">20 以后如何把相机接入EPICS</h2>
+<p>先证明相机能检测、能得到可读图像，再建立独占采集并保存图像的服务。EPICS可发布采集状态、设备支持的曝光设置、帧计数、质量和文件引用。文件引用不是图像字节本身。科学探测器可能使用areaDetector等独立服务，选型取决于设备和吞吐量。</p>
+<p>当前学习包只有离线相机概念，没有经过调试验收的Pi相机IOC。模拟相机截图不能代替实物验收。不得在发布手册中暴露凭据、私有网络端点，或相机场景中的无关人员及文件。</p>
+<h2 id="有顺序地测量和排错">21 有顺序地测量和排错</h2>
+<p>测量低压直流前，应识别万用表功能、量程、表笔插孔和参考点。电压跨两点测量；电流测量需要不同接法，往往还要换表笔插孔。把电流表直接跨接电源可能短路。通断及电阻检查通常在电路断电时进行，按真实万用表和设备说明执行。</p>
+<p>依次检查：供电 → 接线 → 电气电平 → 接口识别 → 驱动 → IOC → 客户端 →
+记录。保留最后正常配置，一次改变一件事，记录结果并保留失败证据。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pi通电但串口不通信</td>
+<td>数据线能力、设备节点、电平、TX/RX方向、参考、帧格式</td>
+</tr>
+<tr class="even">
+<td>输入随机变化</td>
+<td>悬空、错误参考、上拉/下拉、编号或有效极性错误</td>
+</tr>
+<tr class="odd">
+<td>ACK正常但LED不亮</td>
+<td>SIM/HW、极性、真实接线、电阻/驱动/供电和独立观察</td>
+</tr>
+<tr class="even">
+<td>检测不到相机</td>
+<td>准确接口与线材、两端、断电后重新插接、传感器/系统/驱动支持</td>
+</tr>
+<tr class="odd">
+<td>相机已列出但预览失败</td>
+<td>桌面/无桌面显示路径、其他程序占用、命令选项</td>
+</tr>
+<tr class="even">
+<td>PV连通但数据旧</td>
+<td>质量、采样时间、年龄、采集状态、后端冻结</td>
+</tr>
+<tr class="odd">
+<td>单个模块正常而组合失败</td>
+<td>共享针脚、地址、功率预算、连接所有权</td>
+</tr>
+</tbody>
+</table>
+<h2 id="每节图文课程必须展示什么">22 每节图文课程必须展示什么</h2>
+<p>包含前提检查、标注器材照片、接口近照、可编辑概念/原理图、线表、电源与信号限制、安装配置截图、编号操作、预期数值及图、输出位置、保存/重开、停止/清理和恢复方法。截图应记录软件版本、模式、动作及解释；实测照片和曲线还应记录条件与方法。</p>
+<p>相机课待补实物证据为：型号标签、正确线材两端、卡扣开/关、最终走线、系统版本、检测输出、预览、保存图像。缺少的证据明确标为待完成，不能把看似合理的连接器图称为已观察安装。</p>
+<h2 id="继续扩展基础课程">23 继续扩展基础课程</h2>
+<p>随着实际需要加入：二进制/十六进制和单位，数据手册与电路图，极性与保护，晶体管/MOSFET及续流，上拉和开漏总线，校准与不确定度，采样/混叠/时间戳，文件/JSON/CSV，Python报错与日志，网络发现与访问控制，EPICS记录/字段/报警/归档，版本管理和可复现发布，相机曝光/增益/帧率/焦点，以及来源、模拟、集成、操作者和实物证据的区别。</p>
+<p>每个主题采用小例子、插图、适用的计算示例，以及学习者可以执行的检查。第一节模拟课成功之前，不要求先掌握全部高级概念。</p>
+<h2 id="来源与证据界限">24 来源与证据界限</h2>
+<p>官方页面核查日期为2026年10月23日。链接支持EPICS角色与协议、安装路线、Pi
+GPIO电平、相机型号/线材/软件差别。一般电路计算属于解释性设计示例。所有者准确硬件、接线和相机安装仍未核实，本写作任务没有执行上述设备命令。独立中英文内容及HTML静态检查只构成文档证据，不是实物验收。</p>
+</body>
+</html>

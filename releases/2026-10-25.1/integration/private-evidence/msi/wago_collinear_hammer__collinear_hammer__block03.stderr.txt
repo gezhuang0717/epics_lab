@@ -1,0 +1,2 @@
+msi: Can't open file '../global_wago_templates/wago_DO_control_with_interlocks.template'
+input: '' at 

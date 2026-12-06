@@ -1,0 +1,5 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/bi_bit.template" { pattern
+{  P,    R,   PORT,     OFFSET,     ZNAM,        ONAM,     ZSV,        OSV,       SCAN}
+{MRTOF, DI1,  MRTOF_DI,      0,  "-", "open", "NO_ALARM", "NO_ALARM", "1 second"}
+{MRTOF, DI2,  MRTOF_DI,      1,  "-", "closed", "NO_ALARM", "MAJOR", "1 second"}
+}

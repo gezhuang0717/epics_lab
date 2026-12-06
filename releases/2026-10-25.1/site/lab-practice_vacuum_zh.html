@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真空与气体 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="lab-practice_vacuum_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="真空与气体">真空与气体</h1>
+<p>在同一版本目录打开
+<strong>Start_Lab_Controls.command</strong>。这是含三个合成实验室过程的独立桌面。点击
+<strong>Start simulation</strong>，选择一个设备族，等待新鲜的
+<strong>SIM</strong>
+数据。改变设备族会停止全部输出，因此发送新设备族设置前要再次点击
+<strong>Enable outputs</strong>。</p>
+<p>在预设选择框按 ID 选示例，先点 <strong>Enable outputs</strong>，再点
+<strong>Apply preset</strong>。<strong>Apply preset
+会立即发送预设参数</strong>，并非只填输入框。自行尝试时修改有名称的控件，再点
+<strong>Apply controls</strong>。按所列时间观察，然后点 <strong>Save my
+run → Open my result</strong>。每次保存会创建
+<code>outputs/lab-YYYYmmdd-HHMMSS-ffffff/report.html</code>
+及配套记录文件。每个目标保存一次，记录观察结果和对应路径。</p>
+<p><a
+href="../outputs/lab-20261025-175456-453305/report.html">打开已有的模拟保存记录</a>
+— 你的运行会保存到另一个带时间戳的目录。</p>
+<h2 id="按顺序完成这些目标">按顺序完成这些目标</h2>
+<p><span id="v1"></span></p>
+<h2 id="v1-抽真空">V1 · 抽真空</h2>
+<p><strong>应用前：</strong> 所引用的 5 s 数值要求从新模拟开始。</p>
+<p><strong>操作：</strong> 在预设选择框选
+<strong>V1</strong>，输出已使能时点击 <strong>Apply
+preset</strong>，发送以下有名称的设置：</p>
+<p>泵 (<code>PUMP:CMD</code>) → <code>1</code> ; 进气阀
+(<code>VALVE:CMD</code>) → <code>0</code> ; 气体流量
+(<code>FLOW:CMD</code>) → <code>0</code> sccm; 漏气扰动
+(<code>LEAK:CMD</code>) → <code>0</code> mbar</p>
+<p><strong>观察 5 s：</strong> 从新模型开始，5 s 后压强由约 0.001 降至
+7.73e-6 mbar。</p>
+<p><strong>保存：</strong> 点击 <strong>Save my run → Open my
+result</strong>，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。</p>
+<p><span id="v2"></span></p>
+<h2 id="v2-观察漏气">V2 · 观察漏气</h2>
+<p><strong>应用前：</strong> 保持同一设备族，接着 V1 做。</p>
+<p><strong>操作：</strong> 在预设选择框选
+<strong>V2</strong>，输出已使能时点击 <strong>Apply
+preset</strong>，发送以下有名称的设置：</p>
+<p>泵 (<code>PUMP:CMD</code>) → <code>1</code> ; 进气阀
+(<code>VALVE:CMD</code>) → <code>0</code> ; 气体流量
+(<code>FLOW:CMD</code>) → <code>0</code> sccm; 漏气扰动
+(<code>LEAK:CMD</code>) → <code>0.003</code> mbar</p>
+<p><strong>观察 5 s：</strong> 泵保持开启，漏气使平衡压强趋近 0.003001
+mbar。</p>
+<p><strong>保存：</strong> 点击 <strong>Save my run → Open my
+result</strong>，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。</p>
+<p><span id="v3"></span></p>
+<h2 id="v3-通入气体">V3 · 通入气体</h2>
+<p><strong>应用前：</strong> 接着 V2 做；本预设也会清除漏气扰动。</p>
+<p><strong>操作：</strong> 在预设选择框选
+<strong>V3</strong>，输出已使能时点击 <strong>Apply
+preset</strong>，发送以下有名称的设置：</p>
+<p>泵 (<code>PUMP:CMD</code>) → <code>1</code> ; 进气阀
+(<code>VALVE:CMD</code>) → <code>1</code> ; 气体流量
+(<code>FLOW:CMD</code>) → <code>2</code> sccm; 漏气扰动
+(<code>LEAK:CMD</code>) → <code>0</code> mbar</p>
+<p><strong>观察 5 s：</strong> 泵和阀开启、流量 2 sccm 时压强趋近
+0.002001 mbar；关闭阀后恢复。</p>
+<p><strong>保存：</strong> 点击 <strong>Save my run → Open my
+result</strong>，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。</p>
+<h2 id="模型为何这样变化">模型为何这样变化</h2>
+<pre class="text"><code>Pbase(n+1)=Ptarget+(Pbase(n)-Ptarget)*exp(-dt/1 s); Ptarget=(1e-6 if pump else 0.001)+0.001*flow*valve mbar; Pleak(n+1)=leak+(Pleak(n)-leak)*exp(-dt/1 s); P=Pbase+Pleak.</code></pre>
+<p>合成时间常数为 1 s；流量范围 0..10 sccm；漏气 0..0.01 mbar
+表示附加的平衡压强扰动。不推断实际容积、抽速或 WAGO 寄存器映射。</p>
+<table>
+<thead>
+<tr class="header">
+<th>有名称的控件</th>
+<th>允许范围</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>泵 (<code>PUMP:CMD</code>)</td>
+<td>0 … 1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>进气阀 (<code>VALVE:CMD</code>)</td>
+<td>0 … 1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>气体流量 (<code>FLOW:CMD</code>)</td>
+<td>0 … 10</td>
+<td>sccm</td>
+</tr>
+<tr class="even">
+<td>漏气扰动 (<code>LEAK:CMD</code>)</td>
+<td>0 … 0.01</td>
+<td>mbar</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>读回/状态 PV</th>
+<th>单位</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLED</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>DATA:AGE</code></td>
+<td>s</td>
+<td>float</td>
+</tr>
+<tr class="odd">
+<td><code>TIMESTAMP</code></td>
+<td>s</td>
+<td>float</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:TEXT</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>PUMP:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>VALVE:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="even">
+<td><code>FLOW:ACK</code></td>
+<td>sccm</td>
+<td>float</td>
+</tr>
+<tr class="odd">
+<td><code>PRESSURE:RB</code></td>
+<td>mbar</td>
+<td>float</td>
+</tr>
+</tbody>
+</table>
+<h2 id="结束并检查结果">结束并检查结果</h2>
+<p>如果下一个目标明确要求保留状态（T1→T2，或 T1→T3
+比较），先完成并保存该目标。其他情况下，保存后点击 <strong>STOP
+outputs</strong>，等待 <code>OUTPUT:ENABLED=0</code> 与新的
+<code>STOP:ACK</code>。电源电压/电流及加热输出归零；真空泵、阀和流量确认归零，压强继续按模型弛豫。温控模型保留温度并被动冷却；STOP
+不会瞬间回到环境温度。点击 <strong>Stop simulation</strong>。重新打开
+<code>report.html</code> 不会启动 IOC 或重放请求。<strong>Reopen saved
+run</strong> 打开只读记录视图。</p>
+<p>需要新初始状态时，停止模拟后再启动。只换预设不会重置过程；同族预设保留模型状态，切换设备族则向全部族发送
+STOP。STOP、故障或重启后，发送设置前必须再次明确使能。</p>
+<h2 id="趋势不同时">趋势不同时</h2>
+<p>检查 <strong>SIM</strong>、已连接、质量新鲜及观察时间。确认先点
+<strong>Enable outputs</strong> 再点 <strong>Apply
+preset</strong>。请求/ACK
+与计算的过程读回值有区别。核对上面的初始状态要求，例如从已有电压开始的斜坡与从零开始不同。保留失败信息、保存证据，然后停止。故障选择器提供正常/冻结/断连练习；清除故障后输出仍禁用，不重放旧请求。</p>
+<p>这里是通过真实本机 CA
+提供的自主编写、有界软件模型。公式与数值预期不能验证真实真空腔、电源、加热器、传感器、协议驱动、接线或联锁。真空模型仅使用虚拟过程地址，不提供实物
+WAGO 寄存器映射。</p>
+<p><a href="more-examples_zh.html">返回全部实验</a> · <a
+href="lab-practice_vacuum_en.html">另一种语言</a></p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

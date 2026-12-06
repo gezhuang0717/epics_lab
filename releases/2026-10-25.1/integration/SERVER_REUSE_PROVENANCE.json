@@ -1,0 +1,1377 @@
+{
+  "evidence_class": "source_comparison_and_recovery_candidates",
+  "global_templates": [
+    {
+      "name": "WAGO_analog_IO.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO.template",
+      "sha256": "c03700c8443aa63496264fa678cae138e8ed5d40a0e078e81a750fca267f1917",
+      "bytes": 2266,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/WAGO_analog_IO.template",
+      "sibling_sha256": "c03700c8443aa63496264fa678cae138e8ed5d40a0e078e81a750fca267f1917",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "WAGO_analog_IO_asym.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO_asym.template",
+      "sha256": "168069b3cda948b5532ad7d37ccb743cbc2e7c4f13717b3ebcdfe7cdd94e1329",
+      "bytes": 2274,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/WAGO_analog_IO_asym.template",
+      "sibling_sha256": "168069b3cda948b5532ad7d37ccb743cbc2e7c4f13717b3ebcdfe7cdd94e1329",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai.template",
+      "sha256": "9e4f812e980042b316755093d19d1e5578ed2c9b06391650e0f03815e7f0079f",
+      "bytes": 397,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai.template",
+      "sibling_sha256": "9e4f812e980042b316755093d19d1e5578ed2c9b06391650e0f03815e7f0079f",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_FR_calib.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_FR_calib.template",
+      "sha256": "cf834aad1ef519441744b01d87c521fb63e2810132acf2cada9ceee390f07010",
+      "bytes": 782,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_FR_calib.template",
+      "sibling_sha256": "cf834aad1ef519441744b01d87c521fb63e2810132acf2cada9ceee390f07010",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_asym.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_asym.template",
+      "sha256": "168069b3cda948b5532ad7d37ccb743cbc2e7c4f13717b3ebcdfe7cdd94e1329",
+      "bytes": 2274,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_asym.template",
+      "sibling_sha256": "168069b3cda948b5532ad7d37ccb743cbc2e7c4f13717b3ebcdfe7cdd94e1329",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_average.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template",
+      "sha256": "a80b02c026c7e30fb247c1998a03fdf044273a65fe52bf8263a53882b0dffcd1",
+      "bytes": 694,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_average.template",
+      "sibling_sha256": "a80b02c026c7e30fb247c1998a03fdf044273a65fe52bf8263a53882b0dffcd1",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_average_v2.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average_v2.template",
+      "sha256": "8c809da8374cf1634c6756436b7c70ed95a60f5ee6b94d11fe0045cea1a1ab3a",
+      "bytes": 512,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_average_v2.template",
+      "sibling_sha256": "8c809da8374cf1634c6756436b7c70ed95a60f5ee6b94d11fe0045cea1a1ab3a",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_slope.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_slope.template",
+      "sha256": "182bfcbf700128e58ebf7fe9fdfaf18a831bfea545ace0dffe15f7d6cfb89583",
+      "bytes": 407,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_slope.template",
+      "sibling_sha256": "182bfcbf700128e58ebf7fe9fdfaf18a831bfea545ace0dffe15f7d6cfb89583",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ai_smooth.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_smooth.template",
+      "sha256": "8f6326103b6a142edb94bbc8a94090ba00f6b8a7011c0293112558d45fddc431",
+      "bytes": 393,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ai_smooth.template",
+      "sibling_sha256": "8f6326103b6a142edb94bbc8a94090ba00f6b8a7011c0293112558d45fddc431",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "analog_interlock_manual.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/analog_interlock_manual.template",
+      "sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "bytes": 1576,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/analog_interlock_manual.template",
+      "sibling_sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "ao.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ao.template",
+      "sha256": "bb89fb88d1332dbfab6757286af737e729a2a1bc0b3462d03fcdb8cc3395d3de",
+      "bytes": 345,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/ao.template",
+      "sibling_sha256": "bb89fb88d1332dbfab6757286af737e729a2a1bc0b3462d03fcdb8cc3395d3de",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "bi_bit.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template",
+      "sha256": "c3f8c825952e930202fcbf8792636d0d30d72f644a7cccc48c6161b429c088b4",
+      "bytes": 280,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/bi_bit.template",
+      "sibling_sha256": "c3f8c825952e930202fcbf8792636d0d30d72f644a7cccc48c6161b429c088b4",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "bo_bit.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template",
+      "sha256": "6cb0fe1f7f0f873a9f8b3a673db77e2eae7cac0014941539f7d379fabc8d2458",
+      "bytes": 507,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/bo_bit.template",
+      "sibling_sha256": "6cb0fe1f7f0f873a9f8b3a673db77e2eae7cac0014941539f7d379fabc8d2458",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "bo_bit_with_HIGH.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit_with_HIGH.template",
+      "sha256": "6220317d7a404b9949059ae381884ce5525abe129e61a68a3569a22360826434",
+      "bytes": 299,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/bo_bit_with_HIGH.template",
+      "sibling_sha256": "6220317d7a404b9949059ae381884ce5525abe129e61a68a3569a22360826434",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "bo_interlocker.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_interlocker.template",
+      "sha256": "9c45ccd4088bfbcadd6e02a22a22cc4e912e3c5976d8bdb52142d6168cc1d122",
+      "bytes": 1615,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/bo_interlocker.template",
+      "sibling_sha256": "9c45ccd4088bfbcadd6e02a22a22cc4e912e3c5976d8bdb52142d6168cc1d122",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "spellman_MPS_series_io_with_interlocks.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template",
+      "sha256": "5e77fc3c104e4e5ffd93f2761ea95f8987a2f815832dfd41403b3006bd97b6dd",
+      "bytes": 4362,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/spellman_MPS_series_io_with_interlocks.template",
+      "sibling_sha256": "5e77fc3c104e4e5ffd93f2761ea95f8987a2f815832dfd41403b3006bd97b6dd",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "spellman_manual_relay.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_manual_relay.template",
+      "sha256": "2d172e78bca14221b16e6251a76d691b54e37dbd7e358ae9faa1700506ed3403",
+      "bytes": 267,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/spellman_manual_relay.template",
+      "sibling_sha256": "2d172e78bca14221b16e6251a76d691b54e37dbd7e358ae9faa1700506ed3403",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "voltage_discharger.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/voltage_discharger.template",
+      "sha256": "d99555cc2dcc8a76f68a2f595deb582f133d73638449818aac0a3c22807fa663",
+      "bytes": 579,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/voltage_discharger.template",
+      "sibling_sha256": "d99555cc2dcc8a76f68a2f595deb582f133d73638449818aac0a3c22807fa663",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    },
+    {
+      "name": "wago_DO_control_with_interlocks.template",
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/wago_DO_control_with_interlocks.template",
+      "sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "bytes": 1576,
+      "sibling_path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main 2/global_wago_templates/wago_DO_control_with_interlocks.template",
+      "sibling_sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "sibling_identical": true,
+      "inspection": "all text read and static record/macro review; not loaded",
+      "licence": "not declared"
+    }
+  ],
+  "hprf_candidates": [
+    {
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/epics_patches/hprf/hprf.template",
+      "name": "hprf.template",
+      "sha256": "b30b46174a76ace8a7d6a241008318781c9959847780b09a79ce9f65bbd67fdc",
+      "bytes": 4446,
+      "inspection": "static text read; no compilation or driver loading",
+      "licence": "authorship header present; no licence grant in inspected source"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/epics_patches/hprf/hprf_driver.cpp",
+      "name": "hprf_driver.cpp",
+      "sha256": "f7ad8cedcc10b6836613cd72051ea774bdb58044348b3b885b7a634b2189f434",
+      "bytes": 29198,
+      "inspection": "static text read; no compilation or driver loading",
+      "licence": "authorship header present; no licence grant in inspected source"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/epics_patches/hprf/hprf_driver.h",
+      "name": "hprf_driver.h",
+      "sha256": "1998518d7900ec392830539f91be06823576a03d8b11fbd969d08251ca21038d",
+      "bytes": 5119,
+      "inspection": "static text read; no compilation or driver loading",
+      "licence": "authorship header present; no licence grant in inspected source"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/epics_patches/hprf/hprf_fixes.patch",
+      "name": "hprf_fixes.patch",
+      "sha256": "be73ecc94af956527f6f8165dc81a53462470032678511968a213c4603b5bb11",
+      "bytes": 19582,
+      "inspection": "static text read; no compilation or driver loading",
+      "licence": "authorship header present; no licence grant in inspected source"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/epics_patches/hprf/parameter.h",
+      "name": "parameter.h",
+      "sha256": "9f6d6a70063ab7bcf873125cfd45173bb51257fcf20bbac61ed3d00302915961",
+      "bytes": 605,
+      "inspection": "static text read; no compilation or driver loading",
+      "licence": "authorship header present; no licence grant in inspected source"
+    }
+  ],
+  "comparison": [
+    {
+      "relative_path": "README.md",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "76e9a2557372e049a56fc0632b7e250653690f1429f9ae17aca587a1697d0c0f",
+      "recovery_sha256": "40b3a1e132c355507982c244978a31176fc87548bbedd11e7987f72257d296b0",
+      "identical": false
+    },
+    {
+      "relative_path": "mrtof_pressure/manual_atmigraf100_en.pdf",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "1e8425225aa5083b8e976d0e808a6c1c503067f880c74b6e1f993781d5900d50",
+      "recovery_sha256": "1e8425225aa5083b8e976d0e808a6c1c503067f880c74b6e1f993781d5900d50",
+      "identical": true
+    },
+    {
+      "relative_path": "mrtof_pressure/moxa-mrtof-pressure.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d89458a412ed47bbf97a7682609663f48b33efa8f8c2fb6f9c110b57763b3639",
+      "recovery_sha256": "d89458a412ed47bbf97a7682609663f48b33efa8f8c2fb6f9c110b57763b3639",
+      "identical": true
+    },
+    {
+      "relative_path": "mrtof_pressure/moxa-mrtof-pressure.proto",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "2b3182f5bc8db6fad208c0d42d6289d42cb6c56e7688038eb625d6cedbae96ae",
+      "recovery_sha256": "2b3182f5bc8db6fad208c0d42d6289d42cb6c56e7688038eb625d6cedbae96ae",
+      "identical": true
+    },
+    {
+      "relative_path": "mrtof_pressure/moxa-mrtof-pressure_start.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "889442033889c851099da74272b355419b4cc10eb03efc19f649c2a6d261f3e3",
+      "recovery_sha256": "889442033889c851099da74272b355419b4cc10eb03efc19f649c2a6d261f3e3",
+      "identical": true
+    },
+    {
+      "relative_path": "spigrf/hprf.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5d130be0f16f02cac3587e89cfdf876bb9f4ccbbf192a817c13b6d0d36fb6e13",
+      "recovery_sha256": "5d130be0f16f02cac3587e89cfdf876bb9f4ccbbf192a817c13b6d0d36fb6e13",
+      "identical": true
+    },
+    {
+      "relative_path": "spigrf/rf.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "9134b97b91c0df2eda02db43dffa42bf0b0a14e73461fa2ca0ff4da3af031535",
+      "recovery_sha256": "9134b97b91c0df2eda02db43dffa42bf0b0a14e73461fa2ca0ff4da3af031535",
+      "identical": true
+    },
+    {
+      "relative_path": "spigrf/st.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ed792bb16286d84c6e44e7caa0a6d480b02ea5ef155f21b935cd68875474df49",
+      "recovery_sha256": "ed792bb16286d84c6e44e7caa0a6d480b02ea5ef155f21b935cd68875474df49",
+      "identical": true
+    },
+    {
+      "relative_path": "teslameter/pcaspy_picoammeter.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "93e8f681b6c078a60316fa7c3604469f0793f46e3cd15492ade3052730043b83",
+      "recovery_sha256": "63f218fdad1b1a5a185d57dbb251e5359cf98758e8f33dae5839c82d63a49311",
+      "identical": false
+    },
+    {
+      "relative_path": "teslameter/picoammeter.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7a4dcc05d00cc245cb449d923a1d66e2a9b954286e1c2d59bfb438e9b5f95d75",
+      "recovery_sha256": "c934d3d41d910790e0f6a4ca9d1c7e5de09774cfb4d387ef6f31963132d1d8ef",
+      "identical": false
+    },
+    {
+      "relative_path": "teslameter/teslaing.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7a46155200aca17fac7ce69414bcf197d43f9f031e49c22b08a6444bffb44287",
+      "recovery_sha256": "63214e501e2fab094329549cf8bd846ea7f84afddeed745b271db91e4def69be",
+      "identical": false
+    },
+    {
+      "relative_path": "traprf/bak/hprf.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "8d23314460c899408ef53cf2cf745d23a41182a0f95d40b881fe7f0b60244381",
+      "recovery_sha256": "8d23314460c899408ef53cf2cf745d23a41182a0f95d40b881fe7f0b60244381",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/bak/rf.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "06afde96298cb20d911b056735e31f5c39e1ba53b2163caf7bd47f31119405a0",
+      "recovery_sha256": "06afde96298cb20d911b056735e31f5c39e1ba53b2163caf7bd47f31119405a0",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/bak/st.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ead2d3d6b5357eb8048e386e34a6decaee27e4cd180f5336d5ca312b747faf07",
+      "recovery_sha256": "ead2d3d6b5357eb8048e386e34a6decaee27e4cd180f5336d5ca312b747faf07",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/envPaths-linux",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0886120db9b8930d4c100ccfc1af692f193383a79d88ef663040c6bfc10ffecf",
+      "recovery_sha256": "0886120db9b8930d4c100ccfc1af692f193383a79d88ef663040c6bfc10ffecf",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/hprf.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5d130be0f16f02cac3587e89cfdf876bb9f4ccbbf192a817c13b6d0d36fb6e13",
+      "recovery_sha256": "5d130be0f16f02cac3587e89cfdf876bb9f4ccbbf192a817c13b6d0d36fb6e13",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/hprf_2ch.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3af73fe8e569f7be5dce97501be5ba2950dbef13bcdb0ae8bde29db84801dc61",
+      "recovery_sha256": "3af73fe8e569f7be5dce97501be5ba2950dbef13bcdb0ae8bde29db84801dc61",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/hprf_setModAfterFreqChange.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "47c2a9bee9b516d8c8da8605b319efad20a6410e854188b85434a5fb70313bd8",
+      "recovery_sha256": "47c2a9bee9b516d8c8da8605b319efad20a6410e854188b85434a5fb70313bd8",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/rf.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "20fd1a5bd113c5a05f08634cad78123d80406740d2bedfa8ae7c662383abec8b",
+      "recovery_sha256": "20fd1a5bd113c5a05f08634cad78123d80406740d2bedfa8ae7c662383abec8b",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/run-qad.sh",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "609e39ef02ab4e281149412f1e8e0eaeed7ce8d3db2c1b56ee6f065396676776",
+      "recovery_sha256": "609e39ef02ab4e281149412f1e8e0eaeed7ce8d3db2c1b56ee6f065396676776",
+      "identical": true
+    },
+    {
+      "relative_path": "traprf/st.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5587b7a864303cde615e5035b1f63931c859b752b7a7129ce6d5d1b4c0ee10e5",
+      "recovery_sha256": "5587b7a864303cde615e5035b1f63931c859b752b7a7129ce6d5d1b4c0ee10e5",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/adel-values.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d3fa218af6b3c3f249f8b70ea7da5de8724f2833c3e207ffa5b5c6f0c497b9a7",
+      "recovery_sha256": "d3fa218af6b3c3f249f8b70ea7da5de8724f2833c3e207ffa5b5c6f0c497b9a7",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/calc.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "52981323b286f96e676a289d1b0aa75a28a0dd34b9a3b02b8e564f1a1ab30866",
+      "recovery_sha256": "52981323b286f96e676a289d1b0aa75a28a0dd34b9a3b02b8e564f1a1ab30866",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/laser.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e2e1d4f59116cc63a60182e54f4f474a1e82f64e9803c1a75cff6ad1d33652fa",
+      "recovery_sha256": "27430210fe14a3271000bad11b480faa646da2f848745f0231adbf56a09016f7",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear/local_templates/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "recovery_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/local_templates/valve_interlock.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a99d1e31614f15c06f49ebc275190b292910cd1c44b5629fee32baa562d46df2",
+      "recovery_sha256": "a99d1e31614f15c06f49ebc275190b292910cd1c44b5629fee32baa562d46df2",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/st_collinear.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5fc4b74698e2b3625e1064a7f296d93a39f162780c38c70544243a79d3d74983",
+      "recovery_sha256": "5fc4b74698e2b3625e1064a7f296d93a39f162780c38c70544243a79d3d74983",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/st_collinear_calc_pressures.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b4fad717fd6e24ed6bfe0b2a7da590499e1dd19109e1ea65f372b5bf9588d002",
+      "recovery_sha256": "b4fad717fd6e24ed6bfe0b2a7da590499e1dd19109e1ea65f372b5bf9588d002",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear/steer_focus/steer_focus_EPICS_functionality.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "27ff69601616e654e462cfe821cb7f24c736e45ac5f304994caffa2437e488b5",
+      "recovery_sha256": "a17adbc253794a3676183fac10ea8d79884a94fd495da7825e5ac074e76fa803",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear/steer_focus/steer_focus_EPICS_server.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "15754928b5a1069505bea399e0f600a3ad0bcd7e5b5f5583bd4d8d8fe90e430d",
+      "recovery_sha256": "aef640966ad51030837ab36b129766d0ea0c9f899a857bf07ccc2c61e79ab1aa",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear/steer_focus/steer_focus_definitions.py",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "c27b782853d4fba08b8e3e13af66d9b3e44501767aabe029e61198aa5ac4987b",
+      "recovery_sha256": "269381a76e6ad66b2a8fcb558469217f3adb25ee4c661e3015393ed927599141",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear_hammer/collinear_hammer.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "cf82d2d4e6f204c42793a4976c1c0680ae2f98f4aa91d6fc73020b5df5a2e4c5",
+      "recovery_sha256": "892bf57b4a55d8413174ba1c9d5c87a891c1336eceed027a0953ea074f8644c6",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear_hammer/collinear_hammer.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "4293bbc1ed3a61872742624de75a2dd932d9f6ca027ca96353a930c1b0d23a97",
+      "recovery_sha256": "2daa8a3b65d805b814844aa0fabcbbc4e6b31b6834b343ab7dde07ddb7d08343",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_collinear_hammer/st_wago_collinear_hammer.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "90b96d6f89a5e281c3298df4862273450b5885d216239ecbbb7789cebfe0b579",
+      "recovery_sha256": "90b96d6f89a5e281c3298df4862273450b5885d216239ecbbb7789cebfe0b579",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_collinear_hammer/wago_DO_control_with_interlocks.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "recovery_sha256": "7b7b99d7f9fd9591723b18b11976640e5be9a8a887a59e24d0d348b6332819cd",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/RFQ_RF_comm_status.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "f334c03d635a50eee3404de679104f680a81c108737ff3f1d40e13721f4b22e9",
+      "recovery_sha256": "f334c03d635a50eee3404de679104f680a81c108737ff3f1d40e13721f4b22e9",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/adel-values.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "36ca14907d743589d07c768e6c7111a4df90581bf69e96794dd08e63dd8bcc61",
+      "recovery_sha256": "36ca14907d743589d07c768e6c7111a4df90581bf69e96794dd08e63dd8bcc61",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/alias.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "461fd7e90f6c08067097b72be9c13d050357f3ee5a70313a18d597bc7b111238",
+      "recovery_sha256": "461fd7e90f6c08067097b72be9c13d050357f3ee5a70313a18d597bc7b111238",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/cooler.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ea6cd9e74ba27a89bdaf485ba168e8739ffae77c1daa1e5e1e7845189c7270c9",
+      "recovery_sha256": "92b184a7407ef4505efed533d4eddd842aed11f711a82380e9a65adb1a2a3466",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_cooler/cooler_25_06_25.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "123ab332ca83de195e02864d30f1046548a6cb7989390b97862d2fa4eadc7d39",
+      "recovery_sha256": "123ab332ca83de195e02864d30f1046548a6cb7989390b97862d2fa4eadc7d39",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/gasline_pressure_pi_calc.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "f6ff421fa1b5583249488b30d59cccf521e67c99462669073e49cad1d35dfc2e",
+      "recovery_sha256": "010a8f1bafdc738edec4556c731cd3dae73607a5ccdae9586cf1af0796a50033",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_cooler/rfqbend.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "fec6fa874e6067c3cc1eb5678d19bb128d600332a642a59446df16f2c8ff4b27",
+      "recovery_sha256": "fec6fa874e6067c3cc1eb5678d19bb128d600332a642a59446df16f2c8ff4b27",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/st_cooler.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3f283120cb5f268f66a0e884ff55ffcb5b17bfa2fee22b9892e4565194b73dd2",
+      "recovery_sha256": "f3006dcd01b87b2d04c1fd1875a7442bd2197cdca9b208a3c0b280f6ee71de94",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_cooler/templates/ai.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "recovery_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ai_average.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e93a298e44b8913c8d317c4d5f05725c819c4f0e751c413ff3bb061417a9a583",
+      "recovery_sha256": "e93a298e44b8913c8d317c4d5f05725c819c4f0e751c413ff3bb061417a9a583",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "recovery_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ai_smooth_for_keithley.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "recovery_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ai_wago_alarms.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a64cd022bbe0934be6623580ff3be347176fa1a87141fb5a18301aaa05c058a8",
+      "recovery_sha256": "a64cd022bbe0934be6623580ff3be347176fa1a87141fb5a18301aaa05c058a8",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ao.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d469cbbdb931d88e989d54cbe3b275f33082b22ec085f4536e270626b69dabb6",
+      "recovery_sha256": "d469cbbdb931d88e989d54cbe3b275f33082b22ec085f4536e270626b69dabb6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/ao_wago_alarms.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "6cb2843b43406fa367b84bcfe23698f6442a875106a325ffa90d8ec9db37538a",
+      "recovery_sha256": "6cb2843b43406fa367b84bcfe23698f6442a875106a325ffa90d8ec9db37538a",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/asynRecord.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "recovery_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/bi_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0736bbb48f1fb7839f4c86cc38d84dc0445b7391e8c9a89fd456dcb561944147",
+      "recovery_sha256": "0736bbb48f1fb7839f4c86cc38d84dc0445b7391e8c9a89fd456dcb561944147",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/bi_word.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "recovery_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/bo_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0312093f865d34e2e1004fbd1e1e2faeb985bf8cdab010ef350f2be2687473b0",
+      "recovery_sha256": "0312093f865d34e2e1004fbd1e1e2faeb985bf8cdab010ef350f2be2687473b0",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/bo_bit_with_HIGH.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b4135c848937ffe9876db4ead2a68d047531ed72317acc8aadc8dfe7f986124f",
+      "recovery_sha256": "b4135c848937ffe9876db4ead2a68d047531ed72317acc8aadc8dfe7f986124f",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/current_to_voltage_converter.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d46479b7f911f73fba68e42a203f16346977cfa0e7bd6ea27ca013cceddb4195",
+      "recovery_sha256": "d46479b7f911f73fba68e42a203f16346977cfa0e7bd6ea27ca013cceddb4195",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/wago_ai.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "recovery_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_cooler/templates/wago_ao.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "recovery_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/adel-values.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e79f05eb7b82ca00180fa6c2894f46c50f24a7bfaed752e12ea540260be780d9",
+      "recovery_sha256": "e79f05eb7b82ca00180fa6c2894f46c50f24a7bfaed752e12ea540260be780d9",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/alias.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0c5d5937db3a5f7f8d4fec4eb1fde7be7aa2ca2fbad1f4249c4cffdaf851800c",
+      "recovery_sha256": "0c5d5937db3a5f7f8d4fec4eb1fde7be7aa2ca2fbad1f4249c4cffdaf851800c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/calc.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a153faab8c1f1b7ccf6e96780ddfe6eb95f1e89f6e660b0fa3b393251b32349d",
+      "recovery_sha256": "a153faab8c1f1b7ccf6e96780ddfe6eb95f1e89f6e660b0fa3b393251b32349d",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/cave.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b8b5052970027c57f227ae52357745787ed188808a688c861a305e10c3fd1078",
+      "recovery_sha256": "27f3855388fb8e2b4752ff3b873983c2882190dcc6684087c3bf1eb021198224",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/dump-valve-ilck.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5f8e366557c17081d6fcd9eba90c0d0f00e64840c9023e9d21dee763974fb207",
+      "recovery_sha256": "1a67b280795b8a1f9c7fc135c89ab84fd8de17e30ac5bc2acdf85d8df5528668",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/dump-valve-ilck.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recovery_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/hv-analog-read-ilck.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "6a7d22473e59255b78fbc89005be60355545cd3bb2e2db69b9e275735d0186f0",
+      "recovery_sha256": "6a7d22473e59255b78fbc89005be60355545cd3bb2e2db69b9e275735d0186f0",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/ilck.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "50cc18f8071ffd2876c7e44b0495bc2fab139dfd8fff7e693f87441991425773",
+      "recovery_sha256": "50cc18f8071ffd2876c7e44b0495bc2fab139dfd8fff7e693f87441991425773",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/local_templates/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "recovery_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/local_templates/ai_smooth_for_keithley.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "recovery_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/local_templates/valve_interlock.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a99d1e31614f15c06f49ebc275190b292910cd1c44b5629fee32baa562d46df2",
+      "recovery_sha256": "a99d1e31614f15c06f49ebc275190b292910cd1c44b5629fee32baa562d46df2",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/pressure.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "011e6e9854070dec3bb0fc43ce59b5bb3f5f1df0a0d465b9d568b7b27fdb04a4",
+      "recovery_sha256": "f9dcad09346864d4e3b9b6a0e8fd00c9b273a727ecc4a30b776d6bc09ae98ff0",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/safety.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "cb7b324a337a6c899018f10c48cbdfea1755640284ca82cfaed61a0a6e03df8b",
+      "recovery_sha256": "d4090574725d931613848ab24ec72addc3b653c301f410b78793f77a8f995ebf",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/safety.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "824b8bd4cbe3d5c68e98f564e53cf38c6331cc6b45b324863f3f62d2d5ab7a1f",
+      "recovery_sha256": "66071d0a781ccbfbf686f569ebca9cf77659a696bd9e5ca5ae67b90c259f8c7d",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/spig.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a539e4574b53a64745d866fb3ba68030ddf6db8f8a3dc568fc483146ad245e6b",
+      "recovery_sha256": "2ed56025311f5489bac97bc15293eebac1163c8a367c5d9de8be68f48d09cc1b",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/st_frontend.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7c9f4a0c9ee673773dfd83f03d75c38ce59c57546808f15005c08a05bb5746c0",
+      "recovery_sha256": "263ed8c39d6d854e63ec5ec9498baf5164b15189c3ab65d08ecbd260ad3ad172",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/st_just_calc_for_pressures.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ece6a51e99c21e40a95a4c8dba7426e12ceae273ff4a6c6a4cb19a77d8187bf4",
+      "recovery_sha256": "ece6a51e99c21e40a95a4c8dba7426e12ceae273ff4a6c6a4cb19a77d8187bf4",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_frontend/swyard.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0f71cd7c95a72f13c3725beebcce28e3b4f8bcc3b28cde16b355caf934bcde13",
+      "recovery_sha256": "5b10295af4ee5243d168063bfe6156edcc7390e282cbfe5cc94b3acb48c2d6cf",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/swyard2.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "de92c164b8cf0ce0558a57b873f727b82a11834dfe9989bf9ff0e8e82c2ca4e6",
+      "recovery_sha256": "cbeef8db58ae20bf48975a0743828ae37fdee7eab739a6f6cfd0dcfa5d2fd428",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/swyard2.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e33d7c16916df98e4eb0fded2d22b3088271c70d0539711177d55d8ae8b2f193",
+      "recovery_sha256": "b44caec3c2753a134eb6237acbd5c2ee8b13ec75016fe002174a3482371d54fd",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/vacuum.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "19cc8fe94a86f444568ba28e4374dc14c3137fd95b6a9ab229e2dfc89d6e36de",
+      "recovery_sha256": "1eff445c5b351ed321efc9133d5e615954bf7b9a4f5a39fa7217b0878bd6fcc2",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/valve_interlocks.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5df8685f9564de182f0fe140e8323b0413cfc011ddd042b2f5d8e7a7d623c61e",
+      "recovery_sha256": "bcb49e8e2ad082903ea475d2e0fc61a4e2bc8655075f9771d613fcb03bd01c4e",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_frontend/valves_actuators_etc.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "49e226dcda8b6ee260b76f93c71b88b26502a3a668bdfeed6ac140628d4403d7",
+      "recovery_sha256": "b15a38a833acc2f7f4f606049089316caa9eef37b9301014f1f701d504bf952e",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_igisol_gas_recycling/igisol_gas_recycling.db",
+      "exists_in_recovery_tree": false,
+      "source_sha256": "7c7a1bb4f2ee916018778568d4a99d87013cc4127595cbf9633413cb1544363a",
+      "recovery_sha256": null,
+      "identical": false
+    },
+    {
+      "relative_path": "wago_igisol_gas_recycling/igisol_gas_recycling.substitutions",
+      "exists_in_recovery_tree": false,
+      "source_sha256": "b9fef1215da8790d8fbfa506f8643e540d5af919bd987cad47164e478f39fdb4",
+      "recovery_sha256": null,
+      "identical": false
+    },
+    {
+      "relative_path": "wago_igisol_gas_recycling/st_igisol_gas_recycling.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "1483166c8f2210ff87c07b6b0b0eecc9a372b5fbad29720969d9ea9a130dbfdd",
+      "recovery_sha256": "386f55af4e58c3f70cfba80b717bdece0468d91ebcd8cd68d31154e132508425",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_mrtof/alias.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "06844fb9c686781c572895f7016caf0fde3766312bd924cfa5cc3f3d5b0305cd",
+      "recovery_sha256": "afa4c3575a0d5ea52ef7b75ea0edc2ab4e6909cc1cc26c4925e8284d7b406dc4",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_mrtof/commands_used_to_start_epics.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e09cb9457731fe362ddf89bbea296240bee54236baf53c43285e3b7347e421e0",
+      "recovery_sha256": "e09cb9457731fe362ddf89bbea296240bee54236baf53c43285e3b7347e421e0",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/WAGO_analog_IO.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "f08bc7aec555299324081fb498b09d1bc38fbeb2d80e3d9f88299572e80e121c",
+      "recovery_sha256": "f08bc7aec555299324081fb498b09d1bc38fbeb2d80e3d9f88299572e80e121c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ai.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b5fb6cac3794324f5e4d3dba54971d3b6ed0aea6e6be5e67d324c153666b6ef4",
+      "recovery_sha256": "b5fb6cac3794324f5e4d3dba54971d3b6ed0aea6e6be5e67d324c153666b6ef4",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/aiFloat64.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "05d948cced715e53dab52c91dea6773e56d9e30c6a5328adcd423e2bf74793a1",
+      "recovery_sha256": "05d948cced715e53dab52c91dea6773e56d9e30c6a5328adcd423e2bf74793a1",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ai_average.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b34fb8b4b08d42d31fa9e5e7f3b072e388803c1e7b1b658758a699a92477556b",
+      "recovery_sha256": "b34fb8b4b08d42d31fa9e5e7f3b072e388803c1e7b1b658758a699a92477556b",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ai_rawvalue.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d06069d47bbd96c925f242a189c30a6752d29793a573ecf5320420eb8ceb7d24",
+      "recovery_sha256": "d06069d47bbd96c925f242a189c30a6752d29793a573ecf5320420eb8ceb7d24",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "60995b6c4e013b2646e58a4940b11c6ff9c3d50e348c28ddc212d4c01f8b5201",
+      "recovery_sha256": "60995b6c4e013b2646e58a4940b11c6ff9c3d50e348c28ddc212d4c01f8b5201",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ai_smooth_linear_conversion.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "fa4267f74c40c8ebee1d218c0ccd13ae80767e9f3cc8f549f5957fafdcde9ac0",
+      "recovery_sha256": "fa4267f74c40c8ebee1d218c0ccd13ae80767e9f3cc8f549f5957fafdcde9ac0",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/ao.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "recovery_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/aoFloat64.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "f8bc1a23d1032ecbe6bd4ff0f1824fe883a044fe030317daf94ed57e7723ca67",
+      "recovery_sha256": "f8bc1a23d1032ecbe6bd4ff0f1824fe883a044fe030317daf94ed57e7723ca67",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/aoOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "89356c96418832692dafae55717d91a6958416839abcba6c684e90bc49c4cf94",
+      "recovery_sha256": "89356c96418832692dafae55717d91a6958416839abcba6c684e90bc49c4cf94",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/aoOfflineIL.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "687ace7817ab02af11528658cd60598ffb177c64d5113182914f8deb8ab19bfb",
+      "recovery_sha256": "687ace7817ab02af11528658cd60598ffb177c64d5113182914f8deb8ab19bfb",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/asynRecord.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "recovery_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bi_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "c3f8c825952e930202fcbf8792636d0d30d72f644a7cccc48c6161b429c088b4",
+      "recovery_sha256": "c3f8c825952e930202fcbf8792636d0d30d72f644a7cccc48c6161b429c088b4",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bi_word.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "recovery_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/boOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "5e97fcfa9d1ac5a6502bcd598dbb0d5d13f5a083c0c576bc156d472448408d73",
+      "recovery_sha256": "5e97fcfa9d1ac5a6502bcd598dbb0d5d13f5a083c0c576bc156d472448408d73",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bo_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "167b8191380d20c04b42d0f01c436b46224a9751395e934833cfe4264f13ddc1",
+      "recovery_sha256": "167b8191380d20c04b42d0f01c436b46224a9751395e934833cfe4264f13ddc1",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bo_bit_with_HIGH.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b4135c848937ffe9876db4ead2a68d047531ed72317acc8aadc8dfe7f986124f",
+      "recovery_sha256": "b4135c848937ffe9876db4ead2a68d047531ed72317acc8aadc8dfe7f986124f",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bo_enable.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ac965fcacfd4b6a8d3b3dab651f5714cc45f4df1d91464514fc3c2ea90bbdf45",
+      "recovery_sha256": "ac965fcacfd4b6a8d3b3dab651f5714cc45f4df1d91464514fc3c2ea90bbdf45",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/bo_word.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "517534a711c28ad59b51a6b0b5409af84e43840c89950b88e1f1337354ad25b3",
+      "recovery_sha256": "517534a711c28ad59b51a6b0b5409af84e43840c89950b88e1f1337354ad25b3",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcPressure.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "45b840e86d53cb85e0c0b58de8e447cecdb1321fb5343b00d55a827878c0c23e",
+      "recovery_sha256": "45b840e86d53cb85e0c0b58de8e447cecdb1321fb5343b00d55a827878c0c23e",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcPressureCapacitive.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "47b9c1c8332edec633d08c943b6b5ace561dc4c2a014068fda818e660fe20517",
+      "recovery_sha256": "47b9c1c8332edec633d08c943b6b5ace561dc4c2a014068fda818e660fe20517",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcPressureHighPressureHe.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "712bda14a04e9db6ff5967ffb4e8ed034f9495d48a965037278236101e9f48e5",
+      "recovery_sha256": "712bda14a04e9db6ff5967ffb4e8ed034f9495d48a965037278236101e9f48e5",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcoutInitOnOffOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "c09e33a21bbdb4b3b55ac96ff0d5b886cd8571db89fa2c1bf9ddfbb33839cdbe",
+      "recovery_sha256": "c09e33a21bbdb4b3b55ac96ff0d5b886cd8571db89fa2c1bf9ddfbb33839cdbe",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcoutInitValueOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "4a3faf29ff598b96643f105e7b43d5e16da13a858aae89f991e41cb315a430b2",
+      "recovery_sha256": "4a3faf29ff598b96643f105e7b43d5e16da13a858aae89f991e41cb315a430b2",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/calcoutOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0a744ab32e1e35090dff2e8103f56cb8a16dcaa49d4c4171d288999a20358be2",
+      "recovery_sha256": "0a744ab32e1e35090dff2e8103f56cb8a16dcaa49d4c4171d288999a20358be2",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/dfanoutOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "fbe17089ae82b65e22faef5ef117b1f71191ec0f9f5c6fdb52988f4431546804",
+      "recovery_sha256": "fbe17089ae82b65e22faef5ef117b1f71191ec0f9f5c6fdb52988f4431546804",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/fanoutOffline.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0d4ab9eb215b805afbf31f34f840a79ee9632db84298ff27298e8dbd77f04269",
+      "recovery_sha256": "0d4ab9eb215b805afbf31f34f840a79ee9632db84298ff27298e8dbd77f04269",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/intarray_in.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "b26106162b9b52670c07fceb8b4b991fed20d4c86f3e005d2e335363422440ca",
+      "recovery_sha256": "b26106162b9b52670c07fceb8b4b991fed20d4c86f3e005d2e335363422440ca",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/intarray_out.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "4c43c1d43df9c886f80678fb938404ef3a41d61c6a9313c549181097e18a5eb2",
+      "recovery_sha256": "4c43c1d43df9c886f80678fb938404ef3a41d61c6a9313c549181097e18a5eb2",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/longin.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "53062f9e204aa58552be3485652edf46494f25f99cdb68165d92e1d5f8773b35",
+      "recovery_sha256": "53062f9e204aa58552be3485652edf46494f25f99cdb68165d92e1d5f8773b35",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/longinInt32.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "62669780185af12d4dc55581f5c97f3fc504a89a7f12a610d815f1543c0fae4d",
+      "recovery_sha256": "62669780185af12d4dc55581f5c97f3fc504a89a7f12a610d815f1543c0fae4d",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/longout.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7219bdff44e2420450d5005eee4ada6258725f24ec73a4d6015de4d067d75136",
+      "recovery_sha256": "7219bdff44e2420450d5005eee4ada6258725f24ec73a4d6015de4d067d75136",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/longoutInt32.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "8e9cd584729c44df12d6879d0e6aa4b9b6eadb0af6d34f77ad03047b2c11dc4e",
+      "recovery_sha256": "8e9cd584729c44df12d6879d0e6aa4b9b6eadb0af6d34f77ad03047b2c11dc4e",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/mbbiDirect.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "39f83a108f1e00551b973d85ad056a26280f09ba1c9fb3fa6a973927bd4d04a9",
+      "recovery_sha256": "39f83a108f1e00551b973d85ad056a26280f09ba1c9fb3fa6a973927bd4d04a9",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/mbboDirect.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "30abc3afb5edd362055fe04842371ccd858a8bda2b7e381a8e469a377d423371",
+      "recovery_sha256": "30abc3afb5edd362055fe04842371ccd858a8bda2b7e381a8e469a377d423371",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/poll_delay.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "14f80f139110021825e8b6a591c4bed0aab5d54ded4d60baf9106a4a1df60fdd",
+      "recovery_sha256": "14f80f139110021825e8b6a591c4bed0aab5d54ded4d60baf9106a4a1df60fdd",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/db/statistics.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "fab31858848f7faf08746f04d37e5db4d2d443feeeec2019ee410e8be950f98c",
+      "recovery_sha256": "fab31858848f7faf08746f04d37e5db4d2d443feeeec2019ee410e8be950f98c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/dc1_calibration.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recovery_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/mrtof.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0d2e0f53342c7f6e876f02ae36d097e433272be3ebbd1040b750c3fc2e11019f",
+      "recovery_sha256": "d9199164bb49704b558a3986a8ed00481fd48ac11d38ada4f9bd83b2b3d906cc",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_mrtof/spellman_calib.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a3e103ef186e51958da579550ddbbe840495f001e5b151ff7b75de52c611e751",
+      "recovery_sha256": "0b9cebc9d2daacd44f9ebb47612304d84d722f725145e18374232e857e6bf8be",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_mrtof/st_original.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3758fac9494fc5445603d84312c3acea60928917ba867197340ef3fcd6a733f6",
+      "recovery_sha256": "3758fac9494fc5445603d84312c3acea60928917ba867197340ef3fcd6a733f6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_mrtof/st_wago_mrtof.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "64fd2975983df116673da4acb953c844e3bff2936903567b42642265bd62aa86",
+      "recovery_sha256": "64fd2975983df116673da4acb953c844e3bff2936903567b42642265bd62aa86",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/adel-values.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ff852655e2771eaf7d6f4749ab545fbcab408bd64b3bdd60004a5ef1b00c900d",
+      "recovery_sha256": "ff852655e2771eaf7d6f4749ab545fbcab408bd64b3bdd60004a5ef1b00c900d",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/alias.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a94ee96d0640c7528d1d82533ad1e4cbf49dceb9e5f2b0dfe7eb1f172222f62a",
+      "recovery_sha256": "a94ee96d0640c7528d1d82533ad1e4cbf49dceb9e5f2b0dfe7eb1f172222f62a",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/pid.txt",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "497809d49fdee9630624eddde82e4343c455fb06e0fbdc79d3cff4f995c08070",
+      "recovery_sha256": "497809d49fdee9630624eddde82e4343c455fb06e0fbdc79d3cff4f995c08070",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/pressure_calib.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "8782cfa91d784580e4e6cce5fed8dfbfc75621a9699753d2f9e1f87225e1cdb1",
+      "recovery_sha256": "7c4049e59f7e590b3e45e0ac091b3b12a530a0388c183e854277c28d4808abd1",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_trap/st.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "9ae824eb89dad5424fdb72be3dacf8ef9bd5121632c0b70e07135cb9e30f8161",
+      "recovery_sha256": "9ae824eb89dad5424fdb72be3dacf8ef9bd5121632c0b70e07135cb9e30f8161",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/st_bk.cmd",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "22b2d9e17d3f3d911e67e643f44148ff61b3daf540f0cc102fc0ea7f49e06c4e",
+      "recovery_sha256": "22b2d9e17d3f3d911e67e643f44148ff61b3daf540f0cc102fc0ea7f49e06c4e",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ai.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "recovery_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ai_average.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "e93a298e44b8913c8d317c4d5f05725c819c4f0e751c413ff3bb061417a9a583",
+      "recovery_sha256": "e93a298e44b8913c8d317c4d5f05725c819c4f0e751c413ff3bb061417a9a583",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "recovery_sha256": "84d8c7c604aaee5af1050920b787d4392c5844d4eca2974274a7e3ff9645d77c",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ai_smooth_for_keithley.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "recovery_sha256": "3ea0cc1554e54d6a7bad7f61c92fce5e2ba697dbefe5f9f78c3e8b2519dc06d6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ai_wago_alarms.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "a64cd022bbe0934be6623580ff3be347176fa1a87141fb5a18301aaa05c058a8",
+      "recovery_sha256": "a64cd022bbe0934be6623580ff3be347176fa1a87141fb5a18301aaa05c058a8",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ao.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "d469cbbdb931d88e989d54cbe3b275f33082b22ec085f4536e270626b69dabb6",
+      "recovery_sha256": "d469cbbdb931d88e989d54cbe3b275f33082b22ec085f4536e270626b69dabb6",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/ao_wago_alarms.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "6cb2843b43406fa367b84bcfe23698f6442a875106a325ffa90d8ec9db37538a",
+      "recovery_sha256": "6cb2843b43406fa367b84bcfe23698f6442a875106a325ffa90d8ec9db37538a",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/asynRecord.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "recovery_sha256": "294e934f65baec2998c7a01a51b44ea68da63b16e2b4223eb9f829e80c63c8cd",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/bi_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0736bbb48f1fb7839f4c86cc38d84dc0445b7391e8c9a89fd456dcb561944147",
+      "recovery_sha256": "0736bbb48f1fb7839f4c86cc38d84dc0445b7391e8c9a89fd456dcb561944147",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/bi_word.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "recovery_sha256": "9e95ea1e73293e4169011ad88a32bf91378e9b070b2a92bf1bff9a3b0d84ca40",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/bo_bit.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "0312093f865d34e2e1004fbd1e1e2faeb985bf8cdab010ef350f2be2687473b0",
+      "recovery_sha256": "0312093f865d34e2e1004fbd1e1e2faeb985bf8cdab010ef350f2be2687473b0",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/bo_bit_with_HIGH.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "247a9a4b3dce079ebd3e05108e06b68e8bf572a5bd61d07c198327dc4b137a5d",
+      "recovery_sha256": "247a9a4b3dce079ebd3e05108e06b68e8bf572a5bd61d07c198327dc4b137a5d",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/wago_ai.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "recovery_sha256": "7224d1e76b3be9dc5b0cf38a562ebbcc72e962dfeec9bb16fad597d25e6af8ef",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/templates/wago_ao.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "recovery_sha256": "66d808731afec513d0126d2fdcea505d52da0eaa1ef64bc46f7379a4586f7cc1",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_trap/trap.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "bcb69ba17faae6af0b71378bbc9f610a30f55217221d2f3694ff109c5f102816",
+      "recovery_sha256": "d3da09739854bd06eb3e1609c3d39751ad3b04eee21d11343720457414af053c",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_trap/trapbend.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "bfc4173578cc06498c37fb2ad940ca7ed39bb778445a6424982d5014bc78e648",
+      "recovery_sha256": "bfc4173578cc06498c37fb2ad940ca7ed39bb778445a6424982d5014bc78e648",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/local_templates/ai_smooth.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "60995b6c4e013b2646e58a4940b11c6ff9c3d50e348c28ddc212d4c01f8b5201",
+      "recovery_sha256": "60995b6c4e013b2646e58a4940b11c6ff9c3d50e348c28ddc212d4c01f8b5201",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/local_templates/bo_enable.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "ac965fcacfd4b6a8d3b3dab651f5714cc45f4df1d91464514fc3c2ea90bbdf45",
+      "recovery_sha256": "ac965fcacfd4b6a8d3b3dab651f5714cc45f4df1d91464514fc3c2ea90bbdf45",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/local_templates/calcPressure.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "45b840e86d53cb85e0c0b58de8e447cecdb1321fb5343b00d55a827878c0c23e",
+      "recovery_sha256": "45b840e86d53cb85e0c0b58de8e447cecdb1321fb5343b00d55a827878c0c23e",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/local_templates/calcPressureCapacitive.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "47b9c1c8332edec633d08c943b6b5ace561dc4c2a014068fda818e660fe20517",
+      "recovery_sha256": "47b9c1c8332edec633d08c943b6b5ace561dc4c2a014068fda818e660fe20517",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/local_templates/calcPressureHighPressureHe.template",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "712bda14a04e9db6ff5967ffb4e8ed034f9495d48a965037278236101e9f48e5",
+      "recovery_sha256": "712bda14a04e9db6ff5967ffb4e8ed034f9495d48a965037278236101e9f48e5",
+      "identical": true
+    },
+    {
+      "relative_path": "wago_vertical/upstairs_offline.substitutions",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "15ab933aec937f8efae1707a55755fc2b180f647e4c98eb205a75ffa1397d37e",
+      "recovery_sha256": "86f3961eba3059954ed68161d7a52086703efcb2ee79c0a80ed2070a3992425a",
+      "identical": false
+    },
+    {
+      "relative_path": "wago_vertical/vertical_safety.db",
+      "exists_in_recovery_tree": true,
+      "source_sha256": "386858e7a85ca0c5402e9eea6faf2e1c93d77c363a62eb7b35f2d4a40dc6a94f",
+      "recovery_sha256": "d8a6c80e956c2f79f41737fdfdbd5dad0aa5f3a3356ea37649d4ef39f2a1e088",
+      "identical": false
+    }
+  ],
+  "comparison_summary": {
+    "original_files": 157,
+    "same_named_exists": 155,
+    "same_bytes": 121,
+    "different_bytes": 34,
+    "absent": 2
+  },
+  "all19_global_templates_match_selected_sibling": true,
+  "verified_rf_model_branches": [
+    "33120A",
+    "33210A",
+    "33220A",
+    "33250A",
+    "33520B"
+  ],
+  "limits": [
+    "Candidate equality is not full-tree identity or licence permission",
+    "No historical installed driver/template version was recovered from a live system",
+    "Original Downloads and IGISOL source trees remain unchanged"
+  ]
+}

@@ -1,0 +1,25 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_trap/templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Trap:, Switchbox:LSB, Trap_platform_DO, 0, "0", "1", 0, 0}
+{Trap:, Switchbox:MSB, Trap_platform_DO, 1, "0", "1", 0, 0}
+{Trap:, CoolerToTrapBender:PressureGauge, Trap_DO, 0, "off", "on", 0, 0}
+{Trap:, CoolerToTrapBender:PressureGauge:Degas, Trap_DO, 4, "off", "on", 0, 0}
+{Trap:, TrapInj:PressureGauge, Trap_DO, 1, "off", "on", 0, 0}
+{Trap:, Platform:Discharger, Trap_DO, 3, "off", "on", 0, 0}
+ 
+                     
+{TrapExt:, STQ13X:Polarity, TrapExt_DO, 0, "left", "right", 0, 0}
+{TrapExt:, STQ13Y:Polarity, TrapExt_DO, 1, "down", "up", 0, 0}
+      
+{TrapExt:, STQ12X:Polarity, TrapExt_DO, 6, "left", "right", 0, 0}
+{TrapExt:, STQ12Y:Polarity, TrapExt_DO, 7, "down", "up", 0, 0}
+ 
+ 
+{TrapExt:, TrapExt:PressureGauge, TrapExt_DO, 2, "off", "on", 0, 0}
+{TrapExt:, TrapSpec:PressureGauge, TrapExt_DO, 3, "off", "on", 0, 0}
+ 
+                    
+                                                          
+{Laser:Collinear:, Voltmeter:Input, TrapExt_DO, 5, "Cooler", "Beamline", 0, 0}
+{QC:, PulseBlaster:Input:Select, TrapExt_DO, 10, "Trap_PB", "Laser_PB", 0, 0}
+}

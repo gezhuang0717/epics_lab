@@ -1,0 +1,25 @@
+{
+  "release": "2026-10-25.1",
+  "topics": 75,
+  "complete_handbooks": 2,
+  "language_editions": 152,
+  "formats": [
+    "html",
+    "pdf",
+    "docx",
+    "tex",
+    "md"
+  ],
+  "outputs": {
+    "site/manuals_en.html": "605765df43af252fbc13f203e939392eef25e9e2cc453ca262261a8c07722852",
+    "site/studio-setup_en.html": "f0aa09fc09727ea41cb3060c7b8f6253a08b8eb3a4c7982ceed8fff2cd55ab14",
+    "site/downloads_en.html": "d68ff81ed8059cf6eb58139b29435bf3ff0f84dffade356ea81576b0578cec2d",
+    "manuals/index_en.html": "cf17c3de03b0634fad568bd6a9afcfe9c5732219b20f699579e0ae49d16bbe76",
+    "site/manuals_zh.html": "3f6e0531cd118d24df43e71f1818215e546c7f2560e179d1546e06720397739c",
+    "site/studio-setup_zh.html": "c111c36222997bbb194cd4bdb6c821d7647b2b55038908769f892f779dba770c",
+    "site/downloads_zh.html": "4a75cfa0042285fcb41334151c2f9dcec7b77736e9f525baf7c6e8308ad31221",
+    "manuals/index_zh.html": "22d7087225156cea8a0a88a2f5a8503477587c2a60c9dda9b017f42c85daeb52",
+    "manuals/index.html": "43f0f8a820bd377be18b8177a470b027e9a1430178b3fa8ba3c463d9b8e33a87"
+  },
+  "catalogue_sha256": "6632e09db87940add0988575f6d6213d2272eece105b928803c551c0d9f21e2c"
+}

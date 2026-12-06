@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Controls  operation  recording and analysis</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="operation-recording_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Controls operation recording and analysis</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#understand-the-studio-controls" id="toc-understand-the-studio-controls">Understand the Studio
+controls</a></li>
+<li><a href="#save-and-interpret-the-complete-result" id="toc-save-and-interpret-the-complete-result">Save and interpret the
+complete result</a></li>
+<li><a href="#experiment-operation-connections-and-principles" id="toc-experiment-operation-connections-and-principles">4 Experiment
+operation connections and principles</a></li>
+<li><a href="#recording-scans-and-analysis-workflows" id="toc-recording-scans-and-analysis-workflows">6 Recording scans and
+analysis workflows</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="understand-the-studio-controls">Understand the Studio
+controls</h1>
+<p>Use <strong>English / 中文</strong> to switch primary help and
+project titles. Controls remain bilingual so the same button can be
+identified in either manual. Project cards select a complete guided
+experiment; <strong>Manual controls</strong> opens the preserved
+individual device controls for separate experiments.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Action and observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start simulation</td>
+<td>Starts the owned local IOC and client; inspect connection, mode,
+quality and source age</td>
+</tr>
+<tr class="even">
+<td>Enable outputs</td>
+<td>Explicitly permits simulated actuators; it does not run a
+project</td>
+</tr>
+<tr class="odd">
+<td>Run experiment</td>
+<td>Starts the selected project and profile after its initial-state
+checks</td>
+</tr>
+<tr class="even">
+<td>STOP all</td>
+<td>Sends the priority stop path; check acknowledgements rather than
+assuming the click succeeded</td>
+</tr>
+<tr class="odd">
+<td>Save experiment</td>
+<td>Saves actual recorded simulator samples, project state and
+supporting files to a new directory</td>
+</tr>
+<tr class="even">
+<td>Open report</td>
+<td>Opens the saved HTML report; it does not write PVs</td>
+</tr>
+<tr class="odd">
+<td>Reopen</td>
+<td>Stops live work and shows a saved record read only; it does not
+replay requests</td>
+</tr>
+<tr class="even">
+<td>Manual controls</td>
+<td>Opens device-level named fields and presets; use outside a guided
+sequence</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Quick preview</strong> to learn phase transitions.
+Select <strong>Full experiment</strong> for the longer observation
+windows and stated near-equilibrium comparisons. Quick preview does not
+accelerate model time or change controller gains. Project switching,
+cancellation, failure, STOP, and restart are distinct states; read the
+visible state and retain an incomplete run instead of labelling it
+successful.</p>
+<h1 id="save-and-interpret-the-complete-result">Save and interpret the
+complete result</h1>
+<p>Save before changing the project or restarting the simulation. Always
+use the exact directory displayed by Studio under
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>.
+Keep the whole folder together so its configuration, recorded samples,
+command/event records, phase summary, plots and integrity hashes remain
+associated.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Saved file</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Main Studio report opened by Open report</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>Project state, profile, phase observations and stop
+confirmation</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>Phase or plateau sample means and actual final values</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>Full unique source samples with time, quality and units</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>Editable plots derived from recorded samples</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>Project transition and failure events</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>Derived file hashes bound to the raw bundle manifest and project
+definition</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> and <code>report.html</code></td>
+<td>Raw bundle integrity manifest and general scalar report</td>
+</tr>
+</tbody>
+</table>
+<p>CSV supports numerical inspection and SVG supports editable plots.
+Retain the raw JSONL files and their manifest alongside these derived
+project files.</p>
+<p>Record project ID, QUICK or FULL profile, actual initial values,
+completed phases, duration, quality and final status. Reported plateau
+means must come from recorded simulator samples after the phase’s
+settling/hold conditions; nominal setpoints are not measured plateaus. A
+cancelled, failed or stopped partial run must retain that state in its
+report.</p>
+<p>A completed sequence may stop outputs before saving. Its final
+voltage, heater, pump or valve acknowledgement can therefore be zero.
+Compare the earlier phase samples, recorded ranges and phase results,
+not only the final card. Stopped thermal models retain temperature and
+cool passively; STOP does not instantly reset them to 22 degC.</p>
+<p>Use <strong>Reopen</strong> to inspect a previous result. Reopening
+must not enable outputs, run a sequence, or replay commands. Read-only
+records cannot be saved as if they were new live experiments. Start a
+new simulation for a new experiment. Keep the original result
+unchanged.</p>
+<h1 id="experiment-operation-connections-and-principles">4 Experiment
+operation connections and principles</h1>
+<p>Use the generated lesson pages for all 41 source cases. Each contains
+the learning principle, source provenance, interface, source pin/address
+observations, physical verification questions, PV list, guided
+simulation exercises and separate acceptance records. The course groups
+digital/PWM, ADC, environmental/I²C, framed inputs, ranging, displays
+and motion without hiding individual cases.</p>
+<p>Every physical wire table must include source terminal, destination
+terminal, pin numbering scheme, signal direction, voltage domain, wire
+label and verification evidence. Separate power from logic connections
+and show the driver stage explicitly where required. Do not join source
+notebook wiring profiles simply because the simulator can run all cases
+together. Repeated GPIO numbers and the MPU6050/DS1307 0x68 collision
+require a new allocation.</p>
+<p>The optical teaching fields in case 38 are synthetic. Their
+heart-rate and oxygen validity flags remain false; they are not
+physiological measurements. Flame and gas teaching inputs are synthetic
+threshold exercises and do not establish protective functions. Motion
+position based on commanded steps stays labelled commanded, because real
+steps can be missed.</p>
+<h1 id="recording-scans-and-analysis-workflows">6 Recording scans and
+analysis workflows</h1>
+<p>A run bundle should identify its schema/release, configuration,
+source catalogue hash, command history, UTC times, quality, scalar
+samples, events and any raw-file references. Preserve integer
+identifiers when acquisition formats require them. A report must read
+the bundle without issuing device commands. Keep original acquisition
+formats when integrating existing scanners or studios.</p>
+<p>For a simple teaching scan, choose one bounded request variable,
+state its limits, list the intended values and record acknowledgement
+plus quality at every point. Stop on invalid, stale or disconnected data
+according to the declared procedure. A synthetic curve demonstrates
+workflow only; it does not validate instrument calibration or a
+scientific inference.</p>
+<p>Mulberry, PyMassScanner, TrapLab, Cloudberry and GSI studios retain
+their own interfaces and environments. Later integration uses documented
+adapters or versioned file bundles. A numerical model can publish
+bounded job status without becoming a physical controller. Use the local
+laboratory catalogue and work packages to choose the next specific
+adapter family.</p>
+<p>A phase must satisfy both its wall-clock hold and the elapsed
+timestamps of observed source samples. Cached data cannot complete the
+source hold. In <code>project-points.csv</code>, <code>hold_s</code>
+records wall time and <code>source_hold_s</code> records source
+exposure; the corresponding JSON field is
+<code>source_hold_duration_s</code>. Nominal holds are minimum
+observation windows; acknowledgements, settling and communication add to
+the actual run duration.</p>
+<p>On a laptop display, scroll the experiment body vertically to reach
+results and the saved path. Start, Enable, Run and STOP remain visible
+above the scroll area.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>operation-recording</code>. Source hashes are
+recorded with this ID in <a href="../CATALOGUE.json">the catalogue</a>.
+Edit the listed maintained sources or code metadata and rebuild;
+generated manuals are not the authority for changing device
+behavior.</p>
+<ul>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

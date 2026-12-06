@@ -1,0 +1,40 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+qt.qpa.fonts: Populating font family aliases took 150 ms. Replace uses of missing font family "Sans-serif" with one that exists to avoid this cost. 
+2026-10-25 18:01:17.611 python[62784:1045147] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-25 18:01:17.611 python[62784:1045147] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+Invalid command EventAddResponse(data=(repr: tuple index out of range), data_type=<ChannelType.STRING: 0>, data_count=0, status=(repr: 41), subscriptionid=50, metadata=(repr: tuple index out of range)) for Channel <ClientChannel name='TRAIN:SIM:LAB:THERMAL:MODE' cid=41 sid=41 data_type=0 logger_name='caproto.ch'> in state <ChannelState states={CLIENT: CLOSED, SERVER: CLOSED}>
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/threading/client.py", line 1376, in _process_command
+    self.circuit.process_command(command)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 226, in process_command
+    self._process_command(self.their_role, command)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 376, in _process_command
+    transitions = chan.process_command(command)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 549, in process_command
+    self.states.process_command_type(role, type(command))
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_state.py", line 314, in process_command_type
+    self._fire_command_triggered_transitions(role, command_type)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_state.py", line 292, in _fire_command_triggered_transitions
+    raise err from None
+caproto._utils.LocalProtocolError: <ChannelState states={CLIENT: CLOSED, SERVER: CLOSED}> cannot handle command type EventCancelResponse when role=Role.SERVER and state=States.CLOSED
+Invalid command EventAddResponse(data=(repr: tuple index out of range), data_type=<ChannelType.LONG: 5>, data_count=0, status=(repr: 42), subscriptionid=57, metadata=(repr: tuple index out of range)) for Channel <ClientChannel name='TRAIN:SIM:LAB:THERMAL:CONNECTED' cid=42 sid=42 data_type=5 logger_name='caproto.ch'> in state <ChannelState states={CLIENT: CLOSED, SERVER: CLOSED}>
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/threading/client.py", line 1376, in _process_command
+    self.circuit.process_command(command)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 226, in process_command
+    self._process_command(self.their_role, command)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 376, in _process_command
+    transitions = chan.process_command(command)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_circuit.py", line 549, in process_command
+    self.states.process_command_type(role, type(command))
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_state.py", line 314, in process_command_type
+    self._fire_command_triggered_transitions(role, command_type)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_state.py", line 292, in _fire_command_triggered_transitions
+    raise err from None
+caproto._utils.LocalProtocolError: <ChannelState states={CLIENT: CLOSED, SERVER: CLOSED}> cannot handle command type EventCancelResponse when role=Role.SERVER and state=States.CLOSED
+/Volumes/PSSD/codex/epics/releases/2026-10-25.1/evidence/studio-20261025-160114-818019-supply_sweep

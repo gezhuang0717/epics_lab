@@ -1,0 +1,18 @@
+[
+  {
+    "event_id_decimal": "9007199254740991",
+    "float_roundtrip_equal": true
+  },
+  {
+    "event_id_decimal": "9007199254740992",
+    "float_roundtrip_equal": true
+  },
+  {
+    "event_id_decimal": "9007199254740993",
+    "float_roundtrip_equal": false
+  },
+  {
+    "event_id_decimal": "18446744073709551615",
+    "float_roundtrip_equal": false
+  }
+]

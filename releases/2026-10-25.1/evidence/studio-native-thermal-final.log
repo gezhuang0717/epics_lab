@@ -1,0 +1,19 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+qt.qpa.fonts: Populating font family aliases took 140 ms. Replace uses of missing font family "Sans-serif" with one that exists to avoid this cost. 
+2026-10-25 17:26:36.936 python[26494:911859] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-25 17:26:36.939 python[26494:911859] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+/Volumes/PSSD/codex/epics/releases/2026-10-25.1/evidence/studio-20261025-152629-895243-thermal_response
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 383, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 378, in main
+    validate(args)
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 268, in validate
+    wait("Project COMPLETED and auto-saved", lambda: str(window.controller.state) == "COMPLETED" and window.saved_terminal is not None, 110)
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 214, in wait
+    raise AssertionError(f"{label}: {window.controller.state}: {window.controller.reason}")
+AssertionError: Project COMPLETED and auto-saved: FAILED: Client snapshot is stale (3.04 s)

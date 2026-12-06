@@ -1,0 +1,5 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{SWYard2, FC:Move, SWYard2_DO, 4, "off", "on", 0, 0}
+{SWYard2, FC:ChDir, SWYard2_DO, 5, "off", "on", 0, 0}
+}

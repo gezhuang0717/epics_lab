@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Vacuum cycle  pump  leak  gas and recovery</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="project-vacuum_cycle_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Vacuum cycle pump leak gas and recovery</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#set-up-and-start-this-project" id="toc-set-up-and-start-this-project">Set up and start this
+project</a></li>
+<li><a href="#vacuum-cycle-pump-leak-gas-and-recovery" id="toc-vacuum-cycle-pump-leak-gas-and-recovery">Vacuum cycle pump leak
+gas and recovery</a></li>
+<li><a href="#save-and-interpret-the-complete-result" id="toc-save-and-interpret-the-complete-result">Save and interpret the
+complete result</a></li>
+<li><a href="#troubleshoot-one-failure-at-a-time" id="toc-troubleshoot-one-failure-at-a-time">Troubleshoot one failure at
+a time</a></li>
+<li><a href="#prepare-a-separately-verified-physical-experiment" id="toc-prepare-a-separately-verified-physical-experiment">Prepare a
+separately verified physical experiment</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="set-up-and-start-this-project">Set up and start this
+project</h1>
+<p>Open <strong>Start_Lab_Studio.command</strong> in the release folder.
+Select this project’s sidebar card and QUICK or FULL profile. Click
+<strong>Start simulation</strong>, wait for connected fresh SIM data,
+then <strong>Enable outputs → Run experiment</strong>. Do not change
+Manual controls during a guided sequence. Use the Installation manual if
+the environment is missing. The program never automatically selects
+hardware.</p>
+<h1 id="vacuum-cycle-pump-leak-gas-and-recovery">Vacuum cycle pump leak
+gas and recovery</h1>
+<p>Record a complete pressure response and show how a leak differs from
+a controlled gas load.</p>
+<p>Select project <strong>Vacuum cycle: pump, leak, gas and
+recovery</strong> and the required profile. Project ID is
+<code>vacuum_cycle</code>; family is <code>VACUUM</code>. Nominal holds
+total <strong>QUICK 17 s / FULL 34 s</strong>, plus acknowledgements,
+settling and final STOP confirmation.</p>
+<p><strong>Initial state.</strong> Start a fresh simulation for the
+reference 0.001 mbar starting pressure; the recorded actual starting
+value is retained.</p>
+<ol type="1">
+<li>Start the simulation and select this project/profile. Confirm
+connected, fresh SIM data and its initial condition.</li>
+<li>Click <strong>Enable outputs → Run experiment</strong>. The project
+never enables outputs on your behalf. It sends each phase’s settings,
+waits for acknowledgement and records unique source samples.</li>
+<li>Observe the phases below without changing manual controls. Compare
+the curve, units, phase state and numerical observations.</li>
+<li>A terminal <strong>COMPLETED</strong> state requires disabled
+outputs and a new STOP acknowledgement. A fault/cancel enters
+<strong>STOPPING</strong>, then <strong>FAILED</strong> or
+<strong>CANCELLED</strong> after confirmation. Save the actual terminal
+or partial state.</li>
+<li>Click <strong>Save experiment → Open report</strong> and find this
+project’s phase table, CSV, SVG and integrity manifest.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Named PV suffix and request</th>
+<th>Hold QUICK FULL in s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Pump down</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+<tr class="even">
+<td>2 Inject a leak</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0.003 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>3 Recover from leak</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="even">
+<td>4 Admit 2 sccm gas</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=1 ;
+<code>FLOW:CMD</code>=2 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>5 Close valve and recover</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+</tbody>
+</table>
+<p>Pumping approaches 1e-6 mbar. A 0.003 mbar leak approaches 0.003001
+mbar; 2 sccm admitted gas approaches 0.002001 mbar. Recovery closes the
+valve and removes the leak while pumping.</p>
+<p>PV prefix is <code>TRAIN:SIM:LAB:VACUUM:</code>. The following
+suffixes are the recorded observables.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>PV suffix</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pressure</td>
+<td><code>PRESSURE:RB</code></td>
+<td>mbar</td>
+</tr>
+<tr class="even">
+<td>Accepted flow</td>
+<td><code>FLOW:ACK</code></td>
+<td>sccm</td>
+</tr>
+<tr class="odd">
+<td>Pump state</td>
+<td><code>PUMP:ACK</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Valve state</td>
+<td><code>VALVE:ACK</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The pressure model has a 1 s time constant. With pump on, the base
+equilibrium is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+mbar. Valve state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is 0 or 1;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is flow in sccm and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is the added leak pressure in mbar.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>∞</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>∞</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><mi>τ</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mi>F</mi><mi>v</mi><mo>+</mo><mi>L</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P(t)=P_{\infty}+[P(0)-P_{\infty}]e^{-t/\tau},\qquad P_{\infty}=P_{\mathrm{base}}+10^{-3}Fv+L.</annotation></semantics></math></p>
+<p>Synthetic 1 s time constant; flow 0..10 sccm; leak 0..0.01 mbar is an
+added equilibrium-pressure disturbance. No chamber volume, real pumping
+speed or WAGO register map is inferred.</p>
+<p>Synthetic readbacks from Studio’s localhost CA worker; no physical
+device validation. The controller itself receives snapshots and does not
+create a transport.</p>
+<p>A phase must satisfy both its wall-clock hold and the elapsed
+timestamps of observed source samples. Cached data cannot complete the
+source hold. In <code>project-points.csv</code>, <code>hold_s</code>
+records wall time and <code>source_hold_s</code> records source
+exposure; the corresponding JSON field is
+<code>source_hold_duration_s</code>. Nominal holds are minimum
+observation windows; acknowledgements, settling and communication add to
+the actual run duration.</p>
+<h1 id="save-and-interpret-the-complete-result">Save and interpret the
+complete result</h1>
+<p>Save before changing the project or restarting the simulation. Always
+use the exact directory displayed by Studio under
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>.
+Keep the whole folder together so its configuration, recorded samples,
+command/event records, phase summary, plots and integrity hashes remain
+associated.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Saved file</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Main Studio report opened by Open report</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>Project state, profile, phase observations and stop
+confirmation</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>Phase or plateau sample means and actual final values</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>Full unique source samples with time, quality and units</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>Editable plots derived from recorded samples</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>Project transition and failure events</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>Derived file hashes bound to the raw bundle manifest and project
+definition</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> and <code>report.html</code></td>
+<td>Raw bundle integrity manifest and general scalar report</td>
+</tr>
+</tbody>
+</table>
+<p>CSV supports numerical inspection and SVG supports editable plots.
+Retain the raw JSONL files and their manifest alongside these derived
+project files.</p>
+<p>Record project ID, QUICK or FULL profile, actual initial values,
+completed phases, duration, quality and final status. Reported plateau
+means must come from recorded simulator samples after the phase’s
+settling/hold conditions; nominal setpoints are not measured plateaus. A
+cancelled, failed or stopped partial run must retain that state in its
+report.</p>
+<p>A completed sequence may stop outputs before saving. Its final
+voltage, heater, pump or valve acknowledgement can therefore be zero.
+Compare the earlier phase samples, recorded ranges and phase results,
+not only the final card. Stopped thermal models retain temperature and
+cool passively; STOP does not instantly reset them to 22 degC.</p>
+<p>Use <strong>Reopen</strong> to inspect a previous result. Reopening
+must not enable outputs, run a sequence, or replay commands. Read-only
+records cannot be saved as if they were new live experiments. Start a
+new simulation for a new experiment. Keep the original result
+unchanged.</p>
+<h1 id="troubleshoot-one-failure-at-a-time">Troubleshoot one failure at
+a time</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Next action and expected recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No window</td>
+<td>Run the exact interpreter command above and retain Terminal error
+text; confirm current folder and imports</td>
+</tr>
+<tr class="even">
+<td>Address already in use</td>
+<td>Close the laboratory instance you started; one owner is allowed on
+6074/6075. Do not kill an unidentified process</td>
+</tr>
+<tr class="odd">
+<td>Disconnected or stale source</td>
+<td>Preserve the failure text, STOP all, check the connection and
+restart the owned simulation; re-enable explicitly</td>
+</tr>
+<tr class="even">
+<td>Run refuses to start</td>
+<td>Read the initial-state condition, output permission, profile and
+quality; thermal projects need a fresh ambient start</td>
+</tr>
+<tr class="odd">
+<td>Request differs from readback</td>
+<td>Check ACK, units, current limit, ramp rate and elapsed phase time; a
+supply in CC can correctly read below the voltage request</td>
+</tr>
+<tr class="even">
+<td>A phase times out</td>
+<td>Save the failed/partial record, inspect its command acknowledgement
+and source samples, then stop and retry from documented initial
+conditions</td>
+</tr>
+<tr class="odd">
+<td>Save fails</td>
+<td>Check mounted PSSD, writable directory and free space; retain the
+error and retry to a new directory</td>
+</tr>
+<tr class="even">
+<td>Report does not open</td>
+<td>Use the displayed saved directory in Finder and open
+<code>project-report.html</code>; the raw scalar report is
+<code>report.html</code>. Do not assume a missing report was saved</td>
+</tr>
+<tr class="odd">
+<td>Chinese glyphs missing in an export</td>
+<td>Use the project’s font configuration and bundled renderer; preserve
+the failed render and review the new file’s final pages</td>
+</tr>
+</tbody>
+</table>
+<p>Do not clear an injected fault and assume that old requests should
+replay. The recovery path leaves outputs disabled until explicit enable.
+Do not replace a failure with an unqualified PASS because a later
+independent run succeeded.</p>
+<h1 id="prepare-a-separately-verified-physical-experiment">Prepare a
+separately verified physical experiment</h1>
+<p>Studio currently supplies synthetic process models. Before adding a
+physical backend, complete a device-specific commissioning record and
+approve its measured limits. Keep physical mode and PV prefixes separate
+from simulation, preserve one connection owner, and begin with a
+verified low-energy input/output pair.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Required fact or test</th>
+<th>Current status and required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Device manufacturer model revision serial</td>
+<td>UNVERIFIED; record label photographs and exact manuals</td>
+</tr>
+<tr class="even">
+<td>Supply and logic levels protective limits</td>
+<td>UNVERIFIED; verify specifications and measure before connection</td>
+</tr>
+<tr class="odd">
+<td>Connector pin and signal direction</td>
+<td>UNVERIFIED; create an exact-model drawing and wire table; no pins
+are inferred here</td>
+</tr>
+<tr class="even">
+<td>Driver stages grounds isolation interlocks</td>
+<td>UNVERIFIED; review actual circuit and fail-safe behavior</td>
+</tr>
+<tr class="odd">
+<td>WAGO controller ordered terminals process image</td>
+<td>UNVERIFIED; establish register numbering, signedness, scale and
+bit/word order for that stack</td>
+</tr>
+<tr class="even">
+<td>I2C SPI UART bus addresses and conflicts</td>
+<td>UNVERIFIED; inventory every connected device and allocate
+resources</td>
+</tr>
+<tr class="odd">
+<td>Readback meaning and calibration</td>
+<td>UNVERIFIED; distinguish device echo from independent measured
+feedback</td>
+</tr>
+<tr class="even">
+<td>STOP timeout disconnect restart behavior</td>
+<td>UNVERIFIED; observe actual safe states with the operator and retain
+measurements</td>
+</tr>
+</tbody>
+</table>
+<p>The software connection diagrams above cannot authorize wiring or
+establish a safety, medical or high-voltage capability. Archive the
+physical acceptance record separately from simulator runs. The <a href="../../site/more-examples_en.html">41 kit practice guides</a>
+remain available for further virtual lessons; use their source-case
+references only after checking exact physical identities.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>project-vacuum_cycle</code>. Source hashes are
+recorded with this ID in <a href="../CATALOGUE.json">the catalogue</a>.
+Edit the listed maintained sources or code metadata and rebuild;
+generated manuals are not the authority for changing device
+behavior.</p>
+<ul>
+<li><code>Start_Lab_Studio.command</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>epics_lab/lab_models.py</code></li>
+<li><code>epics_lab/projects.py</code></li>
+<li><code>epics_lab/studio.py</code></li>
+<li><code>tools/build_studio_manuals.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

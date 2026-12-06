@@ -1,0 +1,7 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_collinear/local_templates/ai_smooth.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{Pressure:, Collinear_Ground:PI:Raw,    Laser_AI, 	9, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Collinear_Ground:PE:Raw,    Laser_AI, 	10, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Collinear_Interaction:PI:Raw,    Laser_AI, 	11, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Collinear_Interaction:PE:Raw,    Laser_AI, 	12, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+}

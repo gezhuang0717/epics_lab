@@ -1,0 +1,452 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={WAGO 从供电端子到实测I/O},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{WAGO 从供电端子到实测I/O}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版2026-10-25.1。先完成可用模拟练习，已有准确设备及实物验收仍未核实。
+
+\section{什么是WAGO节点}\label{ux4ec0ux4e48ux662fwagoux8282ux70b9}
+
+节点由头站、按顺序I/O端子、所需电源馈入和端站组成，头站把网络数据连接本地I/O总线。耦合器提供过程I/O，可编程PLC还可能运行自己的逻辑；允许IOC和PLC写同一通道前先确定输出所有权。
+
+\section{第一个可运行练习：准确控件}\label{ux7b2cux4e00ux4e2aux53efux8fd0ux884cux7ec3ux4e60ux51c6ux786eux63a7ux4ef6}
+
+这是已可用、通过本机Channel
+Access运行的软件练习，不是实物WAGO/iseg/阀/规管/MFC驱动。先学习请求→ACK→趋势→保存流程，再开始接线。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  打开版本目录的\texttt{\seqsplit{Start\_Lab\_Controls.command}}，打开窗口不会启动IOC。
+\item
+  选择 \textbf{直流电源与限流} 及 \textbf{S2 · 限流}。
+\item
+  点击 \textbf{Start simulation /
+  开始模拟}，等待连接且来源新鲜GOOD，再点 \textbf{Enable outputs /
+  启用输出}。
+\item
+  点击 \textbf{Apply preset /
+  应用预设}，设置为：请求12V、限流0.2A、负载10ohm、斜率5V/s。
+\item
+  约2秒后模型达2V、0.2A、0.4W及CC，请求电压仍为12V。
+\item
+  点击 \textbf{Save my run / 保存本次}，再点 \textbf{Open my result /
+  打开结果}，把真实显示的结果路径记入实验记录。
+\item
+  完成后点 \textbf{STOP outputs / 停止输出 → Stop simulation /
+  结束模拟}，用 \textbf{Reopen saved run / 重开记录}
+  只读查看，不重放请求。
+\end{enumerate}
+
+故障练习：选择 \textbf{Freeze sample / 冻结采样 → Apply fault /
+应用故障}，观察STALE；选择 \textbf{Normal / 正常 → Apply
+fault}，等待新数据后再次显式使能。重连从不自动使能。故障运行单独保存，比较质量和时间戳，不能仅比较数值。
+
+\section{识别并选择端子}\label{ux8bc6ux522bux5e76ux9009ux62e9ux7aefux5b50}
+
+旧源提到750-352，当前官方清单的750-362只是候选，不是批准替代，须匹配真实头站和固件。入门候选含750-430DI、750-530DO、750-468电压AI、750-559AO，以及适合馈电/端站；订货前确认后缀、电流预算及模块支持。
+
+750-468是单端电压输入，不是RTD。RTD/热电偶/电流端子须匹配传感器和准确变型。仅用选定型号支持的服务工具/网页，不沿用混合耦合器与其他PLC编程环境的旧说明。
+
+\section{电源域、电缆及负载预算}\label{ux7535ux6e90ux57dfux7535ux7f06ux53caux8d1fux8f7dux9884ux7b97}
+
+系统电源和现场电源分开画。有些端子不传递全部现场电源触点，数据总线连通不能证明下游线圈供电正确。按真实顺序和允许电流在需要处增加馈电。
+
+预算计算例，不是选型规格：核实头站/系统0.20A，两路现场负载各0.10A，则连续总量0.40A，尚不含其他负载、损耗及启动/浪涌。电源还须满足厂商规则、瞬态和熔断配合；标5A电源不会让每个端子都可5A。
+
+线径、剥线、端头、熔断、屏蔽与接地按准确图纸，DC公共端与保护地职责不同；随意短接公共端可能破坏所需隔离。
+
+\section{IP地址及通信层}\label{ipux5730ux5740ux53caux901aux4fe1ux5c42}
+
+下列地址是虚构隔离教学台，并非用户网络。练习使用独立以太网适配器/交换机，断开办公/实验控制LAN。不能把这些地址直接应用于已有实验室；核实设备身份及空闲本地子网后才分配真实地址。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4160}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+角色
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+仅示例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掩码
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Host / 主机 & 192.168.50.10 & 255.255.255.0 \\
+WAGO example / 示例 & 192.168.50.20 & 255.255.255.0 \\
+iseg controller example / 示例 & 192.168.50.30 & 255.255.255.0 \\
+Gauge bridge example / 规管桥示例 & 192.168.50.40 & 255.255.255.0 \\
+Ethernet MFC option / 选装MFC & 192.168.50.50 & 255.255.255.0 \\
+\end{longtable}
+
+隔离示例中网关/DNS留空；纯串口设备没有IP。计算机带以太网也不会让USB或CAN自动拥有IP。识别设备后使用其支持的地址工具/网页配置，记录MAC、型号、固件、IP、掩码和所有者。链路灯或ping回复不能证明仪器协议和通道正确。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3186}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3898}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2915}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+协议/服务
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+端口
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modbus TCP & 502/TCP & IOC至核实WAGO/过程设备 \\
+Channel Access default & 5064 TCP/UDP;5065 \seqsplit{beacons/repeater} &
+客户端至IOC，不是直接Modbus \\
+Kit simulator & 6064/6065 loopback & 当前入门配置 \\
+LAB/Studio simulator & 6074/6075 loopback & 当前lab\_sim.json \\
+NativeZERO1 & 6264/6265 loopback & 有限新编写检查，关闭所属进程 \\
+SNMP default & 161/UDP & 仅选定控制器支持SNMP时 \\
+\seqsplit{SerialbridgeTCP} & 按配置，无通用值 & 旧源码4001不是新默认 \\
+\end{longtable}
+
+在macOS系统设置→网络或Linux网络设置查看选定适配器。仅配置隔离适配器，不改Wi-Fi或共享控制接口。macOS用\texttt{\seqsplit{networksetup\ -listallhardwareports}}列出适配器，Linux用\texttt{ip\ -br\ addr}查看地址。这些是诊断命令，不要求改生产网络。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Only after assigning this example to an isolated bench:}
+\FunctionTok{ping} \AttributeTok{{-}c}\NormalTok{ 2 192.168.50.20}
+\ExtensionTok{nc} \AttributeTok{{-}vz} \AttributeTok{{-}w}\NormalTok{ 2 192.168.50.20 502}
+\end{Highlighting}
+\end{Shaded}
+
+预期：核实台架节点可能回复ping并接受TCP502，部分设备禁用ping。超时只说明网络/服务诊断，不能据此随机试寄存器、复位固件或使能输出。本指南未执行任何实物网络命令。
+
+\section{建立真实过程映像}\label{ux5efaux7acbux771fux5b9eux8fc7ux7a0bux6620ux50cf}
+
+不能只按面板通道数推导地址。逐模块记录输入/输出字或位、可选状态/控制字节、对齐及特殊寄存器，逐块记录Modbus功能码、PDU起始地址、长度、数据类型、状态掩码和比例。有些文档显示40001，不等于驱动起始40001。
+
+旧源有81条跨历史设备族映射声明，是旧配置证据，不是本节点批准地址。数值类型0需按所选驱动版本解释，输出映像读回只是回显，不是电压或阀位实测。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1321}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2170}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2170}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2170}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2170}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+位置
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+真实模块/后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+输入/输出宽度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+功能码/起始/长度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+状态/比例
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+2 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+3 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+4 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+5 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+6 & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+\end{longtable}
+
+\section{安装软件并核实边界}\label{ux5b89ux88c5ux8f6fux4ef6ux5e76ux6838ux5b9eux8fb9ux754c}
+
+下列命令只运行新编写的软件检查和源处理，不执行导入服务器启动脚本，也不接触实物。当前版本目录运行，保留早期凭据。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/validate\_zero1.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/preflight\_servers.py}
+\end{Highlighting}
+\end{Shaded}
+
+预期证据：原生ZERO1PASS覆盖禁用启动、显式使能、计算回显、原生ao限值、STOP、重启不重放、CSV重开及所属进程清理。12配置预检通过断连契约并明确拒绝实物I/O。22/22锁定asyn结果仅为数据库宏展开，均非实物设备通过。
+
+\href{../../integration/evidence/ZERO1_IOC_CHECK.json}{ZERO1 receipt} ·
+\href{../../integration/evidence/SERVER_PREFLIGHT.json}{12 profile
+receipt} ·
+\href{../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json}{Macro
+receipt}
+
+\href{future-installation_ZH.pdf}{传统EPICS安装、锁定源码构建及首个IOC}
+
+\section{按DI、DO、AI、AO顺序调试}\label{ux6309didoaiaoux987aux5e8fux8c03ux8bd5}
+
+DI：输出断开时仅接额定开关/触点回路，记录两态，逐路切换证明原始位对应真实端子。
+
+DO：先额定指示器或模拟驱动，用电表/指示器验证启动OFF、显式使能、ON、OFF及STOP，感性负载检查单路/总电流和抑制。
+
+AI：在批准输入类型内注入已知参考，零/中/高参考点记录原始/状态/工程值，单端通道须按要求公共参考及共模范围。
+
+AO：断开真实电源，用独立DMM测批准低输出和中量程，停止/重启确认零/非活动。不能认为12位分辨率即原始字0..4095，模块可能另有数据/状态对齐。
+
+之后才通过核实模拟接口连接外部仪器，含使能、监测及互锁语义；信号线不得破坏隔离或接入意外电源轨。
+
+\section{可编辑电缆及针脚工作表}\label{ux53efux7f16ux8f91ux7535ux7f06ux53caux9488ux811aux5de5ux4f5cux8868}
+
+按准确连接器配合面图填写，不能仅按线色接线。线侧视图可能与设备正面镜像。上电前记录两端及连续性；以下UNVERIFIED为有意保留，未识别实物不能继承某设备族针脚。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2374}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1906}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1906}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1906}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1906}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+功能
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+起点连接器/针脚
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+终点连接器/针脚
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+信号/供电
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+证据/核实人
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+System24V & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+System0V & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Field24V & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Field0V & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Protective bonding & UNVERIFIED & UNVERIFIED & UNVERIFIED &
+UNVERIFIED \\
+DI channel & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+DO channel & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+AI signal/common & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+AO signal/common & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Shield & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Ethernet & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+\end{longtable}
+
+\href{../../integration/worksheets/device-wago.csv}{下载可编辑CSV}.
+
+\section{诊断错误或缺失数值}\label{ux8bcaux65adux9519ux8befux6216ux7f3aux5931ux6570ux503c}
+
+无链路：查所选适配器、电缆、电源和空闲IP。TCP502拒绝：查准确头站/服务，不是CA设置。协议超时：查单元号、功能码、块长及支持地址，不随机扫描。貌似合理但错误：先查原始字、状态位、符号、字序和比例再改校准。输出错：STOP并在过程负载断开下核实物理通道。
+
+软件冻结、真实拔线、头站重启和IOC重启是不同测试，分别保存来源时间戳及质量。未知、无效、过期数据禁止依赖新请求，重连不得重新使能或恢复旧设定。
+
+\section{测量验收及回退}\label{ux6d4bux91cfux9a8cux6536ux53caux56deux9000}
+
+下表是WAGO的实物验收表。运行前按准确设备定义数值容差及最长停止期限，软件ACK或寄存器回显不能填写独立测量列。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2135}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5362}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2503}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+案例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+所需证据
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+当前实物状态
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+身份 & 型号/后缀、序列号、固件、照片、手册版及批准范围 & 未核实 \\
+接线 & 两端连接器视图、针脚、极性、连续性、供电、隔离、驱动/负载 &
+未核实 \\
+初态 & 输出非活动，显式使能前检查真实反馈 & 未运行 \\
+只读 & 身份/状态及已知参考，检查单位和质量 & 未运行 \\
+正常请求 & 仅一个已批准低能请求，比较独立反馈 & 未运行 \\
+故障 & 无效/过期/断连/部分回复/旧确认，禁止新的依赖请求 & 未运行 \\
+STOP & 有限取消/停止经独立确认，明确报告未确认停止 & 未运行 \\
+重启 & 不自动使能或重放输出，文件只读重开 & 未运行 \\
+证据 & 原始数据、命令、质量/时间戳、源/配置哈希、操作人、日期和容差 &
+未运行 \\
+\end{longtable}
+
+不能删除失败尝试，也不能把模型测试改称实测。保留旧正常配置，仅修正相关工作副本，重测受影响案例并增加新的日期凭据。
+
+\section{整体系统概念图}\label{ux6574ux4f53ux7cfbux7edfux6982ux5ff5ux56fe}
+
+以下可编辑概念图表示接口角色，不批准针脚、供电、压力或安全，实物接线以准确设备工作表为准。
+
+\begin{figure}[H]
+\centering
+\includegraphics{../../evidence/manual-library/editions/device-wago_ZH/wago-bench-813edc9fd859.png}
+\caption{仅概念，实物连接未核实}
+\end{figure}
+
+\section{保存、重开及交接}\label{ux4fddux5b58ux91cdux5f00ux53caux4ea4ux63a5}
+
+记录真实结果目录、源/配置版本、请求、确认、实测反馈、单位、质量及来源UTC。Studio的Save/Open/Reopen可能位于图下，必要时滚动主内容。重开旧运行只读，不得写实物或重放输出，原始及失败凭据与新日期验收表一起保留。
+
+\section{来源及更新记录}\label{ux6765ux6e90ux53caux66f4ux65b0ux8bb0ux5f55}
+
+Manual ID: \texttt{device-wago}.
+\href{../../integration/SYSTEM_MANUAL_CATALOGUE.json}{System catalogue}
+· \href{../../integration/SYSTEM_PRODUCTS.json}{Product verification}
+
+源哈希绑定当前模型/UI/配置、检查凭据及图。概念图、源审查、模拟、原生软IOC及实测分开记录，原14本集成指南保持不变。
+
+\end{document}

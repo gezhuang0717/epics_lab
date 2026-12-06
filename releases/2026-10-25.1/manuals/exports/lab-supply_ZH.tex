@@ -1,0 +1,333 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={直流电源与限流},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{直流电源与限流}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+在同一版本目录打开
+\textbf{\seqsplit{Start\_Lab\_Controls.command}}。这是含三个合成实验室过程的独立桌面。点击
+\textbf{Start simulation}，选择一个设备族，等待新鲜的 \textbf{SIM}
+数据。改变设备族会停止全部输出，因此发送新设备族设置前要再次点击
+\textbf{Enable outputs}。
+
+在预设选择框按 ID 选示例，先点 \textbf{Enable outputs}，再点
+\textbf{Apply preset}。\textbf{Apply preset
+会立即发送预设参数}，并非只填输入框。自行尝试时修改有名称的控件，再点
+\textbf{Apply controls}。按所列时间观察，然后点 \textbf{Save my run →
+Open my result}。每次保存会创建
+\texttt{\seqsplit{outputs/lab-YYYYmmdd-HHMMSS-ffffff/report.html}}
+及配套记录文件。每个目标保存一次，记录观察结果和对应路径。
+
+\section{按顺序完成这些目标}\label{ux6309ux987aux5e8fux5b8cux6210ux8fd9ux4e9bux76eeux6807}
+
+\protect\hypertarget{s1}{}{}
+
+\section{S1 · 设为 5 V}\label{s1-ux8bbeux4e3a-5-v}
+
+\textbf{应用前：} 选择电源族会停止全部输出；应用前重新明确使能。
+
+\textbf{操作：} 在预设选择框选 \textbf{S1}，输出已使能时点击
+\textbf{Apply preset}，发送以下有名称的设置：
+
+电压请求 (\texttt{VOLTAGE:CMD}) → \texttt{5} V; 电流限制
+(\texttt{CURRENT:LIMIT}) → \texttt{1} A; 电阻负载 (\texttt{LOAD:OHM}) →
+\texttt{10} ohm; 电压斜率 (\texttt{RAMP:RATE}) → \texttt{5} V/s
+
+\textbf{观察 2 s：} 10 ohm 负载时电压达 5 V、电流为 0.5 A，状态为 CV。
+
+\textbf{保存：} 点击 \textbf{Save my run → Open my
+result}，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。
+
+\protect\hypertarget{s2}{}{}
+
+\section{S2 · 限流}\label{s2-ux9650ux6d41}
+
+\textbf{应用前：} 不切换设备族，接着 S1 做。
+
+\textbf{操作：} 在预设选择框选 \textbf{S2}，输出已使能时点击
+\textbf{Apply preset}，发送以下有名称的设置：
+
+电压请求 (\texttt{VOLTAGE:CMD}) → \texttt{12} V; 电流限制
+(\texttt{CURRENT:LIMIT}) → \texttt{0.2} A; 电阻负载 (\texttt{LOAD:OHM})
+→ \texttt{10} ohm; 电压斜率 (\texttt{RAMP:RATE}) → \texttt{5} V/s
+
+\textbf{观察 2 s：} 10 ohm 负载下，请求 12 V 被限制为 2 V、0.2 A，状态为
+CC。
+
+\textbf{保存：} 点击 \textbf{Save my run → Open my
+result}，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。
+
+\protect\hypertarget{s3}{}{}
+
+\section{S3 ·
+缓慢电压斜坡}\label{s3-ux7f13ux6162ux7535ux538bux659cux5761}
+
+\textbf{应用前：} 先点 STOP outputs，再点 Enable
+outputs，使本预设的起始电压为零。
+
+\textbf{操作：} 在预设选择框选 \textbf{S3}，输出已使能时点击
+\textbf{Apply preset}，发送以下有名称的设置：
+
+电压请求 (\texttt{VOLTAGE:CMD}) → \texttt{10} V; 电流限制
+(\texttt{CURRENT:LIMIT}) → \texttt{2} A; 电阻负载 (\texttt{LOAD:OHM}) →
+\texttt{10} ohm; 电压斜率 (\texttt{RAMP:RATE}) → \texttt{1} V/s
+
+\textbf{观察 10 s：} 从零开始电压按 1 V/s 升至 10 V，电流趋近 1 A。
+
+\textbf{保存：} 点击 \textbf{Save my run → Open my
+result}，找到本设备族读回值及请求记录，记下观察数值和完整目录。改变下一个预设前先保存。
+
+\section{模型为何这样变化}\label{ux6a21ux578bux4e3aux4f55ux8fd9ux6837ux53d8ux5316}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Vtarget=min(Vset,Ilimit*R); Vnext=V+clip(Vtarget{-}V,{-}ramp*dt,+ramp*dt); Vnext=min(Vnext,Ilimit*R); I=Vnext/R; power=Vnext*I.}
+\end{Highlighting}
+\end{Shaded}
+
+理想电阻负载 1..1000 ohm、电压 0..30 V、限流 0.01..3 A、斜率 0.05..30
+V/s；降低限流立即钳位。CV/CC 是计算状态，不代表高压、电感、具体 SCPI
+型号或实测反馈。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4718}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3227}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2055}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+有名称的控件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+允许范围
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+电压请求 (\texttt{VOLTAGE:CMD}) & 0 \ldots{} 30 & V \\
+电流限制 (\texttt{CURRENT:LIMIT}) & 0.01 \ldots{} 3 & A \\
+电阻负载 (\texttt{LOAD:OHM}) & 1 \ldots{} 1000 & ohm \\
+电压斜率 (\texttt{RAMP:RATE}) & 0.05 \ldots{} 30 & V/s \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4774}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2036}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3190}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+读回/状态 PV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & & string \\
+\texttt{CONNECTED} & & int \\
+\texttt{OUTPUT:ENABLED} & & int \\
+\texttt{STOP:ACK} & & int \\
+\texttt{QUALITY} & & string \\
+\texttt{DATA:AGE} & s & float \\
+\texttt{TIMESTAMP} & s & float \\
+\texttt{HEARTBEAT} & & int \\
+\texttt{ERROR:TEXT} & & string \\
+\texttt{VOLTAGE:ACK} & V & float \\
+\texttt{VOLTAGE:RB} & V & float \\
+\texttt{CURRENT:RB} & A & float \\
+\texttt{POWER:RB} & W & float \\
+\texttt{REGULATION} & & string \\
+\end{longtable}
+
+\section{结束并检查结果}\label{ux7ed3ux675fux5e76ux68c0ux67e5ux7ed3ux679c}
+
+如果下一个目标明确要求保留状态（T1→T2，或 T1→T3
+比较），先完成并保存该目标。其他情况下，保存后点击 \textbf{STOP
+outputs}，等待 \texttt{OUTPUT:ENABLED=0} 与新的
+\texttt{STOP:ACK}。电源电压/电流及加热输出归零；真空泵、阀和流量确认归零，压强继续按模型弛豫。温控模型保留温度并被动冷却；STOP
+不会瞬间回到环境温度。点击 \textbf{Stop simulation}。重新打开
+\texttt{report.html} 不会启动 IOC 或重放请求。\textbf{Reopen saved run}
+打开只读记录视图。
+
+需要新初始状态时，停止模拟后再启动。只换预设不会重置过程；同族预设保留模型状态，切换设备族则向全部族发送
+STOP。STOP、故障或重启后，发送设置前必须再次明确使能。
+
+\section{趋势不同时}\label{ux8d8bux52bfux4e0dux540cux65f6}
+
+检查 \textbf{SIM}、已连接、质量新鲜及观察时间。确认先点 \textbf{Enable
+outputs} 再点 \textbf{Apply preset}。请求/ACK
+与计算的过程读回值有区别。核对上面的初始状态要求，例如从已有电压开始的斜坡与从零开始不同。保留失败信息、保存证据，然后停止。故障选择器提供正常/冻结/断连练习；清除故障后输出仍禁用，不重放旧请求。
+
+这里是通过真实本机 CA
+提供的自主编写、有界软件模型。公式与数值预期不能验证真实真空腔、电源、加热器、传感器、协议驱动、接线或联锁。真空模型仅使用虚拟过程地址，不提供实物
+WAGO 寄存器映射。
+
+\href{../../site/more-examples_zh.html}{返回全部实验} ·
+\href{../../site/lab-practice_supply_en.html}{另一种语言}
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{lab-supply}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_ioc.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_ui.py}}
+\item
+  \texttt{\seqsplit{examples/lab\_sim.json}}
+\item
+  \texttt{\seqsplit{tools/build\_more\_examples.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,6 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/wago_DO_control_with_interlocks.template"{ 
+pattern {P      ,             R,                PORT, OFFSET,         ZNAM,              ONAM,        ZSV,      OSV,                      ILK1_PV}
+        {Laser,     DoorControl, collinear_hammer_DO,      1,       Locked,          Unlocked,       NO_ALARM,      MINOR,     "Laser:DoorInterlock"}
+	{Laser  , HammerControl, collinear_hammer_DO,      0,    Grounding,             Armed,          MINOR,   NO_ALARM,   "Laser:HammerInterlock"}
+        {Laser,       HVControl, collinear_hammer_DO,      2,"HV disabled",      "HV enabled",          MINOR,   NO_ALARM,       "Laser:HVInterlock"}
+}

@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "method": "Unified computer use, actual in-app browser",
+  "viewport": {
+    "width": 554,
+    "height": 695
+  },
+  "flow": [
+    "home_en \u2192 first-steps_en",
+    "same first lesson switched to ZH and back",
+    "home_en \u2192 completed example report \u2192 home \u2192 first-steps_en"
+  ],
+  "observed_report": [
+    "25% ACK",
+    "75% ACK",
+    "Button count 2"
+  ],
+  "console_warnings_errors": 0,
+  "horizontal_overflow": false,
+  "screenshot_paths": [
+    "evidence/site-home.png",
+    "evidence/first-steps-browser.png",
+    "evidence/saved-result-summary.png"
+  ],
+  "limits": [
+    "Only the 554px in-app viewport was checked",
+    "No uncoached user timing or physical test"
+  ]
+}

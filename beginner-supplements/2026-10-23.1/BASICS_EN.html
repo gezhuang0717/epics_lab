@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BASICS_EN</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="assets/manual.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#epics-electronics-and-raspberry-pi-camera-foundations"
+id="toc-epics-electronics-and-raspberry-pi-camera-foundations">EPICS
+electronics and Raspberry Pi camera foundations</a>
+<ul>
+<li><a href="#the-whole-system-in-one-picture"
+id="toc-the-whole-system-in-one-picture">1 The whole system in one
+picture</a></li>
+<li><a href="#what-epics-means" id="toc-what-epics-means">2 What EPICS
+means</a></li>
+<li><a href="#how-a-value-travels" id="toc-how-a-value-travels">3 How a
+value travels</a></li>
+<li><a href="#the-first-real-software-screenshot"
+id="toc-the-first-real-software-screenshot">4 The first real software
+screenshot</a></li>
+<li><a href="#computer-and-terminal-basics"
+id="toc-computer-and-terminal-basics">5 Computer and terminal
+basics</a></li>
+<li><a href="#install-the-software-learning-package"
+id="toc-install-the-software-learning-package">6 Install the software
+learning package</a></li>
+<li><a href="#learn-epics-base-separately"
+id="toc-learn-epics-base-separately">7 Learn EPICS Base
+separately</a></li>
+<li><a href="#network-basics-before-remote-epics"
+id="toc-network-basics-before-remote-epics">8 Network basics before
+remote EPICS</a></li>
+<li><a href="#voltage-current-resistance-and-power"
+id="toc-voltage-current-resistance-and-power">9 Voltage current
+resistance and power</a></li>
+<li><a href="#what-ground-means" id="toc-what-ground-means">10 What
+ground means</a></li>
+<li><a href="#what-3.3-v-and-5-v-are-for"
+id="toc-what-3.3-v-and-5-v-are-for">11 What 3.3 V and 5 V are
+for</a></li>
+<li><a href="#rx-tx-ra-and-other-labels"
+id="toc-rx-tx-ra-and-other-labels">12 RX TX RA and other labels</a></li>
+<li><a href="#wires-connectors-and-breadboards"
+id="toc-wires-connectors-and-breadboards">13 Wires connectors and
+breadboards</a></li>
+<li><a href="#gpio-pin-numbering-inputs-and-outputs"
+id="toc-gpio-pin-numbering-inputs-and-outputs">14 GPIO pin numbering
+inputs and outputs</a></li>
+<li><a href="#i2c-spi-uart-1-wire-adc-and-pwm"
+id="toc-i2c-spi-uart-1-wire-adc-and-pwm">15 I2C SPI UART 1-wire ADC and
+PWM</a></li>
+<li><a href="#prepare-raspberry-pi-os"
+id="toc-prepare-raspberry-pi-os">16 Prepare Raspberry Pi OS</a></li>
+<li><a href="#identify-a-csi-camera-or-usb-webcam"
+id="toc-identify-a-csi-camera-or-usb-webcam">17 Identify a CSI camera or
+USB webcam</a></li>
+<li><a href="#connect-a-csi-camera-step-by-step"
+id="toc-connect-a-csi-camera-step-by-step">18 Connect a CSI camera step
+by step</a></li>
+<li><a href="#detect-preview-and-save-a-camera-image"
+id="toc-detect-preview-and-save-a-camera-image">19 Detect preview and
+save a camera image</a></li>
+<li><a href="#connect-camera-results-to-epics-later"
+id="toc-connect-camera-results-to-epics-later">20 Connect camera results
+to EPICS later</a></li>
+<li><a href="#measure-and-troubleshoot-systematically"
+id="toc-measure-and-troubleshoot-systematically">21 Measure and
+troubleshoot systematically</a></li>
+<li><a href="#what-every-illustrated-lesson-must-show"
+id="toc-what-every-illustrated-lesson-must-show">22 What every
+illustrated lesson must show</a></li>
+<li><a href="#continue-the-foundations-course"
+id="toc-continue-the-foundations-course">23 Continue the foundations
+course</a></li>
+<li><a href="#sources-and-evidence-limits"
+id="toc-sources-and-evidence-limits">24 Sources and evidence
+limits</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="epics-electronics-and-raspberry-pi-camera-foundations">EPICS
+electronics and Raspberry Pi camera foundations</h1>
+<p><a href="LEARNING_PATH_EN.html">Learning route</a> · <a
+href="EXAMPLES_EN.html">96 practice cards</a> · <a
+href="RESOURCES_EN.html">Resource directory</a> · <a
+href="BASICS_ZH.html">中文</a></p>
+<p>This manual starts before the first wire or terminal command. Its aim
+is to help a fresh user understand what each part does, install the
+learning software, recognise electrical and connector labels, and
+prepare a Raspberry Pi camera correctly. Read one section, perform only
+the applicable verified steps, and save the expected evidence. Commands
+below are instructions for the learner; they were not executed on a
+Raspberry Pi during writing.</p>
+<h2 id="the-whole-system-in-one-picture">1 The whole system in one
+picture</h2>
+<figure>
+<img src="assets/epics-path.svg"
+alt="EPICS data path and separate electrical connection" />
+<figcaption aria-hidden="true">EPICS data path and separate electrical
+connection</figcaption>
+</figure>
+<p>A computer screen is the operator interface. An IOC serves named
+values over a network. A backend talks to a simulated device or to
+identified physical equipment. The physical device uses its own supply
+and electrical interface. Installing EPICS on a Mac does not give the
+Mac Raspberry Pi GPIO pins, install a camera on a remote Pi, or verify a
+connected device.</p>
+<p>First identify four separate things: <strong>which computer runs the
+screen, which runs the IOC, which interface reaches the device, and
+which supply powers it</strong>. They may share one computer in
+simulation and occupy several boxes in a laboratory.</p>
+<h2 id="what-epics-means">2 What EPICS means</h2>
+<p>EPICS expands to <strong>Experimental Physics and Industrial Control
+System</strong>. It is a collection of tools and conventions for
+distributed monitoring and control. An <strong>IOC</strong>, or
+Input/Output Controller, is a server process. A <strong>client</strong>
+can be a GUI, recorder or command-line program. A <strong>PV</strong>,
+or Process Variable, is a named channel such as a temperature value or
+LED duty request.</p>
+<p><strong>Channel Access (CA)</strong> and <strong>pvAccess
+(PVA)</strong> are EPICS network protocols. This project’s first
+teaching release uses CA through caproto. That choice does not mean
+every EPICS feature or hardware driver is included. EPICS networking
+supervises devices; precise pulse timing often belongs in dedicated
+electronics or firmware. See the <a
+href="https://docs.epics-controls.org/en/latest/getting-started/EPICS_Intro.html">official
+introduction</a> and <a
+href="https://epics-controls.org/about-epics/">EPICS overview</a>.</p>
+<h2 id="how-a-value-travels">3 How a value travels</h2>
+<p>For a sensor, the path is physical quantity → sensor signal →
+interface/driver → IOC PV → client display → saved data. For an output,
+the path starts with a client request and returns an acknowledgement; an
+independent measurement is a separate path.</p>
+<p>For example, <code>TRAIN:SIM:KIT:1:RED:SET = 25</code> requests 25
+percent simulated duty. <code>RED:ACK = 25</code> says the simulated
+backend accepted/applied its model state. It does not prove that a real
+LED emits light or that an oscilloscope measured 25 percent duty. The
+<code>SIM</code> part of the name matters.</p>
+<p>Learn three operations: <strong>read</strong> gets a value,
+<strong>write</strong> sends a request where allowed, and
+<strong>monitor</strong> receives updates. Always inspect units, time,
+age, quality and connection state alongside the number. A retained value
+can look plausible after its source stops updating.</p>
+<h2 id="the-first-real-software-screenshot">4 The first real software
+screenshot</h2>
+<figure>
+<img
+src="../../releases/2026-10-23.1/evidence/desktop-20261023-002019/first-lesson.png"
+alt="Actual native simulator screenshot with mode, controls and recorded values" />
+<figcaption aria-hidden="true">Actual native simulator screenshot with
+mode, controls and recorded values</figcaption>
+</figure>
+<p>This is a previously captured native simulator screen, not a drawing
+or a photograph of hardware. Find the SIM banner, lesson selector, Start
+simulation, Enable, STOP, request value, acknowledgements, quality, Save
+run and output location. Use the lesson guide to connect each action to
+an expected observation. Save your own screenshot after completing the
+same task; a picture of this manual is not equivalent evidence.</p>
+<h2 id="computer-and-terminal-basics">5 Computer and terminal
+basics</h2>
+<p>A terminal runs commands. A command has a program name and arguments;
+<code>--config examples/sim.json</code> tells a program which
+configuration to read. A <strong>working directory</strong> is the
+folder relative paths start from. <code>cd</code> changes it,
+<code>pwd</code> prints it and <code>ls</code> lists files on
+macOS/Linux. A <strong>path</strong> identifies a file or folder. Quote
+a path containing spaces.</p>
+<p>A <strong>Python interpreter</strong> runs Python code. A
+<strong>virtual environment</strong> keeps one project’s packages
+separate. <strong>pip</strong> installs Python packages into the
+interpreter selected by <code>python -m pip</code>.
+<strong>PATH</strong> helps the shell find programs; it is not a list of
+Python packages. The prompt symbols <code>$</code>, <code>%</code> and
+<code>&gt;&gt;&gt;</code> shown in examples are not normally part of the
+command to copy. <code>Ctrl+C</code> requests interruption of a
+foreground program; do not confuse it with a device’s verified physical
+stop.</p>
+<h2 id="install-the-software-learning-package">6 Install the software
+learning package</h2>
+<p>There are different installation routes. Choose the small simulator
+package first; EPICS Base is a separate later learning route. Camera
+software runs on the Pi and is another installation.</p>
+<p>On the owner’s Mac, open
+<code>releases/2026-10-23.1/Start_Simulator.command</code> from the
+project. It selects an existing compatible environment. On another
+computer, install Python 3.12 using its official distribution for that
+operating system, open a terminal <strong>in the extracted release
+directory</strong>, then use:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab validate-config examples/first_lesson.json</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/first_lesson.json <span class="at">--desktop</span></span></code></pre></div>
+<p><code>source</code> above is for a macOS/Linux shell. Windows uses
+its own environment activation procedure and has a separate untested
+support status in this release. A virtual environment copied from
+another machine is not a portable installer. Do not run
+<code>sudo pip</code> to force packages into the system Python.
+caproto’s <a href="https://caproto.github.io/caproto/v1.2.0/">official
+documentation</a> explains the Python CA toolkit; the project lock file
+selects this release’s versions.</p>
+<p>Expected result: <code>doctor</code> reports the chosen
+interpreter/dependencies; configuration validation reports a valid SIM
+profile; the desktop opens. Choose L001, start simulation, enable
+outputs explicitly, set a permitted duty, press/release the synthetic
+button, save a new run, stop and reopen it. Installation success alone
+is not this workflow’s acceptance.</p>
+<h2 id="learn-epics-base-separately">7 Learn EPICS Base separately</h2>
+<p>EPICS Base is the core C/C++ toolkit used by traditional IOCs. Its
+installation needs compatible build tools and a selected Base release.
+On Linux/macOS, follow the <a
+href="https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html">official
+installation instructions</a>; on Windows use the <a
+href="https://docs.epics-controls.org/en/latest/getting-started/installation-windows.html">separate
+Windows instructions</a>. Do not assume Linux package-manager commands
+work on macOS.</p>
+<p>After a supported Base build, architecture-specific binaries must be
+on PATH. <code>softIoc</code> opens an IOC shell; <code>caget</code>,
+<code>caput</code> and <code>camonitor</code> are CA client tools. Their
+presence is not guaranteed by installing this project’s Python
+requirements. A teaching record database belongs in a new local training
+folder; do not start an inherited laboratory IOC script just to try
+these commands. This supplement does not claim that EPICS Base was
+installed or tested.</p>
+<h2 id="network-basics-before-remote-epics">8 Network basics before
+remote EPICS</h2>
+<p><code>localhost</code> or <code>127.0.0.1</code> means this computer.
+An IP address identifies a network endpoint; a <strong>port</strong>
+identifies a service on that endpoint. A <strong>hostname</strong> must
+be resolved to an address. Ethernet and Wi-Fi carry network traffic;
+neither name specifies a sensor’s electrical interface.</p>
+<p>The learning profile uses local CA ports 6064/6065 with explicit
+discovery. Common EPICS installations use other/default settings. Match
+the actual profile instead of copying ports blindly. Keep the first
+exercise local. A PV that cannot connect may indicate a stopped IOC,
+wrong prefix, wrong address/port, duplicate instance or network policy;
+it does not prove the sensor is faulty. Camera previews over SSH also
+have different display requirements from a Pi desktop.</p>
+<h2 id="voltage-current-resistance-and-power">9 Voltage current
+resistance and power</h2>
+<p><strong>Voltage V</strong> is a potential difference between two
+points, measured in volts. <strong>Current I</strong> is charge flow
+through a path, measured in amperes. <strong>Resistance R</strong>
+opposes current, measured in ohms. For a resistor,
+<code>V = I × R</code>; electrical power is <code>P = V × I</code>.</p>
+<p>A 5 V supply rated 3 A can provide up to its specified capacity; it
+does not force 3 A through every attached load. The load, wiring and
+supply behavior determine actual current. A module’s acceptable supply
+range, current demand and signal limits are separate specifications.</p>
+<p>Worked design example, not an approved wiring value: with a 3.3 V
+source, an assumed 2.0 V LED forward drop and a chosen 2 mA current,
+<code>R = (3.3 - 2.0) / 0.002 = 650 ohm</code>. A nearby standard value
+such as 680 ohm changes the estimated current. Real LED/module polarity,
+resistor presence, forward voltage, GPIO limits and driver behavior must
+be checked first.</p>
+<h2 id="what-ground-means">10 What ground means</h2>
+<p>In a small DC circuit, <strong>GND</strong> is usually the chosen
+voltage reference and a return path. Saying “3.3 V” is incomplete unless
+it means 3.3 V relative to the relevant reference. A signal wire without
+its required reference/return can produce meaningless or unreliable
+readings.</p>
+<p>Circuit ground, supply negative, cable shield, chassis and protective
+earth are related concepts with different roles; they are not universal
+substitutes. For a verified non-isolated low-voltage UART setup, the two
+endpoints commonly share a signal reference. With isolated equipment or
+independently grounded laboratory systems, do not defeat isolation by
+joining grounds indiscriminately. Wire colour alone never establishes
+function.</p>
+<h2 id="what-3.3-v-and-5-v-are-for">11 What 3.3 V and 5 V are for</h2>
+<figure>
+<img src="assets/voltage-and-uart.svg"
+alt="Power and signal voltage are different specifications" />
+<figcaption aria-hidden="true">Power and signal voltage are different
+specifications</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Label</th>
+<th>Meaning to check</th>
+<th>Frequent mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3V3 / 3.3V supply</td>
+<td>A regulated supply rail for compatible loads, within its current
+budget</td>
+<td>Treating it as an unlimited power source</td>
+</tr>
+<tr class="even">
+<td>5V supply / USB VBUS</td>
+<td>A supply rail; available current depends on the source and
+connection</td>
+<td>Feeding it into a 3.3 V input</td>
+</tr>
+<tr class="odd">
+<td>GPIO high/low</td>
+<td>Logic states relative to the relevant reference</td>
+<td>Assuming all controllers use the same voltage</td>
+</tr>
+<tr class="even">
+<td>VCC / VDD / VIN</td>
+<td>A part-specific supply/input label</td>
+<td>Assuming it always means 5 V</td>
+</tr>
+<tr class="odd">
+<td>GND / 0V</td>
+<td>Reference/return as defined by the circuit</td>
+<td>Assuming it always means protective earth</td>
+</tr>
+</tbody>
+</table>
+<p>Raspberry Pi header GPIO signals use 3.3 V levels; the header’s
+dedicated 5 V supply pins do not make GPIO inputs 5 V tolerant. Check
+the exact board’s <a
+href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">official
+hardware documentation</a>. A sensor powered at 5 V may still need
+signal-level translation. Some modules provide it and some do not. Level
+compatibility must be established in both directions and for pull-up
+resistors as well as active outputs.</p>
+<p>Do not power motors or relay coils directly from GPIO signals. Their
+current and switching behavior need a suitable driver and power
+arrangement. This is a connection-design requirement, not something
+EPICS software can fix.</p>
+<h2 id="rx-tx-ra-and-other-labels">12 RX TX RA and other labels</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Marking</th>
+<th>Beginner meaning</th>
+<th>Connection rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TX / TXD</td>
+<td>Transmit data from the labelled endpoint</td>
+<td>Connect to the other endpoint’s compatible RX, after
+verification</td>
+</tr>
+<tr class="even">
+<td>RX / RXD</td>
+<td>Receive data at the labelled endpoint</td>
+<td>Connect to the other endpoint’s compatible TX</td>
+</tr>
+<tr class="odd">
+<td>RA / RA0</td>
+<td>Not a universal interface label</td>
+<td>Read the exact board/manual; do not guess TX, power or ground</td>
+</tr>
+<tr class="even">
+<td>SDA / SCL</td>
+<td>I2C data / clock</td>
+<td>Bus pull-up voltage and addresses matter</td>
+</tr>
+<tr class="odd">
+<td>MOSI / MISO / SCLK / CS</td>
+<td>Common SPI signal names</td>
+<td>Direction is defined relative to the controller; verify the part’s
+naming</td>
+</tr>
+<tr class="even">
+<td>A0 / ADC</td>
+<td>Often an analog channel or pin name</td>
+<td>Meaning, range and resolution are device-specific</td>
+</tr>
+<tr class="odd">
+<td>PWM</td>
+<td>A timed output technique</td>
+<td>Not automatically a true variable analog voltage</td>
+</tr>
+<tr class="even">
+<td>D+ / D-</td>
+<td>USB differential data pair in common USB interfaces</td>
+<td>Not UART RX/TX jumper signals</td>
+</tr>
+</tbody>
+</table>
+<p>UART also needs matching baud rate, data bits, parity and stop bits;
+“9600 8N1” is an example, not the setting for every module. A
+USB-to-UART adapter converts interfaces and has its own logic-voltage
+specification. A voltage-selection jumper may control its power output
+without changing every signal level; read its actual documentation.
+TTL/CMOS UART, RS-232 and RS-485 are different electrical
+interfaces.</p>
+<h2 id="wires-connectors-and-breadboards">13 Wires connectors and
+breadboards</h2>
+<p>A jumper wire joins terminals; an FFC ribbon carries several defined
+contacts; a USB cable contains a specified power/data arrangement.
+Male/female describes a connector’s mechanical contact style. Pins can
+be mirrored between a front view, back view and solder-side drawing.
+Count from the documented pin-1 mark, not from a photograph’s left
+edge.</p>
+<p>A breadboard connects groups of holes internally. Its power rails may
+be split in the middle and opposite rails may be independent. With power
+removed, use a suitable continuity check to understand the actual board.
+Make a wire table containing source terminal, destination terminal,
+function, direction, voltage domain, wire label and verification.</p>
+<p>A charge-only or damaged USB cable can supply power while data fails.
+USB-A, USB-B, Micro-USB and USB-C describe connector families;
+appearance alone does not establish speed, power capability or the
+device protocol. Do not choose a Pi power supply or camera ribbon just
+because its plug seems to fit.</p>
+<h2 id="gpio-pin-numbering-inputs-and-outputs">14 GPIO pin numbering
+inputs and outputs</h2>
+<p><strong>Physical pin number</strong> means a position on the
+connector. <strong>BCM/GPIO number</strong> identifies a controller
+signal. They are different numbering systems. Record both only after
+checking the exact board’s pinout. Supply and GND pins are not ordinary
+configurable GPIO.</p>
+<p>An input observes a signal. An output drives a signal. A floating
+input lacks a defined default state; pull-up/down resistors establish
+one where appropriate. <strong>Active-low</strong> means a low level
+represents the asserted action. <strong>Debounce</strong> rejects
+unwanted rapid transitions from a mechanical contact. An input’s maximum
+permitted voltage is not the same specification as its threshold for
+recognising high.</p>
+<h2 id="i2c-spi-uart-1-wire-adc-and-pwm">15 I2C SPI UART 1-wire ADC and
+PWM</h2>
+<p>I2C lets addressed devices share data/clock wires; duplicate
+addresses on one bus need resolution. SPI commonly uses clock,
+directional data and device selection. UART is asynchronous framed
+serial communication. 1-wire is a separate protocol, not a claim that no
+power/reference connection is needed. USB is a host/device interface
+with its own signaling and enumeration.</p>
+<p>An ADC converts an allowed analog input to an integer code. An ideal
+unipolar N-bit example is <code>voltage ≈ code × Vref / (2^N - 1)</code>
+under that conversion convention. Real reference voltage, transfer
+function, input range and calibration matter. A teaching fixture’s
+0..255 scale must not be substituted for a physical converter’s native
+resolution.</p>
+<p>PWM varies on-time fraction. At frequency <code>f</code>, period
+<code>T = 1/f</code>; duty <code>D = on_time/T</code>. A 2 kHz, 25
+percent example has period 0.5 ms and on-time 0.125 ms. It is still a
+switching waveform, not automatically a steady 0.825 V output. Filtering
+and load response are separate topics.</p>
+<h2 id="prepare-raspberry-pi-os">16 Prepare Raspberry Pi OS</h2>
+<p>Record the Pi’s exact model, approved power source, storage and
+camera model. A Raspberry Pi single-board computer, a Pi Pico
+microcontroller and an Arduino board have different software and
+electrical requirements. Use the <a
+href="https://www.raspberrypi.com/documentation/computers/getting-started.html">official
+getting-started guide</a> and Raspberry Pi Imager for a supported OS
+image. Selecting a storage device to write an image is destructive:
+identify the target carefully and preserve needed files first.</p>
+<p>Choose hostname, user credentials and network settings in the
+supported setup workflow; do not publish them in manual screenshots.
+After boot, record the OS release and board model. Learn whether you are
+typing on the Pi desktop or in a remote SSH session. The following are
+read-only identification commands on the Pi, not on a Mac:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /proc/device-tree/model</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-m</span></span></code></pre></div>
+<p>These identify software/hardware context; they do not prove a camera
+works. Keep the Pi’s system camera packages separate from the Mac’s
+simulator environment.</p>
+<h2 id="identify-a-csi-camera-or-usb-webcam">17 Identify a CSI camera or
+USB webcam</h2>
+<p>A Raspberry Pi CSI camera uses a specific ribbon connector and driver
+stack. A USB webcam connects through USB and is not installed by
+inserting its cable into CSI. A display ribbon connector is not
+interchangeable with a camera connector merely because it looks
+similar.</p>
+<p>For official camera configurations, Pi 4-era flagship boards use the
+standard 15-contact camera connector, while Pi 5 and Zero use the
+smaller 22-contact board connector with the appropriate camera cable.
+Other boards/adapters and third-party cameras need their own
+documentation. Verify contact count, pitch, cable type and orientation
+against the <a
+href="https://www.raspberrypi.com/documentation/accessories/camera.html">official
+camera hardware guide</a>.</p>
+<h2 id="connect-a-csi-camera-step-by-step">18 Connect a CSI camera step
+by step</h2>
+<ol type="1">
+<li>Photograph the exact Pi name, camera identification and both
+connectors. Identify the correct cable before touching the latch.</li>
+<li>Shut down the Pi and remove power. Account for other connected power
+sources. Handle the camera using appropriate static precautions.</li>
+<li>Locate the documented camera connector and operate its latch as
+specified. Do not remove the latch or force a cable into a mismatched
+socket.</li>
+<li>Insert the ribbon straight to the indicated depth, with contact
+orientation determined from that board and camera’s instructions. “Blue
+side always faces this way” is not a universal rule.</li>
+<li>Close the latch, check the cable is square/retained and arrange
+strain relief. Recheck the camera end as well as the Pi end.</li>
+<li>Restore power, boot the supported OS and identify the detected
+camera using the commands below.</li>
+</ol>
+<p>The conceptual figure in this supplement is not a
+connector-orientation photograph. The final physical lesson needs
+before/after photographs of the actual board and both cable ends.</p>
+<h2 id="detect-preview-and-save-a-camera-image">19 Detect preview and
+save a camera image</h2>
+<p>Modern Raspberry Pi OS documentation uses <code>rpicam-*</code>
+tools; old <code>raspistill</code>/<code>raspivid</code> and the
+original Picamera tutorials describe a different legacy stack. See the
+<a
+href="https://www.raspberrypi.com/documentation/computers/camera_software.html">current
+software guide</a>.</p>
+<p>On the Pi with a supported detected CSI camera, use:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-hello</span> <span class="at">--list-cameras</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-hello</span> <span class="at">--timeout</span> 5000</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> camera-results</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">rpicam-still</span> <span class="at">--output</span> camera-results/first-camera.jpg</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> camera-results/first-camera.jpg</span></code></pre></div>
+<p>Expected result: a camera identity/mode list, then a preview in a
+supported display environment, followed by a nonempty JPEG you can open.
+A process exit or filename alone does not establish image quality:
+inspect focus, orientation, exposure and the intended scene. In a
+headless session, preview behavior differs; use the documented
+no-preview option where appropriate rather than treating lack of a
+desktop window as proof of sensor failure.</p>
+<p>If tools are missing, first identify the OS/version and inspect its
+supported package instructions; a supported Raspberry Pi OS route uses
+<code>sudo apt update</code> followed by
+<code>sudo apt install rpicam-apps</code>. These are Pi OS
+package-manager commands, not commands to run on macOS. Picamera2 is the
+supported Python camera route discussed in the <a
+href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">official
+manual</a>; prefer its OS packages for the relevant installation. Do not
+mix a random pip camera package into a working system stack merely
+because a legacy tutorial says so.</p>
+<p>For a USB webcam, follow its Linux/UVC/V4L2 support path instead; CSI
+camera commands do not automatically apply. Device nodes and camera
+selection can change with connected devices, so record actual identities
+rather than assuming the first index always means your camera.</p>
+<h2 id="connect-camera-results-to-epics-later">20 Connect camera results
+to EPICS later</h2>
+<p>First prove that the camera itself detects and produces a readable
+image. Then add a service that owns capture and stores images. EPICS can
+publish acquisition state, exposure settings where supported, frame
+count, quality and file references. A file reference is not the image
+bytes themselves. Scientific detector applications may use areaDetector
+or other dedicated services; the correct route depends on the device and
+throughput.</p>
+<p>The current training package has offline camera concepts, not a
+commissioned Pi camera IOC. A screenshot of a simulated camera does not
+close physical camera acceptance. Never put credentials, private network
+endpoints or unrelated people/documents from a camera scene into a
+published manual.</p>
+<h2 id="measure-and-troubleshoot-systematically">21 Measure and
+troubleshoot systematically</h2>
+<p>For a low-voltage DC measurement, identify the meter’s function,
+range, leads and reference point. Voltage is measured across two points;
+current measurement requires a different connection and often a
+different meter socket. Putting an ammeter directly across a supply can
+create a short. Continuity/resistance checks normally use an unpowered
+circuit. Follow the actual meter and equipment instructions.</p>
+<p>Work through one layer at a time: supply → wiring → electrical levels
+→ interface detection → driver → IOC → client → recording. Keep the last
+known working setup. Change one thing, record the result and keep the
+failed evidence.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>First useful checks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pi powers on but serial data fails</td>
+<td>Data-capable cable, device node, logic levels, TX/RX direction,
+reference, framing</td>
+</tr>
+<tr class="even">
+<td>Input is random</td>
+<td>Floating input, wrong reference, pull resistor, wrong numbering or
+active polarity</td>
+</tr>
+<tr class="odd">
+<td>LED stays dark despite ACK</td>
+<td>SIM versus HW, polarity, actual wiring, resistor/driver/supply and
+independent observation</td>
+</tr>
+<tr class="even">
+<td>Camera is not detected</td>
+<td>Exact connector/cable, both ends, unpowered reseating, supported
+sensor/OS/driver</td>
+</tr>
+<tr class="odd">
+<td>Camera listed but preview fails</td>
+<td>Desktop/headless display path, competing capture process, command
+options</td>
+</tr>
+<tr class="even">
+<td>PV connects but value is old</td>
+<td>Quality, sample time, age, acquisition state and frozen backend</td>
+</tr>
+<tr class="odd">
+<td>A module works alone but not together</td>
+<td>Shared pins, addresses, power budget and connection ownership</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-every-illustrated-lesson-must-show">22 What every
+illustrated lesson must show</h2>
+<p>Include a prerequisites checklist, labelled equipment photo,
+connector close-up, editable diagram, wire table, power/signal limits,
+software setup screenshots, numbered actions, expected values/figures,
+output location, save/reopen, stop/cleanup and recovery. Each screenshot
+needs its software version, mode, action and interpretation. Each
+measured photo/plot needs the conditions and method.</p>
+<p>For the camera lesson, the outstanding physical evidence is: model
+labels, correct cable ends, latch open/closed, final routing,
+OS/version, detection output, preview and saved image. Mark missing
+evidence as pending. Do not draw a plausible connector and describe it
+as an observed installation.</p>
+<h2 id="continue-the-foundations-course">23 Continue the foundations
+course</h2>
+<p>Additional topics belong in the course as they become useful:
+binary/hexadecimal and units; datasheets and schematics; polarity and
+protection; transistors/MOSFETs and flyback paths; pull-ups and
+open-drain buses; calibration and uncertainty; sampling, aliasing and
+timestamps; files/JSON/CSV; Python errors and logs; network discovery
+and access control; EPICS records/fields/alarms/archiving; version
+control and reproducible releases; camera exposure/gain/frame
+rate/focus; and source, simulator, integration, operator and physical
+evidence.</p>
+<p>Teach each topic with a small example, an illustration, a worked
+calculation where relevant and a check the learner can perform. Do not
+introduce every advanced concept before the first successful simulated
+lesson.</p>
+<h2 id="sources-and-evidence-limits">24 Sources and evidence limits</h2>
+<p>Official source pages were checked on 23 October 2026. Linked
+documentation supports EPICS roles/protocols, installation routes, Pi
+GPIO levels and camera model/cable/software distinctions. General
+circuit examples are explanatory design examples. Exact owner hardware,
+wiring and camera installation remain unverified. No commands above were
+executed by this writing task. Separate EN/ZH content and static HTML
+checks are document evidence, not physical acceptance.</p>
+</body>
+</html>

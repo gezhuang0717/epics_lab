@@ -1,0 +1,13 @@
+{
+  "release": "2026-10-25.1",
+  "scope": "beginner_entry_and_combined_L001",
+  "generator": "tools/build_beginner.py",
+  "outputs": {
+    "site/home_en.html": "9fc1339d4bc007e7d8e79ba549ac41ec0460947f92cf7f3adc4f3c4702c430f2",
+    "site/first-steps_en.html": "7c3be6e584c7dfbc7fd52ce70baf903bf7baaa78e21d9a79e8b88c0baca1f8ec",
+    "site/handbook_en.html": "18734fa100bd3e97b8d2ccac21ba510b06338f54c1d0dee87004fabb486352a6",
+    "site/home_zh.html": "e2dab9591277c08b80ae3f0f4fdb8baf5951edda3ac3633ebb8c3141bf22c6f4",
+    "site/first-steps_zh.html": "2b6217b19305df04303801672b638d7d2c8a27547888a3efa3c40ae1a9b64eea",
+    "site/handbook_zh.html": "d492b62313745d4f7db06352dffd117f7afb1dde4f6961ad5e33f937a5444cfe"
+  }
+}

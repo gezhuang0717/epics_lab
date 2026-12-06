@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>阀门 从线圈反馈到验证操作</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="device-valves_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">阀门 从线圈反馈到验证操作</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#阀门不只是一个数字位" id="toc-阀门不只是一个数字位">阀门不只是一个数字位</a></li>
+<li><a href="#第一个可运行练习准确控件" id="toc-第一个可运行练习准确控件">第一个可运行练习：准确控件</a></li>
+<li><a href="#代表性官方商品和文档" id="toc-代表性官方商品和文档">代表性官方商品和文档</a></li>
+<li><a href="#选择实物阀及故障状态" id="toc-选择实物阀及故障状态">选择实物阀及故障状态</a></li>
+<li><a href="#线圈供电和驱动回路" id="toc-线圈供电和驱动回路">线圈供电和驱动回路</a></li>
+<li><a href="#反馈及状态机" id="toc-反馈及状态机">反馈及状态机</a></li>
+<li><a href="#ip地址及通信层" id="toc-ip地址及通信层">IP地址及通信层</a></li>
+<li><a href="#安装软件并核实边界" id="toc-安装软件并核实边界">安装软件并核实边界</a></li>
+<li><a href="#先用指示器调试再用阀" id="toc-先用指示器调试再用阀">先用指示器调试，再用阀</a></li>
+<li><a href="#可编辑电缆及针脚工作表" id="toc-可编辑电缆及针脚工作表">可编辑电缆及针脚工作表</a></li>
+<li><a href="#分层排障" id="toc-分层排障">分层排障</a></li>
+<li><a href="#测量验收及回退" id="toc-测量验收及回退">测量验收及回退</a></li>
+<li><a href="#整体系统概念图" id="toc-整体系统概念图">整体系统概念图</a></li>
+<li><a href="#保存重开及交接" id="toc-保存重开及交接">保存、重开及交接</a></li>
+<li><a href="#来源及更新记录" id="toc-来源及更新记录">来源及更新记录</a></li>
+</ul>
+</nav>
+<p>手册版2026-10-25.1。先完成可用模拟练习，已有准确设备及实物验收仍未核实。</p>
+<h1 id="阀门不只是一个数字位">阀门不只是一个数字位</h1>
+<p>命令只是请求动作；线圈电压、执行器运动、限位反馈和过程气密隔离是不同观察。记录直动电磁、气动先导、手动、电动或比例阀。24V标签不能确定流向、故障状态、压力限制及接头。</p>
+<h1 id="第一个可运行练习准确控件">第一个可运行练习：准确控件</h1>
+<p>这是已可用、通过本机Channel
+Access运行的软件练习，不是实物WAGO/iseg/阀/规管/MFC驱动。先学习请求→ACK→趋势→保存流程，再开始接线。</p>
+<ol type="1">
+<li><p>打开版本目录的<code>Start_Lab_Controls.command</code>，打开窗口不会启动IOC。</p></li>
+<li><p>选择 <strong>真空与气体</strong> 及 <strong>V3 ·
+通入气体</strong>。</p></li>
+<li><p>点击 <strong>Start simulation /
+开始模拟</strong>，等待连接且来源新鲜GOOD，再点 <strong>Enable outputs /
+启用输出</strong>。</p></li>
+<li><p>点击 <strong>Apply preset /
+应用预设</strong>，设置为：泵开启、阀开启、流量2sccm、漏气0。</p></li>
+<li><p>压力趋近0.002001mbar，关闭Gas valve并Apply
+controls后恢复。</p></li>
+<li><p>点击 <strong>Save my run / 保存本次</strong>，再点 <strong>Open
+my result /
+打开结果</strong>，把真实显示的结果路径记入实验记录。</p></li>
+<li><p>完成后点 <strong>STOP outputs / 停止输出 → Stop simulation /
+结束模拟</strong>，用 <strong>Reopen saved run / 重开记录</strong>
+只读查看，不重放请求。</p></li>
+</ol>
+<p>故障练习：选择 <strong>Freeze sample / 冻结采样 → Apply fault /
+应用故障</strong>，观察STALE；选择 <strong>Normal / 正常 → Apply
+fault</strong>，等待新数据后再次显式使能。重连从不自动使能。故障运行单独保存，比较质量和时间戳，不能仅比较数值。</p>
+<h1 id="代表性官方商品和文档">代表性官方商品和文档</h1>
+<p>按列明有限范围于2026年10月25日检查。这些是比较/询价候选，不是已知已有型号或保证替代品。芬兰/中国报价须列完整货号、附件、协议/软件授权、交期、本地支持及商务条款，预算和数量仍未知。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>候选</th>
+<th>核实范围</th>
+<th>官方链接</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bürkert Type6011 representative article134111</td>
+<td>代表型常闭二位二通直动电磁阀，24VDC4W、G1/8不锈钢/FKM配置；接头、介质和压力限制取决于准确货号。</td>
+<td><a href="https://www.burkert-usa.com/en/products/134111">product</a>
+· <a href="https://www.burkert.com/en/Media/plm/MAN/MA/ma6011-standard-eu-ml.pdf">manual/reference</a></td>
+</tr>
+<tr class="even">
+<td>VAT Series01.0 Mini UHV Gate Valve</td>
+<td>有手动和气动版本，执行器可弹簧关闭、弹簧开启或双作用；限位/电磁阀/法兰选件不同。</td>
+<td><a href="https://www.vatgroup.com/series/mini-uhv-gate-valve">product</a> ·
+<a href="https://www.vatgroup.com/series/mini-uhv-gate-valve/01032-UE42">manual/reference</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="purchasing_ZH.html">WAGO/iseg/MPOD供应商清单和询价表</a></p>
+<h1 id="选择实物阀及故障状态">选择实物阀及故障状态</h1>
+<p>小型过程电磁阀与UHV闸阀不可替代。明确介质、清洁度、密封、连接/法兰、压力和开启压差、漏率、导通/孔径及占空比；气动阀另需气源质量、调压、管、先导、单/双作用和失气行为。</p>
+<p>常闭只表示所选执行器/回路在规定失电条件趋向关闭，不保证零泄漏或任意压力下行为。VAT01.0有弹簧关、弹簧开和双作用选件，应识别完整货号，并在调试测失电/失气态。</p>
+<h1 id="线圈供电和驱动回路">线圈供电和驱动回路</h1>
+<p>线圈不是Pi
+GPIO负载。用额定WAGO输出/工业驱动或批准继电器接口，外部电源、熔断及负载保护。确认源型PNP、汇型NPN、隔离触点或其他拓扑，以及公共参考和隔离要求。</p>
+<p>电气计算例：代表24VDC4W线圈名义稳态电流I=P/V=4/24=0.167A，这不证明与0.5A输出兼容，还需浪涌、占空、线、温升、端子总电流及保护。</p>
+<p>感性DC线圈需厂商批准抑制。二极管有极性且可能延迟释放，带LED/抑制插头也可能有极性。不能按线色猜二极管方向/抑制器，释放时间须符合故障状态。AC线圈保护不同。</p>
+<pre class="text"><code>approvedDC -&gt; fuse -&gt; rated output/driver -&gt; valvecoil -&gt; approvedreturn
+                                 |
+                         approved suppression
+
+open/closed limits -&gt; compatibleDI -&gt; measuredposition/status
+EPICSrequest -&gt; driverrequest    (not directPiGPIO)</code></pre>
+<h1 id="反馈及状态机">反馈及状态机</h1>
+<p>可用时区分开请求、关/停止请求、命令确认及独立开/关反馈。未来适配器状态为UNKNOWN、CLOSED、OPENING、OPEN、CLOSING、FAULT，不是已实现阀PV名。</p>
+<p>机械堵塞时开命令也可能确认；两个限位同时真可能接线/极性错，同时假可能中间态或故障，依准确执行器而定。每次动作有限期限，按厂商开关语义解释。未知/过期反馈不能断言安全关闭。</p>
+<p>EPICS许可监督常规操作；过程保护、急停及独立气体/HV隔离另需工程回路，软件位不能认证。</p>
+<h1 id="ip地址及通信层">IP地址及通信层</h1>
+<p>下列地址是虚构隔离教学台，并非用户网络。练习使用独立以太网适配器/交换机，断开办公/实验控制LAN。不能把这些地址直接应用于已有实验室；核实设备身份及空闲本地子网后才分配真实地址。</p>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>仅示例</th>
+<th>掩码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host / 主机</td>
+<td>192.168.50.10</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>WAGO example / 示例</td>
+<td>192.168.50.20</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>iseg controller example / 示例</td>
+<td>192.168.50.30</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>Gauge bridge example / 规管桥示例</td>
+<td>192.168.50.40</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>Ethernet MFC option / 选装MFC</td>
+<td>192.168.50.50</td>
+<td>255.255.255.0</td>
+</tr>
+</tbody>
+</table>
+<p>隔离示例中网关/DNS留空；纯串口设备没有IP。计算机带以太网也不会让USB或CAN自动拥有IP。识别设备后使用其支持的地址工具/网页配置，记录MAC、型号、固件、IP、掩码和所有者。链路灯或ping回复不能证明仪器协议和通道正确。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>协议/服务</th>
+<th>端口</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modbus TCP</td>
+<td>502/TCP</td>
+<td>IOC至核实WAGO/过程设备</td>
+</tr>
+<tr class="even">
+<td>Channel Access default</td>
+<td>5064 TCP/UDP;5065 beacons/repeater</td>
+<td>客户端至IOC，不是直接Modbus</td>
+</tr>
+<tr class="odd">
+<td>Kit simulator</td>
+<td>6064/6065 loopback</td>
+<td>当前入门配置</td>
+</tr>
+<tr class="even">
+<td>LAB/Studio simulator</td>
+<td>6074/6075 loopback</td>
+<td>当前lab_sim.json</td>
+</tr>
+<tr class="odd">
+<td>NativeZERO1</td>
+<td>6264/6265 loopback</td>
+<td>有限新编写检查，关闭所属进程</td>
+</tr>
+<tr class="even">
+<td>SNMP default</td>
+<td>161/UDP</td>
+<td>仅选定控制器支持SNMP时</td>
+</tr>
+<tr class="odd">
+<td>SerialbridgeTCP</td>
+<td>按配置，无通用值</td>
+<td>旧源码4001不是新默认</td>
+</tr>
+</tbody>
+</table>
+<h1 id="安装软件并核实边界">安装软件并核实边界</h1>
+<p>下列命令只运行新编写的软件检查和源处理，不执行导入服务器启动脚本，也不接触实物。当前版本目录运行，保留早期凭据。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/validate_zero1.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>预期证据：原生ZERO1PASS覆盖禁用启动、显式使能、计算回显、原生ao限值、STOP、重启不重放、CSV重开及所属进程清理。12配置预检通过断连契约并明确拒绝实物I/O。22/22锁定asyn结果仅为数据库宏展开，均非实物设备通过。</p>
+<p><a href="../../integration/evidence/ZERO1_IOC_CHECK.json">ZERO1
+receipt</a> · <a href="../../integration/evidence/SERVER_PREFLIGHT.json">12 profile
+receipt</a> · <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">Macro
+receipt</a></p>
+<p><a href="future-installation_ZH.html">传统EPICS安装、锁定源码构建及首个IOC</a></p>
+<h1 id="先用指示器调试再用阀">先用指示器调试，再用阀</h1>
+<ol type="1">
+<li><p>断开真实线圈及过程管，用额定指示器/模拟负载及两个独立开/关输入夹具。</p></li>
+<li><p>验证启动OFF、显式使能、一次开请求及有限超时，发请求后才切反馈夹具，显示须区分命令ACK与开反馈。</p></li>
+<li><p>测矛盾反馈、极性错、无反馈、过期/断连及输出驱动失败，新请求须被禁止或明显失败，不自动重复脉冲。</p></li>
+<li><p>STOP/取消清空排队开请求并回到批准模拟状态，bo.HIGH是定时回零，不是消抖或机械关闭证明。</p></li>
+<li><p>电气验收后才按批准气动/流体流程在压力隔离及合格组装下测试，测真实行程、失电/失气及所需泄漏/关闭性能，不能从指示器试验推断。</p></li>
+</ol>
+<h1 id="可编辑电缆及针脚工作表">可编辑电缆及针脚工作表</h1>
+<p>按准确连接器配合面图填写，不能仅按线色接线。线侧视图可能与设备正面镜像。上电前记录两端及连续性；以下UNVERIFIED为有意保留，未识别实物不能继承某设备族针脚。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>起点连接器/针脚</th>
+<th>终点连接器/针脚</th>
+<th>信号/供电</th>
+<th>证据/核实人</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coilpositive</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Coilreturn</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Suppressor</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Driverrequest</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Drivercommon/isolation</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Openfeedback</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Closedfeedback</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Feedbacksupply</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Feedbackcommon</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Pneumaticinlet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Processinlet/outlet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../integration/worksheets/device-valves.csv">下载可编辑CSV</a>.</p>
+<h1 id="分层排障">分层排障</h1>
+<p>无线圈电压：查使能、输出型式、熔断及现场电源。有正确电压无动作：停止，查准确线圈、插头、执行器、压力/气源及机械状态。动作但反馈错：查开关类型、供电、公共端、输入极性及通道图。反馈关闭仍流动：按过程/关闭失败处理，不能反转EPICS标签掩盖。失气或断连按批准故障状态处理，不反复带电清错。</p>
+<h1 id="测量验收及回退">测量验收及回退</h1>
+<p>下表是所选阀/执行器的实物验收表。运行前按准确设备定义数值容差及最长停止期限，软件ACK或寄存器回显不能填写独立测量列。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>案例</th>
+<th>所需证据</th>
+<th>当前实物状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身份</td>
+<td>型号/后缀、序列号、固件、照片、手册版及批准范围</td>
+<td>未核实</td>
+</tr>
+<tr class="even">
+<td>接线</td>
+<td>两端连接器视图、针脚、极性、连续性、供电、隔离、驱动/负载</td>
+<td>未核实</td>
+</tr>
+<tr class="odd">
+<td>初态</td>
+<td>输出非活动，显式使能前检查真实反馈</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>只读</td>
+<td>身份/状态及已知参考，检查单位和质量</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>正常请求</td>
+<td>仅一个已批准低能请求，比较独立反馈</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>故障</td>
+<td>无效/过期/断连/部分回复/旧确认，禁止新的依赖请求</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>STOP</td>
+<td>有限取消/停止经独立确认，明确报告未确认停止</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>重启</td>
+<td>不自动使能或重放输出，文件只读重开</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>证据</td>
+<td>原始数据、命令、质量/时间戳、源/配置哈希、操作人、日期和容差</td>
+<td>未运行</td>
+</tr>
+</tbody>
+</table>
+<p>不能删除失败尝试，也不能把模型测试改称实测。保留旧正常配置，仅修正相关工作副本，重测受影响案例并增加新的日期凭据。</p>
+<h1 id="整体系统概念图">整体系统概念图</h1>
+<p>以下可编辑概念图表示接口角色，不批准针脚、供电、压力或安全，实物接线以准确设备工作表为准。</p>
+<figure>
+<svg alt="仅概念，实物连接未核实" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#276879"></path></marker></defs>
+<rect width="1200" height="700" fill="white"></rect>
+<style>text{font-family:Arial,"Songti SC",sans-serif;fill:#193541} .title{font-size:29px;font-weight:bold} .main{font-size:22px;font-weight:bold} .sub{font-size:18px} .note{font-size:19px}</style>
+<text x="35" y="45" class="title">Gas admission: command and measurement / 进气：请求与测量</text>
+<text x="35" y="78" class="note">CONCEPT / 概念图 · exact model, pinout and physical commissioning unverified / 实物未验</text>
+<path d="M310,197 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="324.3" y="164.0" width="126.4" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="185.0" text-anchor="middle" class="sub">Gas direction</text>
+<path d="M735,197 L880,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="731.1" y="164.0" width="152.8" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="185.0" text-anchor="middle" class="sub">Specified tubing</text>
+<path d="M1015,244 L1015,405" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="960.6" y="291.5" width="108.80000000000001" height="27" rx="3" fill="white"></rect>
+<text x="1015.0" y="312.5" text-anchor="middle" class="sub">Process gas</text>
+<path d="M310,452 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="289.1" y="291.5" width="196.8" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="312.5" text-anchor="middle" class="sub">One selected setpoint</text>
+<path d="M465,452 L310,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="297.9" y="419.0" width="179.20000000000002" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="440.0" text-anchor="middle" class="sub">Pressure + validity</text>
+<path d="M880,452 L735,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="753.1" y="419.0" width="108.80000000000001" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="440.0" text-anchor="middle" class="sub">Vacuum port</text>
+<rect x="40" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="186" text-anchor="middle" class="main">Approved gas supply</text>
+<text x="175" y="218" text-anchor="middle" class="sub">批准气源与减压</text>
+<rect x="465" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="186" text-anchor="middle" class="main">Exact mass flow device</text>
+<text x="600" y="218" text-anchor="middle" class="sub">准确MFC型号</text>
+<rect x="880" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="186" text-anchor="middle" class="main">Shutoff / process valve</text>
+<text x="1015" y="218" text-anchor="middle" class="sub">独立截止与过程阀</text>
+<rect x="40" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="441" text-anchor="middle" class="main">IOC + I/O driver</text>
+<text x="175" y="473" text-anchor="middle" class="sub">IOC与接口驱动</text>
+<rect x="465" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="441" text-anchor="middle" class="main">Gauge + controller</text>
+<text x="600" y="473" text-anchor="middle" class="sub">规管与控制器</text>
+<rect x="880" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="441" text-anchor="middle" class="main">Chamber + pump</text>
+<text x="1015" y="473" text-anchor="middle" class="sub">真空腔与泵</text>
+<text x="35" y="610" class="note">MFC gas/calibration, pressure differential, full scale and standard conditions must match the experiment.</text>
+<text x="35" y="638" class="note">Fail-close behavior and independent shutoff need device verification / 失效关闭与独立截止需实物核实。</text>
+<text x="35" y="666" class="note">Flow command ACK is not measured flow; coil command is not valve position / 请求确认不能替代测量。</text>
+</svg>
+<figcaption aria-hidden="true">仅概念，实物连接未核实</figcaption>
+</figure>
+<h1 id="保存重开及交接">保存、重开及交接</h1>
+<p>记录真实结果目录、源/配置版本、请求、确认、实测反馈、单位、质量及来源UTC。Studio的Save/Open/Reopen可能位于图下，必要时滚动主内容。重开旧运行只读，不得写实物或重放输出，原始及失败凭据与新日期验收表一起保留。</p>
+<h1 id="来源及更新记录">来源及更新记录</h1>
+<p>Manual ID: <code>device-valves</code>. <a href="../../integration/SYSTEM_MANUAL_CATALOGUE.json">System
+catalogue</a> · <a href="../../integration/SYSTEM_PRODUCTS.json">Product
+verification</a></p>
+<p>源哈希绑定当前模型/UI/配置、检查凭据及图。概念图、源审查、模拟、原生软IOC及实测分开记录，原14本集成指南保持不变。</p>
+</body>
+</html>

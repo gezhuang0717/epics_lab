@@ -1,0 +1,20 @@
+127.0.0.1 - - [23/Oct/2026 04:15:37] "GET /site/home_en.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:15:37] "GET /site/assets/site.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:15:37] "GET /site/assets/search-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:15:37] "GET /site/assets/site.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:15:37] code 404, message File not found
+127.0.0.1 - - [23/Oct/2026 04:15:37] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Oct/2026 04:17:09] "GET /site/first-steps_en.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:17:09] "GET /site/assets/site.css HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:17:09] "GET /site/assets/search-data.js HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:17:09] "GET /site/assets/site.js HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:17:17] "GET /site/first-steps_zh.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:17:22] "GET /site/home_en.html HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:26:50] "GET /site/home_en.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:26:50] "GET /site/assets/site.css HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:26:50] "GET /site/assets/first-lesson.png HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:26:50] "GET /site/assets/search-data.js HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:26:50] "GET /site/assets/site.js HTTP/1.1" 304 -
+127.0.0.1 - - [23/Oct/2026 04:26:54] "GET /outputs/first-lesson-20261023-042400-168339/report.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:26:54] "GET /outputs/first-lesson-20261023-042400-168339/trend.svg HTTP/1.1" 200 -
+127.0.0.1 - - [23/Oct/2026 04:27:02] "GET /site/first-steps_en.html HTTP/1.1" 200 -

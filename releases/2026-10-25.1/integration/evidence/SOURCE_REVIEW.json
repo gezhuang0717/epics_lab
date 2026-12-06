@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "evidence_class": "static_source_review",
+  "generator_sha256": "0b413106d98afc507842ca4c2408ddecd91817285aed4358ef4a83db8fefb11a",
+  "source_audit_sha256": "9c24ad18e02879243551b574ecec7427f72cc2b78894335c33cf46e7da99c9cf",
+  "recovery_msi_receipt_sha256": "a900a2145830495afec758a97e93af2d73bbccb80338361f0141eacccbeb4e53",
+  "outputs": {
+    "SERVER_REUSE_PROVENANCE.json": "5c4fc959fdeed1cb46cef2f752111c6ec170015dbf7bdde7bf6be3eb672057aa",
+    "PYTHON_PV_SCHEMA.json": "3c8e040a5c492b73a54c83577eb7ce5cd95fd29174ce70b8a3868f37e03825e6",
+    "SOURCE_REPAIRS.json": "39f1ad6fb29c87838c5d52775a2a2742cb8c6e1c4e7aa190a6582c533dcc41c0",
+    "SERVER_OWNERSHIP_CONFLICTS.json": "98ebbd4fcbbca6c70f00633fee0dbf422b827135c24e03b5f87e535539ceccbc",
+    "SOURCE_REVIEW_EN.md": "aca86929dcccef1d871531d6ac755c13bf19609946cb69313019a3f74aea9038",
+    "SOURCE_REVIEW_ZH.md": "a28c0e25d0aff54db2f46bba87d01f28f2abe5de83f153aaabd37d1bc37174e0"
+  },
+  "checks": {
+    "RBD_declared_pvs": 2,
+    "bipolar_devices": 2,
+    "global_template_pairs": 19,
+    "repair_gates": 15,
+    "ownership_groups": 8
+  },
+  "source_hashes_rechecked": 157,
+  "authored_tools_ast_checked": 3,
+  "public_server_inventory_ip_and_host_scan": "pass"
+}

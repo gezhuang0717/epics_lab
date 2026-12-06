@@ -1,0 +1,15 @@
+test_ack_and_heartbeat_deadlines_are_finite (test_projects.ProjectTests.test_ack_and_heartbeat_deadlines_are_finite) ... ok
+test_all_quick_projects_complete_real_model_phases_and_confirm_stop (test_projects.ProjectTests.test_all_quick_projects_complete_real_model_phases_and_confirm_stop) ... ok
+test_cancel_waits_for_stop_ack_and_unconfirmed_stop_is_failed (test_projects.ProjectTests.test_cancel_waits_for_stop_ack_and_unconfirmed_stop_is_failed) ... ok
+test_export_binds_csv_svg_base_hashes_and_refuses_overwrite (test_projects.ProjectTests.test_export_binds_csv_svg_base_hashes_and_refuses_overwrite) ... ok
+test_external_setting_change_and_invalid_clock_fail_safely (test_projects.ProjectTests.test_external_setting_change_and_invalid_clock_fail_safely) ... ok
+test_fault_stops_and_no_phase_is_replayed (test_projects.ProjectTests.test_fault_stops_and_no_phase_is_replayed) ... ok
+test_full_thermal_uses_original_physics_and_reaches_expected_last_values (test_projects.ProjectTests.test_full_thermal_uses_original_physics_and_reaches_expected_last_values) ... ok
+test_start_requires_explicit_enable_fresh_quality_and_fresh_thermal_model (test_projects.ProjectTests.test_start_requires_explicit_enable_fresh_quality_and_fresh_thermal_model) ... ok
+test_verify_project_rejects_derivative_definition_source_and_path_tampering (test_projects.ProjectTests.test_verify_project_rejects_derivative_definition_source_and_path_tampering) ... ok
+test_wall_time_does_not_complete_a_hold_before_source_observation (test_projects.ProjectTests.test_wall_time_does_not_complete_a_hold_before_source_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.560s
+
+OK

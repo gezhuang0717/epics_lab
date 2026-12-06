@@ -1,0 +1,382 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={电压电流扫描与平台读回},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{电压电流扫描与平台读回}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{搭建并启动本项目}\label{ux642dux5efaux5e76ux542fux52a8ux672cux9879ux76ee}
+
+在版本目录打开
+\textbf{\seqsplit{Start\_Lab\_Studio.command}}，在侧栏选择本项目与 QUICK
+或 FULL 档。点击 \textbf{Start simulation}，等待 SIM
+已连接且来源新鲜，再点 \textbf{Enable outputs → Run
+experiment}。引导步骤运行时不要修改 Manual
+controls。环境未安装时先读安装手册；程序不会自动选择实物。
+
+\section{电压电流扫描与平台读回}\label{ux7535ux538bux7535ux6d41ux626bux63cfux4e0eux5e73ux53f0ux8bfbux56de}
+
+对 10 ohm 负载扫描，跨越 CV/CC
+状态，平均每个平台的实际读回，再比较较高限流值。
+
+选择项目 \textbf{电压电流扫描与平台读回} 与所需运行档。项目 ID 为
+\texttt{supply\_sweep}，设备族为 \texttt{SUPPLY}。标称保持时间总计
+\textbf{QUICK 9 s / FULL 27 s}，另加确认、稳定与最终 STOP 确认时间。
+
+\textbf{初始状态。} 首阶段请求零电压。模拟斜率始终为 10
+V/s，不加速模型时间。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  启动模拟并选择此项目和运行档，确认 SIM
+  已连接、数据新鲜且满足初始条件。
+\item
+  点击 \textbf{Enable outputs 使能输出 → Run experiment
+  运行实验}。项目不会代替你使能，而是逐阶段发送参数、等待确认并记录独立来源样本。
+\item
+  不改手动控制，观察下列阶段，比较曲线、单位、阶段状态和数值。
+\item
+  终态 \textbf{COMPLETED} 要求输出禁用且有新的 STOP
+  确认。故障或取消先进入 \textbf{STOPPING}，确认后变为 \textbf{FAILED}
+  或 \textbf{CANCELLED}，保存实际终态或部分状态。
+\item
+  点击 \textbf{Save experiment 保存实验 → Open report
+  打开报告}，查找本项目阶段表、CSV、SVG 与完整性清单。
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2612}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4963}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2424}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阶段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PV 后缀与请求值
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QUICK FULL 保持秒数
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 零电压基线 & \texttt{LOAD:OHM}=10 ohm; \texttt{CURRENT:LIMIT}=0.4 A;
+\texttt{RAMP:RATE}=10 V/s; \texttt{VOLTAGE:CMD}=0 V & 1 / 3 \\
+2 0.4 A 限流时请求 2 V & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=2 V & 1 / 3 \\
+3 0.4 A 限流时请求 4 V & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=4 V & 1 / 3 \\
+4 0.4 A 限流时请求 6 V & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=6 V & 1 / 3 \\
+5 0.4 A 限流时请求 8 V & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=8 V & 1 / 3 \\
+6 0.4 A 限流时请求 10 V & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=10 V & 1 / 3 \\
+7 限流升至 0.8 A & \texttt{LOAD:OHM}=10 ohm; \texttt{CURRENT:LIMIT}=0.8
+A; \texttt{RAMP:RATE}=10 V/s; \texttt{VOLTAGE:CMD}=10 V & 1 / 3 \\
+8 以 CV 返回 6 V & \texttt{LOAD:OHM}=10 ohm; \texttt{CURRENT:LIMIT}=0.8
+A; \texttt{RAMP:RATE}=10 V/s; \texttt{VOLTAGE:CMD}=6 V & 1 / 3 \\
+9 返回零电压 & \texttt{LOAD:OHM}=10 ohm; \texttt{CURRENT:LIMIT}=0.8 A;
+\texttt{RAMP:RATE}=10 V/s; \texttt{VOLTAGE:CMD}=0 V & 1 / 3 \\
+\end{longtable}
+
+0.4 A 限流、10 ohm 负载下，2 V 对应 0.2 A；请求超过 4 V 后平台约为 4
+V/0.4 A。限流升至 0.8 A 时，请求 10 V 得到约 8 V/0.8
+A。请求确认与计算读回分别保留。
+
+PV 前缀为 \texttt{\seqsplit{TRAIN:SIM:LAB:SUPPLY:}}. 以下后缀是记录的观察量。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3531}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4381}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2088}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+观察量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PV 后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+已接受电压请求 & \texttt{VOLTAGE:ACK} & V \\
+电压读回 & \texttt{VOLTAGE:RB} & V \\
+电流读回 & \texttt{CURRENT:RB} & A \\
+功率读回 & \texttt{POWER:RB} & W \\
+调节状态 & \texttt{REGULATION} & 1 \\
+\end{longtable}
+
+电源平台使用实际采样：斜坡后电压、电流分别在目标 0.03 V、0.003 A
+范围内保持 0.4 s，然后 QUICK 保持 1 s 或 FULL 保持 3
+s，并记录至少三个独立来源样本。因此九个一秒保持不表示总运行只有九秒。
+
+\[V_{\mathrm{target}}=\min(V_{\mathrm{set}},I_{\mathrm{limit}}R),\qquad I=V/R,\qquad P=VI,\qquad |\Delta V|\le r\Delta t.\]
+
+10 ohm、0.4 A 时钳位为 4 V、1.6 W，升至 0.8 A 后为 8 V、6.4
+W。这是计算模型预期；报告平台均值来自样本。CV/CC
+是模型调节状态，不是实物电源验证。
+
+理想电阻负载 1..1000 ohm、电压 0..30 V、限流 0.01..3 A、斜率 0.05..30
+V/s；降低限流立即钳位。CV/CC 是计算状态，不代表高压、电感、具体 SCPI
+型号或实测反馈。
+
+来自 Studio 本机 CA
+客户端的合成读回；未验证实物。控制器只接收快照，不创建通信连接。
+
+每个阶段必须同时满足墙钟保持时间和已观察来源样本时间戳的跨度；缓存旧数据不能完成来源保持。\texttt{\seqsplit{project-points.csv}}
+中 \texttt{hold\_s} 是墙钟时间，\texttt{source\_hold\_s}
+是来源观察时长，对应 JSON 字段为
+\texttt{\seqsplit{source\_hold\_duration\_s}}。标称保持是最短观察窗口；确认、稳定与通信会增加实际总运行时间。
+
+\section{保存并解释完整结果}\label{ux4fddux5b58ux5e76ux89e3ux91caux5b8cux6574ux7ed3ux679c}
+
+切换项目或重启模拟前先保存，以 Studio 在
+\texttt{outputs/studio-\textless{}project-id\textgreater{}-YYYYMMDD-HHMMSS-microseconds/}
+下显示的完整目录为准。保持整个目录，避免配置、样本、命令与事件、阶段汇总、曲线和完整性哈希分离。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5048}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4952}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+保存文件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{project-report.html}} & Open report 打开的 Studio 主报告 \\
+\texttt{\seqsplit{project-results.json}} & 项目状态、运行档、阶段观察与停止确认 \\
+\texttt{\seqsplit{project-points.csv}} & 阶段或平台样本均值及实际最后值 \\
+\texttt{project-trace.csv} & 含时间、质量及单位的完整独立来源样本 \\
+\texttt{project-trend.svg} & 由记录样本生成的可编辑曲线 \\
+\texttt{\seqsplit{project-events.jsonl}} & 项目转换与失败事件 \\
+\texttt{\seqsplit{project-manifest.json}} &
+与原始运行清单、项目定义绑定的派生文件哈希 \\
+\texttt{manifest.json} 和 \texttt{report.html} &
+原始运行完整性清单与通用标量报告 \\
+\end{longtable}
+
+CSV 用于数值检查，SVG 用于编辑曲线。保持原始 JSONL
+文件及其清单与这些项目派生文件放在一起。
+
+记录项目 ID、QUICK 或 FULL
+运行档、实际初值、已完成阶段、持续时间、质量和最终状态。平台平均值必须来自满足稳定与保持条件后记录的模拟样本，不能用标称设定值冒充平台读回。取消、失败或停止的部分运行必须在报告中保留该状态。
+
+完整序列可能在保存前停止输出，所以最后的电压、加热、泵或阀确认值可以为零。比较早期阶段样本、记录范围和阶段结果，不能只看最后卡片。停止的温控模型保留温度并被动冷却，STOP
+不会瞬间重置到 22 degC。
+
+使用 \textbf{Reopen 重开}
+检查已有结果。重开不得使能、运行序列或重放命令。只读记录不能当成新的实时实验再次保存。新实验先启动新模拟，保持原始结果不变。
+
+\section{每次排查一个问题}\label{ux6bcfux6b21ux6392ux67e5ux4e00ux4e2aux95eeux9898}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2498}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7502}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+现象
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+下一步与恢复观察
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+没有窗口 & 使用前述准确解释器命令，保留终端错误，检查当前目录及导入 \\
+地址已占用 & 关闭你自己启动的实验室实例；6074/6075
+只允许一个拥有者，不终止未确认的进程 \\
+断连或来源陈旧 &
+保留失败信息，全部停止，检查连接并重启自己的模拟，再明确使能 \\
+拒绝运行 &
+阅读初始条件、输出许可、运行档和质量；温控项目要求新模拟的环境温度起点 \\
+请求不同于读回 & 检查 ACK、单位、限流、斜率和阶段经过时间；CC
+电源读回低于电压请求可能完全正确 \\
+阶段超时 &
+保存失败或部分记录，检查命令确认与来源样本，停止后按记录的初始条件重试 \\
+保存失败 & 检查 PSSD 挂载、目录可写和空间，保留错误并重试到新目录 \\
+报告无法打开 & 在访达进入显示的保存目录并打开
+\texttt{\seqsplit{project-report.html}}，原始标量报告为
+\texttt{report.html}，不能假定缺失的报告已经保存 \\
+导出缺中文字形 &
+使用项目字体配置与捆绑渲染器，保留失败渲染，审查新文件的最终页面 \\
+\end{longtable}
+
+不要清除注入故障后就期待旧请求自动重放。恢复路径保持输出禁用，直到明确使能。后续独立运行成功，也不能把早期失败改成没有条件的
+PASS。
+
+\section{准备独立核实的实物实验}\label{ux51c6ux5907ux72ecux7acbux6838ux5b9eux7684ux5b9eux7269ux5b9eux9a8c}
+
+Studio
+当前提供合成过程模型。增加实物后端前，完成具体设备调试记录并确认实测限制。实物模式与
+PV 前缀同模拟分开，保留单一连接拥有者，先验证一组低能量输入与输出。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4106}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5894}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+必须明确的事实或测试
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+当前状态与所需证据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+厂商 型号 修订 序列号 & UNVERIFIED 未核实；记录铭牌照片与准确手册 \\
+供电 逻辑电平 保护限值 & UNVERIFIED 未核实；连接前核实规格并测量 \\
+接头 引脚 信号方向 & UNVERIFIED
+未核实；绘制准确型号图纸与线表，本手册不推断引脚 \\
+驱动级 接地 隔离 联锁 & UNVERIFIED 未核实；审查实际电路与失效安全行为 \\
+WAGO 控制器 顺序端子 过程映像 & UNVERIFIED
+未核实；为该堆栈确定寄存器编号、符号、比例及位字顺序 \\
+I2C SPI UART 地址与冲突 & UNVERIFIED
+未核实；清点所有连接设备并分配资源 \\
+读回含义与校准 & UNVERIFIED 未核实；区分设备回显与独立测量反馈 \\
+STOP 超时 断连 重启行为 & UNVERIFIED
+未核实；由操作者观察实际安全状态并保留测量 \\
+\end{longtable}
+
+前述软件连接图不能授权接线，也不能证明安全、医疗或高压能力。实物验收记录与模拟运行分开保存。后续虚拟学习可使用
+\href{../../site/more-examples_zh.html}{41
+个套件练习指南}；引用原始案例前先核实准确实物身份。
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{\seqsplit{project-supply\_sweep}}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{Start\_Lab\_Studio.command}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/projects.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/studio.py}}
+\item
+  \texttt{\seqsplit{tools/build\_studio\_manuals.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>STUDIO_SETUP_ZH</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<style>body{max-width:950px;margin:2rem auto;padding:1rem;font:17px/1.65 Arial,"Songti SC",sans-serif;color:#142c36}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f8;padding:1rem}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{border:1px solid #d9d9d9;padding:8px;text-align:left;vertical-align:top}h1,h2,h3{color:black}a{color:#15566b}</style></head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#epics-实验室-studio-安装与实验操作手册"
+id="toc-epics-实验室-studio-安装与实验操作手册">EPICS 实验室 Studio
+安装与实验操作手册</a>
+<ul>
+<li><a href="#完成第一次实验并保存"
+id="toc-完成第一次实验并保存">完成第一次实验并保存</a></li>
+<li><a href="#需要保留的文件与软件"
+id="toc-需要保留的文件与软件">需要保留的文件与软件</a></li>
+<li><a href="#使用这台-mac-已安装的环境"
+id="toc-使用这台-mac-已安装的环境">使用这台 Mac 已安装的环境</a></li>
+<li><a href="#安装独立的-python-环境"
+id="toc-安装独立的-python-环境">安装独立的 Python 环境</a></li>
+<li><a href="#认识-studio-控件" id="toc-认识-studio-控件">认识 Studio
+控件</a></li>
+<li><a href="#理解软件连接关系"
+id="toc-理解软件连接关系">理解软件连接关系</a></li>
+<li><a href="#真空循环-抽气漏气进气与恢复"
+id="toc-真空循环-抽气漏气进气与恢复">真空循环
+抽气、漏气、进气与恢复</a></li>
+<li><a href="#电压电流扫描与平台读回"
+id="toc-电压电流扫描与平台读回">电压电流扫描与平台读回</a></li>
+<li><a href="#温度阶跃冷却扰动与恢复"
+id="toc-温度阶跃冷却扰动与恢复">温度阶跃、冷却扰动与恢复</a></li>
+<li><a href="#保存并解释完整结果"
+id="toc-保存并解释完整结果">保存并解释完整结果</a></li>
+<li><a href="#每次排查一个问题"
+id="toc-每次排查一个问题">每次排查一个问题</a></li>
+<li><a href="#复现与修改程序"
+id="toc-复现与修改程序">复现与修改程序</a></li>
+<li><a href="#准备独立核实的实物实验"
+id="toc-准备独立核实的实物实验">准备独立核实的实物实验</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="epics-实验室-studio-安装与实验操作手册">EPICS 实验室 Studio
+安装与实验操作手册</h1>
+<p>版本
+2026-10-23.3。本手册帮助你安装本机模拟器、运行三个完整实验、检查数值结果，并复现软件与文档。先完成下面的真空实验并保存一次结果。程序通过真实的本机
+Channel Access
+提供合成实验室过程；实物设备调试是独立且尚未核实的工作。</p>
+<h2 id="完成第一次实验并保存">完成第一次实验并保存</h2>
+<ol type="1">
+<li><p>在这台 Mac 保持 PSSD 连接。在访达按 Command Shift G
+打开以下目录，双击
+<strong>Start_Lab_Studio.command</strong>，保持其终端窗口打开。</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-23.3</code></pre></li>
+<li><p>在 Studio 侧栏选择真空项目，第一次使用 <strong>Quick preview
+快速预览</strong>。阅读目的及初始状态要求。快速预览只缩短观察时间，过程方程和控制器增益与完整实验相同。</p></li>
+<li><p>点击 <strong>Start simulation 启动模拟</strong>，等待
+<strong>SIM</strong>、已连接及来源数据新鲜。仅打开程序不会启动
+IOC。</p></li>
+<li><p>点击 <strong>Enable outputs 使能输出</strong>，再点 <strong>Run
+experiment
+运行实验</strong>。观察当前阶段和曲线，依次为抽气、漏气、漏气后恢复、通气、通气后恢复。引导实验运行期间不要修改手动控制。</p></li>
+<li><p>等待实验进入终态。判定完成前阅读失败阶段或停止确认。标称保持时间不包含连接、确认和稳定等待时间。</p></li>
+<li><p>点击 <strong>Save experiment 保存实验</strong>，再点 <strong>Open
+report 打开报告</strong>。记下程序显示的真实保存目录。在报告查找项目
+ID、运行档、阶段观察、曲线、实际采集的模拟样本与最终状态。保存错误不代表已有结果。</p></li>
+<li><p>点击 <strong>STOP all
+全部停止</strong>，等待输出禁用和停止确认，再通过程序结束模拟。重新打开保存报告；报告是只读记录，不发送命令。</p></li>
+</ol>
+<p>如果数据已经陈旧、其他实例占用端口或阶段失败，按后面的排查步骤处理并保留失败记录。能够找到并重开第一次结果后，再尝试完整实验。</p>
+<h2 id="需要保留的文件与软件">需要保留的文件与软件</h2>
+<p>保持完整发布目录，不要只复制单个 Python 文件运行。保留早期 .1、.2
+版本、原始笔记本和已有结果目录。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Start_Lab_Studio.command</code></td>
+<td>使用所选 Python 运行时打开新 Studio</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/studio.py</code></td>
+<td>复用实验室窗口与 CA 客户端的 Studio 界面</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/projects.py</code></td>
+<td>三个项目的定义、阶段、运行档、执行器与项目结果逻辑</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>有界真空、电源和温控模型、PV 元数据与方程</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_ioc.py</code> 和 <code>lab_client.py</code></td>
+<td>本机 CA 服务与客户端</td>
+</tr>
+<tr class="even">
+<td><code>examples/lab_sim.json</code></td>
+<td>仅本机使用的实验室模拟配置</td>
+</tr>
+<tr class="odd">
+<td><code>requirements.lock</code></td>
+<td>固定的运行依赖版本</td>
+</tr>
+<tr class="even">
+<td><code>outputs/</code></td>
+<td>新实验目录与报告，以程序显示的准确路径为准</td>
+</tr>
+<tr class="odd">
+<td><code>docs/exports/STUDIO_SETUP_ZH.*</code></td>
+<td>新中文 MD、HTML、TeX、PDF 与 Word 版本</td>
+</tr>
+<tr class="even">
+<td><code>evidence/studio-manuals/</code></td>
+<td>文档构建日志、哈希与页面渲染审查材料</td>
+</tr>
+</tbody>
+</table>
+<p>运行锁文件包含 caproto 1.2.0、NumPy 2.2.6、PySide6 Essentials 6.8.3
+与 shiboken6 6.8.3。它不会安装实物驱动、WAGO
+寄存器映射、编译器或文档渲染工具链。</p>
+<h2 id="使用这台-mac-已安装的环境">使用这台 Mac 已安装的环境</h2>
+<p>所有者已有运行时位于本项目内部。从发布目录执行：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-23.3&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">--version</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<p>检查 Python 3.12 与 Studio 窗口。doctor
+检查已安装软件环境；后续实际实验独立建立
+IOC、客户端和界面证据。安装依赖、测试、复制和渲染前，PSSD 至少保留 4 GiB
+可用空间：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> /Volumes/PSSD</span></code></pre></div>
+<p>程序初始输出禁用。STOP、故障、切换设备族或新模拟之后，在界面允许时重新明确使能。Studio
+已占用端口时不要再启动另一个实验室 IOC。</p>
+<h2 id="安装独立的-python-环境">安装独立的 Python 环境</h2>
+<p>以下是安装步骤，不等同于已经验证全新安装。将完整发布版放在可写目录，并在
+4 GiB 保留空间之外为环境预留容量。使用与电脑架构对应的 Python
+3.12。若没有 <code>python3.12</code>，先通过 Python
+官方发行版或认可的本地安装流程安装，再继续。</p>
+<ol type="1">
+<li>在所选发布目录打开终端，先确认文件及解释器：</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> requirements.lock epics_lab/studio.py examples/lab_sim.json</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>如果已有
+<code>.venv</code>，先检查再复用，保持其他项目环境独立。创建本发布版环境并安装锁文件：</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip install <span class="at">--no-cache-dir</span> <span class="at">-r</span> requirements.lock</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip check</span></code></pre></div>
+<ol start="3" type="1">
+<li>检查导入，再使用这个准确解释器打开程序：</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-c</span> <span class="st">&#39;import caproto, numpy, PySide6; print(&quot;Runtime imports OK&quot;)&#39;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<ol start="4" type="1">
+<li>需要让 shell 启动器使用同一环境时，从发布目录执行：</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">EPICS_LAB_PYTHON</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.venv/bin/python&quot;</span> <span class="ex">./Start_Lab_Studio.command</span></span></code></pre></div>
+<p>不要从其他电脑复制虚拟环境，在新位置按照锁文件重新创建。命令方式依据
+<a href="https://docs.python.org/3.12/library/venv.html">Python 3.12
+venv 文档</a> 与 <a
+href="https://pip.pypa.io/en/stable/reference/requirements-file-format/">pip
+requirements 文档</a>。</p>
+<p>应用首先在这台 Mac 验证。全新安装、Windows、Linux 和 Raspberry Pi
+各需自己的运行记录。后文的文档导出依赖额外写作工具链，运行 Studio
+不需要它们。</p>
+<h2 id="认识-studio-控件">认识 Studio 控件</h2>
+<p>使用 <strong>English / 中文</strong>
+切换主要帮助文字和项目标题。控件保持双语，方便两种手册识别同一按钮。项目卡片选择完整引导实验；<strong>Manual
+controls 手动控制</strong> 打开保留的单设备控制，用于独立实验。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>控件</th>
+<th>动作与观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start simulation 启动模拟</td>
+<td>启动自己拥有的本机 IOC 与客户端，检查连接、模式、质量和来源年龄</td>
+</tr>
+<tr class="even">
+<td>Enable outputs 使能输出</td>
+<td>明确允许模拟执行器，不会自行运行项目</td>
+</tr>
+<tr class="odd">
+<td>Run experiment 运行实验</td>
+<td>通过初始状态检查后执行所选项目和运行档</td>
+</tr>
+<tr class="even">
+<td>STOP all 全部停止</td>
+<td>使用优先停止通道；检查确认，不能只根据点击判断成功</td>
+</tr>
+<tr class="odd">
+<td>Save experiment 保存实验</td>
+<td>将真实记录的模拟样本、项目状态及配套文件保存到新目录</td>
+</tr>
+<tr class="even">
+<td>Open report 打开报告</td>
+<td>打开已保存 HTML 报告，不写 PV</td>
+</tr>
+<tr class="odd">
+<td>Reopen 重开</td>
+<td>停止实时工作，以只读方式显示保存记录，不重放请求</td>
+</tr>
+<tr class="even">
+<td>Manual controls 手动控制</td>
+<td>打开设备层命名参数和预设，在引导序列之外使用</td>
+</tr>
+</tbody>
+</table>
+<p>用 <strong>Quick preview 快速预览</strong> 熟悉阶段变化，用
+<strong>Full experiment 完整实验</strong>
+获得较长观察窗口和所述近稳态比较。快速预览不会加速模型时间或改变控制器增益。切换项目、取消、失败、STOP
+与重启是不同状态；阅读可见状态并保留未完成运行，不要标为成功。</p>
+<h2 id="理解软件连接关系">理解软件连接关系</h2>
+<figure>
+<img src="../diagrams/studio-software_zh.png" style="width:5.8in"
+alt="Studio 软件连接图" />
+<figcaption aria-hidden="true">Studio 软件连接图</figcaption>
+</figure>
+<p>Studio 拥有一个客户端与 IOC
+会话。有界命令队列串行处理请求，并优先执行 STOP。IOC 在
+<code>127.0.0.1</code> 上提供 <code>TRAIN:SIM:LAB:</code> 命名空间，使用
+CA 服务端口 6074 和 repeater 端口 6075。独立套件工作台使用
+6064/6065。每对端口只允许一个拥有者。这些是本机软件端点，不是实物设备地址。</p>
+<p>请求值、模拟驱动确认与计算过程读回含义不同。例如电源
+<code>VOLTAGE:ACK</code> 可以确认 10 V 请求，但限流使
+<code>VOLTAGE:RB</code> 仍约为 4
+V。质量与来源时间戳伴随这些数值；客户端连接成功不代表旧样本变得新鲜。</p>
+<figure>
+<img src="../diagrams/studio-flow_zh.png" style="width:5.8in"
+alt="实验阶段流程" />
+<figcaption aria-hidden="true">实验阶段流程</figcaption>
+</figure>
+<p>可编辑原件为 <code>docs/diagrams/studio-software_zh.svg</code> 与
+<code>studio-flow_zh.svg</code>，描述软件拥有关系与实验流程，不是实物接线图。</p>
+<!-- PROJECTS BEGIN -->
+<h2 id="真空循环-抽气漏气进气与恢复">真空循环
+抽气、漏气、进气与恢复</h2>
+<p>记录完整压强响应，比较漏气与受控进气负载。</p>
+<p>选择项目 <strong>真空循环：抽气、漏气、进气与恢复</strong>
+与所需运行档。项目 ID 为 <code>vacuum_cycle</code>，设备族为
+<code>VACUUM</code>。标称保持时间总计 <strong>QUICK 17 s / FULL 34
+s</strong>，另加确认、稳定与最终 STOP 确认时间。</p>
+<p><strong>初始状态。</strong> 参考起始压强为新模拟的 0.001
+mbar；始终保留记录中的实际起始值。</p>
+<ol type="1">
+<li>启动模拟并选择此项目和运行档，确认 SIM
+已连接、数据新鲜且满足初始条件。</li>
+<li>点击 <strong>Enable outputs 使能输出 → Run experiment
+运行实验</strong>。项目不会代替你使能，而是逐阶段发送参数、等待确认并记录独立来源样本。</li>
+<li>不改手动控制，观察下列阶段，比较曲线、单位、阶段状态和数值。</li>
+<li>终态 <strong>COMPLETED</strong> 要求输出禁用且有新的 STOP
+确认。故障或取消先进入 <strong>STOPPING</strong>，确认后变为
+<strong>FAILED</strong> 或
+<strong>CANCELLED</strong>，保存实际终态或部分状态。</li>
+<li>点击 <strong>Save experiment 保存实验 → Open report
+打开报告</strong>，查找本项目阶段表、CSV、SVG 与完整性清单。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>PV 后缀与请求值</th>
+<th>QUICK FULL 保持秒数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 抽真空</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+<tr class="even">
+<td>2 施加漏气</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0.003 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>3 漏气后恢复</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="even">
+<td>4 通入 2 sccm 气体</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=1 ;
+<code>FLOW:CMD</code>=2 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>5 关阀恢复</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+</tbody>
+</table>
+<p>抽气趋近 1e-6 mbar；0.003 mbar 漏气使压强趋近 0.003001 mbar；2 sccm
+进气使其趋近 0.002001 mbar。恢复阶段关阀并清除漏气、继续抽气。</p>
+<p>PV 前缀为 <code>TRAIN:SIM:LAB:VACUUM:</code>.
+以下后缀是记录的观察量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>观察量</th>
+<th>PV 后缀</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>压强</td>
+<td><code>PRESSURE:RB</code></td>
+<td>mbar</td>
+</tr>
+<tr class="even">
+<td>已接受流量</td>
+<td><code>FLOW:ACK</code></td>
+<td>sccm</td>
+</tr>
+<tr class="odd">
+<td>泵状态</td>
+<td><code>PUMP:ACK</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>阀状态</td>
+<td><code>VALVE:ACK</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>压强模型时间常数为 1 s。泵开启时基础平衡值为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+mbar；阀状态
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+为 0 或
+1，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+为 sccm
+流量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+为 mbar 附加漏气压强。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>∞</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>∞</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><mi>τ</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mi>F</mi><mi>v</mi><mo>+</mo><mi>L</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P(t)=P_{\infty}+[P(0)-P_{\infty}]e^{-t/\tau},\qquad P_{\infty}=P_{\mathrm{base}}+10^{-3}Fv+L.</annotation></semantics></math></p>
+<p>合成时间常数为 1 s；流量范围 0..10 sccm；漏气 0..0.01 mbar
+表示附加的平衡压强扰动。不推断实际容积、抽速或 WAGO 寄存器映射。</p>
+<p>来自 Studio 本机 CA
+客户端的合成读回；未验证实物。控制器只接收快照，不创建通信连接。</p>
+<h2 id="电压电流扫描与平台读回">电压电流扫描与平台读回</h2>
+<p>对 10 ohm 负载扫描，跨越 CV/CC
+状态，平均每个平台的实际读回，再比较较高限流值。</p>
+<p>选择项目 <strong>电压电流扫描与平台读回</strong> 与所需运行档。项目
+ID 为 <code>supply_sweep</code>，设备族为
+<code>SUPPLY</code>。标称保持时间总计 <strong>QUICK 9 s / FULL 27
+s</strong>，另加确认、稳定与最终 STOP 确认时间。</p>
+<p><strong>初始状态。</strong> 首阶段请求零电压。模拟斜率始终为 10
+V/s，不加速模型时间。</p>
+<ol type="1">
+<li>启动模拟并选择此项目和运行档，确认 SIM
+已连接、数据新鲜且满足初始条件。</li>
+<li>点击 <strong>Enable outputs 使能输出 → Run experiment
+运行实验</strong>。项目不会代替你使能，而是逐阶段发送参数、等待确认并记录独立来源样本。</li>
+<li>不改手动控制，观察下列阶段，比较曲线、单位、阶段状态和数值。</li>
+<li>终态 <strong>COMPLETED</strong> 要求输出禁用且有新的 STOP
+确认。故障或取消先进入 <strong>STOPPING</strong>，确认后变为
+<strong>FAILED</strong> 或
+<strong>CANCELLED</strong>，保存实际终态或部分状态。</li>
+<li>点击 <strong>Save experiment 保存实验 → Open report
+打开报告</strong>，查找本项目阶段表、CSV、SVG 与完整性清单。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>PV 后缀与请求值</th>
+<th>QUICK FULL 保持秒数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 零电压基线</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=0 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>2 0.4 A 限流时请求 2 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=2 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>3 0.4 A 限流时请求 4 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=4 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>4 0.4 A 限流时请求 6 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=6 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>5 0.4 A 限流时请求 8 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=8 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>6 0.4 A 限流时请求 10 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=10 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>7 限流升至 0.8 A</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=10 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>8 以 CV 返回 6 V</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=6 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>9 返回零电压</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=0 V</td>
+<td>1 / 3</td>
+</tr>
+</tbody>
+</table>
+<p>0.4 A 限流、10 ohm 负载下，2 V 对应 0.2 A；请求超过 4 V 后平台约为 4
+V/0.4 A。限流升至 0.8 A 时，请求 10 V 得到约 8 V/0.8
+A。请求确认与计算读回分别保留。</p>
+<p>PV 前缀为 <code>TRAIN:SIM:LAB:SUPPLY:</code>.
+以下后缀是记录的观察量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>观察量</th>
+<th>PV 后缀</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已接受电压请求</td>
+<td><code>VOLTAGE:ACK</code></td>
+<td>V</td>
+</tr>
+<tr class="even">
+<td>电压读回</td>
+<td><code>VOLTAGE:RB</code></td>
+<td>V</td>
+</tr>
+<tr class="odd">
+<td>电流读回</td>
+<td><code>CURRENT:RB</code></td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>功率读回</td>
+<td><code>POWER:RB</code></td>
+<td>W</td>
+</tr>
+<tr class="odd">
+<td>调节状态</td>
+<td><code>REGULATION</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>电源平台使用实际采样：斜坡后电压、电流分别在目标 0.03 V、0.003 A
+范围内保持 0.4 s，然后 QUICK 保持 1 s 或 FULL 保持 3
+s，并记录至少三个独立来源样本。因此九个一秒保持不表示总运行只有九秒。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>,</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mi>V</mi><mi>/</mi><mi>R</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>Δ</mi><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>r</mi><mi>Δ</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_{\mathrm{target}}=\min(V_{\mathrm{set}},I_{\mathrm{limit}}R),\qquad I=V/R,\qquad P=VI,\qquad |\Delta V|\le r\Delta t.</annotation></semantics></math></p>
+<p>10 ohm、0.4 A 时钳位为 4 V、1.6 W，升至 0.8 A 后为 8 V、6.4
+W。这是计算模型预期；报告平台均值来自样本。CV/CC
+是模型调节状态，不是实物电源验证。</p>
+<p>理想电阻负载 1..1000 ohm、电压 0..30 V、限流 0.01..3 A、斜率 0.05..30
+V/s；降低限流立即钳位。CV/CC 是计算状态，不代表高压、电感、具体 SCPI
+型号或实测反馈。</p>
+<p>来自 Studio 本机 CA
+客户端的合成读回；未验证实物。控制器只接收快照，不创建通信连接。</p>
+<h2 id="温度阶跃冷却扰动与恢复">温度阶跃、冷却扰动与恢复</h2>
+<p>记录温度、设定值和加热响应，比较冷却扰动，然后通过被动冷却降低温度。</p>
+<p>选择项目 <strong>温度阶跃、冷却扰动与恢复</strong> 与所需运行档。项目
+ID 为 <code>thermal_response</code>，设备族为
+<code>THERMAL</code>。标称保持时间总计 <strong>QUICK 56 s / FULL 245
+s</strong>，另加确认、稳定与最终 STOP 确认时间。</p>
+<p><strong>初始状态。</strong> 开始前重启模拟：起始温度需为 21.5..22.5
+degC。点击运行实验前必须明确启用输出。</p>
+<ol type="1">
+<li>启动模拟并选择此项目和运行档，确认 SIM
+已连接、数据新鲜且满足初始条件。</li>
+<li>点击 <strong>Enable outputs 使能输出 → Run experiment
+运行实验</strong>。项目不会代替你使能，而是逐阶段发送参数、等待确认并记录独立来源样本。</li>
+<li>不改手动控制，观察下列阶段，比较曲线、单位、阶段状态和数值。</li>
+<li>终态 <strong>COMPLETED</strong> 要求输出禁用且有新的 STOP
+确认。故障或取消先进入 <strong>STOPPING</strong>，确认后变为
+<strong>FAILED</strong> 或
+<strong>CANCELLED</strong>，保存实际终态或部分状态。</li>
+<li>点击 <strong>Save experiment 保存实验 → Open report
+打开报告</strong>，查找本项目阶段表、CSV、SVG 与完整性清单。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>PV 后缀与请求值</th>
+<th>QUICK FULL 保持秒数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 记录环境基线</td>
+<td><code>SETPOINT:CMD</code>=22 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>2 / 5</td>
+</tr>
+<tr class="even">
+<td>2 阶跃至 40 degC</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+<tr class="odd">
+<td>3 施加冷却扰动</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=-0.3
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="even">
+<td>4 清除冷却扰动</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="odd">
+<td>5 设定值降至 30 degC</td>
+<td><code>SETPOINT:CMD</code>=30 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+</tbody>
+</table>
+<p>FULL 每段响应保持 60 s：40 degC 平衡约需 36% 加热；-0.3 degC/s
+冷却约需 51%；清除扰动后回到约 36%；30 degC 约需 16%。QUICK
+记录瞬态，不声称达到平衡。</p>
+<p>PV 前缀为 <code>TRAIN:SIM:LAB:THERMAL:</code>.
+以下后缀是记录的观察量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>观察量</th>
+<th>PV 后缀</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已接受设定值</td>
+<td><code>SETPOINT:ACK</code></td>
+<td>degC</td>
+</tr>
+<tr class="even">
+<td>温度</td>
+<td><code>TEMP:RB</code></td>
+<td>degC</td>
+</tr>
+<tr class="odd">
+<td>加热输出</td>
+<td><code>HEATER:RB</code></td>
+<td>%</td>
+</tr>
+<tr class="even">
+<td>温度误差</td>
+<td><code>ERROR:RB</code></td>
+<td>degC</td>
+</tr>
+</tbody>
+</table>
+<p>从约 22 degC
+的新模型开始。该过程只加热，降低设定值依赖被动冷却。加热量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+以百分比计，扰动
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+以 degC/s 计，其精确离散更新所代表的连续模型为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mn>22</mn></mrow><mn>25</mn></mfrac><mo>+</mo><mn>2</mn><mfrac><mi>u</mi><mn>100</mn></mfrac><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mo>clip</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mi>P</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>J</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dT}{dt}=-\frac{T-22}{25}+2\frac{u}{100}+d,\qquad u=\operatorname{clip}(K_p(SP-T)+J,0,100).</annotation></semantics></math></p>
+<p>PI 积分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+仅在未饱和或误差指向内部时更新，并限制为 0 到 100%。平衡时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>22</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>50</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">u=2(T-22)-50d</annotation></semantics></math>
+百分比：40 degC 需要 36%，加入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>−</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">d=-0.3</annotation></semantics></math>
+后需要 51%，增加 15 个百分点；30 degC 需要 16%。QUICK
+的瞬态曲线不构成平衡测试。</p>
+<p>环境 22 degC、时间常数 25 s、满功率升温项 2
+degC/s、仅加热无主动制冷；设定值 22..65 degC，扰动 -0.5..0.5
+degC/s。模拟温度界限 -20..90 degC。PI 默认 Kp=8 percent/degC，Ki=0.6
+percent/(degC*s)。不作为实物整定或安全结论。</p>
+<p>来自 Studio 本机 CA
+客户端的合成读回；未验证实物。控制器只接收快照，不创建通信连接。</p>
+<!-- PROJECTS END -->
+<h2 id="保存并解释完整结果">保存并解释完整结果</h2>
+<p>切换项目或重启模拟前先保存，以 Studio 在
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示的完整目录为准。保持整个目录，避免配置、样本、命令与事件、阶段汇总、曲线和完整性哈希分离。</p>
+<table>
+<thead>
+<tr class="header">
+<th>保存文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Open report 打开的 Studio 主报告</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>项目状态、运行档、阶段观察与停止确认</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>阶段或平台样本均值及实际最后值</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>含时间、质量及单位的完整独立来源样本</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>由记录样本生成的可编辑曲线</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>项目转换与失败事件</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>与原始运行清单、项目定义绑定的派生文件哈希</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> 和 <code>report.html</code></td>
+<td>原始运行完整性清单与通用标量报告</td>
+</tr>
+</tbody>
+</table>
+<p>CSV 用于数值检查，SVG 用于编辑曲线。保持原始 JSONL
+文件及其清单与这些项目派生文件放在一起。</p>
+<p>记录项目 ID、QUICK 或 FULL
+运行档、实际初值、已完成阶段、持续时间、质量和最终状态。平台平均值必须来自满足稳定与保持条件后记录的模拟样本，不能用标称设定值冒充平台读回。取消、失败或停止的部分运行必须在报告中保留该状态。</p>
+<p>完整序列可能在保存前停止输出，所以最后的电压、加热、泵或阀确认值可以为零。比较早期阶段样本、记录范围和阶段结果，不能只看最后卡片。停止的温控模型保留温度并被动冷却，STOP
+不会瞬间重置到 22 degC。</p>
+<p>使用 <strong>Reopen 重开</strong>
+检查已有结果。重开不得使能、运行序列或重放命令。只读记录不能当成新的实时实验再次保存。新实验先启动新模拟，保持原始结果不变。</p>
+<h2 id="每次排查一个问题">每次排查一个问题</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>下一步与恢复观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>没有窗口</td>
+<td>使用前述准确解释器命令，保留终端错误，检查当前目录及导入</td>
+</tr>
+<tr class="even">
+<td>地址已占用</td>
+<td>关闭你自己启动的实验室实例；6074/6075
+只允许一个拥有者，不终止未确认的进程</td>
+</tr>
+<tr class="odd">
+<td>断连或来源陈旧</td>
+<td>保留失败信息，全部停止，检查连接并重启自己的模拟，再明确使能</td>
+</tr>
+<tr class="even">
+<td>拒绝运行</td>
+<td>阅读初始条件、输出许可、运行档和质量；温控项目要求新模拟的环境温度起点</td>
+</tr>
+<tr class="odd">
+<td>请求不同于读回</td>
+<td>检查 ACK、单位、限流、斜率和阶段经过时间；CC
+电源读回低于电压请求可能完全正确</td>
+</tr>
+<tr class="even">
+<td>阶段超时</td>
+<td>保存失败或部分记录，检查命令确认与来源样本，停止后按记录的初始条件重试</td>
+</tr>
+<tr class="odd">
+<td>保存失败</td>
+<td>检查 PSSD 挂载、目录可写和空间，保留错误并重试到新目录</td>
+</tr>
+<tr class="even">
+<td>报告无法打开</td>
+<td>在访达进入显示的保存目录并打开
+<code>project-report.html</code>，原始标量报告为
+<code>report.html</code>，不能假定缺失的报告已经保存</td>
+</tr>
+<tr class="odd">
+<td>导出缺中文字形</td>
+<td>使用项目字体配置与捆绑渲染器，保留失败渲染，审查新文件的最终页面</td>
+</tr>
+</tbody>
+</table>
+<p>不要清除注入故障后就期待旧请求自动重放。恢复路径保持输出禁用，直到明确使能。后续独立运行成功，也不能把早期失败改成没有条件的
+PASS。</p>
+<h2 id="复现与修改程序">复现与修改程序</h2>
+<p>在后续有名称的发布副本内修改。先读本版
+README、handoff、输出索引、项目定义及验证记录。改变阶段时修改
+<code>projects.py</code>，改变数值过程时修改
+<code>lab_models.py</code>，改变 Studio 界面时修改
+<code>studio.py</code>。保留套件案例配方与第一课。</p>
+<p>使用项目运行时测试软件：</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span></code></pre></div>
+<p>模型测试、离线 Qt 与假客户端测试、真实本机
+CA、可见界面流程、新用户计时和实物验收是不同证据类别。改源码后重跑受影响检查，再完成保存实验和只读重开。保留失败收据、源码哈希、准确命令、输出与限制，更新版本
+README、输出索引和 handoff。</p>
+<p>在所有者已配置机器上，仅重建本次新手册：</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_studio_manuals.py</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_studio_manuals.py <span class="at">--render</span> <span class="at">--dpi</span> 96</span></code></pre></div>
+<p>构建器使用已配置的 Codex 文档 Python 与 Node 依赖、已有 Pandoc 与
+XeLaTeX、macOS 字体及保留的项目渲染器，不会安装写作依赖或启动 IOC。页面
+PNG 和日志位于
+<code>evidence/studio-manuals/</code>。<code>BUILD.json</code>
+将手册字节与源码哈希绑定；布局验收必须明确审查最新 PDF 和 Word
+页面图像。本次导出不替换早期手册。</p>
+<h2 id="准备独立核实的实物实验">准备独立核实的实物实验</h2>
+<p>Studio
+当前提供合成过程模型。增加实物后端前，完成具体设备调试记录并确认实测限制。实物模式与
+PV 前缀同模拟分开，保留单一连接拥有者，先验证一组低能量输入与输出。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>必须明确的事实或测试</th>
+<th>当前状态与所需证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>厂商 型号 修订 序列号</td>
+<td>UNVERIFIED 未核实；记录铭牌照片与准确手册</td>
+</tr>
+<tr class="even">
+<td>供电 逻辑电平 保护限值</td>
+<td>UNVERIFIED 未核实；连接前核实规格并测量</td>
+</tr>
+<tr class="odd">
+<td>接头 引脚 信号方向</td>
+<td>UNVERIFIED 未核实；绘制准确型号图纸与线表，本手册不推断引脚</td>
+</tr>
+<tr class="even">
+<td>驱动级 接地 隔离 联锁</td>
+<td>UNVERIFIED 未核实；审查实际电路与失效安全行为</td>
+</tr>
+<tr class="odd">
+<td>WAGO 控制器 顺序端子 过程映像</td>
+<td>UNVERIFIED 未核实；为该堆栈确定寄存器编号、符号、比例及位字顺序</td>
+</tr>
+<tr class="even">
+<td>I2C SPI UART 地址与冲突</td>
+<td>UNVERIFIED 未核实；清点所有连接设备并分配资源</td>
+</tr>
+<tr class="odd">
+<td>读回含义与校准</td>
+<td>UNVERIFIED 未核实；区分设备回显与独立测量反馈</td>
+</tr>
+<tr class="even">
+<td>STOP 超时 断连 重启行为</td>
+<td>UNVERIFIED 未核实；由操作者观察实际安全状态并保留测量</td>
+</tr>
+</tbody>
+</table>
+<p>前述软件连接图不能授权接线，也不能证明安全、医疗或高压能力。实物验收记录与模拟运行分开保存。后续虚拟学习可使用
+<a href="../../site/more-examples_zh.html">41
+个套件练习指南</a>；引用原始案例前先核实准确实物身份。</p>
+</body>
+</html>

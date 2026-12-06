@@ -1,0 +1,598 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Pressure gauges  controllers  cables and valid measurements},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Pressure gauges controllers cables and valid measurements}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. Begin with the available simulator
+exercise. Exact owned hardware and physical acceptance remain
+unverified.
+
+\section{Separate the pressure sensor, controller and
+EPICS}\label{separate-the-pressure-sensor-controller-and-epics}
+
+A gauge head senses a physical quantity; a controller may
+\seqsplit{supply/identify} the head and display a pressure; an IOC
+transports values/status; a GUI presents them. Some active gauges
+provide their own analog/digital output, while other heads require a
+compatible controller. Identify both the head and controller, not just
+the display brand.
+
+\section{First working exercise: exact
+controls}\label{first-working-exercise-exact-controls}
+
+This is a real available software exercise through localhost Channel
+Access. It is not a physical \seqsplit{WAGO/iseg/valve/gauge/MFC}
+driver. Start with it so that the \seqsplit{request→ACK→trend→saved}
+result workflow is understood before wiring.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Open \texttt{\seqsplit{Start\_Lab\_Controls.command}} in the release folder.
+  Opening the window does not start the IOC.
+\item
+  Select \textbf{Vacuum and gas} and \textbf{V1 · Pump down}.
+\item
+  Click \textbf{Start simulation / 开始模拟}, wait for connected fresh
+  GOOD data, then \textbf{Enable outputs / 启用输出}.
+\item
+  Click \textbf{Apply preset / 应用预设}. Settings are: pump ON, valve
+  CLOSED, flow 0, leak 0.
+\item
+  From a fresh model, pressure falls from 0.001 to about 7.73 e-6 mbar
+  after 5 s.
+\item
+  Click \textbf{Save my run / 保存本次}, then \textbf{Open my result /
+  打开结果}. Copy the actual displayed output path into your notebook.
+\item
+  Finish with \textbf{STOP outputs / 停止输出 → Stop simulation /
+  结束模拟}. Use \textbf{Reopen saved run / 重开记录} to inspect saved
+  data without replay.
+\end{enumerate}
+
+Fault practice: select \textbf{Freeze sample / 冻结采样 → Apply fault /
+应用故障} and observe STALE. Select \textbf{Normal / 正常 → Apply
+fault}, wait for fresh data and explicitly enable outputs again. A
+reconnect is never an automatic enable. Save the fault run separately
+and compare \seqsplit{quality/timestamps,} not just numbers.
+
+\section{Representative official products and
+documents}\label{representative-official-products-and-documents}
+
+Checked 25 October 2026 for the stated limited scope. These are
+\seqsplit{comparison/quotation} candidates, not known owned models or
+guaranteed replacements. Finland/China quotes must identify full article
+number, accessories, \seqsplit{protocol/software} entitlement, lead
+time, local support and commercial terms; budget and quantities remain
+unknown.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2570}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5283}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2147}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Candidate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verified scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Official links
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+INFICON TPG 361/TPG 362 controller family & \seqsplit{Gauge-dependent}
+readout with \seqsplit{serial/USB/Ethernet} interfaces and analog
+outputs; connector and protocol details are
+\seqsplit{revision-specific.} Official manual IG 3500 BEN 2016-07
+provides the reference. &
+\href{https://www.inficon.com/en/products/vacuum-gauge-and-controller/tpg36x}{product}
+·
+\href{https://www.inficon.com/media/10089/download/Operating-Manual-TPG36x.pdf?inline=true&language=en&v=1}{\seqsplit{manual/reference}} \\
+\end{longtable}
+
+\href{purchasing_EN.pdf}{WAGO/iseg/MPOD supplier shortlist and quotation
+worksheet}
+
+\section{Choose a signal path}\label{choose-a-signal-path}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2163}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4255}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3582}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Path
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What is needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it proves
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Analog voltage & \seqsplit{Head/controller} output compatible with
+selected AI \seqsplit{range/reference} & Voltage plus verified pressure
+\seqsplit{transfer/status} \\
+4..20 mA & Exact \seqsplit{transmitter/source-sink/loop/isolation} &
+Current plus calibrated pressure and faults \\
+RS232/RS485 & Exact protocol, cable, baud, address, termination &
+Complete frames/status; not generic PR 1 float \\
+Ethernet/USB & Supported \seqsplit{service/driver,} port and ownership &
+Transport availability does not identify gauge \\
+\end{longtable}
+
+\section{Mechanical and electrical
+connection}\label{mechanical-and-electrical-connection}
+
+Confirm flange/seal compatibility, pressure range, gas/material
+compatibility, allowed mounting, cleanliness and any controller power
+limits. A gas-dependent \seqsplit{Pirani/ionization} reading and a
+capacitance manometer do not share one universal calibration. Do not use
+a generic pressure threshold to start a pump or enable HV before the
+correct gauge/status logic is approved.
+
+Use the original compatible head cable. Its connector may carry supply,
+measurement, identification and control signals; it is not
+\seqsplit{interchangeable} with a generic serial or Ethernet cable. A
+controller's sensor port, analog/control port, relay port, RS485, USB
+and Ethernet have different functions even when nearby. Connector names
+in the representative TPG manual guide cable selection only after its
+exact revision matches the actual unit.
+
+For analog AI, record \seqsplit{signal/common/shield,} load and allowed
+common-mode. For RS485 record the actual D+/D- or A/B definitions rather
+than assuming naming polarity, plus \seqsplit{reference/shield} and
+termination. USB \seqsplit{supplies/grounds} can alter an isolation
+scheme.
+
+\section{Pressure units, logarithms and valid
+status}\label{pressure-units-logarithms-and-valid-status}
+
+Keep the sensor unit and displayed unit explicit: 1 mbar=100 Pa; 1
+Pa=0.01 mbar. A unitless raw value, 0 V, sensor OFF, underrange,
+overrange and communication failure are not \seqsplit{interchangeable}
+pressure values. A stable old number is stale if its source timestamp
+stops advancing.
+
+Many analog vacuum signals are logarithmic or piecewise. Use the exact
+\seqsplit{head/controller} transfer and error range, not a linearly
+scaled 0..10 V pressure assumption. Worked mathematical fixture only:
+define
+\seqsplit{P=10\textasciicircum{}-3*10\textasciicircum{}((U-1)/1)mbar,}
+where U is volts. U=1 V gives 10\^{}-3 mbar; U=3 V gives 0.1 mbar. This
+is a deliberately chosen teaching transfer, not the TPG/gauge
+calibration.
+
+Keep raw \seqsplit{voltage/current,} device status, selected gas/scale,
+calculated pressure, quality, source UTC and age. Guard calculation
+against \seqsplit{nonfinite/out-of-range} data. A held last-good
+pressure must not continue authorizing dependent valves/HV after a
+fault.
+
+\section{IP addressing and communication
+layers}\label{ip-addressing-and-communication-layers}
+
+The addresses below are a fictional isolated teaching bench, not this
+owner's network. Use a separate Ethernet adapter/switch and leave the
+\seqsplit{office/laboratory} control LAN disconnected during this
+exercise. Do not apply these addresses to an existing laboratory. Assign
+real addresses only after the device identities and an unused local
+subnet are verified.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4160}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mask
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Host / 主机 & 192.168.50.10 & 255.255.255.0 \\
+WAGO example / 示例 & 192.168.50.20 & 255.255.255.0 \\
+iseg controller example / 示例 & 192.168.50.30 & 255.255.255.0 \\
+Gauge bridge example / 规管桥示例 & 192.168.50.40 & 255.255.255.0 \\
+Ethernet MFC option / 选装MFC & 192.168.50.50 & 255.255.255.0 \\
+\end{longtable}
+
+In this isolated example leave gateway/DNS blank; a serial-only device
+has no IP address. USB and CAN also do not acquire an IP merely because
+the computer has Ethernet. Use the selected device's supported address
+tool or web configuration after identifying it. Record MAC, model,
+firmware, IP, mask and ownership; a link LED or ping reply proves
+neither the instrument protocol nor correct channels.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2803}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3401}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3795}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Protocol/service}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Port
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modbus TCP & 502/TCP & IOC to verified WAGO/process device \\
+Channel Access default & 5064 TCP/UDP;5065 \seqsplit{beacons/repeater} &
+Client to IOC, not direct Modbus \\
+Kit simulator & 6064/6065 loopback & Current first-lesson config \\
+LAB/Studio simulator & 6074/6075 loopback & Current lab\_sim.json \\
+Native ZERO1 & 6264/6265 loopback & Bounded authored check; owned
+children stop \\
+SNMP default & 161/UDP & Only when selected controller supports SNMP \\
+Serial bridge TCP & Configured, not universal & Old source 4001 is not a
+new default \\
+\end{longtable}
+
+\section{Install software and verify the
+boundary}\label{install-software-and-verify-the-boundary}
+
+The following commands run authored software checks and source
+processing only. They do not execute the imported server startup scripts
+and do not contact hardware. Run them from the current release,
+preserving the earlier receipts.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/validate\_zero1.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/preflight\_servers.py}
+\end{Highlighting}
+\end{Shaded}
+
+Expected evidence: native ZERO1 PASS covers disabled startup, explicit
+enable, calculated echo, native ao limit, STOP, restart without replay,
+CSV reopen and owned-process cleanup. The 12 profile preflight passes
+disconnected contracts and explicitly rejects physical I/O. The 22/22
+pinned-asyn macro result is database macro expansion only. None of these
+is a \seqsplit{physical-device} pass.
+
+\href{../../integration/evidence/ZERO1_IOC_CHECK.json}{ZERO1 receipt} ·
+\href{../../integration/evidence/SERVER_PREFLIGHT.json}{12 profile
+receipt} ·
+\href{../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json}{Macro
+receipt}
+
+\href{future-installation_EN.pdf}{Traditional EPICS software
+installation, pinned source build and first IOC}
+
+\section{Start with read-only identity and one complete
+reply}\label{start-with-read-only-identity-and-one-complete-reply}
+
+Use the controller front panel to record head identity, unit, status and
+firmware while outputs/relay actions remain disabled. Select only its
+documented protocol. For a TPG-style mnemonic interface, the
+command/ACK-or NAK/ENQ/reply sequence matters; sending PR 1 then reading
+an unqualified float is not a complete \seqsplit{implementation.} For
+the nominated VACOM ATMIGRAF source, the exchange is binary framed and
+different again.
+
+Capture one normal raw reply and one documented status-error case using
+an isolated emulator before the real controller. Validate framing,
+channel, checksum where defined, \seqsplit{pressure/unit/status} and
+bounded timeout. Each physical connection has one owner; a terminal
+program and IOC must not interleave queries. Do not issue degas, reset,
+tare/offset or gauge activation commands as an identity test.
+
+\href{server-mrtof_pressure_EN.pdf}{VACOM \seqsplit{source-specific}
+guide}
+
+\section{Editable cable and pin
+worksheet}\label{editable-cable-and-pin-worksheet}
+
+Use the actual connector mating-face drawing, not cable colour alone. A
+plug viewed from the wire side may mirror the device view. Record both
+cable ends and continuity before applying power. The UNVERIFIED fields
+below are intentional; no source-family pin is approved for an
+unidentified owned device.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2166}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2045}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1960}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1825}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2003}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From connector/pin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+To connector/pin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signal/supply
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Evidence/reviewer}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gauge head cable & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Controller supply & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Analog pressure & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Analog common & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Shield & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+RS232 \seqsplit{TX/RX/reference} & UNVERIFIED & UNVERIFIED & UNVERIFIED
+& UNVERIFIED \\
+RS485 pair/reference & UNVERIFIED & UNVERIFIED & UNVERIFIED &
+UNVERIFIED \\
+USB & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Ethernet & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Setpoint relay & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+\end{longtable}
+
+\href{../../integration/worksheets/device-gauges.csv}{Download the
+editable CSV}.
+
+\section{Commission with independent reference
+points}\label{commission-with-independent-reference-points}
+
+For an analog interface, disconnect process controls and use known
+\seqsplit{voltage/current} fixtures first. For a physical gauge, compare
+against a suitable traceable reference under the approved mechanical
+procedure. Record gas, \seqsplit{pressure/temperature} conditions,
+reference uncertainty and tolerance; a successful atmosphere point alone
+does not validate high vacuum performance.
+
+Test head missing, invalid status, \seqsplit{under/overrange,} unit
+change, \seqsplit{truncated/wrong} channel reply, frozen timestamp,
+cable loss and controller reboot. A gauge may report a number while its
+head is OFF or warming up; status and validity must be checked together.
+STOP for this read-only adapter stops \seqsplit{requests/recording} as
+defined, not necessarily deactivates a physical gauge or pump; those
+actions need separate documented commands.
+
+\section{Measured acceptance and
+rollback}\label{measured-acceptance-and-rollback}
+
+The rows below are the physical acceptance sheet for the selected
+\seqsplit{gauge/controller.} Define numerical tolerances and a maximum
+stop deadline from the exact equipment before the run. A software ACK or
+register echo cannot fill the \seqsplit{independent-measurement} column.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2186}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5146}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current physical status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Identity & Model/suffix, serial, firmware, photo, manual revision,
+approved range & UNVERIFIED \\
+Wiring & Both connector views, pins, polarity, continuity, supply,
+isolation, driver/load & UNVERIFIED \\
+Initial state & Inactive output; actual feedback checked before explicit
+enable & NOT RUN \\
+Read-only & \seqsplit{Identity/status} plus known reference; units and
+quality checked & NOT RUN \\
+Normal request & Only one approved low energy request; independent
+feedback compared & NOT RUN \\
+Fault & \seqsplit{Invalid/stale/disconnect/partial} reply/late
+\seqsplit{acknowledgement;} new dependent requests inhibited & NOT
+RUN \\
+STOP & Bounded cancel/stop confirmed independently; unconfirmed stop
+reported & NOT RUN \\
+Restart & No automatic enable or output replay; file reopening read-only
+& NOT RUN \\
+Evidence & Raw data, commands, \seqsplit{quality/timestamps,}
+\seqsplit{source/configuration} hashes, operator, date, tolerance & NOT
+RUN \\
+\end{longtable}
+
+Do not erase a failed trial or relabel a model test as measured
+hardware. Preserve the previous working profile, correct only the
+affected working copy, rerun the affected cases and add a new dated
+receipt.
+
+\section{Whole-system concept
+drawing}\label{whole-system-concept-drawing}
+
+These editable concept diagrams show interface roles. They are not
+pinout, supply, pressure or safety approval; the exact owned-device
+worksheet governs physical wiring.
+
+\begin{figure}[H]
+\centering
+\includegraphics{../../evidence/manual-library/editions/device-gauges_EN/system-overview-2a3caee894ed.png}
+\caption{Concept only - physical connections unverified}
+\end{figure}
+
+\section{Save, reopen and hand off}\label{save-reopen-and-hand-off}
+
+Record the actual saved result folder, \seqsplit{source/configuration}
+versions, requests, \seqsplit{acknowledgements,} measured feedback,
+units, quality and source UTC. In Studio, \seqsplit{Save/Open/Reopen}
+controls may be below the plots: scroll the main content when necessary.
+Reopening an existing run is read-only and must not write hardware or
+replay outputs. Keep the original and failed receipts together with a
+new dated acceptance sheet.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{device-gauges}.
+\href{../../integration/SYSTEM_MANUAL_CATALOGUE.json}{System catalogue}
+· \href{../../integration/SYSTEM_PRODUCTS.json}{Product verification}
+
+Source hashes bind the current \seqsplit{model/UI/configuration,} check
+receipts and diagrams. Conceptual diagrams, source inspection,
+simulation, native softIOC and physical measurements have separate
+status. The previous 14 integration guides remain unchanged.
+
+\end{document}

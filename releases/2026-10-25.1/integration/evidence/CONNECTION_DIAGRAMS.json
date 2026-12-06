@@ -1,0 +1,9 @@
+{
+  "scope": "editable conceptual drawings, not approved wiring",
+  "files": {
+    "integration/diagrams/system-overview.svg": "2a3caee894ed6adee9e6feb291d918a34f8de019f8f1d52559dfa1b42e38d2e8",
+    "integration/diagrams/wago-bench.svg": "813edc9fd85996a9ccf30da3bb00c261ed354b0315670de1f3fd314a8f8450e5",
+    "integration/diagrams/gas-line.svg": "fafb42f1d430c5cc477c81fa29e7629b6bd52d631b98f78bcee71bef79ba8abb",
+    "integration/diagrams/iseg-paths.svg": "6cec5cc92d46d468a82f901937258ea12405d01117fe43edfdb4e7af51ecd508"
+  }
+}

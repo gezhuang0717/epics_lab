@@ -1,0 +1,12 @@
+file "../global_wago_templates/WAGO_analog_IO.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF}
+{Laser, STL4Y-       ,  Laser_AO,0,     15,     Laser_AI,      0,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, STL4X-       ,  Laser_AO,1,     15,     Laser_AI,      1,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, QL1AC-       ,  Laser_AO,2,     15,     Laser_AI,      2,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, QL1AC+       ,  Laser_AO,3,     15,     Laser_AI,      3,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, QL1B-        ,  Laser_AO,4,     15,     Laser_AI,      4,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, QL1B+        ,  Laser_AO,5,     15,     Laser_AI,      5,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, STL4X+       ,  Laser_AO,8,     15,     Laser_AI,      8,      15,       0,       0,    0,  1000,      0,  1000}
+{Laser, LCL1         ,  Laser_AO,6,     15,     Laser_AI,      6,      15,       0,       0,    0,  2000,      0,  2000}
+{Laser, STL4Y+       ,  Laser_AO,7,     15,     Laser_AI,      7,      15,       0,       0,    0,  1000,      0,  1000}
+}

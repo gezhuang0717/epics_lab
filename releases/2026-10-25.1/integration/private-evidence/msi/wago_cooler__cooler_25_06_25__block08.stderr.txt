@@ -1,0 +1,2 @@
+msi: Can't open file '/mnt/phys-igisol-control/epics/global_wago_templates/WAGO_analog_IO.template'
+input: '' at 

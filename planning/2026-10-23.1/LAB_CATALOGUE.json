@@ -1,0 +1,2354 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-23T00:04:31.146936+00:00",
+  "timezone": "Europe/Helsinki",
+  "scope": "Bounded known relevant roots and explicit representative files, not all MacBook/PSSD contents.",
+  "method": "Root existence; explicitly listed file metadata and SHA256; earlier static inspection labelled separately. No imported code execution.",
+  "exclusions": [
+    "credentials and recovery material",
+    "unrelated personal documents",
+    "caches and environments",
+    "private endpoints and licensed raw materials in publication"
+  ],
+  "classes": [
+    "native_epics",
+    "custom_protocol_bridge",
+    "data_job_integration",
+    "documentation_reference",
+    "unverified_candidate"
+  ],
+  "source_relocation": {
+    "previous_root": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab",
+    "previous_root_exists": false,
+    "current_root": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab",
+    "current_root_exists": true,
+    "manifest_comparisons": [
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/labctl/ioc/sim_ioc.py",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 3169,
+        "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/labctl/labctl/ioc/sim_ioc.py",
+        "previous_sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5",
+        "matches_previous": true
+      },
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-web-main/igisol_pressures/app.py",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 9309,
+        "sha256": "585bf6d2062f562993cfb577629633af1c06040f374208e0718a603669202818",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/epics-web-main/igisol_pressures/app.py",
+        "previous_sha256": "585bf6d2062f562993cfb577629633af1c06040f374208e0718a603669202818",
+        "matches_previous": true
+      },
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/simple_epics_server.py",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 1657,
+        "sha256": "7572a5211a64d06c0da60d18ba073d103f6ecb522d02019349e55aad76293f5a",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/simple_epics_server.py",
+        "previous_sha256": "7572a5211a64d06c0da60d18ba073d103f6ecb522d02019349e55aad76293f5a",
+        "matches_previous": true
+      },
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/epics_GUI_demo.py",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 1698,
+        "sha256": "ccebf77038d14d664cfd1d3a0ca7896a828569bbe4125f86235f2fce66e58d31",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/epics_GUI_demo.py",
+        "previous_sha256": "ccebf77038d14d664cfd1d3a0ca7896a828569bbe4125f86235f2fce66e58d31",
+        "matches_previous": true
+      },
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/magnet-epics-python-drivers-main/README.md",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 5976,
+        "sha256": "f47a80d1f505499bf537fdf8f844e6aa562a97e0a9ba7bb491415321fe6f868b",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/magnet-epics-python-drivers-main/README.md",
+        "previous_sha256": "f47a80d1f505499bf537fdf8f844e6aa562a97e0a9ba7bb491415321fe6f868b",
+        "matches_previous": true
+      },
+      {
+        "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/higisol-platform-control_arduino-master/higisol_platform_ver02.ino",
+        "exists": true,
+        "inspection": "metadata_hash_only_current_refresh",
+        "bytes": 18450,
+        "sha256": "898738872cbd2d3cd1d902698eafec80ddb0d86e7ae0fb3e33566e7fc74acceb",
+        "old_path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/higisol-platform-control_arduino-master/higisol_platform_ver02.ino",
+        "previous_sha256": "898738872cbd2d3cd1d902698eafec80ddb0d86e7ae0fb3e33566e7fc74acceb",
+        "matches_previous": true
+      }
+    ],
+    "labctl_selected_copy_comparisons": [
+      {
+        "relative_path": "pyproject.toml",
+        "standalone": {
+          "path": "/Users/zhuang/Downloads/labctl/pyproject.toml",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 693,
+          "sha256": "58738cf8326a02fe24a9dc68e57d1b769d72acf4aff2ea830eb6215919130331"
+        },
+        "embedded": {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/pyproject.toml",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 693,
+          "sha256": "58738cf8326a02fe24a9dc68e57d1b769d72acf4aff2ea830eb6215919130331"
+        },
+        "bytes_equal": true
+      },
+      {
+        "relative_path": "labctl/facility.py",
+        "standalone": {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/facility.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 21295,
+          "sha256": "4f26dc2d030525c4b2fe67f59a76716f7aefc111eaea738fe2bc783f282f79a4"
+        },
+        "embedded": {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/labctl/facility.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 21295,
+          "sha256": "4f26dc2d030525c4b2fe67f59a76716f7aefc111eaea738fe2bc783f282f79a4"
+        },
+        "bytes_equal": true
+      },
+      {
+        "relative_path": "labctl/ioc/sim_ioc.py",
+        "standalone": {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/ioc/sim_ioc.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 3169,
+          "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5"
+        },
+        "embedded": {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/labctl/ioc/sim_ioc.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 3169,
+          "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5"
+        },
+        "bytes_equal": true
+      },
+      {
+        "relative_path": "labctl/drivers/iseg_edcp.py",
+        "standalone": {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/drivers/iseg_edcp.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 17788,
+          "sha256": "7dca5a5722d3806111104a15e8dbe3c0cf9c13262e67d7ec45153e5bdf5e6c1e"
+        },
+        "embedded": {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/labctl/drivers/iseg_edcp.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 17788,
+          "sha256": "7dca5a5722d3806111104a15e8dbe3c0cf9c13262e67d7ec45153e5bdf5e6c1e"
+        },
+        "bytes_equal": true
+      }
+    ],
+    "limitation": "Selected file equality only; no claim of full-tree identity or licence clearance."
+  },
+  "canonical_source_verification": [
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4064,
+      "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+      "case_id": "1",
+      "previous_sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3028,
+      "sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+      "case_id": "2",
+      "previous_sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3458,
+      "sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+      "case_id": "4",
+      "previous_sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3326,
+      "sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+      "case_id": "5",
+      "previous_sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5908,
+      "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+      "case_id": "6",
+      "previous_sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4446,
+      "sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+      "case_id": "7",
+      "previous_sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 11248,
+      "sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+      "case_id": "8",
+      "previous_sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4324,
+      "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+      "case_id": "9-1",
+      "previous_sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 6598,
+      "sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+      "case_id": "9-2",
+      "previous_sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4777,
+      "sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+      "case_id": "10",
+      "previous_sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 7727,
+      "sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+      "case_id": "11",
+      "previous_sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/12.ADC模数转换模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 2631,
+      "sha256": "831dc560f28c511f91a8042a02e35d4c0cad3c8c1efecbb4cfbb6e37ad70223f",
+      "case_id": "12",
+      "previous_sha256": "831dc560f28c511f91a8042a02e35d4c0cad3c8c1efecbb4cfbb6e37ad70223f",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/13.雨滴探测传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 2505168,
+      "sha256": "d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3",
+      "case_id": "13",
+      "previous_sha256": "d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/14.PS2操纵杆实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5545,
+      "sha256": "5708b1c26e51a5f607c543e5f84813718a233937cf449b6354eea4866dea5be7",
+      "case_id": "14",
+      "previous_sha256": "5708b1c26e51a5f607c543e5f84813718a233937cf449b6354eea4866dea5be7",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/15.电位器传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3930,
+      "sha256": "f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01",
+      "case_id": "15",
+      "previous_sha256": "f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/16.模拟霍尔传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5386,
+      "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+      "case_id": "16",
+      "previous_sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/17.模拟温度传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5467,
+      "sha256": "32980aca4ac0e8014260a337f2eae5ba3b0f5ca4f73e4acdc06c0a9b543e05a9",
+      "case_id": "17",
+      "previous_sha256": "32980aca4ac0e8014260a337f2eae5ba3b0f5ca4f73e4acdc06c0a9b543e05a9",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/18.声音传感器模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 205008,
+      "sha256": "5f73e49e3591c53be1428411de4fdb2e177cea738af81ec900dea5684d2cfd44",
+      "case_id": "18",
+      "previous_sha256": "5f73e49e3591c53be1428411de4fdb2e177cea738af81ec900dea5684d2cfd44",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/19.光敏传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3945,
+      "sha256": "e6ecb553063fcab35b3073db08233ac0980b2556bf42af483f52a076b6bbda8a",
+      "case_id": "19",
+      "previous_sha256": "e6ecb553063fcab35b3073db08233ac0980b2556bf42af483f52a076b6bbda8a",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/20.火焰报警实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 126795,
+      "sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+      "case_id": "20",
+      "previous_sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/21.烟雾传感器检测.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 223884,
+      "sha256": "e37d2c6ed16a6446f9c889e660b3f8334a1670526eb0c4f2ed22db1fea5a7623",
+      "case_id": "21",
+      "previous_sha256": "e37d2c6ed16a6446f9c889e660b3f8334a1670526eb0c4f2ed22db1fea5a7623",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/22.红外遥控器控制.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 8215,
+      "sha256": "cfe2eed4bd9a9a8cb7258c447abfe9848dcc64e002dac1c06f8da4428a30f4e9",
+      "case_id": "22",
+      "previous_sha256": "cfe2eed4bd9a9a8cb7258c447abfe9848dcc64e002dac1c06f8da4428a30f4e9",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/23.触摸开关传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 8475,
+      "sha256": "9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833",
+      "case_id": "23",
+      "previous_sha256": "9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/24.超声波传感器距离检测.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 2831,
+      "sha256": "69b4ab680c845bc18a644e6beeceb80931c0257d7af7c53ad6d486073c85e064",
+      "case_id": "24",
+      "previous_sha256": "69b4ab680c845bc18a644e6beeceb80931c0257d7af7c53ad6d486073c85e064",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5061,
+      "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+      "case_id": "25",
+      "previous_sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/26.旋转编码器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5204,
+      "sha256": "348eb13965cf9d423cdc2e3320ea811852ee8f4cd6eb08eca96df9388785951e",
+      "case_id": "26",
+      "previous_sha256": "348eb13965cf9d423cdc2e3320ea811852ee8f4cd6eb08eca96df9388785951e",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/27.湿度传感器检测实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3608,
+      "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+      "case_id": "27",
+      "previous_sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/28.红外避障传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3493,
+      "sha256": "2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f",
+      "case_id": "28",
+      "previous_sha256": "2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/29.I2C LCD1602液晶显示实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 7721,
+      "sha256": "953d14dda6118bcccc32b329918301a1dae40e0d8cbc3342a9f85223066eba02",
+      "case_id": "29",
+      "previous_sha256": "953d14dda6118bcccc32b329918301a1dae40e0d8cbc3342a9f85223066eba02",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/30.BMP280气压传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3820,
+      "sha256": "445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e",
+      "case_id": "30",
+      "previous_sha256": "445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4524,
+      "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+      "case_id": "31",
+      "previous_sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4243,
+      "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+      "case_id": "32",
+      "previous_sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/33.循迹传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 103985,
+      "sha256": "4801a189a1999ba925fb3fa8ef301475073dc1b5948d8c9c745dca16a9a6a0b9",
+      "case_id": "33",
+      "previous_sha256": "4801a189a1999ba925fb3fa8ef301475073dc1b5948d8c9c745dca16a9a6a0b9",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/34.RFID 射频卡模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 4929,
+      "sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+      "case_id": "34",
+      "previous_sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/35.直流电机风扇模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3778,
+      "sha256": "6bcdb927ff698a45f8435856886a69e1a15c218ff4421ef080e4e40201497dd7",
+      "case_id": "35",
+      "previous_sha256": "6bcdb927ff698a45f8435856886a69e1a15c218ff4421ef080e4e40201497dd7",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/36.步进电机驱动模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5467,
+      "sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+      "case_id": "36",
+      "previous_sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/37.PIR人热释电感应模块实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3739,
+      "sha256": "2ceb6200e8dba4cfe1f903dd90fc3202a874325d22e00a3501bf6c6b852175d8",
+      "case_id": "37",
+      "previous_sha256": "2ceb6200e8dba4cfe1f903dd90fc3202a874325d22e00a3501bf6c6b852175d8",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/38.MAX30120脉搏血氧及心率传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 14660,
+      "sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+      "case_id": "38",
+      "previous_sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/39.VL53L0X ToF激光雷达距离传感器实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 3037,
+      "sha256": "52df51020c182e800edd6f2ee59a5dc8d9da7b2091c67e7ef5ad91ec8ebd8b56",
+      "case_id": "39",
+      "previous_sha256": "52df51020c182e800edd6f2ee59a5dc8d9da7b2091c67e7ef5ad91ec8ebd8b56",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/40.16X16点阵模块显示实验.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 5833,
+      "sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+      "case_id": "40",
+      "previous_sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+      "matches_previous": true
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/41.综合案例-智能温度测量系统.ipynb",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 10271,
+      "sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+      "case_id": "41",
+      "previous_sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+      "matches_previous": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-KIT",
+      "root": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code",
+      "root_exists": true,
+      "classification": "custom_protocol_bridge",
+      "topics": [
+        "gpio",
+        "adc",
+        "pwm",
+        "i2c",
+        "spi",
+        "uart",
+        "1-wire"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验(1).ipynb",
+          "exists": true,
+          "inspection": "prior_all_canonical_notebook_code_cells_read_current_hash_refresh",
+          "bytes": 4064,
+          "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验(1).ipynb",
+          "exists": true,
+          "inspection": "prior_all_canonical_notebook_code_cells_read_current_hash_refresh",
+          "bytes": 5908,
+          "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6"
+        }
+      ],
+      "device_or_model": "41 source-defined teaching experiments; physical modules unverified",
+      "interface": "Pi examples; new simulator/CA and later board backends",
+      "dependencies": [
+        "Source RPi.GPIO and helper-specific dependencies; not imported"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "lesson intent",
+        "peripheral protocols",
+        "source/PV/manual coverage"
+      ],
+      "unresolved_questions": [
+        "Missing case 3.",
+        "Module identity, electrical levels and physical wiring.",
+        "Repeated pins, I2C conflict and source defects."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads.",
+      "inventory_manifest": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/SOURCE_MANIFEST.json",
+      "counts": {
+        "notebooks": 52,
+        "canonical_cases": 41,
+        "duplicate_aliases": 11,
+        "helpers": 6
+      }
+    },
+    {
+      "id": "SRC-WAGO",
+      "root": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "wago",
+        "vacuum",
+        "gas",
+        "electronics"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/st_wago_mrtof.cmd",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1763,
+          "sha256": "64fd2975983df116673da4acb953c844e3bff2936903567b42642265bd62aa86"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/mrtof.substitutions",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3520,
+          "sha256": "0d2e0f53342c7f6e876f02ae36d097e433272be3ebbd1040b750c3fc2e11019f"
+        }
+      ],
+      "device_or_model": "WAGO controller and ordered terminals unverified",
+      "interface": "EPICS / model-specific Modbus",
+      "dependencies": [
+        "EPICS Base",
+        "asyn",
+        "EPICS Modbus"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "record/substitution patterns",
+        "engineering and protocol references"
+      ],
+      "unresolved_questions": [
+        "Exact purchased stack, process image, scaling and startup writes.",
+        "Shared-template availability differs between source copies."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-IGISOL",
+      "root": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "instrument",
+        "motion",
+        "operation",
+        "scanning"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 4495,
+          "sha256": "4ffaacf45607cd711d2c18be67f43a66600f48af5390235cffbf9b14aafd34f6"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/pyproject.toml",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 693,
+          "sha256": "58738cf8326a02fe24a9dc68e57d1b769d72acf4aff2ea830eb6215919130331"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/labctl/labctl/ioc/sim_ioc.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3169,
+          "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/magnet-epics-python-drivers-main/sm6000_ioc.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 19277,
+          "sha256": "53875ff49c8b8ae45d2e10976740fceb0b9af8440f763f8b28706b2db4784e0b"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/rf-generator-driver-2026-main/rf_gen_driver.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 62129,
+          "sha256": "0a4995018e6080b7c502928488bed0824a6fc76ef5d80060ed4c3453f5c7a787"
+        }
+      ],
+      "device_or_model": "Mixed laboratory instruments; models selected per adapter",
+      "interface": "CA, CAN, SCPI, Ethernet firmware",
+      "dependencies": [
+        "caproto",
+        "pcaspy",
+        "pyepics",
+        "python-can",
+        "VISA"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "facility contracts",
+        "simulation",
+        "connection ownership",
+        "instrument capability profiles"
+      ],
+      "unresolved_questions": [
+        "Choose per-component baseline and remove inherited endpoints.",
+        "No full-tree identity or current hardware acceptance."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-PULSEBLASTER",
+      "root": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/1PulseBlaster-SpinCore",
+      "root_exists": true,
+      "classification": "custom_protocol_bridge",
+      "topics": [
+        "timing",
+        "pulseblaster"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/1PulseBlaster-SpinCore/pulseblaster_client.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3489,
+          "sha256": "b1680884d945314149946b6ac0de82dbd7ebab541528fc134e186be662ac80d5"
+        }
+      ],
+      "device_or_model": "PulseBlaster service client; actual board/service unverified",
+      "interface": "multiprocessing.connection.Client serialized-object service",
+      "dependencies": [
+        "Python multiprocessing",
+        "existing service"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "acquisition service boundary"
+      ],
+      "unresolved_questions": [
+        "Review exact serialization/authentication; not generic TCP text.",
+        "Bounded cancellation and exact service compatibility remain untested."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-CRATE",
+      "root": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/solaris_hvcontroller",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "caen",
+        "hv",
+        "crate"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/solaris_hvcontroller/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 931,
+          "sha256": "8bdd6d90ff185f69615d370929989c5193d62304e63fbc7f7b45ffc680b722d9"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/solaris_hvcontroller/HVLibrary.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 5041,
+          "sha256": "e799b81940491276492342a80046cc3c9577e1c816625ea96bf9cb2a670c83c2"
+        }
+      ],
+      "device_or_model": "CAEN SY4527/A4528 reference; ownership unverified",
+      "interface": "Existing built-in EPICS PV clients",
+      "dependencies": [
+        "pyepics"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "native EPICS client rather than parallel IOC"
+      ],
+      "unresolved_questions": [
+        "Verify actual crate/boards/PV capability and command/readback meaning."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-LABCTL",
+      "root": "/Users/zhuang/Downloads/labctl",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "iseg",
+        "facility",
+        "simulation"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/labctl/README.md",
+          "exists": true,
+          "inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+          "bytes": 4495,
+          "sha256": "4ffaacf45607cd711d2c18be67f43a66600f48af5390235cffbf9b14aafd34f6"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/labctl/pyproject.toml",
+          "exists": true,
+          "inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+          "bytes": 693,
+          "sha256": "58738cf8326a02fe24a9dc68e57d1b769d72acf4aff2ea830eb6215919130331"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/facility.py",
+          "exists": true,
+          "inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+          "bytes": 21295,
+          "sha256": "4f26dc2d030525c4b2fe67f59a76716f7aefc111eaea738fe2bc783f282f79a4"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/ioc/sim_ioc.py",
+          "exists": true,
+          "inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+          "bytes": 3169,
+          "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/labctl/labctl/drivers/iseg_edcp.py",
+          "exists": true,
+          "inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+          "bytes": 17788,
+          "sha256": "7dca5a5722d3806111104a15e8dbe3c0cf9c13262e67d7ec45153e5bdf5e6c1e"
+        }
+      ],
+      "device_or_model": "iseg EDCP/CAN and simulator",
+      "interface": "Channel Access and CAN/SocketCAN",
+      "dependencies": [
+        "PyYAML",
+        "Flask",
+        "python-can",
+        "caproto"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "YAML facility profiles",
+        "simulator/IOC separation",
+        "bounded control patterns"
+      ],
+      "unresolved_questions": [
+        "Only selected files compared with IGISOL copy.",
+        "CAN hardware remains unverified."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_selected_readme_and_dependency_excerpt_prior_code_inspection",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-BRIF",
+      "root": "/Users/zhuang/Downloads/brif-lab-controls",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "rfq",
+        "mrtof",
+        "vacuum",
+        "gas",
+        "timing"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/brif-lab-controls/README.md",
+          "exists": true,
+          "inspection": "current_readme_and_requirements_excerpt",
+          "bytes": 10965,
+          "sha256": "1e695d91654d50b1c4fe273295936890416eb445ab12fd5c7df53d2be059271d"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/brif-lab-controls/requirements.txt",
+          "exists": true,
+          "inspection": "current_readme_and_requirements_excerpt",
+          "bytes": 262,
+          "sha256": "d5ae49cf137fcd040440d97ce3bfdb7b73fcac74561ee95571ab14b36c9cf846"
+        }
+      ],
+      "device_or_model": "Seven subsystem teaching/control panels",
+      "interface": "PyQt5, in-process simulator, optional pcaspy CA",
+      "dependencies": [
+        "PyQt5",
+        "pyqtgraph",
+        "numpy",
+        "pyepics",
+        "pcaspy"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "panel concepts",
+        "subsystem models",
+        "faults and plots"
+      ],
+      "unresolved_questions": [
+        "Configs are placeholders.",
+        "Simulator uses production PV names: remap before reuse.",
+        "Legacy default-to-live behavior needs explicit mode selection."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_readme_and_requirements_excerpt",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-GAS-WEB",
+      "root": "/Users/zhuang/Downloads/frontend-gascontrol-web-main",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "helium",
+        "gas",
+        "vacuum",
+        "web"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/frontend-gascontrol-web-main/README.md",
+          "exists": true,
+          "inspection": "current_readme_excerpt_prior_provider_inspection",
+          "bytes": 21740,
+          "sha256": "91898143d9ec4089c08accd3110ba861c85d8e9443ef4829e1ef4ccf6c93b65c"
+        }
+      ],
+      "device_or_model": "Gas-handling UI; physical system unverified",
+      "interface": "Flask/SVG data-pv/SSE and EPICS",
+      "dependencies": [
+        "Flask",
+        "pyepics"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "SVG diagram binding",
+        "provider separation",
+        "status event stream"
+      ],
+      "unresolved_questions": [
+        "Write authorization, stale data, pulse controls and disconnect semantics.",
+        "Documentation website has no device writes."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_readme_excerpt_prior_provider_inspection",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-MCS6",
+      "root": "/Users/zhuang/Documents/mcs6a-tdc",
+      "root_exists": true,
+      "classification": "custom_protocol_bridge",
+      "topics": [
+        "tdc",
+        "acquisition"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Documents/mcs6a-tdc/mcs6client.py",
+          "exists": true,
+          "inspection": "current_selected_source_excerpt",
+          "bytes": 9997,
+          "sha256": "492c9788a956edb7fc25e9a944ba20d6229d114872cb37f8aaf86af64f88cb9a"
+        }
+      ],
+      "device_or_model": "MCS6 acquisition service",
+      "interface": "HTTP and length-prefixed UInt64 histogram data",
+      "dependencies": [
+        "requests",
+        "numpy"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "acquisition-service contract",
+        "raw integer data handling"
+      ],
+      "unresolved_questions": [
+        "Bound all request timeouts.",
+        "Resolve binc versus binc+1 axis lengths."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_selected_source_excerpt",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-IONAS",
+      "root": "/Users/zhuang/Documents/GSI/1IONAS-GItlab",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "mass-filter",
+        "analysis",
+        "tdc"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Documents/GSI/1IONAS-GItlab/mfc-master/README.md",
+          "exists": true,
+          "inspection": "current_mfc_readme_prior_selected_analysis_readme",
+          "bytes": 100,
+          "sha256": "9da433e822559a2ba628b978d2b0943ba8d045aa790f45e65a4aa102a509ca89"
+        },
+        {
+          "path": "/Users/zhuang/Documents/GSI/1IONAS-GItlab/ioncatr-dev/README.md",
+          "exists": true,
+          "inspection": "current_mfc_readme_prior_selected_analysis_readme",
+          "bytes": 1894,
+          "sha256": "98bdba6a64de9633e29cf5d9427e6dc6c9c392c5251d6647850c1a3c1749f652"
+        }
+      ],
+      "device_or_model": "DU2 mass filter and analysis archives",
+      "interface": "LabVIEW application / R file-analysis workflows",
+      "dependencies": [
+        "LabVIEW",
+        "R per component"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "format descriptions",
+        "cabling references",
+        "analysis import concepts"
+      ],
+      "unresolved_questions": [
+        "MFC means Mass Filter Control, not a mass-flow controller.",
+        "Select maintained component and verify dependencies."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_mfc_readme_prior_selected_analysis_readme",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-HEISOL",
+      "root": "/Users/zhuang/Downloads/HEISOL_Controls_Hardware_Release_R2_UserGuidance_Procurement_2026-09-19",
+      "root_exists": true,
+      "classification": "documentation_reference",
+      "topics": [
+        "hardware",
+        "vacuum",
+        "gas",
+        "procurement",
+        "wago"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/HEISOL_Controls_Hardware_Release_R2_UserGuidance_Procurement_2026-09-19/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 772,
+          "sha256": "c7c638774c777d5673263f8a4033008477912a5e2d177c39c05d42792941b9ac"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/HEISOL_Controls_Hardware_Release_R2_UserGuidance_Procurement_2026-09-19/code_examples/README_EN.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1110,
+          "sha256": "fb69290880d11bd9b7f0b5b2936a9c597b1c8a68806b8987b26a62175146c98a"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/HEISOL_Controls_Hardware_Release_R2_UserGuidance_Procurement_2026-09-19/data/README_TABLE_SCHEMA.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1184,
+          "sha256": "b94a02b55b268f2a4ddc1ab3fccf1328f0b795eee010052e59682b99ac77147d"
+        }
+      ],
+      "device_or_model": "Design/procurement reference, not verified as-built equipment",
+      "interface": "Terminal maps, EPICS substitutions, SCPI/Modbus examples",
+      "dependencies": [
+        "Per example; not executed"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "engineering tables",
+        "configuration provenance",
+        "commissioning record structure"
+      ],
+      "unresolved_questions": [
+        "Reconcile exact owned modules and measured wiring.",
+        "Procurement recommendations do not establish installed hardware."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-WAGO-475",
+      "root": "/Users/zhuang/Downloads/750-475-wago",
+      "root_exists": true,
+      "classification": "documentation_reference",
+      "topics": [
+        "wago",
+        "analog"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/750-475-wago/Download/Documentation/Manual/m07500475_00000000_0en.pdf",
+          "exists": true,
+          "inspection": "filename_discovery_and_hash_only",
+          "bytes": 2059916,
+          "sha256": "2374a5bb5d6a6e4639f3313eafd3e9a70ca96203d0d009b5452d1696c2cd0247"
+        }
+      ],
+      "device_or_model": "WAGO 750-475 named document; ownership unverified",
+      "interface": "Manufacturer manual candidate",
+      "dependencies": [
+        "PDF reader"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "future model-specific manual reference"
+      ],
+      "unresolved_questions": [
+        "PDF content not inspected in this foundation.",
+        "Verify terminal identity/revision."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "filename_discovery_and_hash_only",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-GDRIVE-LAB",
+      "root": "/Users/zhuang/Documents/1-google-drive",
+      "root_exists": true,
+      "classification": "unverified_candidate",
+      "topics": [
+        "gas",
+        "vacuum",
+        "control"
+      ],
+      "representative_files": [],
+      "device_or_model": "Names-only Gas control / Vacuum control / Control material",
+      "interface": "Unverified schematics and workbooks",
+      "dependencies": [],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "future engineering reference candidates"
+      ],
+      "unresolved_questions": [
+        "File content, licence, devices and protocol unverified."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_bounded_filename_discovery_only",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-ELOG",
+      "root": "/Users/zhuang/Desktop/elog",
+      "root_exists": true,
+      "classification": "documentation_reference",
+      "topics": [
+        "rfq",
+        "interlocks",
+        "mcp",
+        "gas",
+        "hv"
+      ],
+      "representative_files": [],
+      "device_or_model": "Operating-reference archive; actual device identity unverified",
+      "interface": "Manual/reference files",
+      "dependencies": [],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "future operator and wiring references"
+      ],
+      "unresolved_questions": [
+        "Names-only discovery; no claim of content inspection.",
+        "Do not publish private log material."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_bounded_filename_discovery_only",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-PYLCP",
+      "root": "/Users/zhuang/Downloads/1_laserCooling_GUI_atomSmltr_PyLCP/PyLCP_Studio_V7_2_2026-10-11",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "laser-cooling",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/1_laserCooling_GUI_atomSmltr_PyLCP/PyLCP_Studio_V7_2_2026-10-11/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1056,
+          "sha256": "6a70fdc553146516aaf23e269d866039dc866179960a3134a5b715ce30967677"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/1_laserCooling_GUI_atomSmltr_PyLCP/PyLCP_Studio_V7_2_2026-10-11/README_EN_V7_2.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3611,
+          "sha256": "d3a07b78395dc6c7d3a7013f1d40400b8b410417c59ffb6499c9ae84a6a81f33"
+        }
+      ],
+      "device_or_model": "Laser-cooling numerical studio; no instrument-control claim",
+      "interface": "Local browser/optional Qt numeric jobs",
+      "dependencies": [
+        "Python",
+        "pylcp per existing environment"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "model job inputs/results/status"
+      ],
+      "unresolved_questions": [
+        "Not a laser device driver.",
+        "Select authoritative version and numerical validation."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-BEAMLASER",
+      "root": "/Users/zhuang/Downloads/BeamLaser-master",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "laser",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/BeamLaser-master/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3727,
+          "sha256": "8c2566b9449ce525945ea5e3297271236f3da9624057cc27605d0792862feb78"
+        }
+      ],
+      "device_or_model": "Beam/laser numerical simulation",
+      "interface": "C model job/files",
+      "dependencies": [
+        "CMake",
+        "SPRNG",
+        "optional MPI"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "bounded numerical job results"
+      ],
+      "unresolved_questions": [
+        "Read exact GPLv3 notices before redistribution.",
+        "Not a laser hardware controller."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-ELECTRONICS",
+      "root": "/Users/zhuang/Downloads/Electronics_Handbook_V2_ZeroToOne",
+      "root_exists": true,
+      "classification": "documentation_reference",
+      "topics": [
+        "electronics",
+        "engineering",
+        "teaching"
+      ],
+      "representative_files": [
+        {
+          "path": "/Users/zhuang/Downloads/Electronics_Handbook_V2_ZeroToOne/README_START_HERE_EN.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 2048,
+          "sha256": "a699a0238da317914b3c33ef51c9ccb898d395ca3ad9d499628bedd13405f57d"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/Electronics_Handbook_V2_ZeroToOne/README_START_HERE_ZH.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1789,
+          "sha256": "a8a00424e0791712f7bbbbb81a27159400f2f2f988691da71d6393126b366f48"
+        }
+      ],
+      "device_or_model": "Educational catalogue and generators",
+      "interface": "Documentation/data tables",
+      "dependencies": [
+        "Per document generator"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "EN/ZH teaching structure",
+        "component explanations"
+      ],
+      "unresolved_questions": [
+        "Do not equate catalogue claims with independent recount or physical ownership."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-SCANNER",
+      "root": "/Volumes/PSSD/codex/pymassscanner_unified_2026_09_28",
+      "root_exists": true,
+      "classification": "native_epics",
+      "topics": [
+        "scans",
+        "tdc",
+        "analysis"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/pymassscanner_unified_2026_09_28/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 2314,
+          "sha256": "2e284a7fe8f80f8b421a19ff8c42220f79c8c1e28372904ef2b4b4d3a5ba55ae"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/pymassscanner_unified_2026_09_28/PyMassScanner.py",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 933620,
+          "sha256": "ab9c97fb167ca6484bf5b43a7bad68eca7c7cf5b3f074d0d544da9835a5dcbcd"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/pymassscanner_unified_2026_09_28/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 3237,
+          "sha256": "183046a309d4341defea23bdc495e68ce1cbe487c6c802a6b445c04a8f91a5b1"
+        }
+      ],
+      "device_or_model": "Maintained PyMassScanner application",
+      "interface": "EPICS / acquisition adapters / file output",
+      "dependencies": [
+        "Existing isolated Python/Qt environment"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "scan planning",
+        "run bundles",
+        "acquisition integration"
+      ],
+      "unresolved_questions": [
+        "Use adapter, not scanner rewrite.",
+        "Preserve timing and raw format contracts."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-MULBERRY",
+      "root": "/Volumes/PSSD/codex/mulberry",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "operator",
+        "analysis",
+        "scans"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/mulberry/README.md",
+          "exists": true,
+          "inspection": "current_readme_excerpt_prior_continuation_inspection",
+          "bytes": 2938,
+          "sha256": "b3c3842e511c595c296f43b8f2449fd51a53cefb8889d891b3d7d0e069bab85c"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/mulberry/AGENTS.md",
+          "exists": true,
+          "inspection": "current_readme_excerpt_prior_continuation_inspection",
+          "bytes": 1187,
+          "sha256": "62eab8db63a2c4c09e3262384bac759ef882458bc0a4e1bd78349dfc7f25ffe9"
+        }
+      ],
+      "device_or_model": "PSSD archive/manual/continuation root",
+      "interface": "Existing application adapters and saved data",
+      "dependencies": [
+        "Existing isolated runtime"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "maintained workflows",
+        "fake adapters",
+        "analysis/recording"
+      ],
+      "unresolved_questions": [
+        "Active application was on HENRILUD; verify current baseline before changes.",
+        "Historical README tests are not current verification."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "current_readme_excerpt_prior_continuation_inspection",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-TRAPLAB",
+      "root": "/Volumes/PSSD/codex/gui/TRAPLAB_QT_2026-10-10_V3",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "operator",
+        "fake-lab",
+        "analysis"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/gui/TRAPLAB_QT_2026-10-10_V3/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 29450,
+          "sha256": "254f7906a788853237758d8568cf12815fbddafa943246c6db94490a2353269e"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/gui/TRAPLAB_QT_2026-10-10_V3/AGENTS.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 67614,
+          "sha256": "731401c98a3e6cb564a2832891a7d488c14a67a78465b25a3f06ac9525f76e22"
+        }
+      ],
+      "device_or_model": "TrapLab Qt V3",
+      "interface": "In-process fake lab / application adapters",
+      "dependencies": [
+        "Existing Qt runtime"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "seeded fake scenarios",
+        "run bundle concepts",
+        "UI workflows"
+      ],
+      "unresolved_questions": [
+        "Fake PV objects are not a CA server.",
+        "Preserve unrelated uncommitted UI work."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-GSI",
+      "root": "/Volumes/PSSD/codex/GSI_MRTOF/releases/2026-10-09.1",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "mrtof",
+        "tdc",
+        "analysis"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/GSI_MRTOF/releases/2026-10-09.1/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 18462,
+          "sha256": "1fc36e2ef4ec4700b5799c356404ed204b777a8fb10e4c6ae95dda8a9bb85c7e"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/GSI_MRTOF/releases/2026-10-09.1/AGENTS.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 17178,
+          "sha256": "e0b72cfd69adfbf68e3e3443cf37a09fc21ee7ba8c9f37e3b415bbfd42cb360f"
+        }
+      ],
+      "device_or_model": "Spectrum/C-TOF studios and format readers",
+      "interface": "Versioned data/file interfaces",
+      "dependencies": [
+        "Existing scientific runtime"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "shared import kernels",
+        "analysis studios",
+        "format contracts"
+      ],
+      "unresolved_questions": [
+        "Preserve UInt64 IDs/time values and saved/raw TDC distinction.",
+        "Planned reader filenames are not proof of implementation."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-CLOUDBERRY",
+      "root": "/Volumes/PSSD/codex/cloudberry",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "analysis",
+        "fitting",
+        "mass"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/cloudberry/README_launch_instructions.txt",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 373,
+          "sha256": "c40ad5cc1352f2a9bc27e66e425c7df3999c9ca2c5354a7669b0a9b4b625c07d"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/cloudberry/cloudberry_corrected_plotfit_v2_package_CLEANED_AUTHORITATIVE_PUBSAVE_DOCS_HIGHCHARGE_QMASS_AUDIT_2026-10-07/README_PACKAGE_TOPLEVEL_2026-10-07.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1236,
+          "sha256": "7d374a5560882e856f3692a72c0c4d8d50ffa7fb97932f6bfcdf75d04c00c0a7"
+        }
+      ],
+      "device_or_model": "Cloudberry analysis; authoritative corrected package must be selected",
+      "interface": "File/results adapter",
+      "dependencies": [
+        "Existing scientific/Qt environment"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "existing fit/calibration workflow"
+      ],
+      "unresolved_questions": [
+        "Root contains older and corrected packages; select documented authoritative package.",
+        "No interface replacement."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-MRTOF-MODEL",
+      "root": "/Volumes/PSSD/codex/mrtof",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "mrtof",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/mrtof/README_FIRST.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 6298,
+          "sha256": "04aa4660e332bec85e87e0ecea6ccf8ddaf236fe9178ccb082c5513bf06d2056"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/mrtof/START_HERE.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 4387,
+          "sha256": "37f5f1e65a3c0153b9b5d6ddcc6a07ffbf50e16e4b6000b688b45f095054bfeb"
+        }
+      ],
+      "device_or_model": "MR-TOF model/reference workspace",
+      "interface": "Optional bounded jobs/files",
+      "dependencies": [
+        "Existing solver and licence per package"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "campaign inputs and result summaries"
+      ],
+      "unresolved_questions": [
+        "Recheck authoritative current subpackage.",
+        "Model execution is not instrument control."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-PENNING-MODEL",
+      "root": "/Volumes/PSSD/codex/penning_trap",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "penning",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/penning_trap/CURRENT.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 779,
+          "sha256": "3d553bced1cf7ed2a200e2b392e0f7449eeb5c7e22c4f5b707a8c87b5ea0e5f0"
+        }
+      ],
+      "device_or_model": "Penning model workspace",
+      "interface": "Optional bounded jobs/files",
+      "dependencies": [
+        "Existing solver/SIMION per package"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "job/status/result concepts"
+      ],
+      "unresolved_questions": [
+        "Preserve existing solver ownership and licences."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-RFQ-MODEL",
+      "root": "/Volumes/PSSD/codex/rfq",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "rfq",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/rfq/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 4510,
+          "sha256": "e1c439ddd322a77ccb1b89fb5e3821bbcd38a7299d95c1a2bf492b269fbd5217"
+        }
+      ],
+      "device_or_model": "RFQ model workspace",
+      "interface": "Optional bounded jobs/files",
+      "dependencies": [
+        "Existing solver/SIMION per package"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "job/status/result concepts"
+      ],
+      "unresolved_questions": [
+        "Keep existing one-process solver ownership."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-EBIT-MODEL",
+      "root": "/Volumes/PSSD/codex/EBIT",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "ebit",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/EBIT/CURRENT.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 153,
+          "sha256": "ab46bd082b1f1a496f6209b383f149fe067e899645e7e8db6b815efb31b4ea4d"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/EBIT/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 170,
+          "sha256": "ec01169d7e720d3e6b6ee0292e3e4f99532d325162d1b152433314a9eed2c2b7"
+        }
+      ],
+      "device_or_model": "EBIT numerical workbench",
+      "interface": "Optional jobs/results",
+      "dependencies": [
+        "Existing scientific environment"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "numeric workflow and results"
+      ],
+      "unresolved_questions": [
+        "No physical EBIT control inferred."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-QUBITS-MODEL",
+      "root": "/Volumes/PSSD/codex/trapped_ion_qubits",
+      "root_exists": true,
+      "classification": "data_job_integration",
+      "topics": [
+        "trapped-ion",
+        "models"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/trapped_ion_qubits/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 4976,
+          "sha256": "3a55b3513f9becfd8a3f5cef798329dccad57478613445f5836f9efb287070a9"
+        }
+      ],
+      "device_or_model": "Trapped-ion numerical studies",
+      "interface": "Optional jobs/results",
+      "dependencies": [
+        "Existing scientific environment"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "numeric workflow and results"
+      ],
+      "unresolved_questions": [
+        "No hardware timing or qubit-control validation inferred."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    },
+    {
+      "id": "SRC-RUNTIME",
+      "root": "/Volumes/PSSD/codex/EXTERNAL_SOFTWARE",
+      "root_exists": true,
+      "classification": "documentation_reference",
+      "topics": [
+        "infrastructure"
+      ],
+      "representative_files": [
+        {
+          "path": "/Volumes/PSSD/codex/EXTERNAL_SOFTWARE/README.md",
+          "exists": true,
+          "inspection": "prior_project_static_inspection_current_hash_refresh",
+          "bytes": 1507,
+          "sha256": "efc1fca41563ee13a457670c53a619ca358328351da8007e75b8f3f9c06476e4"
+        }
+      ],
+      "device_or_model": "Shared runtime infrastructure",
+      "interface": "Interpreter/toolchain paths",
+      "dependencies": [
+        "Existing installation only"
+      ],
+      "licence": {
+        "status": "unreviewed",
+        "distribution_gate": "Review exact files and notices before copying or publishing source."
+      },
+      "reusable_components": [
+        "runtime metadata"
+      ],
+      "unresolved_questions": [
+        "Launcher may create caches/directories.",
+        "Do not copy full environments or assume universal job bridge."
+      ],
+      "intended_integration": "B0 catalogue; kit B1-B8 or separately scoped B9 adapter; no automatic physical use",
+      "evidence": {
+        "discovery": "root_presence_checked",
+        "inventory": "explicit_representative_files_only",
+        "static_inspection": "prior_project_static_inspection_current_hash_refresh",
+        "implementation": "not_established_by_this_record",
+        "model_behavior": "not_established_by_this_record",
+        "ioc_client": "not_established_by_this_record",
+        "ui_workflow": "not_established_by_this_record",
+        "content_en": "not_established_by_this_record",
+        "content_zh": "not_established_by_this_record",
+        "export_md": "not_established_by_this_record",
+        "export_tex": "not_established_by_this_record",
+        "export_pdf": "not_established_by_this_record",
+        "export_docx": "not_established_by_this_record",
+        "export_html": "not_established_by_this_record",
+        "physical_acceptance": "not_established_by_this_record",
+        "fresh_user": "not_established_by_this_record"
+      },
+      "publication": "Private maintenance metadata; use reviewed IDs and relative paths in portable/public payloads."
+    }
+  ],
+  "shared_chat": {
+    "url": "https://chatgpt.com/share/6ad7ebe4-ba2c-83ed-9e62-433f7b42347f",
+    "inspection": "retrieved in earlier project planning; not refetched by this generator",
+    "scope": "Historical learning direction only; source instructions not current authorization; no physical identity evidence."
+  }
+}

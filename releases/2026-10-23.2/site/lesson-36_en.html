@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geared stepper motor | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-23.2 · Simulator documentation</small></a>
+<a id="language-switch" href="lesson-36_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="first-steps_en.html">First experiment</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="case-36-geared-stepper-motor">Case 36 Geared stepper motor</h1>
+<p>B7 · GPIO four-coil driver</p>
+<h2 id="learning-goal">Learning goal</h2>
+<p>Explain requested versus physical steps, gear approximation, bounded
+moves and coil policy.</p>
+<h2 id="principle-and-worked-example">Principle and worked example</h2>
+<p>A stepper driver applies a sequence of coil states. Commanded steps
+represent issued transitions; they do not prove position when steps can
+be missed. Angle per command depends on motor steps, drive sequence and
+gearbox ratio. Every move needs finite length and cancellation, with
+coil shutdown behavior documented.</p>
+<h2 id="prerequisites-and-equipment">Prerequisites and equipment</h2>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified Geared stepper motor module, a suitable
+controller/interface, verified power and any required driver/level
+translation. Exact part numbers and ratings remain unverified.</p>
+<h2 id="source-and-inspection">Source and inspection</h2>
+<p>Source reference: <code>36.步进电机驱动模块实验.ipynb</code>.
+Original source SHA256:</p>
+<p><code>fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3</code></p>
+<p>Pins17/18/19/20; source300rpm,32 internal steps*64 reduction=2048
+requested output steps; helper blocks in step().</p>
+<ul>
+<li>Infinite repeated moves; no motor cleanup; helper blocks without
+cancel; direction labels/sign and300rpm need verification.</li>
+</ul>
+<h2 id="connections-and-resource-allocation">Connections and resource
+allocation</h2>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>17, 18, 19, 20</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+</tbody>
+</table>
+<p>Verify motor/driver, coil order, gearing and achievable step rate;
+separately define stop coil-hold/de-energize policy; add limits/home
+only with actual hardware.</p>
+<h2 id="pv-reference">PV reference</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:36:</code> HW:
+<code>TRAIN:HW:KIT:36:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SPEED:SET</code></td>
+<td>float</td>
+<td>rw</td>
+<td>rpm</td>
+<td>configured parameter 0 .. 120</td>
+</tr>
+<tr class="even">
+<td><code>MOVE:STEPS</code></td>
+<td>integer</td>
+<td>rw</td>
+<td>step</td>
+<td>requested value -10000 .. 10000</td>
+</tr>
+<tr class="odd">
+<td><code>MOVE:START</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STEPS:COMMANDED</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>step</td>
+<td>inferred step count</td>
+</tr>
+<tr class="odd">
+<td><code>BUSY</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guided-simulation">Guided simulation</h2>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 36. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h2 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h2>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>Finite forward/reverse steps with bounded cancellation and logged
+commanded count.</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Zero/negative/overspeed, excessive move length, stop during move and
+model missed steps; no inferred actual position.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Use the explicit proposed PV validation bounds; approve physical
+limits from the exact module before enabling its hardware backend.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>STOP requests the lesson-specific inactive state; verify
+acknowledgement deadline in simulation and later observe the physical
+state. Reconnect/restart requires explicit re-enable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceptance-records">Acceptance records</h2>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. Observe known finite
+moves/direction and stop latency; verify gear ratio independently;
+measured position needs encoder/reference.</p>
+</main></div><footer>2026-10-23.2 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

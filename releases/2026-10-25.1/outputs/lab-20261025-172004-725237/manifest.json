@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "release": "2026.10.23.3",
+  "evidence_class": "IOC_CLIENT_SIM",
+  "created_utc_epoch": 1792941606.5957592,
+  "samples": 138,
+  "raw_file_references": [],
+  "source_hashes": {
+    "epics_lab/__init__.py": "8d9d67e9f860a484d1451a68442a38c93e44c41db0bb6f20f8b5dd86c85e045f",
+    "epics_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/cli.py": "87a97ea2507413174cd58b36a29f5a721741d2811be62d164ea3aa135641ffc0",
+    "epics_lab/client.py": "e6637e63d5804381750ddd5c672bd7556c8b0cc3a17eb8a582ecce6936e7f4c2",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "epics_lab/lab_client.py": "8d5f900775c7206ee9f2f891f502e7d4390656f31224f0848bd94b4cfa05b78d",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ui.py": "b35eb972cc22e2c6071def60ee88c3bc832395e8cfe3ffa7a79124f293e676ad",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4",
+    "epics_lab/projects.py": "36279ed9d6a52d36c96abe4d95a765792b1285feeaebe8ebdd902815d3234076",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/ui.py": "461d1c08e3c8b3ed4857f6c959e7206adf8849a4b7ac7181cd2c7399f906863d",
+    "epics_lab/workbench.py": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536"
+  },
+  "catalogue_sha256": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c",
+  "files": {
+    "config.json": "7afeb5ac8d64c59111ce90dd8c7d45eac64b566dd5fbef87d48cc535f578b83e",
+    "scalars.jsonl": "662b2970efc56bb0af3827e738f3f79583e96e433fdc9097885ea01ef2db0c5b",
+    "commands.jsonl": "5aa77ebe40bf722f4b089be22394dd9168e0318b05251df4a576d10dea403644",
+    "events.jsonl": "f172b9ac106cc2855fe6852237827f2014f1a53de250bab6381bfb7773e44d1b"
+  },
+  "state": "complete"
+}

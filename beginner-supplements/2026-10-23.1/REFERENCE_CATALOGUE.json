@@ -1,0 +1,2994 @@
+{
+  "schema": 1,
+  "scope": "URLs extracted from all three supplied texts; not an endorsement or execution audit",
+  "sources": [
+    {
+      "alias": "A-learning-directory",
+      "sha256": "bc9979e630595dd8614ee4a95c606287ca299bbacdb0df49927a03af2f6920d7",
+      "bytes": 19413,
+      "markdown_link_occurrences": 131,
+      "treatment": "reference data only; embedded requests not executed"
+    },
+    {
+      "alias": "B-tools-and-repositories",
+      "sha256": "8440816e0d590950e31e7c469870a9caac1cad32d24e59bfc6ebaf0518e0ceb4",
+      "bytes": 16931,
+      "markdown_link_occurrences": 108,
+      "treatment": "reference data only; embedded requests not executed"
+    },
+    {
+      "alias": "C-project-sequence",
+      "sha256": "97888f611b610187b893e55b4e566538e7074595b5164b34781f4edf2a0eed72",
+      "bytes": 14354,
+      "markdown_link_occurrences": 0,
+      "treatment": "reference data only; embedded requests not executed"
+    }
+  ],
+  "resources": [
+    {
+      "title": "创乐博树莓派开发套件配套视频",
+      "url": "https://www.bilibili.com/video/BV1TF411y7kn/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R001",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DFRobot：Arduino 入门教程",
+      "url": "https://wiki.dfrobot.com.cn/Arduino入门教程",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R002",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DFRobot 中文产品资料库",
+      "url": "https://wiki.dfrobot.com.cn/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R003",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DF 创客社区：Arduino 专区",
+      "url": "https://mc.dfrobot.com.cn/featured/arduino",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R004",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DFRobot 教育课程",
+      "url": "https://learn.dfrobot.com.cn/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R005",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Seeed 中文 Wiki：树莓派",
+      "url": "https://wiki.seeedstudio.com/cn/Raspberry_Pi/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R006",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Seeed 中文 Wiki",
+      "url": "https://wiki.seeedstudio.com/cn/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R007",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "微雪中文资料库",
+      "url": "https://www.waveshare.net/wiki/首页",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R008",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "微雪树莓派资料",
+      "url": "https://www.waveshare.net/wiki/Raspberry_Pi_Documentation",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R009",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "微雪课堂",
+      "url": "https://www.waveshare.net/study/portal.php",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R010",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "微雪树莓派入门视频",
+      "url": "https://www.bilibili.com/video/BV1494y1f7QE/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R011",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python 官方中文教程",
+      "url": "https://docs.python.org/zh-cn/3/tutorial/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R012",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Git 官方中文书",
+      "url": "https://git-scm.com/book/zh/v2",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R013",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino built-in examples",
+      "url": "https://docs.arduino.cc/built-in-examples/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R014",
+      "topic": "arduino-mcu",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino UNO R3 documentation",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R015",
+      "topic": "arduino-mcu",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino language reference",
+      "url": "https://docs.arduino.cc/language-reference/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R016",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino example source code",
+      "url": "https://github.com/arduino/arduino-examples",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R017",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SunFounder UNO R3 starter-kit lessons",
+      "url": "https://docs.sunfounder.com/projects/uno-mega-kit/en/latest/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R018",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Adafruit Learning System",
+      "url": "https://learn.adafruit.com/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R019",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SparkFun tutorials",
+      "url": "https://learn.sparkfun.com/tutorials",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R020",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DFRobot English Wiki",
+      "url": "https://wiki.dfrobot.com/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R021",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino Project Hub",
+      "url": "https://projecthub.arduino.cc/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R022",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Wokwi",
+      "url": "https://wokwi.com/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R023",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Wokwi documentation",
+      "url": "https://docs.wokwi.com/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R024",
+      "topic": "arduino-mcu",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Blink",
+      "url": "https://docs.arduino.cc/built-in-examples/basics/Blink/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R025",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Button",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/Button/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R026",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "InputPullupSerial",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R027",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Debounce",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/Debounce/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R028",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Blink Without Delay",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R029",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "State Change Detection",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/StateChangeDetection/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R030",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Analog Read Serial",
+      "url": "https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R031",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Smoothing",
+      "url": "https://docs.arduino.cc/built-in-examples/analog/Smoothing/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R032",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Raspberry Pi official documentation",
+      "url": "https://www.raspberrypi.com/documentation/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R033",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Raspberry Pi projects",
+      "url": "https://projects.raspberrypi.org/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R034",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GPIO Zero basic recipes",
+      "url": "https://gpiozero.readthedocs.io/en/stable/recipes.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R035",
+      "topic": "raspberry-pi",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GPIO Zero documentation",
+      "url": "https://gpiozero.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R036",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Remote access documentation",
+      "url": "https://www.raspberrypi.com/documentation/computers/remote-access.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R037",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Camera software documentation",
+      "url": "https://www.raspberrypi.com/documentation/computers/camera_software.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R038",
+      "topic": "camera",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Picamera2 source and examples",
+      "url": "https://github.com/raspberrypi/picamera2",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R039",
+      "topic": "camera",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "OpenCV Python tutorials",
+      "url": "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R040",
+      "topic": "camera",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Node-RED on Raspberry Pi",
+      "url": "https://nodered.org/docs/getting-started/raspberrypi",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R041",
+      "topic": "raspberry-pi",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "BeagleBoard documentation",
+      "url": "https://docs.beagleboard.org/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R042",
+      "topic": "beaglebone",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "BeagleBone Cookbook",
+      "url": "https://docs.beagleboard.org/books/beaglebone-cookbook/index.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R043",
+      "topic": "beaglebone",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "BeagleBone Black documentation",
+      "url": "https://docs.beagleboard.org/boards/beaglebone/black/index.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R044",
+      "topic": "beaglebone",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PRU Cookbook",
+      "url": "https://docs.beagleboard.org/books/pru-cookbook/index.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R045",
+      "topic": "beaglebone",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PRU Cookbook PDF",
+      "url": "https://docs.beagleboard.org/pru-cookbook.pdf",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R046",
+      "topic": "beaglebone",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "BeagleBoard forum",
+      "url": "https://forum.beagleboard.org/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R047",
+      "topic": "beaglebone",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS documentation",
+      "url": "https://docs.epics-controls.org/en/latest/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R048",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS getting started",
+      "url": "https://epics-controls.org/resources-and-support/documents/getting-started/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R049",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS training",
+      "url": "https://epics.anl.gov/docs/APS2014.php",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R050",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "caproto documentation",
+      "url": "https://caproto.github.io/caproto/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R051",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "caproto source/examples",
+      "url": "https://github.com/caproto/caproto",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R052",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyEPICS documentation",
+      "url": "https://pyepics.github.io/pyepics/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R053",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyEPICS source",
+      "url": "https://github.com/pyepics/pyepics",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R054",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "StreamDevice tutorial",
+      "url": "https://docs.epics-controls.org/en/latest/getting-started/HowToUseStreamDevice.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R055",
+      "topic": "epics",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "StreamDevice source",
+      "url": "https://github.com/paulscherrerinstitute/StreamDevice",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R056",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "asyn source",
+      "url": "https://github.com/epics-modules/asyn",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R057",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS Base source",
+      "url": "https://github.com/epics-base/epics-base",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R058",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS hardware-support directory",
+      "url": "https://epics.anl.gov/modules/bus.php",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R059",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS Tech-Talk",
+      "url": "https://epics.anl.gov/tech-talk/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R060",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS containers tutorials",
+      "url": "https://epics-containers.github.io/main/tutorials/intro.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R061",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "pySerial documentation",
+      "url": "https://pyserial.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R062",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "pySerial examples",
+      "url": "https://pyserial.readthedocs.io/en/latest/examples.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R063",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyVISA documentation",
+      "url": "https://pyvisa.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R064",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyVISA introduction",
+      "url": "https://pyvisa.readthedocs.io/en/latest/introduction/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R065",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyVISA source",
+      "url": "https://github.com/pyvisa/pyvisa",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R066",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyVISA-py",
+      "url": "https://github.com/pyvisa/pyvisa-py",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R067",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyVISA-sim",
+      "url": "https://github.com/pyvisa/pyvisa-sim",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R068",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyModbus documentation",
+      "url": "https://pymodbus.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R069",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "MinimalModbus",
+      "url": "https://minimalmodbus.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R070",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "python-can",
+      "url": "https://python-can.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R071",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python socket documentation—中文",
+      "url": "https://docs.python.org/zh-cn/3/library/socket.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R072",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python logging documentation—中文",
+      "url": "https://docs.python.org/zh-cn/3/library/logging.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R073",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python subprocess documentation—中文",
+      "url": "https://docs.python.org/zh-cn/3/library/subprocess.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R074",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "pyvisa.readthedocs.io",
+      "url": "https://pyvisa.readthedocs.io/projects/pyvisa-sim/en/stable/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R075",
+      "topic": "instruments",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Keysight manuals",
+      "url": "https://www.keysight.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R076",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "RIGOL",
+      "url": "https://www.rigol.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R077",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SIGLENT",
+      "url": "https://siglentna.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R078",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Tektronix",
+      "url": "https://www.tek.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R079",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Rohde & Schwarz instrument drivers",
+      "url": "https://www.rohde-schwarz.com/driver-pages/remote-control/instrument-drivers_231158.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R080",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "iseg control systems",
+      "url": "https://iseg-hv.com/en/products/control",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R081",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "iseg downloads",
+      "url": "https://iseg-hv.com/en/support/downloads",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R082",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Spellman manuals",
+      "url": "https://www.spellmanhv.com/en/Technical-Resources/Manuals",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R083",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Spellman computer-control FAQ",
+      "url": "https://www.spellmanhv.com/en/Technical-Resources/FAQs/Can-I-program-supplies",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R084",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Spellman digital interfaces",
+      "url": "https://www.spellmanhv.com/en/About/Capabilities/Digital-Interfaces",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R085",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Spellman 中文网站",
+      "url": "https://www.spellmanhv.com/zh-CN",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R086",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyDM documentation",
+      "url": "https://slaclab.github.io/pydm/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R087",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyDM source",
+      "url": "https://github.com/slaclab/pydm",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R088",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Phoebus documentation",
+      "url": "https://control-system-studio.readthedocs.io/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R089",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Qt for Python tutorials",
+      "url": "https://doc.qt.io/qtforpython-6/tutorials/index.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R090",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyQtGraph",
+      "url": "https://www.pyqtgraph.org/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R091",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Node-RED documentation",
+      "url": "https://nodered.org/docs/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R092",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Node-RED flow examples",
+      "url": "https://flows.nodered.org/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R093",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Bluesky documentation",
+      "url": "https://blueskyproject.io/bluesky/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R094",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "ophyd documentation",
+      "url": "https://blueskyproject.io/ophyd/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R095",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Matplotlib tutorials",
+      "url": "https://matplotlib.org/stable/tutorials/index.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R096",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Ubuntu command-line tutorial",
+      "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R097",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "鸟哥的 Linux 私房菜",
+      "url": "https://linux.vbird.org/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R098",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python virtual environments",
+      "url": "https://docs.python.org/3/tutorial/venv.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R099",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Python 虚拟环境—中文",
+      "url": "https://docs.python.org/zh-cn/3/tutorial/venv.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R100",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "crontab manual",
+      "url": "https://man7.org/linux/man-pages/man5/crontab.5.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R101",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "菜鸟教程：crontab",
+      "url": "https://www.runoob.com/linux/linux-comm-crontab.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R102",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "systemd service manual",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R103",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "systemd timer manual",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R104",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Pro Git—English",
+      "url": "https://git-scm.com/book/en/v2",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R105",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GitHub Skills",
+      "url": "https://skills.github.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R106",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GitHub 中文文档",
+      "url": "https://docs.github.com/zh",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R107",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GitLab tutorials",
+      "url": "https://docs.gitlab.com/tutorials/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R108",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "www.freedesktop.org",
+      "url": "https://www.freedesktop.org/software/systemd/man/260/systemd.timer.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R109",
+      "topic": "software",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad documentation",
+      "url": "https://docs.kicad.org/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R110",
+      "topic": "design",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad 中文文档",
+      "url": "https://docs.kicad.org/9.0/zh/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R111",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad source on GitLab",
+      "url": "https://gitlab.com/kicad/code/kicad",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R112",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad libraries on GitLab",
+      "url": "https://gitlab.com/kicad/libraries",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R113",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EasyEDA documentation",
+      "url": "https://docs.easyeda.com/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R114",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "嘉立创 EDA 文档",
+      "url": "https://prodocs.lceda.cn/",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R115",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "QElectroTech",
+      "url": "https://qelectrotech.org/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R116",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "All About Circuits textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R117",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "ADI 中文教育资源",
+      "url": "https://www.analog.com/cn/education.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R118",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Analog Devices design tools",
+      "url": "https://www.analog.com/en/resources/design-tools-and-calculators.html",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R119",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "TI 中文设计资源",
+      "url": "https://www.ti.com.cn/zh-cn/design-resources/overview.html",
+      "source_aliases": [
+        "A-learning-directory"
+      ],
+      "id": "R120",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "LTspice",
+      "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R121",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Falstad simulator",
+      "url": "https://www.falstad.com/circuit/",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R122",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "WireViz",
+      "url": "https://github.com/wireviz/WireViz",
+      "source_aliases": [
+        "A-learning-directory",
+        "B-tools-and-repositories"
+      ],
+      "id": "R123",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino documentation",
+      "url": "https://docs.arduino.cc/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R124",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Pico introduction",
+      "url": "https://projects.raspberrypi.org/en/pathways/pico-intro",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R125",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Seeed Studio Wiki",
+      "url": "https://wiki.seeedstudio.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R126",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "MicroPython documentation",
+      "url": "https://docs.micropython.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R127",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "CircuitPython",
+      "url": "https://circuitpython.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R128",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Random Nerd Tutorials",
+      "url": "https://randomnerdtutorials.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R129",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Electronics Tutorials",
+      "url": "https://www.electronics-tutorials.ws/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R130",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Hackaday.io",
+      "url": "https://hackaday.io/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R131",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Instructables Circuits",
+      "url": "https://www.instructables.com/circuits/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R132",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Arduino Documentation",
+      "url": "https://docs.arduino.cc/built-in-examples",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R133",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad",
+      "url": "https://www.kicad.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R134",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "LibrePCB",
+      "url": "https://librepcb.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R135",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EasyEDA",
+      "url": "https://easyeda.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R136",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "嘉立创EDA",
+      "url": "https://lceda.cn/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R137",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Tinkercad Circuits",
+      "url": "https://www.tinkercad.com/circuits",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R138",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "ngspice",
+      "url": "https://ngspice.sourceforge.io/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R139",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Qucs-S",
+      "url": "https://ra3xdh.github.io/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R140",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "CircuitJS source",
+      "url": "https://github.com/sharpie7/circuitjs1",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R141",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Fritzing",
+      "url": "https://fritzing.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R142",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad",
+      "url": "https://kicad.io/about/kicad/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R143",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "diagrams.net",
+      "url": "https://app.diagrams.net/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R144",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Inkscape",
+      "url": "https://inkscape.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R145",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "FreeCAD",
+      "url": "https://www.freecad.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R146",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "LibreCAD",
+      "url": "https://librecad.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R147",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "OpenSCAD",
+      "url": "https://openscad.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R148",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SolveSpace",
+      "url": "https://solvespace.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R149",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Schemdraw",
+      "url": "https://schemdraw.readthedocs.io/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R150",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DigiKey KiCad library",
+      "url": "https://github.com/Digi-Key/digikey-kicad-library",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R151",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SnapMagic Search",
+      "url": "https://www.snapeda.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R152",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "SamacSys Component Search Engine",
+      "url": "https://componentsearchengine.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R153",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Ultra Librarian",
+      "url": "https://www.ultralibrarian.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R154",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "3D ContentCentral",
+      "url": "https://www.3dcontentcentral.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R155",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "TraceParts",
+      "url": "https://www.traceparts.com/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R156",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "QElectroTech documentation",
+      "url": "https://download.qelectrotech.org/qet/manuals/html/faq.html",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R157",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "arduino/ArduinoCore-avr",
+      "url": "https://github.com/arduino/ArduinoCore-avr",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R158",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "arduino/arduino-cli",
+      "url": "https://github.com/arduino/arduino-cli",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R159",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "raspberrypi/pico-examples",
+      "url": "https://github.com/raspberrypi/pico-examples",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R160",
+      "topic": "raspberry-pi",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "raspberrypi/pico-sdk",
+      "url": "https://github.com/raspberrypi/pico-sdk",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R161",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "raspberrypi/pico-micropython-examples",
+      "url": "https://github.com/raspberrypi/pico-micropython-examples",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R162",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "earlephilhower/arduino-pico",
+      "url": "https://github.com/earlephilhower/arduino-pico",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R163",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "micropython/micropython",
+      "url": "https://github.com/micropython/micropython",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R164",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "adafruit",
+      "url": "https://github.com/adafruit",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R165",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "sparkfun",
+      "url": "https://github.com/sparkfun",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R166",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Seeed-Studio",
+      "url": "https://github.com/Seeed-Studio",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R167",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "DFRobot",
+      "url": "https://github.com/DFRobot",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R168",
+      "topic": "module-lessons",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "espressif/arduino-esp32",
+      "url": "https://github.com/espressif/arduino-esp32",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R169",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "espressif/esp-idf",
+      "url": "https://github.com/espressif/esp-idf",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R170",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "platformio/platformio-core",
+      "url": "https://github.com/platformio/platformio-core",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R171",
+      "topic": "arduino-mcu",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "gpiozero/gpiozero",
+      "url": "https://github.com/gpiozero/gpiozero",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R172",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/raspberrypi/pico-examples/blob/master/README.md",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R173",
+      "topic": "raspberry-pi",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad official GitLab group",
+      "url": "https://gitlab.com/kicad",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R174",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Open Hardware Repository projects on GitLab",
+      "url": "https://gitlab.com/ohwr/project",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R175",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Distributed oscilloscope",
+      "url": "https://gitlab.com/ohwr/project/distributed-oscilloscope",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R176",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "JYU Accelerator Laboratory",
+      "url": "https://gitlab.jyu.fi/rd-phys-acclab",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R177",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": false
+    },
+    {
+      "title": "JYU AbzuRD",
+      "url": "https://gitlab.jyu.fi/rd-phys-acclab/electronics/abzurd",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R178",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": false
+    },
+    {
+      "title": "GitLab electronics projects",
+      "url": "https://gitlab.com/explore/projects/topics/electronics",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R179",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GitLab open-hardware projects",
+      "url": "https://gitlab.com/explore/projects/topics/open-hardware",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R180",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Open Hardware Repository directory",
+      "url": "https://ohwr.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R181",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "GOSH community projects",
+      "url": "https://projects.openhardware.science/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R182",
+      "topic": "discovery",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "KiCad",
+      "url": "https://www.kicad.org/libraries/download/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R183",
+      "topic": "design",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Node-RED",
+      "url": "https://nodered.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R184",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "source",
+      "url": "https://github.com/node-red/node-red",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R185",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS",
+      "url": "https://epics-controls.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R186",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS modules",
+      "url": "https://github.com/epics-modules",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R187",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Bluesky",
+      "url": "https://github.com/bluesky/bluesky",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R188",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "ophyd",
+      "url": "https://github.com/bluesky/ophyd",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R189",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Phoebus",
+      "url": "https://github.com/ControlSystemStudio/phoebus",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R190",
+      "topic": "epics",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "pySerial",
+      "url": "https://github.com/pyserial/pyserial",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R191",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PyModbus",
+      "url": "https://github.com/pymodbus-dev/pymodbus",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R192",
+      "topic": "instruments",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Eclipse Mosquitto",
+      "url": "https://mosquitto.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R193",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "OpenPLC",
+      "url": "https://github.com/thiagoralves/OpenPLC",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R194",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Grafana OSS",
+      "url": "https://grafana.com/oss/grafana/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R195",
+      "topic": "workflows",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Qucs-S",
+      "url": "https://github.com/ra3xdh/qucs_s",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R196",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "openEMS",
+      "url": "https://www.openems.de/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R197",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "source",
+      "url": "https://github.com/thliebig/openEMS-Project",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R198",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Qucs-RFlayout",
+      "url": "https://github.com/thomaslepoix/Qucs-RFlayout",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R199",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "scikit-rf",
+      "url": "https://scikit-rf.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R200",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "TI design resources",
+      "url": "https://www.ti.com/design-resources/overview.html",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R201",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Red Pitaya",
+      "url": "https://github.com/RedPitaya",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R202",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "sigrok",
+      "url": "https://sigrok.org/",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R203",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "PulseView",
+      "url": "https://sigrok.org/wiki/PulseView",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R204",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "QUCS-S Documentation",
+      "url": "https://qucs-s-help.readthedocs.io/en/latest/overview/choosing-a-sim-backend.html",
+      "source_aliases": [
+        "B-tools-and-repositories"
+      ],
+      "id": "R205",
+      "topic": "circuits-rf",
+      "review": "reference-only",
+      "checked_on": null,
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Official Pico board overview",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "source_aliases": [
+        "official-review-addition"
+      ],
+      "id": "R206",
+      "topic": "raspberry-pi",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "pySerial bounded reads and line endings",
+      "url": "https://pyserial.readthedocs.io/en/latest/shortintro.html",
+      "source_aliases": [
+        "official-review-addition"
+      ],
+      "id": "R207",
+      "topic": "instruments",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "EPICS system introduction",
+      "url": "https://docs.epics-controls.org/en/latest/getting-started/EPICS_Intro.html",
+      "source_aliases": [
+        "official-review-addition"
+      ],
+      "id": "R208",
+      "topic": "epics",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "caproto 1.2.0 documentation",
+      "url": "https://caproto.github.io/caproto/v1.2.0/",
+      "source_aliases": [
+        "official-review-addition"
+      ],
+      "id": "R209",
+      "topic": "epics",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    },
+    {
+      "title": "Official camera installation",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+      "source_aliases": [
+        "official-review-addition"
+      ],
+      "id": "R210",
+      "topic": "camera",
+      "review": "official-page-read",
+      "checked_on": "2026-10-23",
+      "code_executed": false,
+      "licence": "check upstream project and individual asset before reuse",
+      "publish_link": true
+    }
+  ]
+}

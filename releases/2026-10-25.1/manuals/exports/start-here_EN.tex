@@ -1,0 +1,400 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Start Here  first saved experiment},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Start Here first saved experiment}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{Make your first saved
+experiment}\label{make-your-first-saved-experiment}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  On this Mac, keep PSSD connected. In Finder press Command Shift G and
+  open the following directory. Double-click
+  \textbf{\seqsplit{Start\_Lab\_Studio.command}} and keep its Terminal
+  window open.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\end{Highlighting}
+\end{Shaded}
+\item
+  In the Studio sidebar select the vacuum project. Choose \textbf{Quick
+  preview} for the first run. Read its purpose and initial-state note.
+  Quick preview shortens observation time; it uses the same plant
+  equations and gains as Full experiment.
+\item
+  Click \textbf{Start simulation}. Wait for \textbf{SIM}, connected
+  data, and fresh source values. Opening the program alone does not
+  start the IOC.
+\item
+  Click \textbf{Enable outputs}, then \textbf{Run experiment}. Follow
+  the current phase and plot: pump down, leak, leak recovery, admitted
+  gas, gas recovery. Do not edit Manual controls during a guided run.
+\item
+  Wait for the experiment to reach its terminal state. Read any failed
+  phase or stop \seqsplit{acknowledgement} before calling the run
+  complete. The nominal holds exclude connection,
+  \seqsplit{acknowledgement,} and settling time.
+\item
+  Click \textbf{Save experiment}, then \textbf{Open report}. Record the
+  exact saved directory displayed by the program. In the report find
+  project ID, profile, phase observations, plots, measured simulator
+  samples, and final state. A save error is not a saved result.
+\item
+  Click \textbf{STOP all}, wait for disabled outputs and stop
+  \seqsplit{acknowledgement,} then stop the simulation from the program.
+  Open the saved report again. The report is a read-only record and
+  sends no commands.
+\end{enumerate}
+
+If data is already stale, a second instance owns the ports, or a phase
+reports a failure, use \seqsplit{Troubleshooting} below. Preserve the
+failure record. Try Full experiment only after you can find and reopen
+your first result.
+
+\section{LED and button foundation}\label{led-and-button-foundation}
+
+Aim for 5--10 minutes on this Mac. This is an estimated learning time,
+not a measured first-user result. You will set two virtual LEDs, count
+one button press, save a report and stop the experiment. You do not need
+to read the full handbook, understand Python or connect any electronics
+first.
+
+\subsection{Start here}\label{start-here}
+
+The website is your reading guide. The separate desktop window runs the
+virtual experiment. Clicking a lesson link in the website does not start
+a simulation. This Mac already has the project dependencies installed.
+Keep the PSSD drive connected. Use this release, \texttt{2026-10-25.1};
+keep the earlier release as it is.
+
+\subsubsection{1. Open the desktop --- about one
+minute}\label{open-the-desktop-about-one-minute}
+
+\textbf{Do:} In Finder, press \textbf{\seqsplit{Command–Shift–G}}, paste
+the following folder and press Return:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\end{Highlighting}
+\end{Shaded}
+
+Double-click \textbf{\seqsplit{Start\_First\_Lesson.command}}. A
+Terminal window may also appear; leave it open for now. \textbf{Look
+for:} The EPICS Lab desktop and the lesson \textbf{L001}, combining
+cases \textbf{1} and \textbf{6}. \textbf{If it does not appear:} Confirm
+the PSSD drive is mounted and the folder name matches. Use the Terminal
+fallback below if \seqsplit{double-clicking} fails.
+
+\subsubsection{2. Start the virtual experiment --- about one
+minute}\label{start-the-virtual-experiment-about-one-minute}
+
+\textbf{Do:} Keep \textbf{L001} selected and click \textbf{Start
+simulation} once. Allow a few seconds for connection. \textbf{Look for:}
+\textbf{SIM} mode, \seqsplit{connected/current} data, two coloured LED
+circles and a large button count. The count starts at \textbf{0} in a
+fresh simulation. The LEDs start inactive. \textbf{If data is
+disconnected or stale:} Wait for a connection before continuing. Close a
+second training simulator if one is open; only one can use the training
+ports.
+
+\subsubsection{3. Allow the virtual outputs --- a few
+seconds}\label{allow-the-virtual-outputs-a-few-seconds}
+
+\textbf{Do:} Click \textbf{Enable outputs}. \textbf{Look for:} The
+output state changes to enabled. The LED values remain zero until you
+request a setting. \textbf{If it stays disabled:} Check that the
+simulation is connected. After a stop or restart, you must enable
+outputs again explicitly.
+
+\subsubsection{4. Set the two LEDs --- about one
+minute}\label{set-the-two-leds-about-one-minute}
+
+\textbf{Do:} Click \textbf{Red 25\%}, wait for its
+\seqsplit{acknowledgement,} then click \textbf{Green 75\%}. \textbf{Look
+for:} The red circle shows \textbf{25\%} and the green circle
+\textbf{75\%} in their \textbf{ACK} values. The circles give a visual
+hint; use the numbers to compare the settings. \textbf{If the ACK does
+not change:} Check \seqsplit{enabled/connected} status. A requested
+value alone does not show that the simulator accepted it. If data
+becomes stale or disconnected, click \textbf{STOP}, stop/start the
+simulation, enable outputs and repeat this step.
+
+\subsubsection{5. Count one press --- about one
+minute}\label{count-one-press-about-one-minute}
+
+\textbf{Do:} Note the current large count. Click \textbf{Press + release
+once} once, then wait for the next update. \textbf{Look for:} The count
+increases by \textbf{one}: normally \textbf{0 → 1}, or your noted count
+\textbf{N → N + 1}. You do not need to hold down a key or connect a
+physical button. \textbf{If the count does not increase:} Check that
+fresh connected data is arriving. Wait for the update before clicking
+again, so extra clicks do not confuse the result. The on-screen
+checklist helps you see which first-lesson actions have been completed.
+
+\subsubsection{6. Save and see your result --- about two
+minutes}\label{save-and-see-your-result-about-two-minutes}
+
+\textbf{Do:} While the LED \seqsplit{acknowledgements} still show
+\textbf{25\% / 75\%}, click \textbf{Save my first run} once.
+\textbf{Look for:} A displayed full result-folder path. Now click
+\textbf{Open my result} to open the HTML report in your browser. There
+is no \seqsplit{folder-selection} dialog. A new folder is created inside
+this release's \texttt{outputs} folder:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1/outputs/first{-}lesson{-}YYYYMMDD{-}HHMMSS{-}microseconds/}
+\end{Highlighting}
+\end{Shaded}
+
+The date/time part is replaced by your actual save time. Use the exact
+path displayed in the desktop. In the report, find the saved LED
+\seqsplit{acknowledgements} and button count. This is a saved record of
+simulation data. \textbf{If the browser does not open:} Click
+\textbf{Open my result}, or use Finder's
+\textbf{\seqsplit{Command–Shift–G}} with the displayed folder path and
+double-click \texttt{report.html}. \textbf{If saving reports an error:}
+Keep the desktop open, check that PSSD is available and has free space,
+then retry. Do not treat an error message as a saved result.
+
+\subsubsection{7. Stop cleanly, then open the saved result --- about one
+minute}\label{stop-cleanly-then-open-the-saved-result-about-one-minute}
+
+\textbf{Do:} Click \textbf{STOP}. Wait for both LED
+\seqsplit{acknowledgements} to return to \textbf{0\%} and outputs to
+become disabled. Then click \textbf{Stop simulation}. \textbf{Look for:}
+The virtual experiment stops; the result-folder path remains available.
+Click \textbf{Open my result} to read the saved report again. Its
+recorded values remain the values saved in step 6. \textbf{If an LED
+\seqsplit{acknowledgement} does not return to zero:} Check the
+\seqsplit{connection/status} message before claiming STOP was
+acknowledged. Stop the simulation and retain any error text. Opening the
+report sends no device commands. The advanced \textbf{Reopen} action can
+load a saved folder for inspection later.
+
+\subsection{Only now: what did you
+learn?}\label{only-now-what-did-you-learn}
+
+\textbf{EPICS} is a toolkit that lets control panels and experiment
+equipment exchange named values and commands. A \textbf{PV} (process
+variable) is one named value, such as LED duty or button count. You can
+leave the \textbf{Advanced PV table} hidden for this lesson. An
+\textbf{IOC} is the program serving those values and handling requests;
+here it serves virtual devices on this Mac. \textbf{Duty} is the
+percentage of each repeating on/off cycle spent on. Here \textbf{25\% /
+75\%} are simulated settings. \textbf{ACK} means the simulated driver
+acknowledged the setting. It is not an independently measured physical
+brightness. Your saved report demonstrates a local software experiment;
+no physical device was tested.
+
+\subsection{If the launcher does not
+open}\label{if-the-launcher-does-not-open}
+
+Open Terminal, paste these two lines together and press Return:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd} \StringTok{\textquotesingle{}/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1\textquotesingle{}}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab run }\AttributeTok{{-}{-}config}\NormalTok{ examples/first\_lesson.json }\AttributeTok{{-}{-}desktop}
+\end{Highlighting}
+\end{Shaded}
+
+Keep that Terminal window open while using the desktop. If it shows an
+error, retain the exact message. ``Address already in use'' usually
+means another training instance owns the ports; close that instance
+before retrying. If \texttt{epics\_lab} cannot be found, check the
+\texttt{cd} path. If the Python file is absent, the project runtime is
+unavailable; a documentation page alone cannot run the experiment.
+
+\subsection{What to try next}\label{what-to-try-next}
+
+After L001, try \textbf{case 15: Potentiometer}, then \textbf{case 25:
+DS18B20 temperature}, then \textbf{case 12: ADC conversion module}.
+Follow one case's guide at a time; the L001 percentage buttons belong to
+this first lesson. These teach changing input, temperature with
+units/quality, then conversion of analogue input to numbers. Move to
+hardware only after the exact board/module identity, supply, signal
+levels, wiring and bus allocation have been verified for that device.
+
+\subsection{Three checks for yourself}\label{three-checks-for-yourself}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Which two ACK numbers showed that your LED requests were accepted?
+\item
+  What was the count before and after one \textbf{Press + release once}?
+\item
+  Can you find your saved \texttt{report.html} and open it after
+  stopping the simulation?
+\end{enumerate}
+
+If you can answer these, you have completed your first virtual lesson.
+Keep the displayed result path with your notes.
+
+\section{Choose the next manual}\label{choose-the-next-manual}
+
+After saving one result, read Installation for another computer,
+Fundamentals for concepts, and the selected kit, laboratory or project
+manual for the next experiment. The complete compilation contains every
+topic, but it is a reference book rather than a prerequisite for your
+first run.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{start-here}. Source hashes are recorded with this ID
+in \href{../CATALOGUE.json}{the catalogue}. Edit the listed maintained
+sources or code metadata and rebuild; generated manuals are not the
+authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/FIRST\_STEPS\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,35 @@
+id,relative_path,sha256,inspection
+TEX01,1epics-control-IGISOL-manual/1control matrix for igisol.tex,adc60b11a0fdc9ada548ab39265bacbfe1a7e7271128bec42147a418acaf8752,all authored source lines statically inspected; no snippets executed
+TEX02,1epics-control-IGISOL-manual/Documentation of IGISOL-Like Laboratory Control System Components.tex,da9c27d243e7ad004d979c94060e8201928326e55a89e3d030ad77b65341b29e,all authored source lines statically inspected; no snippets executed
+TEX03,1epics-control-IGISOL-manual/Detailed EPICS Integration Guide for IGISOL-Like Laboratory Control Systems.tex,6ee52f94f604a963b62968df7d485a6aeb8e8b0c209cec450f878a59b5d5098c,all authored source lines statically inspected; no snippets executed
+TEX04,1epics-control-IGISOL-manual/Advanced EPICS and Wago Integration for Comprehensive Laboratory Control.tex,f3d97b2de90bcb168862b32b513c49a20fbb6ad90773512a69f6c6f2907aa5c0,all authored source lines statically inspected; no snippets executed
+TEX05,1epics-control-IGISOL-manual/Practical EPICS IOC Examples for IGISOL-Like Laboratory Control Systems.tex,0b286e894f7e6e13fba93292e86a9109fa2852bf8f0e1ca5a52fe2543aa4984f,all authored source lines statically inspected; no snippets executed
+TEX06,1epics-control-IGISOL-manual/Beginner-Friendly EPICS IOC Examples for IGISOL-Like Laboratory Control Systems .tex,346f1737f4ed2eb6fcddac7320b28bd4ee1555c703437bbdd81bb452690815d1,all authored source lines statically inspected; no snippets executed
+TEX07,1epics-control-IGISOL-manual/Beginner-Friendly EPICS Integration for Keithley Instruments and High Voltage Modules.tex,2953045773ca9073f1248e87a5ad5a88df5f18a0e029ba288549173c9380d367,all authored source lines statically inspected; no snippets executed
+TEX08,1epics-control-IGISOL-manual/Procurement Guide and Advanced Power Control- WienerISEG MPOD.tex,5d704ff510f6179150893a3ad273baff04a8c11ae1a95523faf95f6c8a7a7c67,all authored source lines statically inspected; no snippets executed
+PDF01,Wago-all/0900766b813d2a3a.pdf,726fd946a11ad7628d2fc631f30de59387f7851eeb37c572bd3f3e8cfed27017,bounded text/identity review; not complete document or drawing review
+PDF02,Wago-all/0900766b813d2a14.pdf,b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c,bounded text/identity review; not complete document or drawing review
+PDF03,Wago-all/0900766b813d2a14-2.pdf,b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c,bounded text/identity review; not complete document or drawing review
+PDF04,Wago-all/0900766b813d2a14-3.pdf,b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c,bounded text/identity review; not complete document or drawing review
+PDF05,Wago-all/0900766b8111d237.pdf,68ab4a316482978ef717c7122f6673014aa4ee1e573b0996ac3539c79566fe8e,bounded text/identity review; not complete document or drawing review
+PDF06,Wago-all/0900766b813fcbdf.pdf,7c0398ee529d33b5afd958101d8e5137d2840dec1af22e49ebaf6280715fb6c3,bounded text/identity review; not complete document or drawing review
+PDF07,Wago-all/WAGO-I:O-CHECK 2.pdf,7c0398ee529d33b5afd958101d8e5137d2840dec1af22e49ebaf6280715fb6c3,bounded text/identity review; not complete document or drawing review
+PDF08,Wago-all/m912400e.pdf,bf0e5f65fd9339f216b921e971114b390a453b71939406e96a42cf086bbfd5de,bounded text/identity review; not complete document or drawing review
+PDF09,Wago-all/m07500602-xxxxxxxx-0en.pdf,c505c6a53b3366481e3703cd16012162e67a93dcaa9b63335625cc1a8e41f3c6,bounded text/identity review; not complete document or drawing review
+PDF10,Wago-all/m075xxxxx-xxxxxxxx-0en-2.pdf,8ec41d861166ace880fcd536a5f8d7079e39f23a2137a014d5548ed6c89f2ec4,bounded text/identity review; not complete document or drawing review
+PDF11,Wago-all/epics-modbus-readthedocs-io-en-latest.pdf,0866d7410da6b97e7a28685a1108b214298c91f5ab111dd72ed865dd9f3be343,bounded text/identity review; not complete document or drawing review
+PDF12,Wago-all/epics-modbus-readthedocs-io-en-latest copy.pdf,0866d7410da6b97e7a28685a1108b214298c91f5ab111dd72ed865dd9f3be343,bounded text/identity review; not complete document or drawing review
+PDF13,Wago-all/Modbus_Messaging_Implementation_Guide_V1_0b.pdf,09676cf859d796376ba701e067a0bae48c7883ef40895aaf38714ec670b1a1bf,bounded text/identity review; not complete document or drawing review
+PDF14,Wago-all/Modbus_over_serial_line_V1_02.pdf,0d26a94f6ec66c3bafd926b26fc2ef4e5f26b252245943082ab4ec96792f1c60,bounded text/identity review; not complete document or drawing review
+PDF15,Wago-all/good/Wago Connections manuals.pdf,ecbc16c8cd76ac2646e670555b85bb090770e363cfdbe4ac8fff25b708121a0c,bounded text/identity review; not complete document or drawing review
+PDF16,Wago-all/good/EPICS to WAGO PLC using Ethernet MODBUS2.pdf,c9c0ee753d85cc05e5824a2cb8f726ed46a6dc677956ee96099ab34fe275d291,bounded text/identity review; not complete document or drawing review
+PDF17,Wago-all/good/EPICS Control Systems classes lectures2.pdf,aeaa0ca1f75115c2470e759597c3f297f2c0a20ea7f743e271f4eba6c3466347,bounded text/identity review; not complete document or drawing review
+PDF18,1epics-control-IGISOL-manual/AsynRecordControl.pdf,e39004f7049247309bc4a741c742157d67442e958e2e0fce7d0a7901bfaf52c0,bounded text/identity review; not complete document or drawing review
+PDF19,1epics-control-IGISOL-manual/asynDriver.pdf,72e1e259e8c45d9ab2ec82af29dd1ae4a955f48bd3b3e7255bd1e581c25eaa6f,bounded text/identity review; not complete document or drawing review
+PDF20,1epics-control-IGISOL-manual/Creating an IOC Application — EPICS Documentation.pdf,30333877e8f81a999c3bfc3dfc7fb44c4114430416aaed76d67ec11ab51136e0,bounded text/identity review; not complete document or drawing review
+SERVER01,epics-servers-main/README.md,76e9a2557372e049a56fc0632b7e250653690f1429f9ae17aca587a1697d0c0f,all source lines statically inspected; no imported startup/protocol/script executed
+SERVER02,epics-servers-main/wago_collinear/st_collinear.cmd,5fc4b74698e2b3625e1064a7f296d93a39f162780c38c70544243a79d3d74983,all source lines statically inspected; no imported startup/protocol/script executed
+SERVER03,epics-servers-main/wago_cooler/st_cooler.cmd,3f283120cb5f268f66a0e884ff55ffcb5b17bfa2fee22b9892e4565194b73dd2,all source lines statically inspected; no imported startup/protocol/script executed
+SERVER04,epics-servers-main/wago_frontend/pressure.substitutions,011e6e9854070dec3bb0fc43ce59b5bb3f5f1df0a0d465b9d568b7b27fdb04a4,all source lines statically inspected; no imported startup/protocol/script executed
+SERVER05,epics-servers-main/mrtof_pressure/moxa-mrtof-pressure.proto,2b3182f5bc8db6fad208c0d42d6289d42cb6c56e7688038eb625d6cedbae96ae,all source lines statically inspected; no imported startup/protocol/script executed
+SERVER06,epics-servers-main/mrtof_pressure/moxa-mrtof-pressure.db,d89458a412ed47bbf97a7682609663f48b33efa8f8c2fb6f9c110b57763b3639,all source lines statically inspected; no imported startup/protocol/script executed

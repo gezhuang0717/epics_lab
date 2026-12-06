@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacuum and gas | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="lab-practice_vacuum_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="vacuum-and-gas">Vacuum and gas</h1>
+<p>Open <strong>Start_Lab_Controls.command</strong> from the same
+release. This is a separate desktop with three synthetic laboratory
+processes. Click <strong>Start simulation</strong>, select a family, and
+wait for fresh <strong>SIM</strong> data. The family selector stops all
+outputs when changed, so click <strong>Enable outputs</strong> again
+before sending that family’s settings.</p>
+<p>Choose the example ID in the preset selector, click <strong>Enable
+outputs</strong>, then <strong>Apply preset</strong>. <strong>Apply
+preset sends the preset settings immediately</strong>; it does not only
+fill fields. To try your own values, edit named controls and click
+<strong>Apply controls</strong>. Observe for the listed interval, then
+click <strong>Save my run → Open my result</strong>. Each save creates
+<code>outputs/lab-YYYYmmdd-HHMMSS-ffffff/report.html</code> and
+companion recording files. Save one result per goal and write its path
+beside your observation.</p>
+<p><a href="../outputs/lab-20261025-175456-453305/report.html">Open an
+existing saved simulation record</a> — Your run saves to a separate
+timestamped folder.</p>
+<h2 id="do-these-goals-in-order">Do these goals in order</h2>
+<p><span id="v1"></span></p>
+<h2 id="v1-pump-down">V1 · Pump down</h2>
+<p><strong>Before applying:</strong> Use a fresh simulation for the
+quoted 5 s value.</p>
+<p><strong>Do:</strong> Select <strong>V1</strong> in the preset
+selector. With outputs enabled, click <strong>Apply preset</strong>. It
+sends these named settings:</p>
+<p>Pump (<code>PUMP:CMD</code>) → <code>1</code> ; Gas valve
+(<code>VALVE:CMD</code>) → <code>0</code> ; Gas flow
+(<code>FLOW:CMD</code>) → <code>0</code> sccm; Leak disturbance
+(<code>LEAK:CMD</code>) → <code>0</code> mbar</p>
+<p><strong>Observe for 5 s:</strong> Pressure falls from about 0.001 to
+7.73e-6 mbar after 5 s from a fresh model.</p>
+<p><strong>Save:</strong> Click <strong>Save my run → Open my
+result</strong>. Find this family’s readbacks and request log, note your
+values and the displayed directory. Save before changing the next
+preset.</p>
+<p><span id="v2"></span></p>
+<h2 id="v2-find-a-leak">V2 · Find a leak</h2>
+<p><strong>Before applying:</strong> Continue from V1 with the same
+family.</p>
+<p><strong>Do:</strong> Select <strong>V2</strong> in the preset
+selector. With outputs enabled, click <strong>Apply preset</strong>. It
+sends these named settings:</p>
+<p>Pump (<code>PUMP:CMD</code>) → <code>1</code> ; Gas valve
+(<code>VALVE:CMD</code>) → <code>0</code> ; Gas flow
+(<code>FLOW:CMD</code>) → <code>0</code> sccm; Leak disturbance
+(<code>LEAK:CMD</code>) → <code>0.003</code> mbar</p>
+<p><strong>Observe for 5 s:</strong> Pumping remains on; added leak
+raises the equilibrium toward 0.003001 mbar.</p>
+<p><strong>Save:</strong> Click <strong>Save my run → Open my
+result</strong>. Find this family’s readbacks and request log, note your
+values and the displayed directory. Save before changing the next
+preset.</p>
+<p><span id="v3"></span></p>
+<h2 id="v3-admit-gas">V3 · Admit gas</h2>
+<p><strong>Before applying:</strong> Continue from V2; this preset also
+removes the leak disturbance.</p>
+<p><strong>Do:</strong> Select <strong>V3</strong> in the preset
+selector. With outputs enabled, click <strong>Apply preset</strong>. It
+sends these named settings:</p>
+<p>Pump (<code>PUMP:CMD</code>) → <code>1</code> ; Gas valve
+(<code>VALVE:CMD</code>) → <code>1</code> ; Gas flow
+(<code>FLOW:CMD</code>) → <code>2</code> sccm; Leak disturbance
+(<code>LEAK:CMD</code>) → <code>0</code> mbar</p>
+<p><strong>Observe for 5 s:</strong> At 2 sccm with valve and pump on,
+pressure approaches 0.002001 mbar; close the valve to recover.</p>
+<p><strong>Save:</strong> Click <strong>Save my run → Open my
+result</strong>. Find this family’s readbacks and request log, note your
+values and the displayed directory. Save before changing the next
+preset.</p>
+<h2 id="why-this-model-behaves-this-way">Why this model behaves this
+way</h2>
+<pre class="text"><code>Pbase(n+1)=Ptarget+(Pbase(n)-Ptarget)*exp(-dt/1 s); Ptarget=(1e-6 if pump else 0.001)+0.001*flow*valve mbar; Pleak(n+1)=leak+(Pleak(n)-leak)*exp(-dt/1 s); P=Pbase+Pleak.</code></pre>
+<p>Synthetic 1 s time constant; flow 0..10 sccm; leak 0..0.01 mbar is an
+added equilibrium-pressure disturbance. No chamber volume, real pumping
+speed or WAGO register map is inferred.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Named control</th>
+<th>Allowed range</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pump (<code>PUMP:CMD</code>)</td>
+<td>0 … 1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Gas valve (<code>VALVE:CMD</code>)</td>
+<td>0 … 1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Gas flow (<code>FLOW:CMD</code>)</td>
+<td>0 … 10</td>
+<td>sccm</td>
+</tr>
+<tr class="even">
+<td>Leak disturbance (<code>LEAK:CMD</code>)</td>
+<td>0 … 0.01</td>
+<td>mbar</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Readback/status PV</th>
+<th>Unit</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLED</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>DATA:AGE</code></td>
+<td>s</td>
+<td>float</td>
+</tr>
+<tr class="odd">
+<td><code>TIMESTAMP</code></td>
+<td>s</td>
+<td>float</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:TEXT</code></td>
+<td></td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>PUMP:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="odd">
+<td><code>VALVE:ACK</code></td>
+<td></td>
+<td>int</td>
+</tr>
+<tr class="even">
+<td><code>FLOW:ACK</code></td>
+<td>sccm</td>
+<td>float</td>
+</tr>
+<tr class="odd">
+<td><code>PRESSURE:RB</code></td>
+<td>mbar</td>
+<td>float</td>
+</tr>
+</tbody>
+</table>
+<h2 id="finish-and-check-the-result">Finish and check the result</h2>
+<p>Complete/save the next goal first when it explicitly requires
+retained state (T1→T2, or the T1→T3 comparison). Otherwise, after
+saving, click <strong>STOP outputs</strong>. Wait for
+<code>OUTPUT:ENABLED=0</code> and a new <code>STOP:ACK</code>. Supply
+voltage/current and heater output go to zero. Vacuum pump/valve/flow
+acknowledgements go to zero; pressure relaxes according to the model.
+Thermal temperature is retained and passively cools; STOP is not an
+instant reset to ambient. Click <strong>Stop simulation</strong>.
+Reopening <code>report.html</code> does not start an IOC or replay
+commands. <strong>Reopen saved run</strong> opens a read-only recorded
+view.</p>
+<p>For a fresh initial state, stop the simulation and start it again.
+Merely changing a preset does not reset the plant. Same-family changes
+retain model state; changing family sends STOP to all families. After
+any STOP/fault/restart, enable explicitly before applying settings.</p>
+<h2 id="if-the-trend-differs">If the trend differs</h2>
+<p>Check <strong>SIM</strong>, connected/fresh quality and elapsed
+observation time. Confirm <strong>Enable outputs</strong> preceded
+<strong>Apply preset</strong>. A request/ACK is different from a
+calculated plant readback. Check the initial-state instruction above;
+e.g. a ramp from an existing voltage differs from a ramp from zero.
+Retain failure text and save evidence, then stop. The fault selector
+offers normal/freeze/disconnect exercises; clearing a fault leaves
+outputs disabled and does not replay old requests.</p>
+<p>These are authored, bounded software models exposed by actual
+localhost CA. Their equations and numerical expectations do not validate
+a real chamber, supply, heater, sensor, protocol driver, wiring or
+interlock. The vacuum model uses virtual process addresses only; it
+supplies no physical WAGO register mapping.</p>
+<p><a href="more-examples_en.html">Return to all experiments</a> · <a
+href="lab-practice_vacuum_zh.html">Other language</a></p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

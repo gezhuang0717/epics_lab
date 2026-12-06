@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "14 paired source guides: hashes, unique IDs, ENZH sections, local links, shell syntax only; exported rendering remains separate",
+  "checks": [
+    {
+      "id": "server-mrtof_pressure",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-spigrf",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-teslameter",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-traprf",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_collinear",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_collinear_hammer",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_cooler",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_frontend",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_igisol_gas_recycling",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_mrtof",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_trap",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "server-wago_vertical",
+      "section_count_per_language": 12,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "future-installation",
+      "section_count_per_language": 11,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    },
+    {
+      "id": "purchasing",
+      "section_count_per_language": 22,
+      "paired_source_hashes": true,
+      "local_links": true,
+      "shell_blocks_syntax_only": true
+    }
+  ],
+  "native_zero1_receipt": "PASS",
+  "legacy_hardware": "not_tested",
+  "generator_sha256": "79aecfa88de50563a8ac8f5219622e3389c02cabeefe0e95f7a0e5db9dcabd14",
+  "catalogue_sha256": "e1fab548b5fb459f0328c6bdffbf37bc5cdd9a7f757f335223fb2c1bb22a0268"
+}

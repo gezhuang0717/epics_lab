@@ -1,0 +1,10 @@
+file "db/WAGO_analog_IO.template"{pattern
+{P,     R,   PORT_AO,  OFFSET_AO, BITS_AO, PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL, DRVH, EGUL, EGUF, LOW_WARNING, HIGH_WARNING, LOW_ALARM, HIGH_ALARM}
+{MRTOF, DC1, MRTOF_AO,         0,      15, MRTOF_AI,         4,      15,       3,       3,    0, 4200,  0, 5000,         0,          1500,        -1,      1750}
+                                                                    
+                                                                                                                                                                 
+
+                                                                                                                                                                
+{MRTOF, DC3, MRTOF_AO,         2,      15, MRTOF_AI,         6,      15,       3,       3,    0, 10,    0, 10,           0,          500,        -1,        750}
+{MRTOF, DC4, MRTOF_AO,         3,      15, MRTOF_AI,         7,      15,       3,       3,    0, 10,    0, 10,           0,          500,        -1,        750}
+}

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Kit case 15  Potentiometer</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="kit-15_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Kit case 15 Potentiometer</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#do-one-complete-experiment" id="toc-do-one-complete-experiment">Do one complete experiment</a></li>
+<li><a href="#exact-examples-and-observations" id="toc-exact-examples-and-observations">Exact examples and
+observations</a>
+<ul>
+<li><a href="#turn-a-virtual-potentiometer" id="toc-turn-a-virtual-potentiometer">Turn a virtual
+potentiometer</a></li>
+</ul></li>
+<li><a href="#named-controls-for-your-next-attempt" id="toc-named-controls-for-your-next-attempt">Named controls for your
+next attempt</a></li>
+<li><a href="#what-the-numbers-mean" id="toc-what-the-numbers-mean">What
+the numbers mean</a></li>
+<li><a href="#if-the-expected-result-does-not-appear" id="toc-if-the-expected-result-does-not-appear">If the expected result
+does not appear</a></li>
+<li><a href="#learning-goal" id="toc-learning-goal">Learning
+goal</a></li>
+<li><a href="#principle-and-worked-example" id="toc-principle-and-worked-example">Principle and worked
+example</a></li>
+<li><a href="#prerequisites-and-equipment" id="toc-prerequisites-and-equipment">Prerequisites and
+equipment</a></li>
+<li><a href="#source-and-inspection" id="toc-source-and-inspection">Source and inspection</a></li>
+<li><a href="#connections-and-resource-allocation" id="toc-connections-and-resource-allocation">Connections and resource
+allocation</a></li>
+<li><a href="#pv-reference" id="toc-pv-reference">PV reference</a></li>
+<li><a href="#guided-simulation" id="toc-guided-simulation">Guided
+simulation</a></li>
+<li><a href="#fault-exercises-and-cleanup" id="toc-fault-exercises-and-cleanup">Fault exercises and
+cleanup</a></li>
+<li><a href="#acceptance-records" id="toc-acceptance-records">Acceptance
+records</a></li>
+<li><a href="#editable-physical-connection-record-draft" id="toc-editable-physical-connection-record-draft">Editable physical
+connection record — draft</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<p>Turn a virtual potentiometer</p>
+<h1 id="do-one-complete-experiment">Do one complete experiment</h1>
+<ol type="1">
+<li>Open <strong>Start_Kit_Examples.command</strong> in this release.
+Select <strong>case 15</strong> in the lesson selector and click
+<strong>Start simulation</strong>. Wait for connected, fresh
+<strong>SIM</strong> data.</li>
+<li>Choose a named example in the example selector. Click <strong>Load
+example</strong>: this fills the named controls and sends no device
+request.</li>
+<li>If this page says the example requires output enable, click
+<strong>Enable outputs</strong>. Loading an example never enables
+outputs.</li>
+<li>Click <strong>Apply example</strong> once. It sends the listed
+bounded sequence, waits for its observations and displays
+<strong>PASS</strong> or <strong>FAIL</strong> against model criteria.
+Watch the values while it runs; the panel may round them, while the
+automatic checks use the precise tolerances below. If the sequence lists
+STOP, it sends STOP automatically before finishing. Alternatively, edit
+one named field and click its adjacent <strong>Apply</strong>; those
+individual changes are your own experiment.</li>
+<li>Click <strong>Save selected lesson</strong>, then <strong>Open saved
+result</strong>. The desktop displays the exact folder path under
+<code>outputs/example-15-YYYYMMDD-HHMMSS-microseconds/</code>. In
+<code>report.html</code>, find this case, its saved readbacks and
+quality. Cards show the final value and <strong>Recorded range</strong>;
+after a sequence ends with STOP, a final output ACK can be zero. Use the
+<strong>Scalar CSV</strong> link (<code>scalars.csv</code>) to locate
+the earlier step values, and <code>commands.jsonl</code> in the saved
+folder for requests. Record the folder path with your notes. A failed
+save is not a saved result.</li>
+<li>Click <strong>STOP</strong> and wait for disabled outputs/stop
+acknowledgement where present; then click <strong>Stop
+simulation</strong>. Open the saved result again. Opening the HTML
+report sends no device requests.</li>
+</ol>
+<p>The website is a reading guide. Its links do not start the desktop or
+send controls. Only the localhost simulator is used; no board or wire is
+required.</p>
+<h1 id="exact-examples-and-observations">Exact examples and
+observations</h1>
+<p><strong>Output enable: required before Apply example.</strong></p>
+<h2 id="turn-a-virtual-potentiometer">Turn a virtual potentiometer</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Requests sent by Apply example</th>
+<th>Expected software observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Potentiometer wiper code (<code>SIM:INPUT</code>) →
+<code>64</code></td>
+<td>After approximately 0.5 s: ADC conversion code
+(<code>ADC:RAW</code>) = <code>64</code>; Normalized conversion
+(<code>ADC:NORM</code>) ≈ <code>0.25098039215686274</code> ± 1e-09;
+Synthetic LED duty (<code>LED:DUTY:ACK</code>) ≈
+<code>25.098039215686274</code> ± 1e-08. Apply code 64; compare raw,
+normalized and optional LED values.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Potentiometer wiper code (<code>SIM:INPUT</code>) →
+<code>192</code></td>
+<td>After approximately 0.5 s: ADC conversion code
+(<code>ADC:RAW</code>) = <code>192</code>; Normalized conversion
+(<code>ADC:NORM</code>) ≈ <code>0.7529411764705882</code> ± 1e-09;
+Synthetic LED duty (<code>LED:DUTY:ACK</code>) ≈
+<code>75.29411764705883</code> ± 1e-08. Apply code 192; the normalized
+value is 192/255.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Potentiometer wiper code (<code>SIM:INPUT</code>) →
+<code>128</code></td>
+<td>After approximately 0.5 s: ADC conversion code
+(<code>ADC:RAW</code>) = <code>128</code>. Return the fixture to code
+128 and save both plateaus.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>STOP and disable outputs (<code>STOP</code>) → <code>1</code></td>
+<td>After approximately 0.5 s: Output permission ACK
+(<code>ENABLED</code>) = <code>0</code>; STOP:ACK
+(<code>STOP:ACK</code>) = <code>1</code>. The example sends STOP;
+confirm outputs are disabled before saving the run.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="named-controls-for-your-next-attempt">Named controls for your
+next attempt</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Accepted range/options</th>
+<th>Unit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Potentiometer wiper code (<code>SIM:INPUT</code>)</td>
+<td>0 … 255</td>
+<td>8-bit code</td>
+<td>Synthetic 0..255 converter code, not volts or a calibrated physical
+quantity. Raw is rounded/clipped; forced digital companion is 1 for any
+positive fixture, not an analog threshold.</td>
+</tr>
+<tr class="even">
+<td>ADC reference voltage (<code>ADC:VREF</code>)</td>
+<td>0.1 … 5</td>
+<td>V</td>
+<td>Calculated voltage = ADC:NORM × VREF; no voltage PV is published and
+RAW/NORM do not change with VREF.</td>
+</tr>
+<tr class="odd">
+<td>Sample interval (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>The examples assume 0.2 s sampling; a sample occurs no more often
+than this interval.</td>
+</tr>
+<tr class="even">
+<td>Acquisition request (<code>ACQ:ENABLE</code>)</td>
+<td>Pause (<code>0</code>); Acquire (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Synthetic sample fault (<code>SIM:FAULT</code>)</td>
+<td>Normal (<code>normal</code>); Freeze (<code>freeze</code>);
+Malformed (<code>malformed</code>); Disconnect
+(<code>disconnect</code>)</td>
+<td></td>
+<td>Freeze holds samples and eventually ages STALE; malformed
+invalidates; disconnect also stops outputs. Restoring normal does not
+re-enable outputs.</td>
+</tr>
+<tr class="even">
+<td>Enable outputs explicitly (<code>ENABLE</code>)</td>
+<td>0 … 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>STOP and disable outputs (<code>STOP</code>)</td>
+<td>0 … 1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="what-the-numbers-mean">What the numbers mean</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Readback</th>
+<th>Unit</th>
+<th>Model/equation</th>
+<th>Interpretation</th>
+<th>Evidence kind</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADC conversion code (<code>ADC:RAW</code>)</td>
+<td>count</td>
+<td>round(clamp(SIM:INPUT,0,255))</td>
+<td>Synthetic 8-bit code, not an ADC hardware measurement.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>Normalized conversion (<code>ADC:NORM</code>)</td>
+<td>1</td>
+<td>ADC:RAW/255; optional calculated volts=ADC:NORM×ADC:VREF</td>
+<td>Derived dimensionless sample; volts are a calculation, not another
+PV.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>Accepted ADC reference (<code>ADC:VREF</code>)</td>
+<td>V</td>
+<td>Configured value only</td>
+<td>Accepted conversion reference; changing it leaves RAW/NORM
+unchanged.</td>
+<td>accepted_configuration</td>
+</tr>
+<tr class="even">
+<td>Synthetic LED duty (<code>LED:DUTY:ACK</code>)</td>
+<td>%</td>
+<td>100×ADC:NORM if enabled, else 0</td>
+<td>Simulated driver acknowledgement, not observed light output.</td>
+<td>accepted_command</td>
+</tr>
+<tr class="odd">
+<td>Output permission ACK (<code>ENABLED</code>)</td>
+<td></td>
+<td>Explicit ENABLE → 1; STOP → 0</td>
+<td>Accepted simulator permission, not observed electrical
+energization.</td>
+<td>accepted_command</td>
+</tr>
+<tr class="even">
+<td>Sample quality (<code>QUALITY</code>)</td>
+<td></td>
+<td>normal → GOOD; freeze with age &gt; stale limit → STALE; malformed →
+INVALID; disconnect → DISCONNECTED</td>
+<td>Synthetic freshness and fault status; does not certify
+hardware.</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="if-the-expected-result-does-not-appear">If the expected result
+does not appear</h1>
+<p>Check connected/fresh data first. Confirm <strong>Load
+example</strong> was followed by <strong>Apply example</strong>, and
+enable outputs only when required. Read the displayed failure; a
+requested value is different from an ACK. After STOP or restart, output
+enable must be requested again. Save any failure evidence before
+changing the experiment. Do not reuse a PASS from another case or
+run.</p>
+<p>The checks above are expected behavior of authored synthetic models.
+An ACK is a simulated driver acknowledgement; it is not independent
+physical measurement. This page supplies no verified physical wiring,
+pin allocation, module identity or WAGO register map. Those require
+separate verification before connecting actual equipment.</p>
+<p><a href="../../site/more-examples_en.html">Return to the learning
+route</a> · <a href="../../site/lesson-15_en.html">Earlier full case
+reference</a> · <a href="../../docs/content/MORE_EXAMPLES_EN.md">Editable route
+source</a></p>
+<p>B3 · SPI MCP3008 + GPIO</p>
+<h1 id="learning-goal">Learning goal</h1>
+<p>Show three potentiometer terminals, wiper and reference supply.</p>
+<h1 id="principle-and-worked-example">Principle and worked example</h1>
+<p>A potentiometer forms an adjustable divider. With a high-impedance
+ADC input, wiper voltage ideally tracks position between the end
+terminals. Mapping normalized ADC value to LED duty is a teaching
+transfer function; loading, taper and endpoint resistance can make the
+physical response nonlinear.</p>
+<h1 id="prerequisites-and-equipment">Prerequisites and equipment</h1>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified Potentiometer module, a suitable
+controller/interface, verified power and any required driver/level
+translation. Exact part numbers and ratings remain unverified.</p>
+<h1 id="source-and-inspection">Source and inspection</h1>
+<p>Source reference: <code>15.电位器传感器实验.ipynb</code>. Original
+source SHA256:</p>
+<p><code>f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01</code></p>
+<p>MCP3008 ch0; printed normalized*1000; PWMLED GPIO17; 0.5 s.</p>
+<ul>
+<li>No additional defect established in this static pass; this is not a
+correctness certificate.</li>
+</ul>
+<h1 id="connections-and-resource-allocation">Connections and resource
+allocation</h1>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Verify exact analog module, supply/output swing, ADC reference and
+shared SPI/chip-select; allocate channels instead of reusing ch0 across
+simultaneous lessons.</p>
+<h1 id="pv-reference">PV reference</h1>
+<p>SIM: <code>TRAIN:SIM:KIT:15:</code> HW:
+<code>TRAIN:HW:KIT:15:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ADC:RAW</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ADC:NORM</code></td>
+<td>float</td>
+<td>ro</td>
+<td>1</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ADC:VREF</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V</td>
+<td>configured parameter 0.1 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>LED:DUTY:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td>driver ack</td>
+</tr>
+</tbody>
+</table>
+<h1 id="guided-simulation">Guided simulation</h1>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 15. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h1 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h1>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>monotonic sweep and LED duty</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Inject wiper disconnection, endpoints and invalid reference.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Use the explicit proposed PV validation bounds; approve physical
+limits from the exact module before enabling its hardware backend.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>STOP requests the lesson-specific inactive state; verify
+acknowledgement deadline in simulation and later observe the physical
+state. Reconnect/restart requires explicit re-enable.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="acceptance-records">Acceptance records</h1>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. Measure endpoint and
+midpoint voltages and observe monotonicity.</p>
+<h1 id="editable-physical-connection-record-draft">Editable physical
+connection record — draft</h1>
+<p>The rows below transcribe source observations only. No wire is
+approved by this table. Complete the destination terminal, physical-pin
+number, direction, voltage domain, supply/ground, driver stage, bus
+ownership, reference drawing and reviewer before physical use. Power and
+ground are deliberately not inferred.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observed source</th>
+<th>Exact destination</th>
+<th>Numbering</th>
+<th>Direction / voltage</th>
+<th>Verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM 17</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>BCM; physical pin unverified</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>UNVERIFIED — record exact equipment</td>
+</tr>
+<tr class="even">
+<td>ADC channel 0</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>Source channel only</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>UNVERIFIED — record exact equipment</td>
+</tr>
+</tbody>
+</table>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>kit-15</code>. Source hashes are recorded with this
+ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/principles.json</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/model.py</code></li>
+<li><code>epics_lab/recipes.py</code></li>
+<li><code>tools/build_docs.py</code></li>
+<li><code>tools/build_more_examples.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,28 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/traprf/hprf.template" { pattern
+{P, R, PORT, ADDR, MINFREQ, MAXFREQ, MINAMPL, MAXAMPL, TIMEOUT }
+{Trap:, RF1:, TRAP_RF1, 0, 0.001, 15.0e+6, 0.010, 10.0, 0}
+                                                           
+{Trap:, RF3:, TRAP_RF3, 0, 0.001, 20.0e+6, 0.010, 10.0, 0}
+{Trap:, RF4:, TRAP_RF4, 0, 0.001, 80.0e+6, 0.010, 10.0, 0}
+{Trap:, RF5:, TRAP_RF5, 0, 0.001, 15.0e+6, 0.010, 10.0, 0}
+                                      
+                                                           
+{Trap:, RF7:, TRAP_RF7_8, 0, 0.001, 15.0e+6, 0.005, 10.0, 0}
+{Trap:, RF8:, TRAP_RF7_8, 1, 0.001, 15.0e+6, 0.005, 10.0, 0}
+                                      
+{Trap:, RF9:, TRAP_RF9_10, 0, 0.001, 15.0e+6, 0.005, 10.0, 0}
+{Trap:, RF10:, TRAP_RF9_10, 1, 0.001, 15.0e+6, 0.005, 10.0, 0}
+                                                              
+                                               
+                                                          
+                                                                   
+                                                                        
+}
+                                                     
+                                                                 
+                                                                   
+                                                                   
+                                                                    
+                                                                   
+ 
+  

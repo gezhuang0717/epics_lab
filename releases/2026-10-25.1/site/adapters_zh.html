@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验室适配器 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="adapters_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="current" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="实验室适配器基础">实验室适配器基础</h1>
+<p>发布版 2026-10-23.1。本指南介绍 <code>epics_lab/adapters.py</code> 与
+<code>examples/adapters.json</code>。</p>
+<h2 id="包含什么">包含什么</h2>
+<p>这些 API 为 B9 各类设备提供可用的离线模型与数据边界，只使用 Python
+标准库。导入模块不会打开套接字、导入厂商
+IOC、启动线程或子进程，也不会联系仪器。原生 EPICS、CAN 和 SNMP
+条目说明后续接入条件，未提供真实通信传输。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>可用行为</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>OwnedSession</code></td>
+<td>明确连接、进程内单一所有者、单个待处理操作、截止时间和代次令牌</td>
+<td>离线会话逻辑；此处未实现跨进程所有权</td>
+</tr>
+<tr class="even">
+<td><code>SimulatedProcessIO</code></td>
+<td>虚拟过程映像、阀/泵/流量请求和压力响应</td>
+<td>教学模型；地址不是 WAGO 实物过程映像</td>
+</tr>
+<tr class="odd">
+<td><code>SimulatedSCPI</code></td>
+<td>单通道 33120A 与双通道 33500 能力、通道设置和复位</td>
+<td>函数发生器模型；未实现 SCPI 传输</td>
+</tr>
+<tr class="even">
+<td><code>NativeEPICSContract</code></td>
+<td>不可变配置标识和明确 PV 列表；始终断开</td>
+<td>读写均抛出 <code>CapabilityError</code></td>
+</tr>
+<tr class="odd">
+<td><code>AcquisitionService</code></td>
+<td>有界事件采集、二进制保存和校验后重开</td>
+<td>离线数据服务；不是 TDC 或定时驱动</td>
+</tr>
+<tr class="even">
+<td><code>SimulatedMotionCamera</code></td>
+<td>有界轴运动、停止/重连行为和确定性 PGM 图像</td>
+<td>模拟位置/图像；没有回零或相机驱动</td>
+</tr>
+<tr class="odd">
+<td><code>RunBundleReference</code></td>
+<td>对已有清单和文件的只读、校验引用</td>
+<td>不修改现有扫描或分析应用</td>
+</tr>
+<tr class="even">
+<td><code>NumericalJob</code></td>
+<td>明确步进的衰减模型进度、完成和取消</td>
+<td>不运行外部求解器、shell 命令或任意程序</td>
+</tr>
+</tbody>
+</table>
+<p><code>integration_status()</code> 以结构化数据提供这些区别。CAN、SNMP
+保持 <code>BLOCKED_PHYSICAL_PROFILE</code>；原生 EPICS 为
+<code>DISCONNECTED_CONTRACT</code>。</p>
+<h2 id="如何使用">如何使用</h2>
+<p>在 <code>2026-10-23.1</code> 中使用该发布版选定的 Python
+解释器。以下脚本只在发布版内部创建一个新的示例运行。若输出名称已存在，另选名称。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">from epics_lab.adapters import AcquisitionEvent, AcquisitionService, SimulatedProcessIO</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">plant = SimulatedProcessIO(&quot;SIM:EXAMPLE:VACUUM&quot;)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">plant.connect()</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">plant.write(&quot;PUMP&quot;, True)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(plant.step(1.0))</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">plant.disconnect()</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition = AcquisitionService(max_events=2)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.start()</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.append(AcquisitionEvent(9007199254740993, 1000000001, 0))</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.append(AcquisitionEvent(9007199254740994, 1000000002, 1))</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.stop()</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="st">output = Path(&quot;outputs/adapter-example&quot;)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">print(acquisition.save(output))</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="st">assert AcquisitionService.reopen(output) == acquisition.events</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>复现专项测试：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONDONTWRITEBYTECODE</span><span class="op">=</span>1 <span class="ex">python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-p</span> test_adapters.py <span class="at">-v</span></span></code></pre></div>
+<p>测试在发布版 <code>tests</code>
+目录下创建临时文件，完成后清除临时目录，覆盖重复所有权、命令串行化、过期回复、重连、限值、型号差异、精确
+uint64
+保存、数据损坏、记录失败、停止、不可变文件访问和任务取消。首次开发检查发现
+macOS <code>/var</code> 与 <code>/private/var</code>
+的测试路径比较问题，已改为比较解析后的路径。最终解释器和实际结果见根验证记录；本指南不宣称实物通过。</p>
+<h3 id="连接与命令生命周期">连接与命令生命周期</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> epics_lab.adapters <span class="im">import</span> OwnedSession, StaleReplyError</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>session <span class="op">=</span> OwnedSession(<span class="st">&quot;SIM:SHARED:DEVICE&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>session.<span class="ex">connect</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>token <span class="op">=</span> session.begin(<span class="st">&quot;set-frequency&quot;</span>, timeout<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>session.complete(token)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>session.disconnect()</span></code></pre></div>
+<p><code>begin()</code> 允许 0.001–60
+秒；已有操作待处理时拒绝新操作。截止时间到后可启动新命令，旧令牌无法确认新命令。断连作废待处理令牌并增加代次。重连清空确认，不保留命令队列。应调用适配器的
+<code>connect()</code>/<code>disconnect()</code>，以便同时应用模拟输出复位。</p>
+<p>所有权只在当前进程内有效。实物驱动仍需操作系统或服务层所有权、有界
+I/O、明确取消和相应通信测试。<code>OwnedSession</code>
+不能中断阻塞的第三方函数，也不证明实时定时性能。</p>
+<h3 id="虚拟过程-io-与真空气体">虚拟过程 I/O 与真空/气体</h3>
+<table>
+<thead>
+<tr class="header">
+<th>虚拟地址</th>
+<th>名称</th>
+<th>方向</th>
+<th>单位与范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td><code>PRESSURE</code></td>
+<td>模型输入</td>
+<td>mbar，0–1000</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><code>VALVE</code></td>
+<td>请求</td>
+<td>布尔值</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><code>PUMP</code></td>
+<td>请求</td>
+<td>布尔值</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><code>FLOW</code></td>
+<td>请求</td>
+<td>sccm，0–10</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><code>TEMPERATURE</code></td>
+<td>模型输入</td>
+<td>degC，本固定场景为 22</td>
+</tr>
+</tbody>
+</table>
+<p>这些虚构地址只演示过程映像概念。模型为：</p>
+<p><code>p_next = p + (p_target - p) * (1 - exp(-dt / 1 s))</code>。</p>
+<p>泵运行时基础目标为 <code>1e-6 mbar</code>，否则为
+<code>0.001 mbar</code>。开阀再增加
+<code>0.001 mbar/sccm × flow</code>。<code>step()</code> 允许 0–10
+秒。这是示意集总响应，不含流导、气负载、泵曲线或校准结论。断连与重连均复位全部输出请求。</p>
+<p>接入 WAGO
+实物前，记录控制器及固件、按顺序排列的端子型号、过程映像偏移、位/字打包、端序、比例换算、电源、接地、输入输出电平及独立保护。用另行审查的具体型号映像替换本虚拟映像，不能将它上传到控制器。</p>
+<h3 id="仪器型号能力">仪器型号能力</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> epics_lab.adapters <span class="im">import</span> SimulatedSCPI</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> SimulatedSCPI(<span class="st">&quot;33500&quot;</span>, <span class="st">&quot;SIM:BENCH:GENERATOR&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>generator.<span class="ex">connect</span>()</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">1</span>, <span class="st">&quot;frequency_hz&quot;</span>, <span class="fl">1200.0</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">2</span>, <span class="st">&quot;amplitude_vpp&quot;</span>, <span class="fl">0.5</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">2</span>, <span class="st">&quot;output_enabled&quot;</span>, <span class="va">True</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generator.snapshot(<span class="dv">2</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>generator.disconnect()</span></code></pre></div>
+<p>33500 模型有两个逻辑通道，共用一个会话所有者。33120A
+模型只有一个通道，没有输出使能操作；<code>output_enabled</code> 为
+<code>None</code>。尝试该操作会抛出
+<code>CapabilityError</code>。零幅度请求不能证明实物隔离。</p>
+<p>两个配置均有意采用教学限值 0.001–1,000,000 Hz、0–10
+Vpp，不代表厂商完整工作范围。断连/重连恢复模拟初值，不重放使能请求。磁铁电源和其他
+SCPI 仪器需要各自的型号/能力定义，不能继承函数发生器控制。</p>
+<h3 id="采集与原始数据格式">采集与原始数据格式</h3>
+<p><code>AcquisitionEvent</code> 接受精确整数：事件编号、时间戳为无符号
+64 位，通道为无符号 32
+位。拒绝布尔值和浮点替代值。事件编号严格递增，时间戳不递减。每个服务只启动一次，最多保留
+100,000
+个事件，超出容量时停止。保存要求已停止且目标目录不存在，绝不覆盖已有输出。</p>
+<p><code>events.bin</code> 是新的格式：小端 <code>&lt;QQI</code>，每事件
+20 字节。<code>acquisition.json</code> 记录
+<code>epics-lab-acquisition/1</code>、数量、字节数和
+SHA-256。最后事件编号还用十进制字符串表示，避免 JavaScript
+整数精度限制。重开检查数量、长度、哈希和顺序。保存错误向调用者传递；中断保存留下的部分目录是失败证据，不能当作已接受运行。</p>
+<p>本服务不转换 GSI/MCS/RoentDek/Swabian
+数据。保留原始文件及各自整数/定时语义，后续增加针对格式且单独测试的读取器。EPICS
+宜发布控制、状态、计数和文件引用，不逐事件传输。</p>
+<h3 id="运动与图像">运动与图像</h3>
+<p>模拟轴目标为 −10 至 +10 mm，速度 0.01–5 mm/s，更新间隔 0–1
+s。<code>stop()</code>
+保持当前模拟位置；重连也保持此位置，不继续先前目标。<code>capture()</code>
+返回 PGM-P5 字节串，最大 256×256
+像素，需要时明确保存。图像为确定性高斯光斑，其水平中心随模拟轴移动，不是光学校准。</p>
+<p>实物运动需核实行程、回零、限位开关、驱动模式、停止距离和所有权。实物相机需核实设备身份、曝光/触发语义，并采用独立图像通道。</p>
+<h3 id="现有扫描器分析与数值任务">现有扫描器、分析与数值任务</h3>
+<p>用
+<code>RunBundleReference.open(directory, manifest_name="manifest.json")</code>
+打开已有结果；采用 <code>run.json</code>
+的应用可明确传入该文件名。清单必须为不超过 1 MB 的 JSON 对象，引用固定其
+SHA-256。<code>manifest()</code>
+拒绝后续变化；<code>file(relative_path, expected_sha256)</code>
+只允许包内文件，并校验字节。相对路径和解析后的符号链接不能越出运行包。API
+返回路径和新读取的清单数据，绝不导入或编辑
+Mulberry、PyMassScanner、TrapLab、Cloudberry 或 GSI studios。</p>
+<p><code>NumericalJob</code> 是小型生命周期示例，解析计算
+<code>N/N0 = exp(-rate × t)</code>。参数为 1–100,000 步、1 µs–10 s
+步长、0–1000 s⁻¹ 衰减率；每次 <code>advance()</code> 请求 1–1000
+步。完成或取消后不能重启。SIMION
+等许可/外部求解器需独立有界运行器，并保留各自资源所有权与证据。</p>
+<h2 id="为什么采用这些边界">为什么采用这些边界</h2>
+<p>既有来源体现了设备元数据、模拟对象、IOC
+发布与用户界面的有用分离。新模型保留这些架构思路，使用独立
+<code>SIM:</code> 资源标识；不导入正式 PV
+数据库、主机名、启动脚本或来源代码。未来复制具体实现前仍需审查许可。</p>
+<p>以下文件于 2026-10-23
+静态阅读，未执行来源模块。哈希只标识这些文件，不能证明整棵目录相同。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>来源文件</th>
+<th>检查思路</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>facility.py</code></td>
+<td>单位/限值、后端边界、设置和读取字段分离</td>
+<td><code>4f26dc2d030525c4b2fe67f59a76716f7aefc111eaea738fe2bc783f282f79a4</code></td>
+</tr>
+<tr class="even">
+<td><code>sim_ioc.py</code></td>
+<td>设备配置驱动的模拟 PV 发布</td>
+<td><code>dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5</code></td>
+</tr>
+<tr class="odd">
+<td><code>sim_ioc.py</code></td>
+<td>对象模型与 IOC 分离；正式名称和发现配置风险</td>
+<td><code>04b492b8eee0603d1fa7ce3d4d63044deecc0233bfb89f52c8953b868941e695</code></td>
+</tr>
+<tr class="even">
+<td><code>rf_gen_driver.py</code></td>
+<td>双逻辑通道共享实物会话；型号输出能力不同</td>
+<td><code>0a4995018e6080b7c502928488bed0824a6fc76ef5d80060ed4c3453f5c7a787</code></td>
+</tr>
+<tr class="odd">
+<td><code>sm6000_ioc.py</code></td>
+<td>单工作线程拥有连接；写队列与测量/设定分离</td>
+<td><code>53875ff49c8b8ae45d2e10976740fceb0b9af8440f763f8b28706b2db4784e0b</code></td>
+</tr>
+</tbody>
+</table>
+<p>这些静态发现指导新的离线实现。来源注释中的历史仪器测试仍只是历史声明。真实协议验收、实测回读、操作者易用性和实物调试分别待完成。</p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

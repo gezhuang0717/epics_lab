@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-23.2 · Simulator documentation</small></a>
+<a id="language-switch" href="troubleshooting_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="first-steps_en.html">First experiment</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="current" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="troubleshooting">Troubleshooting</h1>
+<h2 id="no-pv-is-found">No PV is found</h2>
+<p>Run doctor and validate-config. Confirm the simulator process,
+loopback discovery and ports 6064/6065. Close duplicate training
+instances. Read a known PV before assuming communication works.</p>
+<h2 id="stale-or-disconnected-data">Stale or disconnected data</h2>
+<p>Check SIM:FAULT, QUALITY, CONNECTED, AGE and TIMESTAMP. Restore
+normal fault mode. Re-enable outputs explicitly after reconnect;
+reopening data must not replay a command.</p>
+<h2 id="cannot-save">Cannot save</h2>
+<p>Choose a new writable output directory and check storage. Preserve
+the failure. Open a completed bundle with report and check its evidence
+class.</p>
+<h2 id="dependency-mismatch">Dependency mismatch</h2>
+<p>Use the same Python 3.12 environment for install, doctor, IOC and
+desktop. Keep older PyQt applications in their own environments.</p>
+</main></div><footer>2026-10-23.2 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

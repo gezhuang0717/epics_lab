@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>温度阶跃、冷却扰动与恢复</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="project-thermal_response_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">温度阶跃、冷却扰动与恢复</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#搭建并启动本项目" id="toc-搭建并启动本项目">搭建并启动本项目</a></li>
+<li><a href="#温度阶跃冷却扰动与恢复" id="toc-温度阶跃冷却扰动与恢复">温度阶跃、冷却扰动与恢复</a></li>
+<li><a href="#保存并解释完整结果" id="toc-保存并解释完整结果">保存并解释完整结果</a></li>
+<li><a href="#每次排查一个问题" id="toc-每次排查一个问题">每次排查一个问题</a></li>
+<li><a href="#准备独立核实的实物实验" id="toc-准备独立核实的实物实验">准备独立核实的实物实验</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<h1 id="搭建并启动本项目">搭建并启动本项目</h1>
+<p>在版本目录打开
+<strong>Start_Lab_Studio.command</strong>，在侧栏选择本项目与 QUICK 或
+FULL 档。点击 <strong>Start simulation</strong>，等待 SIM
+已连接且来源新鲜，再点 <strong>Enable outputs → Run
+experiment</strong>。引导步骤运行时不要修改 Manual
+controls。环境未安装时先读安装手册；程序不会自动选择实物。</p>
+<h1 id="温度阶跃冷却扰动与恢复">温度阶跃、冷却扰动与恢复</h1>
+<p>记录温度、设定值和加热响应，比较冷却扰动，然后通过被动冷却降低温度。</p>
+<p>选择项目 <strong>温度阶跃、冷却扰动与恢复</strong> 与所需运行档。项目
+ID 为 <code>thermal_response</code>，设备族为
+<code>THERMAL</code>。标称保持时间总计 <strong>QUICK 56 s / FULL 245
+s</strong>，另加确认、稳定与最终 STOP 确认时间。</p>
+<p><strong>初始状态。</strong> 开始前重启模拟：起始温度需为 21.5..22.5
+degC。点击运行实验前必须明确启用输出。</p>
+<ol type="1">
+<li>启动模拟并选择此项目和运行档，确认 SIM
+已连接、数据新鲜且满足初始条件。</li>
+<li>点击 <strong>Enable outputs 使能输出 → Run experiment
+运行实验</strong>。项目不会代替你使能，而是逐阶段发送参数、等待确认并记录独立来源样本。</li>
+<li>不改手动控制，观察下列阶段，比较曲线、单位、阶段状态和数值。</li>
+<li>终态 <strong>COMPLETED</strong> 要求输出禁用且有新的 STOP
+确认。故障或取消先进入 <strong>STOPPING</strong>，确认后变为
+<strong>FAILED</strong> 或
+<strong>CANCELLED</strong>，保存实际终态或部分状态。</li>
+<li>点击 <strong>Save experiment 保存实验 → Open report
+打开报告</strong>，查找本项目阶段表、CSV、SVG 与完整性清单。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>PV 后缀与请求值</th>
+<th>QUICK FULL 保持秒数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 记录环境基线</td>
+<td><code>SETPOINT:CMD</code>=22 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>2 / 5</td>
+</tr>
+<tr class="even">
+<td>2 阶跃至 40 degC</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+<tr class="odd">
+<td>3 施加冷却扰动</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=-0.3
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="even">
+<td>4 清除冷却扰动</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="odd">
+<td>5 设定值降至 30 degC</td>
+<td><code>SETPOINT:CMD</code>=30 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+</tbody>
+</table>
+<p>FULL 每段响应保持 60 s：40 degC 平衡约需 36% 加热；-0.3 degC/s
+冷却约需 51%；清除扰动后回到约 36%；30 degC 约需 16%。QUICK
+记录瞬态，不声称达到平衡。</p>
+<p>PV 前缀为 <code>TRAIN:SIM:LAB:THERMAL:</code>.
+以下后缀是记录的观察量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>观察量</th>
+<th>PV 后缀</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已接受设定值</td>
+<td><code>SETPOINT:ACK</code></td>
+<td>degC</td>
+</tr>
+<tr class="even">
+<td>温度</td>
+<td><code>TEMP:RB</code></td>
+<td>degC</td>
+</tr>
+<tr class="odd">
+<td>加热输出</td>
+<td><code>HEATER:RB</code></td>
+<td>%</td>
+</tr>
+<tr class="even">
+<td>温度误差</td>
+<td><code>ERROR:RB</code></td>
+<td>degC</td>
+</tr>
+</tbody>
+</table>
+<p>从约 22 degC
+的新模型开始。该过程只加热，降低设定值依赖被动冷却。加热量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+以百分比计，扰动
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+以 degC/s 计，其精确离散更新所代表的连续模型为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mn>22</mn></mrow><mn>25</mn></mfrac><mo>+</mo><mn>2</mn><mfrac><mi>u</mi><mn>100</mn></mfrac><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mo>clip</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mi>P</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>J</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dT}{dt}=-\frac{T-22}{25}+2\frac{u}{100}+d,\qquad u=\operatorname{clip}(K_p(SP-T)+J,0,100).</annotation></semantics></math></p>
+<p>PI 积分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+仅在未饱和或误差指向内部时更新，并限制为 0 到 100%。平衡时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>22</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>50</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">u=2(T-22)-50d</annotation></semantics></math>
+百分比：40 degC 需要 36%，加入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>−</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">d=-0.3</annotation></semantics></math>
+后需要 51%，增加 15 个百分点；30 degC 需要 16%。QUICK
+的瞬态曲线不构成平衡测试。</p>
+<p>环境 22 degC、时间常数 25 s、满功率升温项 2
+degC/s、仅加热无主动制冷；设定值 22..65 degC，扰动 -0.5..0.5
+degC/s。模拟温度界限 -20..90 degC。PI 默认 Kp=8 percent/degC，Ki=0.6
+percent/(degC*s)。不作为实物整定或安全结论。</p>
+<p>来自 Studio 本机 CA
+客户端的合成读回；未验证实物。控制器只接收快照，不创建通信连接。</p>
+<p>每个阶段必须同时满足墙钟保持时间和已观察来源样本时间戳的跨度；缓存旧数据不能完成来源保持。<code>project-points.csv</code>
+中 <code>hold_s</code> 是墙钟时间，<code>source_hold_s</code>
+是来源观察时长，对应 JSON 字段为
+<code>source_hold_duration_s</code>。标称保持是最短观察窗口；确认、稳定与通信会增加实际总运行时间。</p>
+<h1 id="保存并解释完整结果">保存并解释完整结果</h1>
+<p>切换项目或重启模拟前先保存，以 Studio 在
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示的完整目录为准。保持整个目录，避免配置、样本、命令与事件、阶段汇总、曲线和完整性哈希分离。</p>
+<table>
+<thead>
+<tr class="header">
+<th>保存文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Open report 打开的 Studio 主报告</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>项目状态、运行档、阶段观察与停止确认</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>阶段或平台样本均值及实际最后值</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>含时间、质量及单位的完整独立来源样本</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>由记录样本生成的可编辑曲线</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>项目转换与失败事件</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>与原始运行清单、项目定义绑定的派生文件哈希</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> 和 <code>report.html</code></td>
+<td>原始运行完整性清单与通用标量报告</td>
+</tr>
+</tbody>
+</table>
+<p>CSV 用于数值检查，SVG 用于编辑曲线。保持原始 JSONL
+文件及其清单与这些项目派生文件放在一起。</p>
+<p>记录项目 ID、QUICK 或 FULL
+运行档、实际初值、已完成阶段、持续时间、质量和最终状态。平台平均值必须来自满足稳定与保持条件后记录的模拟样本，不能用标称设定值冒充平台读回。取消、失败或停止的部分运行必须在报告中保留该状态。</p>
+<p>完整序列可能在保存前停止输出，所以最后的电压、加热、泵或阀确认值可以为零。比较早期阶段样本、记录范围和阶段结果，不能只看最后卡片。停止的温控模型保留温度并被动冷却，STOP
+不会瞬间重置到 22 degC。</p>
+<p>使用 <strong>Reopen 重开</strong>
+检查已有结果。重开不得使能、运行序列或重放命令。只读记录不能当成新的实时实验再次保存。新实验先启动新模拟，保持原始结果不变。</p>
+<h1 id="每次排查一个问题">每次排查一个问题</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>下一步与恢复观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>没有窗口</td>
+<td>使用前述准确解释器命令，保留终端错误，检查当前目录及导入</td>
+</tr>
+<tr class="even">
+<td>地址已占用</td>
+<td>关闭你自己启动的实验室实例；6074/6075
+只允许一个拥有者，不终止未确认的进程</td>
+</tr>
+<tr class="odd">
+<td>断连或来源陈旧</td>
+<td>保留失败信息，全部停止，检查连接并重启自己的模拟，再明确使能</td>
+</tr>
+<tr class="even">
+<td>拒绝运行</td>
+<td>阅读初始条件、输出许可、运行档和质量；温控项目要求新模拟的环境温度起点</td>
+</tr>
+<tr class="odd">
+<td>请求不同于读回</td>
+<td>检查 ACK、单位、限流、斜率和阶段经过时间；CC
+电源读回低于电压请求可能完全正确</td>
+</tr>
+<tr class="even">
+<td>阶段超时</td>
+<td>保存失败或部分记录，检查命令确认与来源样本，停止后按记录的初始条件重试</td>
+</tr>
+<tr class="odd">
+<td>保存失败</td>
+<td>检查 PSSD 挂载、目录可写和空间，保留错误并重试到新目录</td>
+</tr>
+<tr class="even">
+<td>报告无法打开</td>
+<td>在访达进入显示的保存目录并打开
+<code>project-report.html</code>，原始标量报告为
+<code>report.html</code>，不能假定缺失的报告已经保存</td>
+</tr>
+<tr class="odd">
+<td>导出缺中文字形</td>
+<td>使用项目字体配置与捆绑渲染器，保留失败渲染，审查新文件的最终页面</td>
+</tr>
+</tbody>
+</table>
+<p>不要清除注入故障后就期待旧请求自动重放。恢复路径保持输出禁用，直到明确使能。后续独立运行成功，也不能把早期失败改成没有条件的
+PASS。</p>
+<h1 id="准备独立核实的实物实验">准备独立核实的实物实验</h1>
+<p>Studio
+当前提供合成过程模型。增加实物后端前，完成具体设备调试记录并确认实测限制。实物模式与
+PV 前缀同模拟分开，保留单一连接拥有者，先验证一组低能量输入与输出。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>必须明确的事实或测试</th>
+<th>当前状态与所需证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>厂商 型号 修订 序列号</td>
+<td>UNVERIFIED 未核实；记录铭牌照片与准确手册</td>
+</tr>
+<tr class="even">
+<td>供电 逻辑电平 保护限值</td>
+<td>UNVERIFIED 未核实；连接前核实规格并测量</td>
+</tr>
+<tr class="odd">
+<td>接头 引脚 信号方向</td>
+<td>UNVERIFIED 未核实；绘制准确型号图纸与线表，本手册不推断引脚</td>
+</tr>
+<tr class="even">
+<td>驱动级 接地 隔离 联锁</td>
+<td>UNVERIFIED 未核实；审查实际电路与失效安全行为</td>
+</tr>
+<tr class="odd">
+<td>WAGO 控制器 顺序端子 过程映像</td>
+<td>UNVERIFIED 未核实；为该堆栈确定寄存器编号、符号、比例及位字顺序</td>
+</tr>
+<tr class="even">
+<td>I2C SPI UART 地址与冲突</td>
+<td>UNVERIFIED 未核实；清点所有连接设备并分配资源</td>
+</tr>
+<tr class="odd">
+<td>读回含义与校准</td>
+<td>UNVERIFIED 未核实；区分设备回显与独立测量反馈</td>
+</tr>
+<tr class="even">
+<td>STOP 超时 断连 重启行为</td>
+<td>UNVERIFIED 未核实；由操作者观察实际安全状态并保留测量</td>
+</tr>
+</tbody>
+</table>
+<p>前述软件连接图不能授权接线，也不能证明安全、医疗或高压能力。实物验收记录与模拟运行分开保存。后续虚拟学习可使用
+<a href="../../site/more-examples_zh.html">41
+个套件练习指南</a>；引用原始案例前先核实准确实物身份。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>project-thermal_response</code>。来源哈希随本 ID
+保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>Start_Lab_Studio.command</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>epics_lab/lab_models.py</code></li>
+<li><code>epics_lab/projects.py</code></li>
+<li><code>epics_lab/studio.py</code></li>
+<li><code>tools/build_studio_manuals.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

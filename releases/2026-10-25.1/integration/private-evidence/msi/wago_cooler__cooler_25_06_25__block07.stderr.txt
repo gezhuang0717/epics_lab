@@ -1,0 +1,2 @@
+msi: Can't open file '../global_wago_templates/spellman_manual_relay.template'
+input: '' at 

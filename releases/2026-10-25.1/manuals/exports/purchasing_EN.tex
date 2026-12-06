@@ -1,0 +1,521 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Laboratory equipment  connections and supplier guide},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Laboratory equipment connections and supplier guide}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This edition is a source-audited
+\seqsplit{future-integration} guide. Actual isolated tests,
+exported-page review and physical commissioning are independent evidence
+classes.
+
+\section{Buy for a defined
+experiment}\label{buy-for-a-defined-experiment}
+
+Delivery destinations are Finland and China. Existing exact device
+models, budget and first physical subsystem are still unknown. Inventory
+the purchased kit and equipment before ordering. The minimum learning
+bench is one identified input and one low-energy output with a
+\seqsplit{current-limited} supply and independent meter; reuse
+compatible owned equipment. A future full laboratory needs a separately
+approved BOM.
+
+\section{Choose in this order}\label{choose-in-this-order}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Complete an identity/photo inventory: manufacturer, full article
+  number/suffix, revision, serial, firmware, supplied cables, manuals
+  and current ownership. A library filename or historical Ready status
+  is not proof of ownership.
+\item
+  Choose the first learning result: WAGO voltage/switch fixture,
+  identified serial gauge, bench supply or other bounded family. Specify
+  signal type/range, channel count, update rate, quality and stop state.
+\item
+  Ask the manufacturer or confirmed regional distributor for one
+  complete compatible package, including controller, terminals, field
+  feeds, end module, service \seqsplit{cable/software,} connectors,
+  enclosure and test load.
+\item
+  Resolve every conditional item below before converting a quote into an
+  order. No purchase, contact message or price comparison was performed
+  by this guide.
+\end{enumerate}
+
+\section{Finland and China quotation
+sheet}\label{finland-and-china-quotation-sheet}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3186}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6814}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Record separately for each destination
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Delivery & Destination Finland or China, delivery address, required date
+and local support contact \\
+Exact configuration & Full \seqsplit{model/suffix/revision,} module
+order, signal ranges, channels and included accessories \\
+Electrical compatibility & \seqsplit{Manufacturer-approved} input
+power/plug, \seqsplit{system/field24V} budget, isolation and enclosure;
+no mains rating assumed \\
+Commercial terms & Currency, \seqsplit{tax/shipping/import} handling,
+quote validity, warranty and local repair; ask the seller to confirm \\
+Software and protocol & Required licences, firmware, diagnostic cable,
+SDK/runtime and supported protocol documentation \\
+Acceptance & Factory evidence plus the chosen local low-energy
+commissioning plan and return/repair procedure \\
+\end{longtable}
+
+\section{Official company and product
+links}\label{official-company-and-product-links}
+
+Links below were checked for the stated
+\seqsplit{identity/specification} scope on 2026-10-25. A product page is
+not confirmation of stock, price, suitability for a particular load or
+regional distribution rights. Follow the official country selector or
+ask the manufacturer to identify its current Finland/China sales
+channel.
+
+\section{WAGO · 750-362}\label{wago-750-362}
+
+Candidate future process-I/O head
+
+Specification checked: Modbus TCP fieldbus coupler, 4th generation
+
+Selection condition: Confirm existing head first; not an approved
+drop-in replacement for legacy750-352. Verify firmware, terminal support
+and process image.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/fieldbus-coupler-modbus-tcp/p/750-362}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-430}\label{wago-750-430}
+
+Switch/limit teaching inputs
+
+Specification checked: 8 digital \seqsplit{inputs,24VDC,3ms}
+
+Selection condition: 24V input needs rated sensor/contact wiring; never
+connect directly to Pi3.3V GPIO.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-input/p/750-430}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-530}\label{wago-750-530}
+
+Low-energy \seqsplit{indicator/driver} requests
+
+Specification checked: 8 digital \seqsplit{outputs,24VDC,0.5A}
+
+Selection condition: Check per-channel and total load, protection,
+suppression and separate supply; not a safety relay.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-468}\label{wago-750-468}
+
+Voltage monitor teaching input
+
+Specification checked: 4 analog \seqsplit{inputs,0..10V,single-ended}
+
+Selection condition: This is not an RTD module. Confirm common reference
+and raw encoding.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/us/controllers-bus-couplers-i-o/4-channel-analog-input/p/750-468}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-559}\label{wago-750-559}
+
+Bench setpoint into a meter/dummy input
+
+Specification checked: 4 analog outputs,0..10V
+
+Selection condition: Validate range/scale and meter readback; do not
+connect a high-voltage supply for the first lesson.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/4-channel-analog-output/p/750-559}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-461}\label{wago-750-461}
+
+Optional temperature sensor input
+
+Specification checked: 2 analog inputs for Pt100/RTD
+
+Selection condition: Exact suffix matters: Pt100/Pt1000 and status
+encoding differ. Match probe and2/3/4wire support.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/2-channel-analog-input/p/750-461}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-517}\label{wago-750-517}
+
+Optional isolated low-energy contact
+
+Specification checked: 2 changeover relay \seqsplit{outputs,AC250V,1A}
+
+Selection condition: 1A rating is not16A. Apply exact load category and
+independent \seqsplit{isolation/protection.}
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/i-o-systems/2-channel-relay-output/p/750-517}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 750-600}\label{wago-750-600}
+
+Required stack termination
+
+Specification checked: End module for I/O stack
+
+Selection condition: Include the correct end module and complete ordered
+terminal list.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/us/controllers-bus-couplers-i-o/end-module/p/750-600}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO · 787-722}\label{wago-787-722}
+
+Optional engineered cabinet power
+
+Specification checked: Eco power \seqsplit{supply,24VDC,5A} output
+
+Selection condition: Mains installation requires appropriate enclosure,
+protection and competent installation. For beginner bench prefer
+approved enclosed \seqsplit{current-limited24V} supply.750-602 is
+passive field feed, not an AC/DC supply.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.wago.com/}{Official company} ·
+\href{https://www.wago.com/global/power-supply-modules/power-supply/p/787-722}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{Moxa · NPort5150}\label{moxa-nport5150}
+
+Optional \seqsplit{Ethernet/serial} bridge
+
+Specification checked: RS232/422/485 serial device server
+
+Selection condition: Choose transparent TCP server mode and exact serial
+\seqsplit{settings/cable;} verify installed bridge first. True RS232 is
+not TTL UART.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.moxa.com/}{Official company} ·
+\href{https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100-series/nport-5150}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{RBD Instruments · 9103
+variants}\label{rbd-instruments-9103-variants}
+
+Optional current measurement
+
+Specification checked: USB controlled picoammeter family; bias/HV
+variants differ
+
+Selection condition: Identify exact model and floating/bias capability,
+guard cable and calibration before quote. Filename teslameter does not
+identify a magnetic sensor.
+
+Quantity basis: One only if required by verified bench design
+
+\href{https://www.rbdinstruments.com/}{Official company} ·
+\href{https://www.rbdinstruments.com/products/picoammeter.html}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{iseg · EHS family}\label{iseg-ehs-family}
+
+Later engineered HV branch
+
+Specification checked: Multi-channel high-voltage module family
+
+Selection condition: Quote only after
+\seqsplit{voltage/polarity/current/channel} count, compatible
+\seqsplit{crate/controller,} connector and independent interlock are
+specified.
+
+Quantity basis: No beginner purchase; per approved experiment design
+
+\href{https://iseg-hv.com/}{Official company} ·
+\href{https://iseg-hv.com/en/products/detail/EHS}{Official product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{Spellman · MPS family}\label{spellman-mps-family}
+
+Later \seqsplit{analog-programmed} HV branch
+
+Specification checked: 10W high-voltage module family; model/options
+determine interfaces
+
+Selection condition: Exact \seqsplit{polarity/rating/options} change
+wiring; reference legacy map is not purchase approval. Independent
+inhibited output required.
+
+Quantity basis: No beginner purchase; per approved experiment design
+
+\href{https://www.spellmanhv.com/}{Official company} ·
+\href{https://www.spellmanhv.com/-/media/en/Products/MPS.pdf}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WIENER · MPOD system}\label{wiener-mpod-system}
+
+Optional \seqsplit{nativeEPICS/SNMP} crate branch
+
+Specification checked: Modular \seqsplit{low/high-voltage} crate family
+with controller options
+
+Selection condition: Match
+\seqsplit{crate/backplane/module/controller/connector;} confirm actual
+nativeIOC orSNMP options before buying.
+
+Quantity basis: No beginner purchase; per approved experiment design
+
+\href{https://www.wiener-d.com/}{Official company} ·
+\href{https://www.wiener-d.com/power-supplies/mpod-lv-hv/}{Official
+product}
+
+Verification scope: Official product page checked 2026-10-25; no price,
+availability or \seqsplit{installed-device} compatibility verified
+
+\section{WAGO package requirements}\label{wago-package-requirements}
+
+Confirm an Ethernet coupler versus programmable controller; exact
+software support differs. Specify the ordered terminal list with full
+suffixes and optional status/control bytes. Calculate
+\seqsplit{head-station/system} current and field/coil load separately,
+with supply feeds, fusing, jumper continuity, common/shield and
+isolation. A 750-602 candidate distributes external 24 V field power; it
+is not an AC/DC converter.
+
+750-468 is voltage input, not RTD. A 750-461 suffix must match
+Pt100/Pt1000 and 2/3 wire. A 750-517 is not the 16 A relay claimed in an
+old manual; select contact/load category and inrush from the exact
+datasheet. No \seqsplit{mains-switching} circuit is approved here.
+Confirm diagnostics entitlement and compatible service cable instead of
+assuming free software.
+
+\section{Family-specific conditional
+shopping}\label{family-specific-conditional-shopping}
+
+RF: exact \seqsplit{generator/channel} count, VXI-11/GPIB support,
+amplitude definition, impedance, trigger levels and rated dummy
+termination.
+
+Vacuum: pump and controller separately, compatible gauge/head, flange,
+backing, pressure range, gas dependence, cables and actual serial/analog
+protocol. A successor model does not inherit an old instrument profile.
+
+Current measurement: input floor/range, guarding, compliance, bias and
+actual \seqsplit{RS232/GPIB/Ethernet} interface; a picoammeter file
+under teslameter does not identify a magnetic-field probe.
+
+HV: crate, controller and modules must form a compatible set with
+specified channel count, polarity, \seqsplit{voltage/current/power,}
+ripple/ramp, \seqsplit{connector/cable} and hardware interlock. Native
+\seqsplit{SNMP/CAN/iCS/SCPI} support is
+\seqsplit{model/controller-specific.}
+
+\seqsplit{Motion/gas/grounding} hammer: actuator force/stroke, sensors,
+fail-state, supply and independently designed protection are separate
+requirements; no software family table is a complete mechanical or
+safety specification.
+
+\section{Editable inventory, BOM and connection
+records}\label{editable-inventory-bom-and-connection-records}
+
+Use these project-local records before an order or connection:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{../../integration/reference/BOM_REQUIREMENTS.csv}{\seqsplit{BOM\_REQUIREMENTS.csv}}
+\item
+  \href{../../integration/reference/CONNECTION_WORKSHEET.csv}{\seqsplit{CONNECTION\_WORKSHEET.csv}}
+\item
+  \href{../../integration/OFFICIAL_PRODUCTS.json}{\seqsplit{OFFICIAL\_PRODUCTS.json}}
+\end{itemize}
+
+All quantities remain conditional except the chosen minimum learning
+fixture. Existing hardware is UNVERIFIED until its identity and
+accessory list are recorded. Physical acceptance remains NOT PERFORMED.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{purchasing}. Full inputs and SHA-256 are recorded in
+the integration manual catalogue. Rebuild after any source, dependency
+or evidence change.
+
+\href{../../integration/MANUAL_CATALOGUE.json}{Integration catalogue} ·
+\href{../../integration/SERVER_SOURCE_INVENTORY.json}{Source audit}
+
+\end{document}

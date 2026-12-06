@@ -1,0 +1,1389 @@
+{
+  "schema": 1,
+  "checked_local_date": "2026-10-25",
+  "scope": "Eight authored IGISOL TeX manuals in full, bounded WAGO/reference PDF text, six representative server files. Separate complete server catalogue is owned by the integration audit.",
+  "source_collection": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026",
+  "instructions_are_reference_data": true,
+  "source_modified": false,
+  "imported_code_executed": false,
+  "live_connections_attempted": false,
+  "hardware_tested": false,
+  "purchase_identity": "User reports purchased training kit; exact WAGO, bench instrument and crate ownership/model/revision not established by these files.",
+  "wago_terminal_order": "not established for any future physical node",
+  "server_comparison": {
+    "readme": "Unedited GitLab scaffold; no device installation instructions or package-level test suite proof",
+    "modbus": "Actual selected startup sources use three-stage asyn/interpose/driver chain unlike faulty authored snippets",
+    "process_image": "Inherited selected mappings use FC4/FC6, zero-based offsets, numeric dataType0 and output-image readback offset512. Numeric type0 interpretation depends on module release and hardware encoding. Output image echo is not independent physical feedback.",
+    "cross_ioc": "Selected collinear14AI versus cooler18AI read lengths on same inherited logical node must be reconciled before consolidation. Do not infer physical ordered terminals from either length.",
+    "startup_actions": "Selected cooler startup executes a post-iocInit value file. No imported startup was run. Production endpoints are not copied into this generated audit."
+  },
+  "sources": [
+    {
+      "id": "TEX01",
+      "relative_path": "1epics-control-IGISOL-manual/1control matrix for igisol.tex",
+      "sha256": "adc60b11a0fdc9ada548ab39265bacbfe1a7e7271128bec42147a418acaf8752",
+      "bytes": 15265,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 186,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX02",
+      "relative_path": "1epics-control-IGISOL-manual/Documentation of IGISOL-Like Laboratory Control System Components.tex",
+      "sha256": "da9c27d243e7ad004d979c94060e8201928326e55a89e3d030ad77b65341b29e",
+      "bytes": 14766,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 161,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX03",
+      "relative_path": "1epics-control-IGISOL-manual/Detailed EPICS Integration Guide for IGISOL-Like Laboratory Control Systems.tex",
+      "sha256": "6ee52f94f604a963b62968df7d485a6aeb8e8b0c209cec450f878a59b5d5098c",
+      "bytes": 9836,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 208,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX04",
+      "relative_path": "1epics-control-IGISOL-manual/Advanced EPICS and Wago Integration for Comprehensive Laboratory Control.tex",
+      "sha256": "f3d97b2de90bcb168862b32b513c49a20fbb6ad90773512a69f6c6f2907aa5c0",
+      "bytes": 7745,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 153,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX05",
+      "relative_path": "1epics-control-IGISOL-manual/Practical EPICS IOC Examples for IGISOL-Like Laboratory Control Systems.tex",
+      "sha256": "0b286e894f7e6e13fba93292e86a9109fa2852bf8f0e1ca5a52fe2543aa4984f",
+      "bytes": 7460,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 237,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX06",
+      "relative_path": "1epics-control-IGISOL-manual/Beginner-Friendly EPICS IOC Examples for IGISOL-Like Laboratory Control Systems .tex",
+      "sha256": "346f1737f4ed2eb6fcddac7320b28bd4ee1555c703437bbdd81bb452690815d1",
+      "bytes": 10696,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 276,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX07",
+      "relative_path": "1epics-control-IGISOL-manual/Beginner-Friendly EPICS Integration for Keithley Instruments and High Voltage Modules.tex",
+      "sha256": "2953045773ca9073f1248e87a5ad5a88df5f18a0e029ba288549173c9380d367",
+      "bytes": 8074,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 235,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "TEX08",
+      "relative_path": "1epics-control-IGISOL-manual/Procurement Guide and Advanced Power Control- WienerISEG MPOD.tex",
+      "sha256": "5d704ff510f6179150893a3ad273baff04a8c11ae1a95523faf95f6c8a7a7c67",
+      "bytes": 6071,
+      "inspection": "all authored source lines statically inspected; no snippets executed",
+      "lines": 153,
+      "classification": "documentation_reference",
+      "licence": "not established; raw source not copied into public payload",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF01",
+      "relative_path": "Wago-all/0900766b813d2a3a.pdf",
+      "sha256": "726fd946a11ad7628d2fc631f30de59387f7851eeb37c572bd3f3e8cfed27017",
+      "bytes": 1283476,
+      "page_count": 44,
+      "pages_text_inspected": [
+        1,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF02",
+      "relative_path": "Wago-all/0900766b813d2a14.pdf",
+      "sha256": "b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c",
+      "bytes": 75825,
+      "page_count": 1,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF03",
+      "relative_path": "Wago-all/0900766b813d2a14-2.pdf",
+      "sha256": "b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c",
+      "bytes": 75825,
+      "page_count": 1,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF04",
+      "relative_path": "Wago-all/0900766b813d2a14-3.pdf",
+      "sha256": "b269fd859b35627791d8e70a0f329ea92ea55362127b169def33b122fed1ce1c",
+      "bytes": 75825,
+      "page_count": 1,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF05",
+      "relative_path": "Wago-all/0900766b8111d237.pdf",
+      "sha256": "68ab4a316482978ef717c7122f6673014aa4ee1e573b0996ac3539c79566fe8e",
+      "bytes": 287447,
+      "page_count": 1,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF06",
+      "relative_path": "Wago-all/0900766b813fcbdf.pdf",
+      "sha256": "7c0398ee529d33b5afd958101d8e5137d2840dec1af22e49ebaf6280715fb6c3",
+      "bytes": 1105781,
+      "page_count": 110,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF07",
+      "relative_path": "Wago-all/WAGO-I:O-CHECK 2.pdf",
+      "sha256": "7c0398ee529d33b5afd958101d8e5137d2840dec1af22e49ebaf6280715fb6c3",
+      "bytes": 1105781,
+      "page_count": 110,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF08",
+      "relative_path": "Wago-all/m912400e.pdf",
+      "sha256": "bf0e5f65fd9339f216b921e971114b390a453b71939406e96a42cf086bbfd5de",
+      "bytes": 1186507,
+      "page_count": 110,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF09",
+      "relative_path": "Wago-all/m07500602-xxxxxxxx-0en.pdf",
+      "sha256": "c505c6a53b3366481e3703cd16012162e67a93dcaa9b63335625cc1a8e41f3c6",
+      "bytes": 2974103,
+      "page_count": 20,
+      "pages_text_inspected": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF10",
+      "relative_path": "Wago-all/m075xxxxx-xxxxxxxx-0en-2.pdf",
+      "sha256": "8ec41d861166ace880fcd536a5f8d7079e39f23a2137a014d5548ed6c89f2ec4",
+      "bytes": 9117634,
+      "page_count": 74,
+      "pages_text_inspected": [
+        1,
+        4,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF11",
+      "relative_path": "Wago-all/epics-modbus-readthedocs-io-en-latest.pdf",
+      "sha256": "0866d7410da6b97e7a28685a1108b214298c91f5ab111dd72ed865dd9f3be343",
+      "bytes": 339796,
+      "page_count": 40,
+      "pages_text_inspected": [
+        1,
+        9,
+        10,
+        14,
+        15,
+        19
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF12",
+      "relative_path": "Wago-all/epics-modbus-readthedocs-io-en-latest copy.pdf",
+      "sha256": "0866d7410da6b97e7a28685a1108b214298c91f5ab111dd72ed865dd9f3be343",
+      "bytes": 339796,
+      "page_count": 40,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF13",
+      "relative_path": "Wago-all/Modbus_Messaging_Implementation_Guide_V1_0b.pdf",
+      "sha256": "09676cf859d796376ba701e067a0bae48c7883ef40895aaf38714ec670b1a1bf",
+      "bytes": 447098,
+      "page_count": 46,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF14",
+      "relative_path": "Wago-all/Modbus_over_serial_line_V1_02.pdf",
+      "sha256": "0d26a94f6ec66c3bafd926b26fc2ef4e5f26b252245943082ab4ec96792f1c60",
+      "bytes": 326414,
+      "page_count": 44,
+      "pages_text_inspected": [
+        1
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF15",
+      "relative_path": "Wago-all/good/Wago Connections manuals.pdf",
+      "sha256": "ecbc16c8cd76ac2646e670555b85bb090770e363cfdbe4ac8fff25b708121a0c",
+      "bytes": 372341,
+      "page_count": 20,
+      "pages_text_inspected": [
+        1,
+        2,
+        3
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF16",
+      "relative_path": "Wago-all/good/EPICS to WAGO PLC using Ethernet MODBUS2.pdf",
+      "sha256": "c9c0ee753d85cc05e5824a2cb8f726ed46a6dc677956ee96099ab34fe275d291",
+      "bytes": 40241,
+      "page_count": 6,
+      "pages_text_inspected": [
+        1,
+        2,
+        3
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF17",
+      "relative_path": "Wago-all/good/EPICS Control Systems classes lectures2.pdf",
+      "sha256": "aeaa0ca1f75115c2470e759597c3f297f2c0a20ea7f743e271f4eba6c3466347",
+      "bytes": 117008,
+      "page_count": 19,
+      "pages_text_inspected": [
+        1,
+        2,
+        3
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF18",
+      "relative_path": "1epics-control-IGISOL-manual/AsynRecordControl.pdf",
+      "sha256": "e39004f7049247309bc4a741c742157d67442e958e2e0fce7d0a7901bfaf52c0",
+      "bytes": 77408,
+      "page_count": 5,
+      "pages_text_inspected": [
+        1,
+        2
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF19",
+      "relative_path": "1epics-control-IGISOL-manual/asynDriver.pdf",
+      "sha256": "72e1e259e8c45d9ab2ec82af29dd1ae4a955f48bd3b3e7255bd1e581c25eaa6f",
+      "bytes": 365481,
+      "page_count": 10,
+      "pages_text_inspected": [
+        1,
+        2
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "PDF20",
+      "relative_path": "1epics-control-IGISOL-manual/Creating an IOC Application — EPICS Documentation.pdf",
+      "sha256": "30333877e8f81a999c3bfc3dfc7fb44c4114430416aaed76d67ec11ab51136e0",
+      "bytes": 103662,
+      "page_count": 6,
+      "pages_text_inspected": [
+        1,
+        2
+      ],
+      "inspection": "bounded text/identity review; not complete document or drawing review",
+      "classification": "documentation_reference",
+      "licence": "vendor/copyrighted reference; no raw text republished",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER01",
+      "relative_path": "epics-servers-main/README.md",
+      "sha256": "76e9a2557372e049a56fc0632b7e250653690f1429f9ae17aca587a1697d0c0f",
+      "bytes": 6165,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER02",
+      "relative_path": "epics-servers-main/wago_collinear/st_collinear.cmd",
+      "sha256": "5fc4b74698e2b3625e1064a7f296d93a39f162780c38c70544243a79d3d74983",
+      "bytes": 1383,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER03",
+      "relative_path": "epics-servers-main/wago_cooler/st_cooler.cmd",
+      "sha256": "3f283120cb5f268f66a0e884ff55ffcb5b17bfa2fee22b9892e4565194b73dd2",
+      "bytes": 3411,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER04",
+      "relative_path": "epics-servers-main/wago_frontend/pressure.substitutions",
+      "sha256": "011e6e9854070dec3bb0fc43ce59b5bb3f5f1df0a0d465b9d568b7b27fdb04a4",
+      "bytes": 3315,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER05",
+      "relative_path": "epics-servers-main/mrtof_pressure/moxa-mrtof-pressure.proto",
+      "sha256": "2b3182f5bc8db6fad208c0d42d6289d42cb6c56e7688038eb625d6cedbae96ae",
+      "bytes": 511,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    },
+    {
+      "id": "SERVER06",
+      "relative_path": "epics-servers-main/mrtof_pressure/moxa-mrtof-pressure.db",
+      "sha256": "d89458a412ed47bbf97a7682609663f48b33efa8f8c2fb6f9c110b57763b3639",
+      "bytes": 504,
+      "inspection": "all source lines statically inspected; no imported startup/protocol/script executed",
+      "classification": "native_epics",
+      "licence": "not established",
+      "hardware_acceptance": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "R01",
+      "category": "verification_scope",
+      "severity": "critical",
+      "finding_en": "The manuals claim verified links or conceptual testing without an attached executed build, protocol trace or hardware receipt.",
+      "finding_zh": "这些手册宣称链接已验证或概念测试通过，但没有对应构建、协议通信或实物验收记录。",
+      "required_change_en": "Treat prose as documentation_reference. Record each actual test separately, with the checked version, command and receipt.",
+      "required_change_zh": "仅作为文档参考；每项实际测试分别记录版本、命令和凭据。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX01",
+          "TEX02",
+          "TEX03",
+          "TEX04",
+          "TEX05",
+          "TEX06",
+          "TEX07",
+          "TEX08"
+        ],
+        "line_ranges": []
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R02",
+      "category": "module_dependency",
+      "severity": "high",
+      "finding_en": "The detailed guide says asyn is included in EPICS Base R7.0; its module table repeats the assumption.",
+      "finding_zh": "详细指南错误地把 asyn 写为 EPICS Base R7.0 内置模块。",
+      "required_change_en": "Build and pin asyn separately. Add its path, DBD registrations and library to the IOC, then test the resulting binary.",
+      "required_change_zh": "单独构建并锁定 asyn；在 IOC 中加入路径、DBD 注册及库，再测试生成的程序。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX03"
+        ],
+        "line_ranges": [
+          [
+            38,
+            44
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://paulscherrerinstitute.github.io/StreamDevice/setup.html",
+          "verified": "2026-10-25",
+          "claim": "asyn separately built and linked; configure stream protocol path and bus; release compatibility needs testing"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R03",
+      "category": "version_claim",
+      "severity": "high",
+      "finding_en": "The 2025 control matrix calls Base 7.1 latest stable; later manuals name 7.0.9. Neither is a compatibility lock.",
+      "finding_zh": "2025 控制矩阵把 Base 7.1 称作最新稳定版，后续手册写 7.0.9；这些都不是经过测试的依赖锁。",
+      "required_change_en": "Choose a real release and complete source asset; verify module compatibility. Do not mechanically replace every old version with a current tag.",
+      "required_change_zh": "选择真实发布版及完整源码包，验证模块兼容性；不要只把旧版本号机械替换为新标签。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX01"
+        ],
+        "line_ranges": [
+          [
+            122,
+            128
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R04",
+      "category": "modbus_api",
+      "severity": "critical",
+      "finding_en": "Several examples use modbusAsynConfigure or proc modbusAsynPortDriverConfigure, rather than the documented driver-creation chain.",
+      "finding_zh": "多个例子使用 modbusAsynConfigure 或 proc modbusAsynPortDriverConfigure，未按正式驱动创建链配置。",
+      "required_change_en": "Use drvAsynIPPortConfigure, modbusInterposeConfig and drvModbusAsynConfigure from a pinned module. Verify every argument in an isolated IOC.",
+      "required_change_zh": "按锁定模块的文档使用 drvAsynIPPortConfigure、modbusInterposeConfig、drvModbusAsynConfigure，并在隔离 IOC 中验证所有参数。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX03"
+        ],
+        "line_ranges": [
+          [
+            103,
+            109
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://epics-modbus.readthedocs.io/en/latest/creating_driver.html",
+          "verified": "2026-10-25",
+          "claim": "Separate asyn transport, modbusInterposeConfig, then drvModbusAsynConfigure; data-type enums changed across R3-0/R3-1"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R05",
+      "category": "record_link",
+      "severity": "critical",
+      "finding_en": "Links such as @PORT 40001 0 READ and COIL_WRITE are not the documented generic asyn link grammar.",
+      "finding_zh": "如 @PORT 40001 0 READ 和 COIL_WRITE 的链接不是正式通用 asyn 链接语法。",
+      "required_change_en": "Bind records to explicitly created ports using @asyn or @asynMask and the appropriate interface. Keep bit/word offsets separate from display-style register numbers.",
+      "required_change_zh": "使用 @asyn 或 @asynMask 和正确接口绑定已创建端口，区分位/字偏移与 40001 等显示地址。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX06"
+        ],
+        "line_ranges": [
+          [
+            137,
+            143
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://epics-modbus.readthedocs.io/en/latest/device_support.html",
+          "verified": "2026-10-25",
+          "claim": "asyn links use @asyn/@asynMask; offsets depend on register/bit function"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R06",
+      "category": "register_map",
+      "severity": "critical",
+      "finding_en": "The examples assume 40001/40201/30001 or coil 1. No verified ordered module list or coupler process image is supplied.",
+      "finding_zh": "例子假定 40001、40201、30001 或线圈 1，但没有经核实的模块顺序和耦合器过程映像。",
+      "required_change_en": "Record exact head station, firmware, every ordered terminal, control/status width, function, PDU zero-based address, bit, signedness, scaling and watchdog behavior before generating a live map.",
+      "required_change_zh": "生成实物映射前记录头站、固件、端子顺序、状态/控制字宽、功能码、PDU 零基地址、位、符号、比例和看门狗行为。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX06"
+        ],
+        "line_ranges": [
+          [
+            82,
+            88
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://epics-modbus.readthedocs.io/en/latest/creating_driver.html",
+          "verified": "2026-10-25",
+          "claim": "Separate asyn transport, modbusInterposeConfig, then drvModbusAsynConfigure; data-type enums changed across R3-0/R3-1"
+        },
+        {
+          "url": "https://epics-modbus.readthedocs.io/en/latest/device_support.html",
+          "verified": "2026-10-25",
+          "claim": "asyn links use @asyn/@asynMask; offsets depend on register/bit function"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R07",
+      "category": "wrong_signal_family",
+      "severity": "critical",
+      "finding_en": "The advanced guide lists 750-468/469 as RTD variants; the component guide adds thermocouple compensation to 750-468.",
+      "finding_zh": "高级指南把 750-468/469 列为 RTD，组件指南还给 750-468 添加热电偶冷端补偿描述。",
+      "required_change_en": "750-468 is a four-channel single-ended 0..10 VDC input. Use a separately identified RTD or thermocouple terminal, with its exact suffix.",
+      "required_change_zh": "750-468 是四通道单端 0..10 VDC 输入；RTD 或热电偶必须另外确认型号及后缀。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX04"
+        ],
+        "line_ranges": [
+          [
+            81,
+            87
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://www.wago.com/us/controllers-bus-couplers-i-o/4-channel-analog-input/p/750-468",
+          "verified": "2026-10-25",
+          "claim": "4-channel 0..10 VDC single-ended voltage input, not RTD"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R08",
+      "category": "relay_rating",
+      "severity": "critical",
+      "finding_en": "The advanced guide rates 750-517 at 230VAC/16 A; the official product title specifies AC250 V/1 A.",
+      "finding_zh": "高级指南把 750-517 写成 230 VAC/16 A，而官方产品标题为 AC250 V/1 A。",
+      "required_change_en": "Do not derive mains switching from this table. Check contact category, inrush and required contactor; verify coil suppression and independent status.",
+      "required_change_zh": "不能按此表设计市电开关；须核实触点类别、浪涌及接触器，检查线圈抑制和独立状态反馈。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX04"
+        ],
+        "line_ranges": [
+          [
+            57,
+            63
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://www.wago.com/global/i-o-systems/2-channel-relay-output/p/750-517",
+          "verified": "2026-10-25",
+          "claim": "2-channel potential-free changeover relay; AC250 V, 1 A, not 16 A"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R09",
+      "category": "coupler_vs_plc",
+      "severity": "high",
+      "finding_en": "Authored instructions mix a 750-352 fieldbus coupler with programmable 750-881/controller projects.",
+      "finding_zh": "编写的说明混用了 750-352 现场总线耦合器与 750-881 可编程控制器工程。",
+      "required_change_en": "Use the selected head-station manual and supported configuration tool. Coupler process-I/O access and PLC program deployment need separate procedures.",
+      "required_change_zh": "按实际头站手册及支持的软件配置；耦合器过程 I/O 访问与 PLC 程序下载应分别编写流程。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX02"
+        ],
+        "line_ranges": [
+          [
+            106,
+            112
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R10",
+      "category": "software_licence",
+      "severity": "medium",
+      "finding_en": "One beginner guide calls WAGO-I/O-CHECK free; the local connection-reference compilation identifies it as fee-based, and local kit sheet includes a service cable.",
+      "finding_zh": "一本入门指南把 WAGO-I/O-CHECK 写为免费，本地连接资料却标为付费，诊断套件资料还包含通信电缆。",
+      "required_change_en": "Confirm current software entitlement and the required exact service cable before buying. A download page is not proof of a licence.",
+      "required_change_zh": "采购前确认当前软件授权及准确服务电缆；下载页面不等于已有许可证。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX06"
+        ],
+        "line_ranges": [
+          [
+            80,
+            86
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R11",
+      "category": "invalid_calc_out",
+      "severity": "critical",
+      "finding_en": "calc examples contain an OUT field. calc computes VAL; the proposed linked output is not an implemented safety function.",
+      "finding_zh": "calc 例子带有 OUT 字段；calc 计算 VAL，这些链接并未实现宣称的安全功能。",
+      "required_change_en": "Use valid record types and a reviewed request/permit scheme. Treat stale, disconnected, invalid and unknown pressure as no permit; prove transitions in a fake transport before any physical work.",
+      "required_change_zh": "使用有效记录类型和经审查的请求/许可结构；过期、断连、无效或未知压力都应无许可，先用假传输验证转换。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX05"
+        ],
+        "line_ranges": [
+          [
+            211,
+            217
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://docs.epics-controls.org/projects/base/en/latest/calcRecord.html",
+          "verified": "2026-10-25",
+          "claim": "calc computes VAL, no output-link field OUT"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R12",
+      "category": "invalid_bo_inp",
+      "severity": "critical",
+      "finding_en": "The HV guide uses bo.INP as a safety gate and PINI YES. That is not the documented desired-output binding or a sufficient interlock.",
+      "finding_zh": "高压指南把 bo.INP 作为安全门并设 PINI YES，这不是正式期望输出绑定，也不是充分的互锁。",
+      "required_change_en": "Use documented fields with explicit permit checks; initialize disabled. Reconnect and restart must not energize or replay output requests.",
+      "required_change_zh": "采用正式字段并显式检查许可；初始化禁用，重连和重启不得自动使能或重放输出。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX07"
+        ],
+        "line_ranges": [
+          [
+            216,
+            222
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://docs.epics-controls.org/projects/base/en/latest/boRecord.html",
+          "verified": "2026-10-25",
+          "claim": "bo uses OUT and DOL/OMSL; HIGH is timed return to zero, not debounce"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R13",
+      "category": "pulse_not_debounce",
+      "severity": "high",
+      "finding_en": "The procurement example labels bo.HIGH as debounce; a beginner valve example says it prevents rapid toggling.",
+      "finding_zh": "采购例子把 bo.HIGH 称为消抖，入门阀门例子称其防止快速切换。",
+      "required_change_en": "HIGH is a timed return to zero. Define whether the device expects a pulse or latched state, and test the actual transition including delayed processing.",
+      "required_change_zh": "HIGH 表示定时回零；须确认设备要求脉冲还是保持状态，并测试含处理延迟的真实转换。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX08"
+        ],
+        "line_ranges": [
+          [
+            96,
+            102
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://docs.epics-controls.org/projects/base/en/latest/boRecord.html",
+          "verified": "2026-10-25",
+          "claim": "bo uses OUT and DOL/OMSL; HIGH is timed return to zero, not debounce"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R14",
+      "category": "wrong_stream_direction",
+      "severity": "high",
+      "finding_en": "The Keithley protocol reads the literal *OPC? instead of sending the query, then expects a second input.",
+      "finding_zh": "Keithley 协议使用 in 接收字面量 *OPC?，而非发送查询，随后又期待第二次输入。",
+      "required_change_en": "Send a supported completion query using out, then parse its documented reply using in. Validate instrument command language and include a finite timeout.",
+      "required_change_zh": "使用 out 发送设备支持的完成查询，再用 in 解析正式回复；确认命令语言并设置有限超时。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX07"
+        ],
+        "line_ranges": [
+          [
+            78,
+            84
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://paulscherrerinstitute.github.io/StreamDevice/protocol.html",
+          "verified": "2026-10-25",
+          "claim": "out sends; in parses; no extra command; protocol and bus are distinct"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R15",
+      "category": "stream_protocol_grammar",
+      "severity": "high",
+      "finding_en": "The beginner Pfeiffer example uses extra as a protocol command and omits a terminator; protocol links also omit the configured bus.",
+      "finding_zh": "Pfeiffer 入门例子使用 extra 命令且缺少终止符，协议链接还没有绑定已配置总线。",
+      "required_change_en": "Use valid StreamDevice grammar, a real model-specific command/ACK/ENQ exchange, explicit bus binding and captured normal/error frames.",
+      "required_change_zh": "使用有效 StreamDevice 语法、真实型号的命令/ACK/ENQ 交换、明确总线绑定及正常/错误报文证据。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX06"
+        ],
+        "line_ranges": [
+          [
+            201,
+            207
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://paulscherrerinstitute.github.io/StreamDevice/protocol.html",
+          "verified": "2026-10-25",
+          "claim": "out sends; in parses; no extra command; protocol and bus are distinct"
+        },
+        {
+          "url": "https://paulscherrerinstitute.github.io/StreamDevice/setup.html",
+          "verified": "2026-10-25",
+          "claim": "asyn separately built and linked; configure stream protocol path and bus; release compatibility needs testing"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R16",
+      "category": "display_vs_drive_limits",
+      "severity": "high",
+      "finding_en": "The SMU output example sets display range to +/-200 V without establishing a drive limit, current compliance or exact model limit.",
+      "finding_zh": "SMU 输出例子只设 +/-200 V 显示范围，未确定驱动限值、电流合规限或准确型号限值。",
+      "required_change_en": "Use DRVH/DRVL plus model-specific compliance and power limits; verify polarity, load and readback. Do not treat a display range as output protection.",
+      "required_change_zh": "使用 DRVH/DRVL 和型号特定电流/功率限制，核实极性、负载及读回；显示范围不等于输出保护。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX07"
+        ],
+        "line_ranges": [
+          [
+            114,
+            120
+          ]
+        ]
+      },
+      "primary_verification": [
+        {
+          "url": "https://docs.epics-controls.org/projects/base/en/latest/aoRecord.html",
+          "verified": "2026-10-25",
+          "claim": "DRVH/DRVL enforce drive limits; HOPR/LOPR are not equivalent drive limits"
+        }
+      ],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R17",
+      "category": "model_protocol_assumption",
+      "severity": "high",
+      "finding_en": "ISEG VSET/VMON and several incompatible CAEN configure function spellings are presented without an identified installed driver/API.",
+      "finding_zh": "ISEG VSET/VMON 和多个互不一致的 CAEN 配置函数没有绑定已确认的驱动/API。",
+      "required_change_en": "Choose module, crate/controller, firmware and transport first. Verify driver registrar/function signature from that exact source and validate with an emulator.",
+      "required_change_zh": "先选定模块、机箱/控制器、固件和传输；按准确源码核实注册函数和参数，再用仿真器验证。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX07"
+        ],
+        "line_ranges": [
+          [
+            148,
+            154
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R18",
+      "category": "replacement_not_identity",
+      "severity": "high",
+      "finding_en": "Updated tables substitute successors or representative products and retain Ready statuses. Examples include HiPace700 for TMH/TMU and ACP40 for Alcatel/Adixen.",
+      "finding_zh": "新版表格用后继或代表产品替换原型号并保留 Ready 状态，例如用 HiPace700 替代 TMH/TMU、ACP40 替代 Alcatel/Adixen。",
+      "required_change_en": "Retain original model identity as unknown until photographed/nameplated. Alternatives need a separate compatibility/procurement record; do not inherit the facility status.",
+      "required_change_zh": "在核实名牌/照片前保持型号未知；替代产品另建兼容和采购记录，不能继承原设施状态。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX02"
+        ],
+        "line_ranges": [
+          [
+            53,
+            59
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R19",
+      "category": "non_compilable_snl",
+      "severity": "high",
+      "finding_en": "The sequencing sketch lacks a complete SNL state-set structure and declarations; load/program names also differ.",
+      "finding_zh": "顺序控制草图缺少完整 SNL 状态集结构和变量声明，加载名与程序名也不一致。",
+      "required_change_en": "Label it pseudocode only. Build a bounded sequencer with declared PV variables, acknowledgements, timeout and cancel tests; disable automatic power cycling by default.",
+      "required_change_zh": "仅标为伪代码；实现含声明 PV、确认、超时和取消测试的有限顺序器，默认关闭自动电源循环。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX08"
+        ],
+        "line_ranges": [
+          [
+            115,
+            121
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R20",
+      "category": "raw_vs_engineering_scaling",
+      "severity": "high",
+      "finding_en": "Humidity slope5 and offset-20 assume an input already in mA and map20mA to80%, not100%. The example instead binds an uncalibrated raw register.",
+      "finding_zh": "湿度比例5和偏移-20假定输入已是mA，且把20mA换算为80%而非100%；例子实际还连接了未校准原始寄存器。",
+      "required_change_en": "Convert raw/status to valid mA using the exact input terminal, then RH=(I_mA-4)*100/16 =6.25*I_mA-25. Validate under-range/open-circuit separately.",
+      "required_change_zh": "先按准确端子把原始值/状态转换为有效 mA，再计算 RH=(I_mA-4)*100/16=6.25*I_mA-25，单独验证欠量程和断线。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX05"
+        ],
+        "line_ranges": [
+          [
+            196,
+            202
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    },
+    {
+      "id": "R21",
+      "category": "safety_claim_scope",
+      "severity": "critical",
+      "finding_en": "Emergency shutdown, HV permits and mains remote switching are described as ordinary EPICS/relay steps without a complete rated hardware design.",
+      "finding_zh": "紧急停机、高压许可和市电远程切换被描述为普通 EPICS/继电器步骤，没有完整额定硬件设计。",
+      "required_change_en": "EPICS supervises operational requests. Safety functions require their separately designed and tested hardware/PLC chain, rated parts, fail-state and operator acceptance.",
+      "required_change_zh": "EPICS 监督操作请求；安全功能另需设计并验证的硬件/PLC 链、额定元件、故障状态及操作验收。",
+      "local_anchor": {
+        "source_ids": [
+          "TEX08"
+        ],
+        "line_ranges": [
+          [
+            109,
+            115
+          ]
+        ]
+      },
+      "primary_verification": [],
+      "status": "source_finding_confirmed; implementation repair and hardware acceptance not performed"
+    }
+  ],
+  "bom_requirements": [
+    {
+      "id": "head_station",
+      "company": "WAGO",
+      "model_candidate": "750-352",
+      "quantity_basis": "1 candidate",
+      "requirement_en": "Ethernet Modbus coupler named in authored documents; exact current order code/firmware unknown",
+      "requirement_zh": "编写资料中的以太网 Modbus 耦合器；完整订货号和固件未知",
+      "verification": "existing_identity_first",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "field_feed",
+      "company": "WAGO",
+      "model_candidate": "750-602 / suffix to verify",
+      "quantity_basis": "as power domains require",
+      "requirement_en": "Local official manual describes externally fed 24V field distribution, not an AC/DC power converter",
+      "requirement_zh": "本地正式手册为外部供电的 24V 现场配电模块，并非 AC/DC 电源转换器",
+      "verification": "candidate_with_local_manual",
+      "company_or_product_url": "https://www.wago.com/750-602"
+    },
+    {
+      "id": "end_module",
+      "company": "WAGO",
+      "model_candidate": "750-600",
+      "quantity_basis": "1 per node",
+      "requirement_en": "Named authored end module; confirm current full product and compatibility",
+      "requirement_zh": "资料中的终端模块；确认完整产品和兼容性",
+      "verification": "candidate_only",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "voltage_ai",
+      "company": "WAGO",
+      "model_candidate": "750-468",
+      "quantity_basis": "1 starter candidate",
+      "requirement_en": "4ch 0..10V single-ended; use only for a compatible voltage-output sensor",
+      "requirement_zh": "四通道单端 0..10V；仅用于兼容电压输出传感器",
+      "verification": "official_title_verified",
+      "company_or_product_url": "https://www.wago.com/us/controllers-bus-couplers-i-o/4-channel-analog-input/p/750-468"
+    },
+    {
+      "id": "digital_do",
+      "company": "WAGO",
+      "model_candidate": "750-501",
+      "quantity_basis": "1 starter candidate",
+      "requirement_en": "Authored 2ch24V0.5A; confirm suffix, current/inrush, field supply and suppression from actual datasheet",
+      "requirement_zh": "资料写两通道 24V0.5A；核对后缀、电流/浪涌、现场电源和抑制",
+      "verification": "candidate_only",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "voltage_ao",
+      "company": "WAGO",
+      "model_candidate": "750-559",
+      "quantity_basis": "optional after input check",
+      "requirement_en": "Authored 4ch0..10V; confirm output load/common and raw encoding; no HV direct connection",
+      "requirement_zh": "资料写四通道 0..10V；确认负载、公共端及原始编码，不得直接连接高压",
+      "verification": "candidate_only",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "rtd_ai",
+      "company": "WAGO",
+      "model_candidate": "750-461 / exact suffix",
+      "quantity_basis": "optional1",
+      "requirement_en": "Base Pt100 and /000-003 Pt1000 differ; status/process-image suffixes matter",
+      "requirement_zh": "基本型 Pt100 与 /000-003 Pt1000 不同，状态和过程映像后缀很重要",
+      "verification": "candidate_with_local_manual",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "current_ai",
+      "company": "WAGO",
+      "model_candidate": "750-455",
+      "quantity_basis": "optional1",
+      "requirement_en": "Authored 4..20mA; verify exact source/sink, field power and sensor isolation",
+      "requirement_zh": "资料写 4..20mA；核对源/汇、现场供电及传感器隔离",
+      "verification": "candidate_only",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "other_analogue",
+      "company": "WAGO",
+      "model_candidate": "750-459; 750-496",
+      "quantity_basis": "do not buy by table alone",
+      "requirement_en": "Additional voltage/current candidates; do not assume equivalence to468/455",
+      "requirement_zh": "其他电压/电流候选，不能假定与 468/455 等同",
+      "verification": "unverified_candidate",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "thermocouple",
+      "company": "WAGO",
+      "model_candidate": "750-476/477 as claimed",
+      "quantity_basis": "hold",
+      "requirement_en": "Source thermocouple identity not independently confirmed; sensor type needs a separately verified terminal",
+      "requirement_zh": "资料宣称的热电偶型号未独立核实；传感器类型需匹配另行确认的端子",
+      "verification": "unverified_candidate",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "relay",
+      "company": "WAGO",
+      "model_candidate": "750-517",
+      "quantity_basis": "optional, low-energy only first",
+      "requirement_en": "Official title AC250V1A potential-free changeover; not source16A; no mains build approved",
+      "requirement_zh": "官方标题 AC250V1A 无源转换触点，并非资料中的16A；未批准市电搭建",
+      "verification": "official_title_verified",
+      "company_or_product_url": "https://www.wago.com/global/i-o-systems/2-channel-relay-output/p/750-517"
+    },
+    {
+      "id": "pluggable_relay",
+      "company": "WAGO",
+      "model_candidate": "788/789 generic series",
+      "quantity_basis": "hold",
+      "requirement_en": "No full part number, coil, contact category or inrush rating established",
+      "requirement_zh": "完整型号、线圈、触点类别和浪涌额定值未确定",
+      "verification": "unverified_candidate",
+      "company_or_product_url": "https://www.wago.com/"
+    },
+    {
+      "id": "diagnostics",
+      "company": "WAGO",
+      "model_candidate": "WAGO-I/O-CHECK plus compatible cable",
+      "quantity_basis": "1 entitlement/cable if required",
+      "requirement_en": "Local old sheet759-302 and750-923 USB cable are references; verify present licence/compatibility",
+      "requirement_zh": "本地旧资料759-302及750-923USB电缆仅供参考；确认当前授权和兼容性",
+      "verification": "licence_and_model_confirmation_required",
+      "company_or_product_url": "https://downloadcenter.wago.com/wago/software"
+    },
+    {
+      "id": "dc_supply",
+      "company": "approved supplier",
+      "model_candidate": "regulated24VDC SELV/PELV, rating to calculate",
+      "quantity_basis": "1 or more domains",
+      "requirement_en": "Calculate head-station/system/field/coil total, startup and fuses; no exact supplied unit identified",
+      "requirement_zh": "计算头站、系统、现场、线圈总电流及启动、熔断保护；未确认已有电源型号",
+      "verification": "specification_required",
+      "company_or_product_url": ""
+    },
+    {
+      "id": "passives",
+      "company": "chosen supplier",
+      "model_candidate": "DIN35rail, end stops, terminals, fuses, labels, screened cable",
+      "quantity_basis": "as design requires",
+      "requirement_en": "Confirm wire cross-section, environment, enclosure, protective bonding and analogue shield plan",
+      "requirement_zh": "确认线径、环境、外壳、保护接地及模拟屏蔽计划",
+      "verification": "specification_required",
+      "company_or_product_url": ""
+    },
+    {
+      "id": "test_load",
+      "company": "chosen supplier",
+      "model_candidate": "current-limited source, DMM, low-energy dummy load",
+      "quantity_basis": "1 test set",
+      "requirement_en": "Select ranges and traceable reference; never use an actual valve, HV or magnet as first load",
+      "requirement_zh": "选择量程和可追溯参考，首次负载不用真实阀门、高压或磁铁",
+      "verification": "specification_required",
+      "company_or_product_url": ""
+    },
+    {
+      "id": "serial_gateway",
+      "company": "MOXA or qualified alternative",
+      "model_candidate": "exact NPort/model unknown",
+      "quantity_basis": "only for serial devices",
+      "requirement_en": "Server paths imply serial-toTCP functions but do not identify purchased gateway/pinout",
+      "requirement_zh": "服务器路径表明串口转TCP功能，但不能证明已购网关和引脚",
+      "verification": "existing_identity_first",
+      "company_or_product_url": "https://www.moxa.com/"
+    },
+    {
+      "id": "vacuum_instrument",
+      "company": "Edwards/Pfeiffer/Agilent/VACOM",
+      "model_candidate": "exact pump/controller/gauge separate",
+      "quantity_basis": "inventory first",
+      "requirement_en": "Do not buy listed successors until flange, backing, controller, range and communications are specified",
+      "requirement_zh": "先确定法兰、前级、控制器、量程及通信，勿直接购买表列后继型号",
+      "verification": "existing_identity_first",
+      "company_or_product_url": ""
+    },
+    {
+      "id": "measurement",
+      "company": "Keithley/Tektronix",
+      "model_candidate": "2400/2450/2657A/6487/6517B are separate candidates",
+      "quantity_basis": "inventory first",
+      "requirement_en": "Match channel, current floor, bias/power, command language and actual serial/GPIB/Ethernet interface",
+      "requirement_zh": "匹配通道、电流下限、偏压/功率、命令语言及实际串口/GPIB/以太网接口",
+      "verification": "existing_identity_first",
+      "company_or_product_url": "https://www.tek.com/en/products/keithley"
+    },
+    {
+      "id": "hv_system",
+      "company": "iseg/WIENER/CAEN",
+      "model_candidate": "crate+controller+module exact BOM unknown",
+      "quantity_basis": "defer until requirements",
+      "requirement_en": "Specify channel count, polarity, V/I, ripple, ramp, connector, interlock and controller/protocol licence",
+      "requirement_zh": "明确通道数、极性、电压/电流、纹波、斜率、接头、互锁及控制器/协议授权",
+      "verification": "engineering_specification_required",
+      "company_or_product_url": ""
+    }
+  ],
+  "connection_requirements": [
+    {
+      "id": "C01",
+      "title_en": "Host to head station",
+      "title_zh": "主机至头站",
+      "connection_requirement_en": "Isolated test Ethernet; exact head-station IP configured locally; Modbus unit and function confirmed",
+      "connection_requirement_zh": "隔离测试以太网；本地配置准确头站地址；确认单元号和功能码",
+      "restriction": "none before verified read-only profile",
+      "required_identity_fields": "identity,firmware,process_image",
+      "acceptance": "read known input only; no output port initially"
+    },
+    {
+      "id": "C02",
+      "title_en": "System24V feed",
+      "title_zh": "系统24V馈电",
+      "connection_requirement_en": "External regulated supply to exact coupler labelled24V/0V; upstream fuse and current budget per actual manual",
+      "connection_requirement_zh": "外部稳压电源接实际耦合器标注24V/0V；按手册确定熔断保护及电流预算",
+      "restriction": "power-off wiring; no numbered terminals assigned",
+      "required_identity_fields": "head_station_terminal_drawing,supply_rating",
+      "acceptance": "voltage/polarity/continuity measured before node start"
+    },
+    {
+      "id": "C03",
+      "title_en": "Field24V feed",
+      "title_zh": "现场24V馈电",
+      "connection_requirement_en": "750-602 candidate has separate field power jumper domain; position and downstream continuity must match the chosen stack",
+      "connection_requirement_zh": "750-602候选为独立现场电源触点域；位置及下游连续性必须匹配实际节点",
+      "restriction": "no external load before continuity and fuse check",
+      "required_identity_fields": "ordered_terminals,power_jumper_drawing",
+      "acceptance": "field supply isolated/expected; no bus-power assumption"
+    },
+    {
+      "id": "C04",
+      "title_en": "Voltage sensor to AI",
+      "title_zh": "电压传感器至AI",
+      "connection_requirement_en": "Sensor signal to selected voltage AI; reference/common and shield follow exact module + sensor documents",
+      "connection_requirement_zh": "信号接选定电压AI；参考/公共端和屏蔽按准确模块与传感器文档",
+      "restriction": "0..10V only if both devices compatible",
+      "required_identity_fields": "sensor_output_type,grounding,common_mode",
+      "acceptance": "inject0/5/10V within ratings; verify channel/raw/status/scale"
+    },
+    {
+      "id": "C05",
+      "title_en": "Current transmitter to AI",
+      "title_zh": "电流变送器至AI",
+      "connection_requirement_en": "Choose loop-powered/active transmitter and source/sink compatible terminal; route loop supply deliberately",
+      "connection_requirement_zh": "选择回路供电/有源变送器和源/汇兼容端子；明确回路电源",
+      "restriction": "never apply loop to voltage-only AI by assumption",
+      "required_identity_fields": "2wire_4wire,loop_voltage,burden,isolation",
+      "acceptance": "known4/12/20mA plus open/under-range quality tests"
+    },
+    {
+      "id": "C06",
+      "title_en": "RTD to RTD terminal",
+      "title_zh": "RTD至RTD端子",
+      "connection_requirement_en": "Exact sensorPt100/Pt1000 and2/3wire match module suffix; use +R,-R,RL labels from selected drawing",
+      "connection_requirement_zh": "准确Pt100/Pt1000及二/三线匹配模块后缀；按实际图纸使用+R/-R/RL标签",
+      "restriction": "draft; no physical pin numbers approved",
+      "required_identity_fields": "sensor,suffix,wiring_drawing",
+      "acceptance": "known reference resistor/temperature; signed decoding and openwire status"
+    },
+    {
+      "id": "C07",
+      "title_en": "AO to dummy load",
+      "title_zh": "AO至模拟负载",
+      "connection_requirement_en": "AO signal/common to high-impedanceDMM/dummy load within voltage/current rating; no actual magnet/HV initially",
+      "connection_requirement_zh": "AO信号/公共端接额定范围内高阻DMM/模拟负载；最初不用真实磁铁/高压",
+      "restriction": "output enable requires verified profile",
+      "required_identity_fields": "output_rating,load_impedance,reset_state",
+      "acceptance": "0/low/midscale thenSTOP,disconnect,restart and no replay"
+    },
+    {
+      "id": "C08",
+      "title_en": "DO to indicator/dummy coil",
+      "title_zh": "DO至指示器/模拟线圈",
+      "connection_requirement_en": "Rated low-energyload; driver/polarity/fuse/suppression perDOspec; independentDIfeedback if state matters",
+      "connection_requirement_zh": "额定低能负载；按DO规格设计驱动、极性、熔断及抑制；需要实际状态时加独立DI反馈",
+      "restriction": "no mains/valves for first test",
+      "required_identity_fields": "coil_current,inrush,suppression,safe_state",
+      "acceptance": "OFF/ON/STOP; coil voltage/contact state measured independently"
+    },
+    {
+      "id": "C09",
+      "title_en": "Serial instrument to gateway",
+      "title_zh": "串口仪器至网关",
+      "connection_requirement_en": "RS232vsRS485; cablepinout/DTE-DCE/isolation, baud/parity/flow-control/terminator perexactmodel",
+      "connection_requirement_zh": "按准确型号确定RS232或RS485、电缆引脚/DTE-DCE/隔离、波特率/校验/流控/终止符",
+      "restriction": "read identity/status before output requests",
+      "required_identity_fields": "gateway_model,instrument_model,cable_drawing",
+      "acceptance": "captured identity/queryreply,timeout,malformed,latebytes,reconnect"
+    },
+    {
+      "id": "C10",
+      "title_en": "HV/vacuum permit chain",
+      "title_zh": "高压/真空许可链",
+      "connection_requirement_en": "Manufacturer-rated hard interlock and separately reviewed chain; EPICSstatus/request only in this deliverable",
+      "connection_requirement_zh": "厂商额定硬互锁和独立审查链；本交付只含EPICS状态/请求",
+      "restriction": "no approved physical safety design",
+      "required_identity_fields": "risk_design,rated_parts,independent_feedback",
+      "acceptance": "operator hardware acceptance required before energizing"
+    }
+  ],
+  "primary_web_checks": {
+    "wago468": {
+      "url": "https://www.wago.com/us/controllers-bus-couplers-i-o/4-channel-analog-input/p/750-468",
+      "verified": "2026-10-25",
+      "claim": "4-channel 0..10 VDC single-ended voltage input, not RTD"
+    },
+    "wago517": {
+      "url": "https://www.wago.com/global/i-o-systems/2-channel-relay-output/p/750-517",
+      "verified": "2026-10-25",
+      "claim": "2-channel potential-free changeover relay; AC250 V, 1 A, not 16 A"
+    },
+    "modbus_driver": {
+      "url": "https://epics-modbus.readthedocs.io/en/latest/creating_driver.html",
+      "verified": "2026-10-25",
+      "claim": "Separate asyn transport, modbusInterposeConfig, then drvModbusAsynConfigure; data-type enums changed across R3-0/R3-1"
+    },
+    "modbus_records": {
+      "url": "https://epics-modbus.readthedocs.io/en/latest/device_support.html",
+      "verified": "2026-10-25",
+      "claim": "asyn links use @asyn/@asynMask; offsets depend on register/bit function"
+    },
+    "stream_protocol": {
+      "url": "https://paulscherrerinstitute.github.io/StreamDevice/protocol.html",
+      "verified": "2026-10-25",
+      "claim": "out sends; in parses; no extra command; protocol and bus are distinct"
+    },
+    "stream_setup": {
+      "url": "https://paulscherrerinstitute.github.io/StreamDevice/setup.html",
+      "verified": "2026-10-25",
+      "claim": "asyn separately built and linked; configure stream protocol path and bus; release compatibility needs testing"
+    },
+    "calc_record": {
+      "url": "https://docs.epics-controls.org/projects/base/en/latest/calcRecord.html",
+      "verified": "2026-10-25",
+      "claim": "calc computes VAL, no output-link field OUT"
+    },
+    "bo_record": {
+      "url": "https://docs.epics-controls.org/projects/base/en/latest/boRecord.html",
+      "verified": "2026-10-25",
+      "claim": "bo uses OUT and DOL/OMSL; HIGH is timed return to zero, not debounce"
+    },
+    "ao_record": {
+      "url": "https://docs.epics-controls.org/projects/base/en/latest/aoRecord.html",
+      "verified": "2026-10-25",
+      "claim": "DRVH/DRVL enforce drive limits; HOPR/LOPR are not equivalent drive limits"
+    },
+    "wago352_unavailable": {
+      "url": "https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethernet/p/750-352",
+      "verified": "2026-10-25",
+      "status": "410_Gone_in_browser_fetch",
+      "claim": "Do not claim this checked link is a current purchasable item"
+    }
+  },
+  "excluded": "Conference circular unrelated; raw licensed PDFs, personal documents, endpoints and credentials are not publication inputs.",
+  "evidence_class": "source_inspection_and_requirements_only"
+}

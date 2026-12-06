@@ -1,0 +1,89 @@
+{
+  "evidence_class": "AST_literal_schema_extraction_only",
+  "legacy_imports": false,
+  "teslameter": {
+    "source": "teslameter/pcaspy_picoammeter.py",
+    "sha256": "93e8f681b6c078a60316fa7c3604469f0793f46e3cd15492ade3052730043b83",
+    "declared_pv_count": 2,
+    "declared_pvs": [
+      {
+        "source_suffix": "Current",
+        "future_suffix": "CURRENT",
+        "metadata": {
+          "value": 0.001,
+          "unit": "A"
+        }
+      },
+      {
+        "source_suffix": "Filter",
+        "future_suffix": "FILTER",
+        "metadata": {
+          "value": 64
+        }
+      }
+    ],
+    "missing_declarations_for_mapped_controls": [
+      "Range",
+      "Interval"
+    ],
+    "source_has_quality_or_status_pv": false,
+    "startup_current_value_A": 0.001,
+    "startup_value_is_not_a_measurement": true
+  },
+  "steer_focus": {
+    "source": "wago_collinear/steer_focus/steer_focus_definitions.py",
+    "sha256": "c27b782853d4fba08b8e3e13af66d9b3e44501767aabe029e61198aa5ac4987b",
+    "configured_bipolar_devices": [
+      {
+        "id": "BIPOLAR1",
+        "source_plate_pv_hashes": [
+          "b768dd37d9bec498ca9b666d39e11c04a8c6e8eacc9c6516f8ff3b2d4319dc14",
+          "cec56169fb195d60fa2ce4c8eb510fe02403ea2b3304540b627b5b3dc0bf9c82"
+        ],
+        "source_control_pv_hashes": [
+          "f3d895b3b505fe93f4ff827662597c2e94c0b777958012f22c20301a1a8122f6",
+          "baf12b585e7d22296a31c875cf91f1930f0521ffcfe0f5d2f9753283428a70ba"
+        ],
+        "source_line_pv_hash": "71862cf755f186ea1bdc2e71d72c14215fe577c5c9320c4ac6343e7c70a64a2e",
+        "polarity_relay_configured": false,
+        "generated_controls": [
+          {
+            "future_suffix": "POWER",
+            "unit": "V"
+          },
+          {
+            "future_suffix": "ASYM",
+            "unit": "V"
+          }
+        ]
+      },
+      {
+        "id": "BIPOLAR2",
+        "source_plate_pv_hashes": [
+          "d760ee8f745a817b73122a37195343a6a698a5a2f12cdde36ff975da8c766533",
+          "fa35eecd95b7ff4e87b5944f7f323ae64dc0aa681a4efcc569f935ed6c04a8f6"
+        ],
+        "source_control_pv_hashes": [
+          "69bb757985a0fb042584d9223a3e3d0c5cd954604908070418dafd2ec7c52541",
+          "305e8f2df404d9a8da56eeea932f4673fb2c3d87f7b92997f8dfcf1f87a418ec"
+        ],
+        "source_line_pv_hash": "71862cf755f186ea1bdc2e71d72c14215fe577c5c9320c4ac6343e7c70a64a2e",
+        "polarity_relay_configured": false,
+        "generated_controls": [
+          {
+            "future_suffix": "POWER",
+            "unit": "V"
+          },
+          {
+            "future_suffix": "ASYM",
+            "unit": "V"
+          }
+        ]
+      }
+    ],
+    "generated_control_count": 4,
+    "additional_soft_ground_pv_count": 1,
+    "has_hardware_readback_or_output_ack": false,
+    "note": "Source soft ground name replaced by a safe future namespace; no source CA values contacted."
+  }
+}

@@ -1,0 +1,4 @@
+file "../global_wago_templates/bo_bit.template"{pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{IGISOL,      Valve:helium_recycling,    valves_fcs_etc1_DO,  0,       "to exhaust",  "to recycling", NO_ALARM,   MINOR}
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LEARNING_PATH_ZH</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="assets/manual.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#学习资源目录与实践路线"
+id="toc-学习资源目录与实践路线">学习资源目录与实践路线</a>
+<ul>
+<li><a href="#本次整理了什么" id="toc-本次整理了什么">1
+本次整理了什么</a></li>
+<li><a href="#给每块板分配合适角色" id="toc-给每块板分配合适角色">2
+给每块板分配合适角色</a></li>
+<li><a href="#从七次学习开始" id="toc-从七次学习开始">3
+从七次学习开始</a></li>
+<li><a href="#从零开始的uno板载课程" id="toc-从零开始的uno板载课程">4
+从零开始的UNO板载课程</a></li>
+<li><a href="#逐步形成四个项目" id="toc-逐步形成四个项目">5
+逐步形成四个项目</a></li>
+<li><a href="#一个小型串口仪器协议" id="toc-一个小型串口仪器协议">6
+一个小型串口仪器协议</a></li>
+<li><a href="#按当前任务选择工具" id="toc-按当前任务选择工具">7
+按当前任务选择工具</a></li>
+<li><a href="#图示与例程完成标准" id="toc-图示与例程完成标准">8
+图示与例程完成标准</a></li>
+<li><a href="#运行本地离线例程" id="toc-运行本地离线例程">9
+运行本地离线例程</a></li>
+<li><a href="#主发布版还需要做什么" id="toc-主发布版还需要做什么">10
+主发布版还需要做什么</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="学习资源目录与实践路线">学习资源目录与实践路线</h1>
+<p><a href="BASICS_ZH.html">基础手册</a> · <a
+href="EXAMPLES_ZH.html">练习手册</a> · <a
+href="RESOURCES_ZH.html">资源目录</a> · <a
+href="LEARNING_PATH_EN.html">English</a></p>
+<h2 id="本次整理了什么">1 本次整理了什么</h2>
+<p>三个粘贴资料中的网址和源文件哈希均已记录到
+<code>REFERENCE_CATALOGUE.json</code>：A为中英学习目录，B为设计工具与代码仓库，C为电子学与EPICS分阶段项目。它们是参考资料，其中历史对话的请求不会在这里自动执行。保留链接、工具名称和学习主题；历史助手对照片的推测，不作为当前设备身份的确认。</p>
+<p>目录共 <strong>210个不同链接</strong>，其中
+<strong>17个官方页面在本次扩展中已阅读</strong>。其他条目明确标为
+<strong>仅参考</strong>，没有逐项确认内容、可访问性、当前价格与许可证。两个机构专用仓库链接不出现在面向公开阅读的资源页面。一个链接不等于已下载的例程、成功安装的软件，也不等于可以重新发布其内容。复制代码、原理图、照片或PCB文件前，应检查上游许可证；使用服务时再确认价格、账号要求和支持版本。</p>
+<p>练习目录包含96张原创练习卡，另有已有41个套件案例的独立索引。部分内容练习相同技能，不能把这些数字相加当作不同实验。12个小型离线练习提供本地代码和已保存的模型结果；其他卡片是操作指导，不是已完成的驱动或已验证的接线课程。</p>
+<h2 id="给每块板分配合适角色">2 给每块板分配合适角色</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>板卡或电脑</th>
+<th>初始用途</th>
+<th>必须确认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MacBook</td>
+<td>阅读手册、运行本地模拟器、编辑固件</td>
+<td>解释器、当前目录、可用空间</td>
+</tr>
+<tr class="even">
+<td>已识别的UNO R3</td>
+<td>板载LED、按钮、ADC与USB串口</td>
+<td>实际板卡/版本、USB数据线、引脚图与电平限制</td>
+</tr>
+<tr class="odd">
+<td>运行Linux的树莓派</td>
+<td>Python、IOC、日志与相机服务</td>
+<td>实际型号、系统、电源、GPIO电平与相机接口</td>
+</tr>
+<tr class="even">
+<td>Pico/Pico 2</td>
+<td>可选微控制器练习</td>
+<td>精确版本、固件/工具链与引脚分配</td>
+</tr>
+<tr class="odd">
+<td>BeagleBone Black</td>
+<td>可选第二个Linux控制器，之后学习PRU</td>
+<td>实际板卡/系统镜像、引脚复用、数字与模拟电气限制</td>
+</tr>
+<tr class="even">
+<td>ESP32</td>
+<td>可选网络扩展</td>
+<td>精确板卡/芯片以及型号对应的引脚、电源限制</td>
+</tr>
+</tbody>
+</table>
+<p>Pico是微控制器板，不是运行Linux的树莓派。普通树莓派GPIO排针不是通用模拟输入接口，需要时应接已确认型号的外部ADC。Pico的ADC练习并不代表它具有对外输出DAC；DAC课程需要选定的外部芯片，或者明确说明PWM加滤波的近似方案。Arduino至Pi首先考虑USB串口，但USB本身不保证电气隔离。参考<a
+href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">官方Pico介绍</a>、<a
+href="https://docs.arduino.cc/hardware/uno-rev3/">UNO R3资料</a>与<a
+href="https://docs.beagleboard.org/boards/beaglebone/black/index.html">BBB硬件手册</a>。</p>
+<h2 id="从七次学习开始">3 从七次学习开始</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>次序</th>
+<th>动手内容</th>
+<th>进入下一步前保存</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>阅读基础手册1–8节，运行已有L001模拟课程</td>
+<td>实际SIM截图和重新打开的运行结果路径</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>确认UNO后，按主机系统安装Arduino
+IDE，选择正确板卡/端口并上传板载Blink</td>
+<td>IDE/端口/上传截图、程序与观测周期</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>学习输入上拉、去抖和边沿计数，先运行离线去抖练习</td>
+<td>原始与滤波信号图、按下次数</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>先用离线例程练习逐行设备协议，再规划有超时的USB串口驱动</td>
+<td>请求/回复/错误记录、超时与重连规则</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>读取、监视已有SIM PV，分别说明设定值、确认值和物理测量</td>
+<td>实际PV名、时间戳、质量与保存值</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>使用已有桌面控件，保存、停止并重开结果</td>
+<td>显示模式和结果位置的截图、重新打开的数据</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>选择一个已识别的传感器或相机路线，接线前完成其前提</td>
+<td>精确型号BOM、已核对的接线图和验收表</td>
+</tr>
+</tbody>
+</table>
+<p>不规定固定日程，能够重现可观测结果后再前进。暂时没有实物时，可以只使用模拟器与离线例程学习控制系统结构。</p>
+<h2 id="从零开始的uno板载课程">4 从零开始的UNO板载课程</h2>
+<ol type="1">
+<li>核对实际板卡与所选UNO
+R3文档一致。放在不导电的表面上，不连接外部电路。</li>
+<li>从<a
+href="https://docs.arduino.cc/software/ide-v2/">Arduino官方软件文档</a>进入安装说明，选择对应主机系统的版本。本手册不表示IDE已在实机安装测试。</li>
+<li>使用板卡对应的
+<strong>USB数据线</strong>。电源灯只证明供电，不能证明数据通信。辨认连接此板后新出现的串口，不要照抄虚构端口名。</li>
+<li>选择UNO板卡与实际端口，打开 <strong>File → Examples → 01.Basics →
+Blink</strong>，先编译再上传。如其他程序或串口监视器占用端口，先关闭该占用程序；上传失败时保存错误原文。</li>
+<li>观察几轮板载L灯闪烁。将两个1000 ms等待改成200
+ms，重新上传并比较。两个1000 ms等待对应约2 s的完整周期，不是1
+s周期。</li>
+<li>把程序另存到学习文件夹，同时保存板卡/IDE/core版本、上传成功截图和简短观察记录。之后学习用
+<code>millis()</code>
+状态机替代长时间阻塞等待，让按钮和串口能持续响应。</li>
+</ol>
+<p><a
+href="https://docs.arduino.cc/built-in-examples/">官方内置例程</a>包含Blink、按钮、上拉、去抖、边沿、平滑与定时。针对特定板卡的USB键盘/鼠标例程不能自动套用到UNO
+R3。这个板载练习不推导任何外部LED电阻或传感器引脚接法。</p>
+<h2 id="逐步形成四个项目">5 逐步形成四个项目</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>发展步骤</th>
+<th>验收与界限</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arduino仪器</td>
+<td>板载LED→已核对按钮→去抖/计数→有帧边界的串口命令→有超时的Python驱动→EPICS适配</td>
+<td>每次按下计一次；错误命令被拒绝；断线明确显示；重连恢复监视而不重放动作</td>
+</tr>
+<tr class="even">
+<td>Pi与BBB</td>
+<td>各自拥有本地设备→同时读取→断开一个→比较源时间与接收时间</td>
+<td>独立恢复；无重复端口占用；测量网络延迟，不假定确定性</td>
+</tr>
+<tr class="odd">
+<td>相机采集</td>
+<td>辨认USB/CSI→正确安装→保存一张图→事件请求→记录元数据→注入断线</td>
+<td>实际图片可打开；请求时间与曝光/帧时间区分；界面不冻结</td>
+</tr>
+<tr class="even">
+<td>实验室模型</td>
+<td>OFF/READY/RAMPING/ON/FAULT状态→有界设定→故障锁存/确认→扫描和取消</td>
+<td>仅为模型证据，不证明真实电源安全或兼容性</td>
+</tr>
+</tbody>
+</table>
+<p>之后扩展LCD状态、摇杆/ADC、温湿度、超声测时、PIR事件、雨滴阈值回差、已确认的电机驱动、有界步进、服务恢复与模拟仪器。LCD控制器/地址、传感器版本、电机额定参数和驱动芯片都必须单独识别。没有实际参考或回读时，步数只是估计位置。气体、雨滴和火焰教学传感器不能据此承担实验室保护功能。</p>
+<h2 id="一个小型串口仪器协议">6 一个小型串口仪器协议</h2>
+<p>粘贴资料中的
+<code>ID?</code>、<code>LED 0/1</code>、<code>LED?</code>、<code>BUTTON?</code>、<code>COUNT?</code>、<code>COUNT RESET</code>
+与明确错误回复，适合作为后续固件课程起点。本地协议模型只在内存中模拟这些命令，不上传固件，也不打开串口。</p>
+<p>明确ASCII编码、换行帧边界、最大长度、参数范围、计数器位宽、错误码和每个回复的含义。设置整个操作的截止时间，半行不能算有效回复。由一个连接所有者串行处理请求。不明身份的迟到回复不能完成下一条请求：协议支持时使用序列号，否则超时后关闭并重新建立同步。还要区分纯请求/回复设备与会主动发送事件的设备。部分Arduino在串口打开时可能复位，因此控制前应再次核对身份与就绪状态。</p>
+<p>粘贴资料中的 <code>TRAIN:ARD:...</code>
+PV表是历史建议，不是本项目当前接口。保留已有
+<code>TRAIN:SIM:KIT:&lt;case&gt;:</code> / 拟用于实物的
+<code>TRAIN:HW:KIT:&lt;case&gt;:</code>
+契约，在主实现中核对能力与含义后再加入Arduino适配器。本补充包不创建新的生产PV命名空间。MCU报告的输出锁存状态属于确认信息，不是独立的光学测量。</p>
+<h2 id="按当前任务选择工具">7 按当前任务选择工具</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>需求</th>
+<th>首先采用</th>
+<th>后续选择与检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>固件练习</td>
+<td>Arduino官方例程，可选Wokwi</td>
+<td>Pico SDK/MicroPython、CircuitPython、ESP-IDF；核对板卡支持</td>
+</tr>
+<tr class="even">
+<td>Linux Pi GPIO</td>
+<td>适合当前系统/后端的GPIO Zero例程</td>
+<td>核对编号和资源释放，不直接照搬旧板卡命令</td>
+</tr>
+<tr class="odd">
+<td>相机</td>
+<td>Pi官方相机硬件与软件指南</td>
+<td>Picamera2；USB摄像头使用对应采集路径；OpenCV用于分析</td>
+</tr>
+<tr class="even">
+<td>第一个EPICS</td>
+<td>已有caproto SIM发布版</td>
+<td>对单独核实的仪器协议再学习Base/asyn/StreamDevice</td>
+</tr>
+<tr class="odd">
+<td>操作界面</td>
+<td>已有PySide6桌面</td>
+<td>PyDM/Phoebus及现有PyQt程序采用独立环境/进程</td>
+</tr>
+<tr class="even">
+<td>仪器通信</td>
+<td>先离线协议/模型</td>
+<td>pySerial、PyVISA-sim、PyVISA、Modbus/CAN，先核对型号/手册/后端</td>
+</tr>
+<tr class="odd">
+<td>扫描与画图</td>
+<td>已有记录与有界离线扫描</td>
+<td>Bluesky/ophyd、Matplotlib、PyQtGraph；保留原始数据和版本</td>
+</tr>
+<tr class="even">
+<td>可视化流程</td>
+<td>可选Node-RED，先读模拟数据</td>
+<td>记录节点/版本；审查安装器；重启不重放输出</td>
+</tr>
+<tr class="odd">
+<td>电路与PCB</td>
+<td>可编辑原理图和精确型号BOM</td>
+<td>KiCad；SPICE模型与元件、实测结果比较</td>
+</tr>
+<tr class="even">
+<td>线束/机柜/机械</td>
+<td>接线表与连接器图</td>
+<td>QElectroTech/WireViz、FreeCAD/OpenSCAD；核对方向与封装</td>
+</tr>
+<tr class="odd">
+<td>RF与定时</td>
+<td>有界低压模拟与分析</td>
+<td>Qucs-S/ngspice/LTspice、scikit-rf、逻辑分析仪；硬件定时另行验证</td>
+</tr>
+</tbody>
+</table>
+<p>Wokwi提供微控制器例程，不是完整Linux
+Pi/CSI相机测试环境。模拟电路可能不反映实际电流限制、供电故障和元件版本。<a
+href="https://docs.wokwi.com/">Wokwi文档</a>说明了其范围。<a
+href="https://pyvisa.readthedocs.io/projects/pyvisa-sim/en/stable/">PyVISA-sim指南</a>介绍模拟后端；通用VISA示例不是已验证的iseg/Spellman协议。<a
+href="https://docs.epics-controls.org/en/latest/getting-started/HowToUseStreamDevice.html">StreamDevice教程</a>适合后续Base/asyn学习，不能代替具体仪器手册。</p>
+<h2 id="图示与例程完成标准">8 图示与例程完成标准</h2>
+<p>每个实物课程应有真实板卡/模块全貌、可读引脚标签、连接器方向、可编辑原理图、接线表、已确认的电源/信号电平、安装照片与测量证据。每个软件课程应有显示版本/模式的实际程序截图、编号步骤、预期观察，以及保存并重开输出的检查。文字太小时同时给全图与局部图，并在图旁解释。不要把生成的板卡图片、无关产品照片或手册截图当作用户实际装置。</p>
+<p>分别记录：已编写指导、已读来源、静态代码检查、离线模型运行、IOC/客户端测试、界面流程与实物观察。练习目录不会把84个非本地例程写成已执行。基础手册已链接一张已有真实模拟器截图；相机接线照片、Arduino
+IDE截图与第一张相机图像，仍需从已识别硬件采集。</p>
+<h2 id="运行本地离线例程">9 运行本地离线例程</h2>
+<p>在本补充包目录下，使用Python 3.12或兼容的Python 3解释器：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> examples/offline_practice.py <span class="at">--list</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> examples/offline_practice.py <span class="at">--case</span> all <span class="at">--output</span> my-first-offline-run</span></code></pre></div>
+<p>输出目录必须是新目录。打开其中
+<code>report.html</code>，查看CSV/JSON与图，再关闭终端并重新打开同一批文件。所有数值与帧图均明确为合成数据，不打开串口、网络、GPIO、IOC或相机。这条命令独立于主模拟器CLI。源程序、练习映射、运行收据与输出哈希从练习手册和验证记录进入。</p>
+<h2 id="主发布版还需要做什么">10 主发布版还需要做什么</h2>
+<p>本旁支补充包提供独立EN/ZH
+Markdown和离线HTML，不重写主线程已审阅手册，也不启动IOC。在主便携包宣传包含这些内容前，应把已核对内容接入主文档生成器。TeX/PDF/DOCX导出、每步原生截图、新用户计时与实物验收，都要分别生成并审查；在新版本通过检查前，保留此前已审阅文件。</p>
+</body>
+</html>

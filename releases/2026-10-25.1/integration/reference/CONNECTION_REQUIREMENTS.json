@@ -1,0 +1,102 @@
+[
+  {
+    "id": "C01",
+    "title_en": "Host to head station",
+    "title_zh": "主机至头站",
+    "connection_requirement_en": "Isolated test Ethernet; exact head-station IP configured locally; Modbus unit and function confirmed",
+    "connection_requirement_zh": "隔离测试以太网；本地配置准确头站地址；确认单元号和功能码",
+    "restriction": "none before verified read-only profile",
+    "required_identity_fields": "identity,firmware,process_image",
+    "acceptance": "read known input only; no output port initially"
+  },
+  {
+    "id": "C02",
+    "title_en": "System24V feed",
+    "title_zh": "系统24V馈电",
+    "connection_requirement_en": "External regulated supply to exact coupler labelled24V/0V; upstream fuse and current budget per actual manual",
+    "connection_requirement_zh": "外部稳压电源接实际耦合器标注24V/0V；按手册确定熔断保护及电流预算",
+    "restriction": "power-off wiring; no numbered terminals assigned",
+    "required_identity_fields": "head_station_terminal_drawing,supply_rating",
+    "acceptance": "voltage/polarity/continuity measured before node start"
+  },
+  {
+    "id": "C03",
+    "title_en": "Field24V feed",
+    "title_zh": "现场24V馈电",
+    "connection_requirement_en": "750-602 candidate has separate field power jumper domain; position and downstream continuity must match the chosen stack",
+    "connection_requirement_zh": "750-602候选为独立现场电源触点域；位置及下游连续性必须匹配实际节点",
+    "restriction": "no external load before continuity and fuse check",
+    "required_identity_fields": "ordered_terminals,power_jumper_drawing",
+    "acceptance": "field supply isolated/expected; no bus-power assumption"
+  },
+  {
+    "id": "C04",
+    "title_en": "Voltage sensor to AI",
+    "title_zh": "电压传感器至AI",
+    "connection_requirement_en": "Sensor signal to selected voltage AI; reference/common and shield follow exact module + sensor documents",
+    "connection_requirement_zh": "信号接选定电压AI；参考/公共端和屏蔽按准确模块与传感器文档",
+    "restriction": "0..10V only if both devices compatible",
+    "required_identity_fields": "sensor_output_type,grounding,common_mode",
+    "acceptance": "inject0/5/10V within ratings; verify channel/raw/status/scale"
+  },
+  {
+    "id": "C05",
+    "title_en": "Current transmitter to AI",
+    "title_zh": "电流变送器至AI",
+    "connection_requirement_en": "Choose loop-powered/active transmitter and source/sink compatible terminal; route loop supply deliberately",
+    "connection_requirement_zh": "选择回路供电/有源变送器和源/汇兼容端子；明确回路电源",
+    "restriction": "never apply loop to voltage-only AI by assumption",
+    "required_identity_fields": "2wire_4wire,loop_voltage,burden,isolation",
+    "acceptance": "known4/12/20mA plus open/under-range quality tests"
+  },
+  {
+    "id": "C06",
+    "title_en": "RTD to RTD terminal",
+    "title_zh": "RTD至RTD端子",
+    "connection_requirement_en": "Exact sensorPt100/Pt1000 and2/3wire match module suffix; use +R,-R,RL labels from selected drawing",
+    "connection_requirement_zh": "准确Pt100/Pt1000及二/三线匹配模块后缀；按实际图纸使用+R/-R/RL标签",
+    "restriction": "draft; no physical pin numbers approved",
+    "required_identity_fields": "sensor,suffix,wiring_drawing",
+    "acceptance": "known reference resistor/temperature; signed decoding and openwire status"
+  },
+  {
+    "id": "C07",
+    "title_en": "AO to dummy load",
+    "title_zh": "AO至模拟负载",
+    "connection_requirement_en": "AO signal/common to high-impedanceDMM/dummy load within voltage/current rating; no actual magnet/HV initially",
+    "connection_requirement_zh": "AO信号/公共端接额定范围内高阻DMM/模拟负载；最初不用真实磁铁/高压",
+    "restriction": "output enable requires verified profile",
+    "required_identity_fields": "output_rating,load_impedance,reset_state",
+    "acceptance": "0/low/midscale thenSTOP,disconnect,restart and no replay"
+  },
+  {
+    "id": "C08",
+    "title_en": "DO to indicator/dummy coil",
+    "title_zh": "DO至指示器/模拟线圈",
+    "connection_requirement_en": "Rated low-energyload; driver/polarity/fuse/suppression perDOspec; independentDIfeedback if state matters",
+    "connection_requirement_zh": "额定低能负载；按DO规格设计驱动、极性、熔断及抑制；需要实际状态时加独立DI反馈",
+    "restriction": "no mains/valves for first test",
+    "required_identity_fields": "coil_current,inrush,suppression,safe_state",
+    "acceptance": "OFF/ON/STOP; coil voltage/contact state measured independently"
+  },
+  {
+    "id": "C09",
+    "title_en": "Serial instrument to gateway",
+    "title_zh": "串口仪器至网关",
+    "connection_requirement_en": "RS232vsRS485; cablepinout/DTE-DCE/isolation, baud/parity/flow-control/terminator perexactmodel",
+    "connection_requirement_zh": "按准确型号确定RS232或RS485、电缆引脚/DTE-DCE/隔离、波特率/校验/流控/终止符",
+    "restriction": "read identity/status before output requests",
+    "required_identity_fields": "gateway_model,instrument_model,cable_drawing",
+    "acceptance": "captured identity/queryreply,timeout,malformed,latebytes,reconnect"
+  },
+  {
+    "id": "C10",
+    "title_en": "HV/vacuum permit chain",
+    "title_zh": "高压/真空许可链",
+    "connection_requirement_en": "Manufacturer-rated hard interlock and separately reviewed chain; EPICSstatus/request only in this deliverable",
+    "connection_requirement_zh": "厂商额定硬互锁和独立审查链；本交付只含EPICS状态/请求",
+    "restriction": "no approved physical safety design",
+    "required_identity_fields": "risk_design,rated_parts,independent_feedback",
+    "acceptance": "operator hardware acceptance required before energizing"
+  }
+]

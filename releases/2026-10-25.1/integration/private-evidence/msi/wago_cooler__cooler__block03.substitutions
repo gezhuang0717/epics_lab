@@ -1,0 +1,11 @@
+file "templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+                           
+{Cooler:, Platform:IMon, Cooler_AI, 4, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+{Cooler:, SkimmerPlateExtract:IMon, Cooler_AI, 11, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+{Cooler:, SkimmerPlateAccum:IMon, Cooler_AI, 13, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+
+                                                                                          
+{Cooler:, Line:IMon,  Cooler_platform_AI, 16, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+
+}

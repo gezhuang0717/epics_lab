@@ -1,0 +1,119 @@
+{
+  "project_id": "thermal_response",
+  "profile": "QUICK",
+  "status": "pass",
+  "checks": {
+    "english_chinese_titles": true,
+    "manual_controls_access": true,
+    "ports_free_before": true,
+    "explicit_enable_before_project": true,
+    "completed_stop_ack_autosave": true,
+    "results": {
+      "raw_reopen_integrity": true,
+      "project_manifest_hashes": true,
+      "project_verifier": true,
+      "derived_csv_json_consistency": true,
+      "phase_count": 5,
+      "trace_rows": 384,
+      "raw_snapshots": 465,
+      "svg_html_present_and_parsed": true,
+      "physics": {
+        "kind": "bounded_transient_thermal_response",
+        "last_temperature_degC": {
+          "baseline": 22.0,
+          "heat40": 38.75235934862617,
+          "cooling": 39.3790667196696,
+          "recover": 40.819968542473916,
+          "cool30": 32.649273008108324
+        },
+        "maximum_error_identity_residual_degC": 0.0,
+        "equilibrium": "not_claimed_for_QUICK"
+      }
+    },
+    "actual_report_url_dispatch": true,
+    "corrupted_derivative_reopen_refused_restored": true,
+    "stop_reopen_read_only_no_replay": true,
+    "manual_controls_access_after_reopen": true,
+    "ports_released": true,
+    "shared_owner_lock_released": true
+  },
+  "evidence_class": "NATIVE_STUDIO_ACTUAL_LOCALHOST_CA_SIM",
+  "physical_hardware": "unverified_not_used",
+  "fresh_user_timing": "not_measured",
+  "url_dispatch_scope": "captured Qt dispatch; external browser rendering not observed",
+  "source_sha256_at_start": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "ports": [
+    6074,
+    6075
+  ],
+  "run_preconditions": {
+    "wall_time": 1792943965.596106,
+    "source_timestamp": 1792943965.2017286,
+    "values": {
+      "MODE": "SIM",
+      "CONNECTED": 1,
+      "OUTPUT:ENABLE": 1,
+      "OUTPUT:ENABLED": 1,
+      "STOP": 0,
+      "STOP:ACK": 0,
+      "FAULT:MODE": 0,
+      "QUALITY": "GOOD",
+      "DATA:AGE": 0.0,
+      "TIMESTAMP": 1792943965.2017286,
+      "HEARTBEAT": 10,
+      "ERROR:TEXT": "",
+      "SETPOINT:CMD": 22.0,
+      "DISTURBANCE:CMD": 0.0,
+      "KP:CMD": 8.0,
+      "KI:CMD": 0.6,
+      "SETPOINT:ACK": 22.0,
+      "TEMP:RB": 22.0,
+      "HEATER:RB": 0.0,
+      "ERROR:RB": 0.0,
+      "INTEGRAL:RB": 0.0
+    }
+  },
+  "bundle": "outputs/studio-thermal_response-20261025-180023-523506",
+  "screenshot": {
+    "path": "evidence/studio-20261025-155921-961360-thermal_response/thermal.png",
+    "sha256": "a31643d8fa92d052565608c08fe2848e12b21c3f007563221ec6262761737a5f",
+    "logical_size": [
+      1320,
+      796
+    ]
+  },
+  "qt_slot_errors": [],
+  "source_sha256": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "source_changes_during_run": {},
+  "elapsed_s": 67.2357522500024,
+  "manual_image": {
+    "path": "evidence/studio-current.png",
+    "sha256": "a31643d8fa92d052565608c08fe2848e12b21c3f007563221ec6262761737a5f"
+  }
+}

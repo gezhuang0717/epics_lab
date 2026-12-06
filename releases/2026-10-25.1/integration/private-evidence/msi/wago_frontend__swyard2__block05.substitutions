@@ -1,0 +1,3 @@
+file "../global_wago_templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+}

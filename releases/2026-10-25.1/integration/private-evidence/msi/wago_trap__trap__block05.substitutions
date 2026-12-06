@@ -1,0 +1,38 @@
+file "../global_wago_templates/WAGO_analog_IO.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF}
+           
+                                                                                                                             
+{Trap, Blocker,   Trap_AO,         1,      15,     Trap_AI,         1,      15,       3,       0,    0,   150,      0, 1000}
+{Trap, Extr3,     Trap_AO,         2,      15,     Trap_AI,         2,      15,       3,       0,    0,  2500,      0, 3000}
+                                                                                                                             
+                    
+{Trap, Platform,  Trap_AO,         3,      15,     Trap_AI,         3,      15,       3,       0,    0,  2070,      0, 3000}
+{Trap, Inj2b,     Trap_AO,         6,      15,     Trap_AI,         6,      15,       3,       0,    0,  1000,      0, 1000}
+
+
+{Trap, Line,Trap_platform_AO,      0,      15,   Trap_platform_AI,  0,      15,       3,       0,    0,    40,      0, 1000}
+{Trap, QPR+, Trap_platform_AO,      1,      15,   Trap_platform_AI,  1,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, QPS-, Trap_platform_AO,      2,      15,   Trap_platform_AI,  2,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, LaserLens, Trap_platform_AO,3,      15,   Trap_platform_AI,  4,      15,       3,       0,    0,  1000,      0, 1000}
+
+{Trap, QPS+, Trap_platform_AO,      4,      15,   Trap_platform_AI,  5,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, QPR-, Trap_platform_AO,      5,      15,   Trap_platform_AI,  7,      15,       3,       0,    0,  5000,      0, 5000}
+
+                                                   
+{TrapExt, STQ13_up,    TrapExt_AO, 0,      15,   TrapExt_AI,        4,      15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ13_right, TrapExt_AO, 1,      15,   TrapExt_AI,        5,      15,       3,       0,    0,  2000,      0, 2000}
+{TrapExt, STQ13_left,  TrapExt_AO, 4,      15,   TrapExt_AI,        8,      15,       3,       0,    0,  2000,      0, 2000}
+{TrapExt, STQ13_down,  TrapExt_AO, 6,      15,   TrapExt_AI,       10,      15,       3,       0,    0,  1000,      0, 1000}
+
+{TrapExt, FocQ7,       TrapExt_AO, 5,      15,   TrapExt_AI,        9,      15,       3,       0,    0, 15000,      0, 15000}
+{TrapExt, FocQ8,       TrapExt_AO, 3,      15,   TrapExt_AI,        7,      15,       3,       0,    0, 15000,      0, 15000}
+{TrapExt, FocQ9,       TrapExt_AO, 2,      15,   TrapExt_AI,        6,      15,       3,       0,    0, 15000,      0, 15000}
+
+                     
+    
+{TrapExt, STQ12_up,    TrapExt_AO, 11,     15,   TrapExt_AI,        15,     15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_right, TrapExt_AO, 7,      15,   TrapExt_AI,        0,      15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_left,  TrapExt_AO, 10,     15,   TrapExt_AI,        14,     15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_down,  TrapExt_AO, 9,      15,   TrapExt_AI,        1,      15,       3,       0,    0,  1000,      0, 1000}
+ 
+}

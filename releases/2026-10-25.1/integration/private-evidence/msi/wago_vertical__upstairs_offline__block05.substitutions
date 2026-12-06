@@ -1,0 +1,27 @@
+file "../global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P      ,               R,     PORT_AO, OFFSET_AO,     PORT_AI, OFFSET_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                                      ILK_PV2,                   ILK_PV3}
+{Offline,            Foc1,  Offline_AO,         0,  Offline_AI,         0,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,           STT2X,  Offline_AO,         2,  Offline_AI,         2,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,           STT2Y,  Offline_AO,         3,  Offline_AI,         3,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,    SparkSkimmer,  Offline_AO,         4,  Offline_AI,         7,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,       QPChamber,  Offline_AO,         5,  Offline_AI,         5,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,             QPS,  Offline_AO,         6,  Offline_AI,         6,       3,       0,    0,  3000,      0, 3000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,             QPR,  Offline_AO,         7,  Offline_AI,         4,       3,       0,    0,  3000,      0, 3000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QPL1,  Offline_AO,         9,  Offline_AI,        19,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,       SparkCone,  Offline_AO,        10,  Offline_AI,        18,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QPL2,  Offline_AO,        11,  Offline_AI,        16,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,           STT1X,  Offline_AO,        12,  Offline_AI,        20,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,           STT1Y,  Offline_AO,        13,  Offline_AI,        21,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,  SurfaceSkimmer,  Offline_AO,        16,  Offline_AI,        22,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline, SurfaceCylinder,  Offline_AO,        17,  Offline_AI,        23,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,     SparkSource,  Offline_AO,        18,  Offline_AI,        24,       3,       0,    0,  3000,      0, 3000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QTA-,     Cave_AO,         0,     Cave_AI,         0,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QTA+,     Cave_AO,         1,     Cave_AI,         1,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QTB-,     Cave_AO,         2,     Cave_AI,         2,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            QTB+,     Cave_AO,         3,     Cave_AI,         3,       3,       0,    0,  1000,      0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,    Bender_upper,     Cave_AO,         4,     Cave_AI,         4,       3,       0,    0,  3000,      0, 3000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,    Bender_lower,     Cave_AO,         5,     Cave_AI,         5,       3,       0,    0,  2000,      0, 2000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,          Kicker,     Cave_AO,         6,     Cave_AI,         6,       3,       0,    0, 10000,      0,10000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,            Extr,     Cave_AO,         7,     Cave_AI,         7,       3,       0,    0, 40000,      0,40000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+{Offline,       HV_Offset,  Offline_AO,        14,  Offline_AI,        12,       3,       0,    0, 1000,       0, 1000,  Upstairs_offline:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:VERTICAL:INTERLOCK}
+}

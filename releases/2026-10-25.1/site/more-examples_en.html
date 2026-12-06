@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>More experiments | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="more-examples_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="current" href="more-examples_en.html">More experiments</a><a class="" href="handbook_en.html">Reference handbook</a></nav>
+<main id="main"><h1 id="more-experiments-change-one-thing-observe-save-stop">More
+experiments: change one thing, observe, save, stop</h1>
+<p>Begin with <strong>case 15: potentiometer</strong>. You will request
+a synthetic input, see its scaled value, save a report, and stop. No
+electronics or Python knowledge is needed. The desktop performs the
+experiment; this website gives the instructions.</p>
+<h2 id="first-do-case-15">First do case 15</h2>
+<ol type="1">
+<li>In Finder press <strong>Command–Shift–G</strong>, enter
+<code>/Volumes/PSSD/codex/epics/releases/2026-10-25.1</code>, and
+double-click <strong>Start_Kit_Examples.command</strong>. Keep its
+Terminal window open.</li>
+<li>Select <strong>case 15</strong> and click <strong>Start
+simulation</strong>. Wait for connected, fresh <strong>SIM</strong>
+data.</li>
+<li>Select its example and click <strong>Load example</strong>. Only the
+visible controls are filled. Click <strong>Enable outputs</strong> for
+this example, then <strong>Apply example</strong>. Compare each readback
+with the <a href="practice_15_en.html">case 15 practice page</a>,
+including its exact values and formula.</li>
+<li>Click <strong>Save selected lesson → Open saved result</strong>. In
+<code>report.html</code>, find case 15’s cards and <strong>Recorded
+range</strong>. The sequence finishes with STOP, so the final LED ACK is
+zero; <strong>Scalar CSV</strong> retains the earlier input plateaus and
+their LED values. Your new folder is
+<code>outputs/example-15-&lt;timestamp&gt;/</code>; the desktop shows
+the full path.</li>
+<li>Click <strong>STOP</strong>, wait for acknowledgement/disabled
+outputs, then <strong>Stop simulation</strong>. Open the saved report
+again and confirm the saved values remain available.</li>
+</ol>
+<p>The example’s <strong>PASS</strong> is a software model check. Write
+down your actual values and result path before moving on. If you have
+never saved a result, <a href="first-steps_en.html">L001: LEDs and one
+button</a> remains available.</p>
+<h2 id="case-15-the-exact-first-check">Case 15: the exact first
+check</h2>
+<p>Watch these values while the example runs. The table rounds numbers
+as the display does; the practice page retains exact automated
+tolerances. The sequence sends STOP itself at its last step, so save the
+recorded plateaus after it finishes.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Named request</th>
+<th>Displayed observation (rounded)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Potentiometer wiper code → <code>64</code></td>
+<td>ADC conversion code = <code>64</code> count; Normalized conversion ≈
+<code>0.251</code>; Synthetic LED duty ≈ <code>25.1</code> %</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Potentiometer wiper code → <code>192</code></td>
+<td>ADC conversion code = <code>192</code> count; Normalized conversion
+≈ <code>0.7529</code>; Synthetic LED duty ≈ <code>75.29</code> %</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Potentiometer wiper code → <code>128</code></td>
+<td>ADC conversion code = <code>128</code> count</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>STOP and disable outputs → <code>1</code></td>
+<td>Output permission ACK = <code>0</code>; STOP:ACK =
+<code>1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="twelve-kit-experiments-in-order">Twelve kit experiments, in
+order</h2>
+<p>Complete one row at a time. Each practice page gives the exact named
+fields, requests, settling time, expected observations, equations, save
+route and cleanup. To send one custom value, change its named field and
+click the adjacent <strong>Apply</strong>. <strong>Load example</strong>
+alone sends nothing; <strong>Apply example</strong> sends the explicit
+sequence.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Practice page</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="practice_15_en.html">Case 15 · Potentiometer</a></td>
+<td>Turn a virtual potentiometer</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="practice_12_en.html">Case 12 · ADC conversion
+module</a></td>
+<td>Convert two ADC codes</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><a href="practice_14_en.html">Case 14 · PS2 joystick</a></td>
+<td>Find the joystick centre and two directions</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="practice_25_en.html">Case 25 · DS18B20 temperature</a></td>
+<td>Change probe temperature and inject a CRC failure</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><a href="practice_27_en.html">Case 27 · DHT11
+temperature/humidity</a></td>
+<td>Change temperature while humidity follows time</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><a href="practice_2_en.html">Case 2 · RGB LED</a></td>
+<td>Mix red, blue and magenta</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><a href="practice_29_en.html">Case 29 · I2C LCD1602</a></td>
+<td>Write two LCD rows, then clear</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><a href="practice_24_en.html">Case 24 · Ultrasonic range</a></td>
+<td>Convert centimetres to distance and echo time</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><a href="practice_34_en.html">Case 34 · UART RFID reader</a></td>
+<td>Read the fixed valid frame and disable the reader</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="practice_26_en.html">Case 26 · Rotary encoder</a></td>
+<td>Accumulate reverse steps, hold and reset</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="practice_36_en.html">Case 36 · Geared stepper
+motor</a></td>
+<td>Command 64 steps, then return 64 steps</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><a href="practice_40_en.html">Case 40 · Two HT16K33 16x8 matrix
+backpacks</a></td>
+<td>Acknowledge a generated matrix pattern and clear</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nine-laboratory-process-goals">Nine laboratory process
+goals</h2>
+<p>Open <strong>Start_Lab_Controls.command</strong> from the same
+release. This is a separate desktop with three synthetic laboratory
+processes. Click <strong>Start simulation</strong>, select a family, and
+wait for fresh <strong>SIM</strong> data. The family selector stops all
+outputs when changed, so click <strong>Enable outputs</strong> again
+before sending that family’s settings.</p>
+<p>Choose the example ID in the preset selector, click <strong>Enable
+outputs</strong>, then <strong>Apply preset</strong>. <strong>Apply
+preset sends the preset settings immediately</strong>; it does not only
+fill fields. To try your own values, edit named controls and click
+<strong>Apply controls</strong>. Observe for the listed interval, then
+click <strong>Save my run → Open my result</strong>. Each save creates
+<code>outputs/lab-YYYYmmdd-HHMMSS-ffffff/report.html</code> and
+companion recording files. Save one result per goal and write its path
+beside your observation.</p>
+<p><a href="../outputs/lab-20261025-175456-453305/report.html">Open an
+existing saved simulation record</a> — Your run saves to a separate
+timestamped folder.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Family</th>
+<th>Observe</th>
+<th>Initial state and expected observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="lab-practice_vacuum_en.html#v1">V1 · Pump down</a></td>
+<td>Vacuum and gas</td>
+<td>5 s</td>
+<td>Use a fresh simulation for the quoted 5 s value. Pressure falls from
+about 0.001 to 7.73e-6 mbar after 5 s from a fresh model.</td>
+</tr>
+<tr class="even">
+<td><a href="lab-practice_vacuum_en.html#v2">V2 · Find a leak</a></td>
+<td>Vacuum and gas</td>
+<td>5 s</td>
+<td>Continue from V1 with the same family. Pumping remains on; added
+leak raises the equilibrium toward 0.003001 mbar.</td>
+</tr>
+<tr class="odd">
+<td><a href="lab-practice_vacuum_en.html#v3">V3 · Admit gas</a></td>
+<td>Vacuum and gas</td>
+<td>5 s</td>
+<td>Continue from V2; this preset also removes the leak disturbance. At
+2 sccm with valve and pump on, pressure approaches 0.002001 mbar; close
+the valve to recover.</td>
+</tr>
+<tr class="even">
+<td><a href="lab-practice_supply_en.html#s1">S1 · Set 5 V</a></td>
+<td>DC supply and current limit</td>
+<td>2 s</td>
+<td>Select Supply; this stops all outputs. Explicitly enable before
+applying. At 10 ohm, voltage reaches 5 V and current 0.5 A; regulation
+becomes CV.</td>
+</tr>
+<tr class="odd">
+<td><a href="lab-practice_supply_en.html#s2">S2 · Current limit</a></td>
+<td>DC supply and current limit</td>
+<td>2 s</td>
+<td>Continue from S1 without changing family. A 12 V request is limited
+to 2 V and 0.2 A on 10 ohm; regulation is CC.</td>
+</tr>
+<tr class="even">
+<td><a href="lab-practice_supply_en.html#s3">S3 · Slow voltage
+ramp</a></td>
+<td>DC supply and current limit</td>
+<td>10 s</td>
+<td>Click STOP outputs, then Enable outputs before this preset so the
+voltage starts from zero. From zero, voltage rises 1 V/s toward 10 V;
+current rises toward 1 A.</td>
+</tr>
+<tr class="odd">
+<td><a href="lab-practice_thermal_en.html#t1">T1 · Temperature step to
+40</a></td>
+<td>Temperature controller</td>
+<td>60 s</td>
+<td>For a 22 degC start, stop/start the simulation; then select Thermal
+and enable explicitly. Heater initially saturates at 100%, then falls;
+temperature approaches 40 degC over about 60 s.</td>
+</tr>
+<tr class="even">
+<td><a href="lab-practice_thermal_en.html#t2">T2 · Change setpoint to
+30</a></td>
+<td>Temperature controller</td>
+<td>60 s</td>
+<td>Do this after T1 in the same family without STOP, keeping the
+temperature and bounded PI integral. From 40 degC, heater drops and
+passive cooling approaches 30 degC; there is no active cooling.</td>
+</tr>
+<tr class="odd">
+<td><a href="lab-practice_thermal_en.html#t3">T3 · Cooling
+disturbance</a></td>
+<td>Temperature controller</td>
+<td>60 s</td>
+<td>First reapply T1 and let it approach equilibrium; note heater
+percentage. Then apply T3 without STOP and compare after the listed
+interval. At the same setpoint, cooling requires about 15 percentage
+points more heater at equilibrium.</td>
+</tr>
+</tbody>
+</table>
+<p>After each saved goal, follow its page’s stop instructions. T2/T3
+deliberately retain thermal state: complete the specified comparison
+before stopping. At the end click <strong>STOP outputs → Stop
+simulation</strong>. For an initial state reset, stop/start the IOC;
+STOP alone retains the current thermal temperature.</p>
+<h2 id="all-41-kit-practice-pages">All 41 kit practice pages</h2>
+<p>The route above is a starting order. Use the following index when you
+want another device behavior. Case 3 was absent from the supplied
+collection; 9-1 and 9-2 are distinct cases.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Practice</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="practice_1_en.html">Dual-colour LED</a></td>
+<td>Compare two LED duties</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="practice_2_en.html">RGB LED</a></td>
+<td>Mix red, blue and magenta</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><a href="practice_4_en.html">Relay</a></td>
+<td>Request relay on, then off</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><a href="practice_5_en.html">Laser module output</a></td>
+<td>Observe an automatic on-time limit</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><a href="practice_6_en.html">Push button</a></td>
+<td>Press and release the button once</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td><a href="practice_7_en.html">Tilt switch</a></td>
+<td>Tilt and restore a virtual switch</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td><a href="practice_8_en.html">Vibration switch</a></td>
+<td>Apply and release one vibration-level event</td>
+</tr>
+<tr class="even">
+<td>9-1</td>
+<td><a href="practice_9-1_en.html">Active buzzer</a></td>
+<td>Observe a bounded active-buzzer pulse</td>
+</tr>
+<tr class="odd">
+<td>9-2</td>
+<td><a href="practice_9-2_en.html">Passive tonal buzzer</a></td>
+<td>Prepare and play one simulated A4 tone</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="practice_10_en.html">Reed switch</a></td>
+<td>Activate and release a virtual reed switch</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="practice_11_en.html">U-slot photoelectric switch</a></td>
+<td>Block and clear the virtual slot</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><a href="practice_12_en.html">ADC conversion module</a></td>
+<td>Convert two ADC codes</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><a href="practice_13_en.html">Rain detector</a></td>
+<td>Compare synthetic wetness codes</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><a href="practice_14_en.html">PS2 joystick</a></td>
+<td>Find the joystick centre and two directions</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><a href="practice_15_en.html">Potentiometer</a></td>
+<td>Turn a virtual potentiometer</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><a href="practice_16_en.html">Analog Hall sensor</a></td>
+<td>Compare relative Hall bands</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><a href="practice_17_en.html">Analog temperature /
+thermistor</a></td>
+<td>Calculate temperature and reject an endpoint</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><a href="practice_18_en.html">Sound sensor</a></td>
+<td>Cross the synthetic sound threshold</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><a href="practice_19_en.html">Photoresistor</a></td>
+<td>Compare two light-divider codes</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><a href="practice_20_en.html">Flame detector teaching input</a></td>
+<td>Compare flame-module teaching codes</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td><a href="practice_21_en.html">Smoke / gas module teaching
+input</a></td>
+<td>Trigger and mute the synthetic gas indicator</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><a href="practice_22_en.html">IR remote decoding and RGB</a></td>
+<td>Inspect the fixed key and map limitation</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td><a href="practice_23_en.html">Touch switch</a></td>
+<td>Touch and release a virtual switch</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td><a href="practice_24_en.html">Ultrasonic range</a></td>
+<td>Convert centimetres to distance and echo time</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td><a href="practice_25_en.html">DS18B20 temperature</a></td>
+<td>Change probe temperature and inject a CRC failure</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td><a href="practice_26_en.html">Rotary encoder</a></td>
+<td>Accumulate reverse steps, hold and reset</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><a href="practice_27_en.html">DHT11 temperature/humidity</a></td>
+<td>Change temperature while humidity follows time</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td><a href="practice_28_en.html">IR obstacle switch</a></td>
+<td>Introduce and remove a virtual obstacle</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><a href="practice_29_en.html">I2C LCD1602</a></td>
+<td>Write two LCD rows, then clear</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td><a href="practice_30_en.html">BMP280 pressure/temperature</a></td>
+<td>Compare pressure altitude reference settings</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td><a href="practice_31_en.html">MPU6050 acceleration/gyro</a></td>
+<td>Inspect gravity-like Z and time-based motion channels</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td><a href="practice_32_en.html">DS1307 real-time clock</a></td>
+<td>Prepare a UTC timestamp and apply it explicitly</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td><a href="practice_33_en.html">Line-tracking switch</a></td>
+<td>Cross and leave the virtual line</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td><a href="practice_34_en.html">UART RFID reader</a></td>
+<td>Read the fixed valid frame and disable the reader</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td><a href="practice_35_en.html">DC motor / fan</a></td>
+<td>Ramp the accepted fan command forward and reverse</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td><a href="practice_36_en.html">Geared stepper motor</a></td>
+<td>Command 64 steps, then return 64 steps</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td><a href="practice_37_en.html">PIR motion indicator</a></td>
+<td>Compare PIR idle and motion after warmup</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td><a href="practice_38_en.html">MAX30102 optical pulse teaching
+sensor</a></td>
+<td>Acquire optical demo data with explicit invalid physiology
+flags</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td><a href="practice_39_en.html">VL53L0X ToF range</a></td>
+<td>Translate fixture units to ToF millimetres</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td><a href="practice_40_en.html">Two HT16K33 16x8 matrix
+backpacks</a></td>
+<td>Acknowledge a generated matrix pattern and clear</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td><a href="practice_41_en.html">Integrated temperature teaching
+system</a></td>
+<td>Visit cold, normal and hot bands, then mute</td>
+</tr>
+</tbody>
+</table>
+<h2 id="only-after-doing-pv-ioc-model-and-evidence">Only after doing:
+PV, IOC, model and evidence</h2>
+<p>A <strong>PV</strong> is one named value or request. An
+<strong>IOC</strong> serves PVs and handles commands. Here the desktop
+uses actual <strong>Channel Access (CA)</strong> communication with a
+simulator bound to localhost. A named widget is a readable way to set a
+PV; opening a guide is not a command. The advanced PV table is available
+when you want the technical names.</p>
+<p>The model equations on each practice page describe this software,
+with stated units and assumptions. A simulation ACK reports a software
+acknowledgement. It does not prove physical brightness, flow, position,
+pressure, current or temperature. Physical board/module identity,
+supplies, logic levels, wiring, bus conflicts and exact WAGO register
+maps remain unverified. No safety or medical function is established by
+a teaching module.</p>
+<p>All requested values, simulated acknowledgements, quality, timestamps
+and saved results need to be interpreted together. Case 38 deliberately
+finishes with acquisition paused and its last sample
+<strong>STALE</strong>; save that expected historical state and use its
+practice page’s explicit restart route for another run. For an
+unexpected stale state, injected fault or disconnect, retain the failure
+text, click <strong>STOP</strong>, and stop the simulation. After
+restarting, outputs remain disabled until explicitly enabled. Saved
+reports are read-only records and send no requests when opened.</p>
+<p>If the client reports <strong>source sample is old despite IOC
+GOOD</strong>, the server stopped publishing new samples. The panel
+retains its last observation as history; do not treat it as fresh
+feedback. Save the failure text and stop/restart the simulation. Example
+execution has a finite deadline even when no new snapshot arrives.</p>
+<p>Changing the kit lesson cancels the sequence, discards queued
+requests and stops outputs. Wait for the new lesson’s sample and enable
+explicitly again. STOP takes priority after any already-in-flight
+bounded CA operation. A reopened run is read-only: it replaces the view,
+clears the previous example’s PASS and cannot be saved as a new
+experiment; start a new simulation first.</p>
+<h2 id="terminal-fallback-and-reproducible-guide-build">Terminal
+fallback and reproducible guide build</h2>
+<p>If double-click does not open the kit workbench, open Terminal and
+run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-25.1&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./Start_Kit_Examples.command</span></span></code></pre></div>
+<p>For the three separate process models, use
+<code>./Start_Lab_Controls.command</code> from the same folder. The kit
+IOC owns localhost ports <strong>6064/6065</strong>; process models use
+<strong>6074/6075</strong>. Start only one instance per pair. An
+“address already in use” error means that pair is occupied. Close the
+instance you started before trying again.</p>
+<p>To regenerate these new MD/HTML guides with the installed project
+runtime:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-25.1&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_more_examples.py</span></code></pre></div>
+<p>The generator reads <code>epics_lab/recipes.py</code> and
+<code>epics_lab/lab_models.py</code>; its receipt is
+<code>evidence/MORE_EXAMPLES_BUILD.json</code>. It builds documents and
+does not execute device actions. The separate .1 PDF/DOCX/TeX handbooks
+remain preserved reference editions; these new .3 guides are MD/HTML. A
+successful document build is separate from model tests, actual
+IOC/client checks, native UI observation and operator-observed hardware
+acceptance.</p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

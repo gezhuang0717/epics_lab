@@ -1,0 +1,37 @@
+{
+  "status": "sources_ready",
+  "records": 6,
+  "language_editions": 12,
+  "physical_tested": false,
+  "legacy_code_executed": false,
+  "example_network": "192.168.50.0/24",
+  "example_ips_are_owner_endpoints": false,
+  "generator_sha256": "7e7c638c87e4fede83e0854b14ea12155be5844c2db3c0a1e7f5a4e741756af5",
+  "catalogue_sha256": "66918bc20e0161dca1283b0d84f6bbe21d49b916551914d21d6a678bca5ec250",
+  "source_hashes": {
+    "system-build": {
+      "en": "0e23443bcb7fa1dc7ca87f6071843afb326ef5fdd430d7d8561966bd5e1936e6",
+      "zh": "3501df5c9dce42c94c5dc0977cfe785f95a62c431b8f10ab0f07903d512fbd57"
+    },
+    "device-wago": {
+      "en": "07c909ec39ef1a88e222a1684b62dce06dda1975caca6e38ec546cadab0bd6e3",
+      "zh": "71b3f40ba91863023a126911471dcfb8e72dc361a59c5b2e3e525358f7da29a1"
+    },
+    "device-iseg": {
+      "en": "77ef18bb55460f9d63f5bca656e5f83a17b230629c0d86bbe70106b3b5fc90b3",
+      "zh": "fb4775533f1d24ea21879f7af5f36c2dff7aff5f8e0cbcdbc3bb58c44d2954ff"
+    },
+    "device-valves": {
+      "en": "2cb4d124adaa2d5e70e95efb990b18a05d69db096eed1d5645eec2f87364e0d1",
+      "zh": "e3a9766228c58f5c94b387ebc48b4f930033e7f59d53e773fd4d8872dd4a964e"
+    },
+    "device-gauges": {
+      "en": "911e5241753216d0dd7a19a1c7a2f46b52a030c57ba4835e7e79d913497d0bbd",
+      "zh": "9c3816846348f6953bac3522b9ac0f920975e231155f16aab140ca8e13434068"
+    },
+    "device-mass-flow": {
+      "en": "67e886e8ea3041bbf063da7f5edd282a93e0ec50db2955a9cc6a785b56e84477",
+      "zh": "7a9b27cbf0cc051341fb81e193f3b5ac009981bb0655cd748aa64b4656464eda"
+    }
+  }
+}

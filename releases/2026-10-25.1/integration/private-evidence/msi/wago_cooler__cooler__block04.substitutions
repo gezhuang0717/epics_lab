@@ -1,0 +1,13 @@
+file "templates/ai_average.template" { pattern
+{      P,           R,      PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC,        SCAN}
+{RAPTOR:, Energy:IMon, Cooler_AI,     15,   15,    0,  100,    0,  100,    2, ".5 second"}
+                                                                           
+                                                                           
+                                                                           
+                                                                                 
+
+{RFQ:, DE3:Current50pA, Cooler_AI,     21,   15,    0,  100,    0,  100,    2, ".5 second"}
+{RFQ:, DE3:Current05nA, Cooler_AI,     21,   15,    0,  1,    0,  100,    2, ".5 second"}
+{RFQ:, DE3:Current5nA, Cooler_AI,     21,   15,    0,  10,    0,  100,    2, ".5 second"}
+                                                                                                                
+}

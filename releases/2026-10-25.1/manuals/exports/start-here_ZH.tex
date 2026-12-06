@@ -1,0 +1,355 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={从这里开始 第一次实验与保存},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{从这里开始 第一次实验与保存}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{完成第一次实验并保存}\label{ux5b8cux6210ux7b2cux4e00ux6b21ux5b9eux9a8cux5e76ux4fddux5b58}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  在这台 Mac 保持 PSSD 连接。在访达按 Command Shift G 打开以下目录，双击
+  \textbf{\seqsplit{Start\_Lab\_Studio.command}}，保持其终端窗口打开。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\end{Highlighting}
+\end{Shaded}
+\item
+  在 Studio 侧栏选择真空项目，第一次使用 \textbf{Quick preview
+  快速预览}。阅读目的及初始状态要求。快速预览只缩短观察时间，过程方程和控制器增益与完整实验相同。
+\item
+  点击 \textbf{Start simulation 启动模拟}，等待
+  \textbf{SIM}、已连接及来源数据新鲜。仅打开程序不会启动 IOC。
+\item
+  点击 \textbf{Enable outputs 使能输出}，再点 \textbf{Run experiment
+  运行实验}。观察当前阶段和曲线，依次为抽气、漏气、漏气后恢复、通气、通气后恢复。引导实验运行期间不要修改手动控制。
+\item
+  等待实验进入终态。判定完成前阅读失败阶段或停止确认。标称保持时间不包含连接、确认和稳定等待时间。
+\item
+  点击 \textbf{Save experiment 保存实验}，再点 \textbf{Open report
+  打开报告}。记下程序显示的真实保存目录。在报告查找项目
+  ID、运行档、阶段观察、曲线、实际采集的模拟样本与最终状态。保存错误不代表已有结果。
+\item
+  点击 \textbf{STOP all
+  全部停止}，等待输出禁用和停止确认，再通过程序结束模拟。重新打开保存报告；报告是只读记录，不发送命令。
+\end{enumerate}
+
+如果数据已经陈旧、其他实例占用端口或阶段失败，按后面的排查步骤处理并保留失败记录。能够找到并重开第一次结果后，再尝试完整实验。
+
+\section{LED
+与按钮基础课}\label{led-ux4e0eux6309ux94aeux57faux7840ux8bfe}
+
+在这台 Mac 上预计用 5--10
+分钟完成。这是学习时间估计，尚不是新用户实测成绩。 你将设置两盏虚拟
+LED、记录一次按键、保存报告，再停止实验。 开始前不用读完整手册、不用懂
+Python，也不用连接电子元件。
+
+\subsection{从这里开始}\label{ux4eceux8fd9ux91ccux5f00ux59cb}
+
+网站负责提供阅读指南，另一个桌面窗口负责运行虚拟实验。
+在网站点击课程链接，不会启动模拟。 这台 Mac 已安装本项目依赖。请保持
+PSSD 硬盘连接。 使用本次 \texttt{2026-10-25.1} 版本，保留此前版本。
+
+\subsubsection{1.
+打开桌面程序------约一分钟}\label{ux6253ux5f00ux684cux9762ux7a0bux5e8fux7ea6ux4e00ux5206ux949f}
+
+\textbf{操作：} 在 Finder 中按
+\textbf{\seqsplit{Command–Shift–G}}，粘贴以下文件夹路径并按回车：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\end{Highlighting}
+\end{Shaded}
+
+双击 \textbf{\seqsplit{Start\_First\_Lesson.command}}。可能同时出现
+Terminal 窗口，暂时让它保持打开。 \textbf{应看到：} EPICS Lab 桌面和
+\textbf{L001} 课程，其中组合了案例 \textbf{1} 和 \textbf{6}。
+\textbf{如果没出现：} 检查 PSSD
+是否已挂载、文件夹名称是否一致。双击无法启动时，使用下方 Terminal
+备用方法。
+
+\subsubsection{2.
+启动虚拟实验------约一分钟}\label{ux542fux52a8ux865aux62dfux5b9eux9a8cux7ea6ux4e00ux5206ux949f}
+
+\textbf{操作：} 保持选择 \textbf{L001}，点击一次 \textbf{Start
+simulation}（启动模拟）。等待几秒建立连接。 \textbf{应看到：}
+\textbf{SIM} 模式、已连接且正在更新的数据、两个彩色 LED
+圆圈和醒目的按键计数。 全新模拟启动后，计数从 \textbf{0} 开始，LED
+初始处于未输出状态。 \textbf{如果显示断连或数据过期：}
+先等待连接再继续。若另有一个训练模拟器正在运行，请关闭它；训练端口一次只能由一个实例使用。
+
+\subsubsection{3.
+允许虚拟输出------几秒钟}\label{ux5141ux8bb8ux865aux62dfux8f93ux51faux51e0ux79d2ux949f}
+
+\textbf{操作：} 点击 \textbf{Enable outputs}（使能输出）。
+\textbf{应看到：} 输出状态变成 enabled。发出设置请求前，两盏 LED
+的数值仍为零。 \textbf{如果仍未使能：}
+检查模拟是否已连接。停止或重启后，需要再次明确点击使能。
+
+\subsubsection{4. 设置两盏
+LED------约一分钟}\label{ux8bbeux7f6eux4e24ux76cf-ledux7ea6ux4e00ux5206ux949f}
+
+\textbf{操作：} 点击 \textbf{Red 25\%}（红灯 25\%），等待确认，再点击
+\textbf{Green 75\%}（绿灯 75\%）。 \textbf{应看到：} 红色圆圈的
+\textbf{ACK} 数值为 \textbf{25\%}，绿色圆圈为 \textbf{75\%}。
+圆圈提供直观提示，比较设置时以数字为准。 \textbf{如果 ACK 没变化：}
+检查使能及连接状态。只有请求值发生变化，还不能说明模拟器接受了请求。
+若数据过期或断连，点击
+\textbf{STOP}，停止并重新启动模拟，重新使能，再做本步骤。
+
+\subsubsection{5.
+记录一次按键------约一分钟}\label{ux8bb0ux5f55ux4e00ux6b21ux6309ux952eux7ea6ux4e00ux5206ux949f}
+
+\textbf{操作：} 记下当前醒目的计数。点击一次 \textbf{Press + release
+once}（按下并松开一次），等待下次更新。 \textbf{应看到：} 计数增加
+\textbf{一}；通常为 \textbf{0 → 1}，也可以是所记数值 \textbf{N → N +
+1}。 不用一直按住键盘按键，也不用连接实物按钮。
+\textbf{如果计数没增加：}
+检查是否有已连接的最新数据。等待更新后再点击，避免额外点击造成混淆。
+屏幕上的步骤清单可帮助你确认已完成哪些入门操作。
+
+\subsubsection{6.
+保存并查看结果------约两分钟}\label{ux4fddux5b58ux5e76ux67e5ux770bux7ed3ux679cux7ea6ux4e24ux5206ux949f}
+
+\textbf{操作：} LED 确认值仍为 \textbf{25\% / 75\%} 时，点击一次
+\textbf{Save my first run}（保存我的首次运行）。 \textbf{应看到：}
+桌面显示完整结果文件夹路径。接着点击 \textbf{Open my
+result}（打开我的结果），在浏览器查看 HTML 报告。
+这里不会弹出选择文件夹的对话框。程序在本版本的 \texttt{outputs}
+文件夹中自动新建目录：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1/outputs/first{-}lesson{-}YYYYMMDD{-}HHMMSS{-}microseconds/}
+\end{Highlighting}
+\end{Shaded}
+
+日期时间部分会替换为实际保存时间。查找结果时，使用桌面显示的真实完整路径。
+在报告中找到保存的 LED 确认值和按键计数。这是已保存的模拟数据记录。
+\textbf{如果浏览器没打开：} 点击 \textbf{Open my
+result}（打开我的结果）；或在 Finder 按
+\textbf{\seqsplit{Command–Shift–G}}，粘贴显示的结果目录，再双击
+\texttt{report.html}。 \textbf{如果保存报错：} 保持桌面打开，检查 PSSD
+是否可用且有剩余空间，再重试。不能把错误提示当作保存成功。
+
+\subsubsection{7.
+正确停止，再打开保存的结果------约一分钟}\label{ux6b63ux786eux505cux6b62ux518dux6253ux5f00ux4fddux5b58ux7684ux7ed3ux679cux7ea6ux4e00ux5206ux949f}
+
+\textbf{操作：} 点击 \textbf{STOP}。等待两盏 LED 的确认值都回到
+\textbf{0\%}，输出变为 disabled。 然后点击 \textbf{Stop
+simulation}（停止模拟）。 \textbf{应看到：}
+虚拟实验停止，结果文件夹路径仍可找到。 点击 \textbf{Open my
+result}，再次阅读保存的报告。其中仍是第 6 步保存时的数值。 \textbf{如果
+LED 确认值未归零：} 检查连接和状态提示，不能直接认定 STOP
+已获得确认。停止模拟并保留错误文字。
+打开报告不会发送设备命令。以后可用高级 \textbf{Reopen}
+操作选择已保存文件夹进行检查。
+
+\subsection{做完以后，再理解这些词}\label{ux505aux5b8cux4ee5ux540eux518dux7406ux89e3ux8fd9ux4e9bux8bcd}
+
+\textbf{EPICS} 是一套工具，让控制面板与实验设备交换带名称的数值和命令。
+\textbf{PV}（过程变量）就是一个有名称的值，例如 LED
+占空比或按键计数。本课可以一直隐藏 \textbf{Advanced PV table}（高级 PV
+表）。 \textbf{IOC}
+是提供这些数值、处理请求的程序；这里由它在本机提供虚拟设备。
+\textbf{Duty}（占空比）表示每个重复开关周期中``开''的时间百分比。这里的
+\textbf{25\% / 75\%} 是模拟设置。 \textbf{ACK}
+表示模拟驱动已确认设置，不代表独立仪器测得的实物亮度。
+保存的报告说明你完成了一次本机软件实验，没有测试实物设备。
+
+\subsection{启动文件打不开时}\label{ux542fux52a8ux6587ux4ef6ux6253ux4e0dux5f00ux65f6}
+
+打开 Terminal，把下面两行一起粘贴进去，按回车：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd} \StringTok{\textquotesingle{}/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1\textquotesingle{}}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab run }\AttributeTok{{-}{-}config}\NormalTok{ examples/first\_lesson.json }\AttributeTok{{-}{-}desktop}
+\end{Highlighting}
+\end{Shaded}
+
+使用桌面期间保持这个 Terminal 窗口打开。若出现错误，请保留完整原文。
+``Address already in use''
+通常表示已有训练实例占用了端口；关闭该实例后再重试。 若提示找不到
+\texttt{epics\_lab}，检查 \texttt{cd} 路径。若 Python
+文件不存在，说明项目运行时不可用；只打开文档网页不能运行实验。
+
+\subsection{接下来学什么}\label{ux63a5ux4e0bux6765ux5b66ux4ec0ux4e48}
+
+完成 L001 后，依次尝试 \textbf{案例 15：电位器}、\textbf{案例
+25：DS18B20 温度}、\textbf{案例 12：ADC 模数转换模块}。
+一次跟随一个案例的指南；L001 的百分比快捷按钮属于本入门课。
+它们依次帮助你理解变化的输入、带单位和质量状态的温度，以及如何将模拟输入转换成数值。
+进入实物阶段前，必须核实该设备的准确板卡/模块身份、供电、信号电平、接线和总线分配。
+
+\subsection{三个自检问题}\label{ux4e09ux4e2aux81eaux68c0ux95eeux9898}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  哪两个 ACK 数字说明模拟器接受了你的 LED 请求？
+\item
+  点击一次 \textbf{Press + release once} 前后，计数分别是多少？
+\item
+  能否找到保存的 \texttt{report.html}，并在停止模拟后重新打开？
+\end{enumerate}
+
+能回答这三个问题，就完成了第一节虚拟实验课。请把桌面显示的结果路径记在笔记中。
+
+\section{选择下一本手册}\label{ux9009ux62e9ux4e0bux4e00ux672cux624bux518c}
+
+保存一个结果后，换电脑时阅读安装手册，理解概念时阅读基础手册，下一次实验阅读对应套件、设备族或项目手册。完整合订本包含全部主题，是参考书，不是第一次运行前的必读材料。
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{start-here}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/FIRST\_STEPS\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

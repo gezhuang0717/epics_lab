@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS18B20 temperature | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="lesson-25_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><!-- EPICS .3 PRACTICE LINK START --><aside class="card"><a href="practice_25_en.html"><strong>Do a named-control experiment</strong></a><p>Current .3 controls, exact examples, saving and STOP.</p></aside><!-- EPICS .3 PRACTICE LINK END --><h1 id="case-25-ds18b20-temperature">Case 25 DS18B20 temperature</h1>
+<p>B5 · Linux 1-wire sysfs</p>
+<h2 id="learning-goal">Learning goal</h2>
+<p>Document overlay setup as explicit installation step, CRC, unique
+identity and conversion cadence.</p>
+<h2 id="principle-and-worked-example">Principle and worked example</h2>
+<p>DS18B20 data read through Linux 1-wire includes a CRC result and
+temperature text. Accept a temperature only after valid CRC and complete
+parsing for the configured device ID. A malformed record must retain
+invalid quality instead of being silently converted to 0 degrees
+Celsius.</p>
+<h2 id="prerequisites-and-equipment">Prerequisites and equipment</h2>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified DS18B20 temperature module, a suitable
+controller/interface, verified power and any required driver/level
+translation. Exact part numbers and ratings remain unverified.</p>
+<h2 id="source-and-inspection">Source and inspection</h2>
+<p>Source reference: <code>25.DS18B20温度传感器实验.ipynb</code>.
+Original source SHA256:</p>
+<p><code>68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248</code></p>
+<p>modprobe w1-gpio/w1-therm at import; scans all /sys/bus/w1/devices
+and keeps last nonmaster ID; t/1000.</p>
+<ul>
+<li>Import changes kernel state; CRC ignored; parse error returns0;
+arbitrary sensor selection, double read and busy loop.</li>
+</ul>
+<h2 id="connections-and-resource-allocation">Connections and resource
+allocation</h2>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+</tbody>
+</table>
+<p>Verify sensor type, parasite/externally powered topology, pull-up and
+explicitly selected unique sensor ID; GPIO overlay pin not given by
+notebook.</p>
+<h2 id="pv-reference">PV reference</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:25:</code> HW:
+<code>TRAIN:HW:KIT:25:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TEMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>SENSOR:ID</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>CRC:OK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guided-simulation">Guided simulation</h2>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 25. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h2 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h2>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>Parse positive, negative and valid0C files with CRC metadata.</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Missing/short/bad CRC/unparsable payload gives invalid quality,
+never valid0C.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Reject invalid acquisition settings; no actuator limit test for this
+input-only lesson.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>Not an actuator lesson; pausing acquisition marks quality PAUSED and
+preserves the last sample timestamp.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceptance-records">Acceptance records</h2>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. Verify selected ID,
+compare steady temperatures with reference and reconnect the same
+device.</p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

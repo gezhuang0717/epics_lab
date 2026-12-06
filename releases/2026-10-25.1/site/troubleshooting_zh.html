@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故障排查 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="troubleshooting_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="current" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="故障排查">故障排查</h1>
+<h2 id="找不到-pv">找不到 PV</h2>
+<p>运行 doctor 和 validate-config，确认模拟进程、回环发现地址和
+6064/6065 端口，关闭重复教学实例。先读取已知 PV，再判断通信成功。</p>
+<h2 id="数据陈旧或失联">数据陈旧或失联</h2>
+<p>检查 SIM:FAULT、QUALITY、CONNECTED、AGE、TIMESTAMP，恢复
+normal。重连后明确重新使能输出；重新打开记录不能回放命令。</p>
+<h2 id="无法保存">无法保存</h2>
+<p>选择新的可写目录并检查空间，保留失败信息。用 report
+打开完整运行包，确认其证据类别。</p>
+<h2 id="依赖不匹配">依赖不匹配</h2>
+<p>安装、doctor、IOC 与桌面都使用同一个 Python 3.12 环境，旧 PyQt
+应用保留独立环境。</p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

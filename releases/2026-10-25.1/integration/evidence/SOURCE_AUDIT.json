@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "evidence_class": "source_inventory_and_static_analysis_only",
+  "generator": "integration/tools/audit_servers.py",
+  "generator_sha256": "4c257be2842ea8bbfa08d45d4ccee8e17becc0d41a7945913777b3b15518e08e",
+  "summary": {
+    "file_count": 157,
+    "bytes": 1479054,
+    "families": 12,
+    "extensions": {
+      ".cmd": 15,
+      ".db": 19,
+      ".md": 1,
+      ".pdf": 1,
+      ".proto": 1,
+      ".py": 6,
+      ".sh": 1,
+      ".substitutions": 22,
+      ".template": 82,
+      ".txt": 8,
+      "<none>": 1
+    },
+    "record_definitions": 352,
+    "substitution_rows": 574,
+    "modbus_maps": 81,
+    "transport_declarations": 36,
+    "dependency_declarations": 148,
+    "unresolved_dependencies": 79,
+    "parser_findings": 49,
+    "alias_declarations": 31,
+    "protocol_files": 1,
+    "rf_driver_bindings": 15,
+    "dbpf_declarations": 126
+  },
+  "legacy_source_executed": false,
+  "network_device_contacted": false,
+  "output_sha256": {
+    "SERVER_DEPENDENCIES.csv": "26a43554ec238905194c873b3a0a441405f45374f2d3836f8b00e2f2346bb26f",
+    "SERVER_FAMILIES.csv": "37bc636077d9e73b5f1ad30c2f0abc99b2d927160aa4ba87eff044b108b694d1",
+    "SERVER_FILES.csv": "0843277235cb404c2854f93a9c4256204afec121e2285f651b3486de62722c3b",
+    "SERVER_INSTANCES.csv": "7764387f46ff2094af674d2ec89ccb925a7677e688a042e6fdf590c4549f6377",
+    "SERVER_MODBUS_MAPS.csv": "1078c5c2e28abd8305f1020b673d678bfc8907d7660752ed78dc5813c6430695",
+    "SERVER_OWNERSHIP_CONFLICTS.json": "98ebbd4fcbbca6c70f00633fee0dbf422b827135c24e03b5f87e535539ceccbc",
+    "SERVER_RECORDS.csv": "565e3f9cac608691a2bbce479d84ffeac990d7cff440af26fd084601ed5c74da",
+    "SERVER_REUSE_PROVENANCE.json": "5c4fc959fdeed1cb46cef2f752111c6ec170015dbf7bdde7bf6be3eb672057aa",
+    "SERVER_SOURCE_INVENTORY.json": "9c24ad18e02879243551b574ecec7427f72cc2b78894335c33cf46e7da99c9cf"
+  }
+}

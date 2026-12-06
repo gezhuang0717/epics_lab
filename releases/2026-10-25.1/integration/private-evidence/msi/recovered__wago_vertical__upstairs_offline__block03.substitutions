@@ -1,0 +1,6 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai.template"{pattern
+{P,    R,  PORT,  OFFSET, BITS, EGUL,   EGUF,   PREC,   SCAN,  MDEL, UNIT}
+{Offline,     SparkSource:IMon,  Offline_AI, 25,     15,     0,     20,   2,   "1 second", 0.01, "mA"}          
+{Offline,    SparkSkimmer:IMon,  Offline_AI,  9,     15,     0,    100,   2,   "1 second", 0.1, "% max"}          
+{Offline,    HV_Offset:IMon,  Offline_AI,  13,     15,     0,    100,   2,   "1 second", 0.1, "% max"} 
+}

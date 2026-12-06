@@ -1,0 +1,26 @@
+file "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/integration/vendor/asyn-R4-46/db/asynRecord.db" { pattern
+{P, R, PORT, ADDR, IMAX, OMAX}
+{SWYard2: OctetAsyn, SWYard2, 0,	80, 80}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+{SWYard2, FC:LLimit, SWYard2_DI, 10, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{SWYard2, FC:RLimit, SWYard2_DI, 11, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{SWYard2, FC:Move, SWYard2_DO, 4, "off", "on", 0, 0}
+{SWYard2, FC:ChDir, SWYard2_DO, 5, "off", "on", 0, 0}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{SWYard2, FC:Position, SWYard2_AI, 7, 15, 0.0, 10.0, 0.0, 10.0, 1, ".1 second"}
+{SWYard2, Temperature, SWYard2_AI, 8, 15, 0.0, 3276.7, 0.0, 3276.7, 1, "1 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+}

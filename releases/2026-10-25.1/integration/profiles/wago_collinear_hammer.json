@@ -1,0 +1,82 @@
+{
+  "id": "wago_collinear_hammer",
+  "title_en": "Grounding hammer, door and HV request/interlock logic",
+  "title_zh": "接地锤、门禁和高压请求/联锁逻辑",
+  "connection_state": "DISCONNECTED",
+  "runtime_available": false,
+  "auto_start": false,
+  "restore_outputs": false,
+  "interface": "Modbus TCP",
+  "dependencies": [
+    "EPICS Base",
+    "asyn",
+    "modbus",
+    "global_wago_templates"
+  ],
+  "record_definition_refs": [
+    "wago_collinear_hammer/collinear_hammer.db#record1",
+    "wago_collinear_hammer/collinear_hammer.db#record2",
+    "wago_collinear_hammer/collinear_hammer.db#record3",
+    "wago_collinear_hammer/collinear_hammer.db#record4",
+    "wago_collinear_hammer/collinear_hammer.db#record5",
+    "wago_collinear_hammer/collinear_hammer.db#record6",
+    "wago_collinear_hammer/collinear_hammer.db#record7",
+    "wago_collinear_hammer/collinear_hammer.db#record8",
+    "wago_collinear_hammer/wago_DO_control_with_interlocks.template#record1",
+    "wago_collinear_hammer/wago_DO_control_with_interlocks.template#record2",
+    "wago_collinear_hammer/wago_DO_control_with_interlocks.template#record3",
+    "wago_collinear_hammer/wago_DO_control_with_interlocks.template#record4"
+  ],
+  "future_pv_names": [
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0130",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0131",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0132",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0133",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0134",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0135",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0136",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0137",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0138",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0139",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0140",
+    "TRAIN:SIM:LEGACY:WAGO_COLLINEAR_HAMMER:R0141"
+  ],
+  "observed_modbus_maps": [
+    {
+      "source": "wago_collinear_hammer/st_wago_collinear_hammer.cmd",
+      "family": "wago_collinear_hammer",
+      "line": 21,
+      "port_name": "collinear_hammer_DO",
+      "transport_port": "collinear-hammer",
+      "slave": "0",
+      "function": "5",
+      "start_address": "0",
+      "length": "8",
+      "data_type": "0",
+      "poll_ms": "1",
+      "plc_type": "Wago",
+      "verified_process_image": false
+    },
+    {
+      "source": "wago_collinear_hammer/st_wago_collinear_hammer.cmd",
+      "family": "wago_collinear_hammer",
+      "line": 22,
+      "port_name": "collinear_hammer_DI",
+      "transport_port": "collinear-hammer",
+      "slave": "0",
+      "function": "2",
+      "start_address": "0",
+      "length": "8",
+      "data_type": "0",
+      "poll_ms": "100",
+      "plc_type": "Wago",
+      "verified_process_image": false
+    }
+  ],
+  "manual_en": "manuals/exports/server-wago_collinear_hammer_EN.html",
+  "manual_zh": "manuals/exports/server-wago_collinear_hammer_ZH.html",
+  "static_contract_test": "PASS",
+  "native_driver_test": "BLOCKED: dependency build and replacement transport required",
+  "physical_test": "UNVERIFIED: exact device, connection and commissioning required",
+  "limit": "Names identify source definitions, not expanded installed hardware channels; no legacy startup or transport is imported."
+}

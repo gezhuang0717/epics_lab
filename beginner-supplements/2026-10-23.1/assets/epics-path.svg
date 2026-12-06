@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-labelledby="title desc">
+<title id="title">EPICS roles and connections / EPICS角色与连接</title><desc id="desc">The client communicates with an IOC over Channel Access. A backend connects the IOC to a simulator or an identified physical device. Power is a separate connection.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#185c68"/></marker></defs>
+<rect width="1080" height="470" fill="#fff"/>
+<g font-family="Arial, 'Songti SC', sans-serif" fill="#173641">
+<text x="35" y="42" font-size="25" font-weight="bold">Software data path / 软件数据路径</text>
+<g fill="#eaf4f3" stroke="#185c68" stroke-width="2"><rect x="35" y="85" width="205" height="120" rx="10"/><rect x="310" y="85" width="205" height="120" rx="10"/><rect x="585" y="85" width="205" height="120" rx="10"/><rect x="860" y="85" width="185" height="120" rx="10"/></g>
+<g font-size="20" text-anchor="middle"><text x="137" y="125">Client / 客户端</text><text x="137" y="160">GUI · recorder</text><text x="412" y="125">IOC / 服务器</text><text x="412" y="160">Named PVs</text><text x="687" y="125">Backend / 后端</text><text x="687" y="160">Driver or model</text><text x="952" y="125">Device / 设备</text><text x="952" y="160">SIM or verified HW</text></g>
+<g stroke="#185c68" stroke-width="3" marker-end="url(#arrow)"><path d="M245 145H300"/><path d="M520 145H575"/><path d="M795 145H850"/></g>
+<text x="250" y="235" font-size="17">Channel Access: network data / 网络数据</text>
+<rect x="680" y="295" width="330" height="75" rx="10" fill="#fff2dc" stroke="#a26816" stroke-width="2"/>
+<text x="700" y="327" font-size="20">Verified supply / 已核实电源</text><text x="700" y="354" font-size="17">Supply and logic levels differ / 电源≠信号</text>
+<path d="M970 295V215" stroke="#a26816" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="35" y="327" font-size="20">Read · write request · monitor / 读取、写请求、监视</text>
+<text x="35" y="365" font-size="18">Request ≠ acknowledgement ≠ physical measurement</text><text x="35" y="395" font-size="18">请求、驱动确认、独立实测是不同证据。</text>
+<text x="35" y="442" font-size="16" fill="#52636a">Conceptual diagram only. No connector or physical pin allocation is specified. / 概念图，不是实物针脚接线图。</text>
+</g></svg>

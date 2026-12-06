@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PV 搜索 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="pv_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="current" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1>PV 搜索</h1><p>按完整 PV、后缀、案例号或课程名称搜索，结果链接到课程接口。</p><label for="pv-search">搜索案例或 PV 后缀</label><input id="pv-search" class="search" type="search" data-pv-search><div class="results" data-results aria-live="polite"></div><section id="common"><h2 id="device-common">DEVICE COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>string</td>
+<td>ro</td>
+<td>UTC</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:CODE</code></td>
+<td>integer</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>SAMPLE:PERIOD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="even">
+<td><code>STALE:AFTER</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="odd">
+<td><code>ACQ:ENABLE</code></td>
+<td>enum</td>
+<td>rw</td>
+<td></td>
+<td>configured parameter 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output-common">OUTPUT COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ENABLE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="odd">
+<td><code>ENABLED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>READBACK:KIND</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simulator-controls">SIMULATOR CONTROLS</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SIM:INPUT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>fixture</td>
+<td>-1000000 .. 1000000</td>
+</tr>
+<tr class="even">
+<td><code>SIM:FAULT</code></td>
+<td>string</td>
+<td>rw</td>
+<td></td>
+<td>ASCII ≤39 chars</td>
+</tr>
+<tr class="odd">
+<td><code>SIM:DELAY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>0 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>SIM:PRESS</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>0 .. 1</td>
+</tr>
+</tbody>
+</table>
+</section><section id="lab-vacuum"><h2>真空与气体 · SIM</h2><p><a href="lab-practice_vacuum_zh.html">控制示例与模型假设</a></p><table>
+<thead>
+<tr class="header">
+<th>PV</th>
+<th>读写</th>
+<th>显示单位</th>
+<th>CA 线路单位</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:MODE</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:CONNECTED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:OUTPUT:ENABLE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:OUTPUT:ENABLED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:STOP</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:STOP:ACK</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:FAULT:MODE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:QUALITY</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:DATA:AGE</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:TIMESTAMP</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:HEARTBEAT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:ERROR:TEXT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:PUMP:CMD</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:VALVE:CMD</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:FLOW:CMD</code></td>
+<td>rw</td>
+<td>sccm</td>
+<td>sccm</td>
+<td>0 … 10</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:LEAK:CMD</code></td>
+<td>rw</td>
+<td>mbar</td>
+<td>mbar</td>
+<td>0 … 0.01</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:PUMP:ACK</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:VALVE:ACK</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:VACUUM:FLOW:ACK</code></td>
+<td>ro</td>
+<td>sccm</td>
+<td>sccm</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:VACUUM:PRESSURE:RB</code></td>
+<td>ro</td>
+<td>mbar</td>
+<td>mbar</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section><section id="lab-supply"><h2>直流电源与限流 · SIM</h2><p><a href="lab-practice_supply_zh.html">控制示例与模型假设</a></p><table>
+<thead>
+<tr class="header">
+<th>PV</th>
+<th>读写</th>
+<th>显示单位</th>
+<th>CA 线路单位</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:MODE</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:CONNECTED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:OUTPUT:ENABLE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:OUTPUT:ENABLED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:STOP</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:STOP:ACK</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:FAULT:MODE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:QUALITY</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:DATA:AGE</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:TIMESTAMP</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:HEARTBEAT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:ERROR:TEXT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:VOLTAGE:CMD</code></td>
+<td>rw</td>
+<td>V</td>
+<td>V</td>
+<td>0 … 30</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:CURRENT:LIMIT</code></td>
+<td>rw</td>
+<td>A</td>
+<td>A</td>
+<td>0.01 … 3</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:LOAD:OHM</code></td>
+<td>rw</td>
+<td>ohm</td>
+<td>ohm</td>
+<td>1 … 1000</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:RAMP:RATE</code></td>
+<td>rw</td>
+<td>V/s</td>
+<td>V/s</td>
+<td>0.05 … 30</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:VOLTAGE:ACK</code></td>
+<td>ro</td>
+<td>V</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:VOLTAGE:RB</code></td>
+<td>ro</td>
+<td>V</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:CURRENT:RB</code></td>
+<td>ro</td>
+<td>A</td>
+<td>A</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:SUPPLY:POWER:RB</code></td>
+<td>ro</td>
+<td>W</td>
+<td>W</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:SUPPLY:REGULATION</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section><section id="lab-thermal"><h2>温度控制器 · SIM</h2><p><a href="lab-practice_thermal_zh.html">控制示例与模型假设</a></p><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>PV</th>
+<th>读写</th>
+<th>显示单位</th>
+<th>CA 线路单位</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:MODE</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:CONNECTED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:OUTPUT:ENABLE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:OUTPUT:ENABLED</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:STOP</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:STOP:ACK</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:FAULT:MODE</code></td>
+<td>rw</td>
+<td></td>
+<td></td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:QUALITY</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:DATA:AGE</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:TIMESTAMP</code></td>
+<td>ro</td>
+<td>s</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:HEARTBEAT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:ERROR:TEXT</code></td>
+<td>ro</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:SETPOINT:CMD</code></td>
+<td>rw</td>
+<td>degC</td>
+<td>degC</td>
+<td>22 … 65</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:DISTURBANCE:CMD</code></td>
+<td>rw</td>
+<td>degC/s</td>
+<td>degC/s</td>
+<td>-0.5 … 0.5</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:KP:CMD</code></td>
+<td>rw</td>
+<td>%/degC</td>
+<td>%/degC</td>
+<td>1 … 30</td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:KI:CMD</code></td>
+<td>rw</td>
+<td>%/(degC*s)</td>
+<td>%/C/s</td>
+<td>0 … 5</td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:SETPOINT:ACK</code></td>
+<td>ro</td>
+<td>degC</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:TEMP:RB</code></td>
+<td>ro</td>
+<td>degC</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:HEATER:RB</code></td>
+<td>ro</td>
+<td>%</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TRAIN:SIM:LAB:THERMAL:ERROR:RB</code></td>
+<td>ro</td>
+<td>degC</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>TRAIN:SIM:LAB:THERMAL:INTEGRAL:RB</code></td>
+<td>ro</td>
+<td>%</td>
+<td>%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>CA 单位字段最多 8 字节。KI 使用 %/C/s，其中 C 指 degC 温差，换算到显示单位 %/(degC*s) 的比例为 1。</p></section></main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "evidence_class": "native_EPICS_Base_soft_channel_training",
+  "generated_utc": "2026-10-25T16:00:45.269378+00:00",
+  "prefix": "TRAIN:SIM:ZERO1:",
+  "ports": [
+    6264,
+    6265
+  ],
+  "checks": {
+    "ports_free_before": true,
+    "disabled_start": true,
+    "resource_conflict_detected": true,
+    "explicit_enable_and_calculated_echo": true,
+    "ao_native_drive_limit": "31V request clamped to10V by native ao record",
+    "stop_disables": true,
+    "restart_no_replay": true,
+    "save_reopen_csv": true,
+    "owned_processes_and_ports_cleaned": true
+  },
+  "physical_hardware": "not_used",
+  "legacy_sources_executed": false,
+  "readback_meaning": "calculated echo, not an independent measurement",
+  "source_sha256": {
+    "integration/tools/validate_zero1.py": "8ce832693de79b62b8d893340d8308613171cfe916b0c80c2b53b3374cea5c9a"
+  },
+  "binary_sha256": {
+    "softIoc": "b15a7891958a4c36cf8cd264a554512b7110061baf3b44d6fa9691a551d78fbe",
+    "caget": "8e09a154e727c57bce6ef47dd1c70c03a994095664a9cfeaa745ad0347a830dd",
+    "caput": "e6a3309c930507ec8a952835fba54bbba1332115fb4346de78c43b655e48b4a3"
+  },
+  "outputs": {
+    "integration/evidence/zero1-20261025-160045-196727/zero1.db": "afac1403c2dae15d22e5e8cd24aef5fd15ce608e91687526fd14ab3102072bfb",
+    "integration/evidence/zero1-20261025-160045-196727/._zero1.db": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "integration/evidence/zero1-20261025-160045-196727/repeater.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integration/evidence/zero1-20261025-160045-196727/._repeater.log": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "integration/evidence/zero1-20261025-160045-196727/ioc-1.log": "90e0447af1bcd40ee10f5559f4faa44ba6548901255634d302e47b87fa087fea",
+    "integration/evidence/zero1-20261025-160045-196727/._ioc-1.log": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "integration/evidence/zero1-20261025-160045-196727/ioc-2.log": "90e0447af1bcd40ee10f5559f4faa44ba6548901255634d302e47b87fa087fea",
+    "integration/evidence/zero1-20261025-160045-196727/._ioc-2.log": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "integration/evidence/zero1-20261025-160045-196727/events.csv": "297131dde39edac55ffbc3541a5747ffce0a4dcd2dd3869889e66fe15b29bca4",
+    "integration/evidence/zero1-20261025-160045-196727/._events.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "integration/evidence/zero1-20261025-160045-196727/report.html": "7914bc4c3b533af4ea72a520e68790be3574ff6064983e6e9f86a12134075608",
+    "integration/evidence/zero1-20261025-160045-196727/._report.html": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5"
+  },
+  "result_folder": "integration/evidence/zero1-20261025-160045-196727"
+}

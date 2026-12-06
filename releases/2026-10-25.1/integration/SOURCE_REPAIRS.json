@@ -1,0 +1,137 @@
+[
+  {
+    "id": "R01",
+    "source": "all .cmd / substitutions",
+    "title_en": "Dependency closure and versions",
+    "detail_en": "Recover global templates from the hash-recorded IGISOL candidate, then supply compatible Base/asyn/modbus/StreamDevice/HPRF builds. A recoverable reference is not the original installed revision.",
+    "title_zh": "依赖闭合和版本",
+    "detail_zh": "从已记录哈希的 IGISOL 候选来源恢复全局模板，再提供兼容的 Base/asyn/modbus/StreamDevice/HPRF 构建；可恢复的引用并不等于原实验室安装版本。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R02",
+    "source": "all .cmd / .db / .py",
+    "title_en": "Namespace, endpoint and resource ownership",
+    "detail_en": "Replace laboratory endpoints and production PV names in a new profile. One physical connection has one owner. Eight endpoint hash groups occur in more than one family, including historical variants; do not launch every legacy IOC together.",
+    "title_zh": "命名空间、端点和资源所有权",
+    "detail_zh": "在新配置中替换实验室端点和生产 PV 名称；每个实物连接只能有一个所有者。八组端点哈希跨越多个系列（含历史版本），不能把旧 IOC 全部同时启动。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R03",
+    "source": "wago_mrtof/db/bo_bit.template:7; global templates",
+    "title_en": "Startup processing and command replay",
+    "detail_en": "PINI YES/1/RUNNING and initialization fanouts can process outputs or restore requested/on-off values. The recovered bo_bit template also scans outputs every0.1s. Stage read-only startup, explicit enable and no output replay; test restart/reconnect separately.",
+    "title_zh": "启动处理和命令重放",
+    "detail_zh": "PINI YES/1/RUNNING 与初始化 fanout 可能处理输出或恢复设定/开关值；恢复的 bo_bit 模板还每0.1秒扫描输出。需只读启动、明确使能且不重放输出，并分别测试重启与重连。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R04",
+    "source": "recovered spellman_MPS_series_io_with_interlocks.template:64-147",
+    "title_en": "Do not inherit bypass as a safety decision",
+    "detail_en": "The legacy template contains a low-demand threshold branch and a 1200-second temporary interlock bypass. Preserve as reviewed historical logic only; a future hardware profile needs separately approved hardwired protection and policy.",
+    "title_zh": "不得直接继承联锁旁路作为安全决策",
+    "detail_zh": "旧模板含低设定值阈值分支和 1200 秒临时联锁旁路。仅作为已审阅的历史逻辑保存；未来实物配置需要独立批准的硬接线保护和策略。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R05",
+    "source": "all drvModbusAsynConfigure declarations",
+    "title_en": "Verify the actual process image",
+    "detail_en": "Function2/4 reads and5/6 writes, lengths, signedness, masks and 512/256 offsets are source settings only. Confirm exact WAGO controller, ordered modules, terminal widths and electrical ranges before connecting.",
+    "title_zh": "核实实际过程映像",
+    "detail_zh": "功能码 2/4 读、5/6 写、长度、符号、掩码及 512/256 偏移均只是源代码设定。连接前核实 WAGO 控制器、模块顺序、端子宽度与电气范围。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R06",
+    "source": "wago_mrtof/db/WAGO_analog_IO.template:35; mrtof.substitutions:4-12",
+    "title_en": "Separate device calibration",
+    "detail_en": "A hard-coded correction is embedded in the template instantiated for multiple channels. Re-establish per-device calibration, polarity, units and measurement evidence; do not carry one supply correction to every channel.",
+    "title_zh": "分离设备校准",
+    "detail_zh": "被多个通道实例化的模板含硬编码修正；需逐设备重建校准、极性、单位及测量证据，不可把一台电源的修正套到所有通道。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R07",
+    "source": "wago_frontend/st_frontend.cmd:46; wago_vertical",
+    "title_en": "Complete and reconcile startup files",
+    "detail_en": "Frontend calls modbusInterposeConfig for a commented-out transport; vertical contains no startup script. Resolve these explicitly and select current files over backups before declaring any native IOC usable.",
+    "title_zh": "补齐并协调启动文件",
+    "detail_zh": "前端对已注释掉的传输端口调用 modbusInterposeConfig；垂直束线缺少启动脚本。须明确修复并选择当前文件而非备份，才能声明原生 IOC 可用。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R08",
+    "source": "teslameter/teslaing.py:4-8; picoammeter.py:24",
+    "title_en": "Remove import-time device discovery/open",
+    "detail_en": "teslaing.py enumerates VISA resources and opens a TCPIP resource at import; picoammeter.py creates a VISA resource manager at import. Constructors/start methods must own deferred connection and bounded cleanup.",
+    "title_zh": "消除导入时设备探测/打开",
+    "detail_zh": "teslaing.py 导入即枚举 VISA 并打开 TCPIP 资源；picoammeter.py 导入即创建 VISA 管理器。连接应延迟到明确的构造/启动流程，并有界地清理。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R09",
+    "source": "teslameter/picoammeter.py:44-114",
+    "title_en": "RBD parser and transaction errors",
+    "detail_en": "Constructor writes filter/range/interval defaults. Identification assumes a nonempty reply; sample parser assumes field count, numeric value and a supported SI prefix. Add strict model/response/unit checks, finite timeouts and invalid-data quality; preserve valid negative current.",
+    "title_zh": "RBD 解析和事务错误",
+    "detail_zh": "构造器会写滤波/量程/间隔默认值；识别假定回复非空，采样假定字段数、数值和 SI 前缀有效。需严格型号/回复/单位校验、有界超时和无效数据质量，同时保留合法负电流。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R10",
+    "source": "teslameter/pcaspy_picoammeter.py:14-89",
+    "title_en": "Align writable PV schema and worker lifecycle",
+    "detail_en": "Only Current and Filter are declared. Range/Interval are mapped but not declared; RESET/TEST/ACKNOWLEDGE queue types are not handled. Writes lack explicit success, broad exceptions hide failures, reads lack a failure path and cleanup can reference an uncreated driver. Add serialization, bounds, error status and guaranteed shutdown.",
+    "title_zh": "对齐可写 PV 与工作线程生命周期",
+    "detail_zh": "实际只声明 Current 和 Filter；Range/Interval 有映射但未声明，RESET/TEST/ACKNOWLEDGE 队列类型未处理。写入无明确成功返回，广泛异常隐藏失败，读取缺错误路径，清理可能引用未创建的 driver；需串行化、边界、错误状态和可靠关闭。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R11",
+    "source": "wago_collinear/steer_focus/steer_focus_EPICS_functionality.py",
+    "title_en": "Steer/focus initialization and races",
+    "detail_en": "Initialization writes CA values, recursive reconnect can grow the stack, callbacks race with polling and two-plate updates are not atomic. Separate pure forward/inverse equations, finite validation and acknowledgement from explicit serialized output application; cancellation must not reverse relay polarity on reconnect.",
+    "title_zh": "偏转/聚焦初始化与竞态",
+    "detail_zh": "初始化写 CA 值，递归重连可能累积调用栈，回调与轮询存在竞态，双极板更新并非原子事务。需分离纯正/逆变换、数值校验、确认与明确的串行输出；重连不能自动切换极性继电器。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R12",
+    "source": "mrtof_pressure/moxa-mrtof-pressure.proto:6-18; PDFpp23-27",
+    "title_en": "VACOM framing, CRC and timeout",
+    "detail_en": "The source requests ASCII mbar data in a24-byte VACOM frame, so %f is plausible. Validate full response length, ACK/NAK, command, finite value and CRC16(0xA001, init0xFFFF). The300ms reply limit is shorter than the manual500ms maximum. Test fragmentation, corruption, timeout and resynchronization.",
+    "title_zh": "VACOM 帧、CRC 与超时",
+    "detail_zh": "源代码用 24 字节 VACOM 帧请求 ASCII mbar 数据，%f 本身合理。需校验完整长度、ACK/NAK、命令、有限数值与 CRC16(0xA001，初值0xFFFF)。300ms 回复限制短于手册的500ms 上限；需测试分片、损坏、超时与重同步。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R13",
+    "source": "recovered labctl/epics_patches/hprf/hprf_driver.cpp:441-481,595-637",
+    "title_en": "Model-specific RF capability and identity parsing",
+    "detail_en": "The patched candidate recognizes33120A/33210A/33220A/33250A/33520B. For33120A query_output assumes true and set_output returns success without sending OFF. char model[10] with sscanf width10 also leaves no space for a terminator for a10-character token. Inspect/repair the working copy and test exact models before compiling or using hardware.",
+    "title_zh": "RF 型号能力与识别解析",
+    "detail_zh": "补丁候选识别 33120A/33210A/33220A/33250A/33520B。对33120A，query_output 假定开，set_output 不发送 OFF 就返回成功；char model[10] 配 sscanf 宽度10 也没有给10字符标识符留终止符位置。构建或接实物前需在工作副本中检查修复并逐型号测试。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R14",
+    "source": "12 record definitions listed in SERVER_SOURCE_INVENTORY.json",
+    "title_en": "Duplicate alarm fields and accepted short rows",
+    "detail_en": "Twelve records repeat HSV or ZSV. The37 short substitution rows omit a trailing SCAN column that the recovered bo_bit template does not consume; their official macro expansion succeeds. msi also accepts comma/whitespace delimiters, including vertical adjacent quoted values. These accepted formatting cases are not syntax defects. Verify intended alarm fields and recheck macro contracts if the selected template changes.",
+    "title_zh": "重复报警字段与可接受短行",
+    "detail_zh": "十二个记录重复 HSV 或 ZSV。37 个短替换行省略尾部 SCAN 列，而恢复的 bo_bit 模板不使用该宏，官方宏展开成功。msi 也支持逗号/空白分隔，包括垂直束线相邻引号值。这些可接受格式不是语法故障；需核实报警字段，并在所选模板更换时重新检查宏契约。",
+    "status": "identified; future working-copy repair and regression required"
+  },
+  {
+    "id": "R15",
+    "source": "README.md; recovered templates and HPRF headers",
+    "title_en": "Source licence and publication",
+    "detail_en": "Repository README is a stock template with no actual licence grant. Recovered driver has authorship but no licence declaration in the inspected files. Keep original licensed/raw material and private expansions local; publish independently authored interfaces only after a licence/provenance review.",
+    "title_zh": "源码许可与发布",
+    "detail_zh": "仓库 README 是默认模板，没有实际许可授权。已检查的恢复驱动有作者信息但无许可声明。原始/受许可资料及私有展开结果保留本地；经许可和来源审查后再发布独立编写的接口。",
+    "status": "identified; future working-copy repair and regression required"
+  }
+]

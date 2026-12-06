@@ -1,0 +1,298 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Controls  operation  recording and analysis},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Controls operation recording and analysis}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{Understand the Studio
+controls}\label{understand-the-studio-controls}
+
+Use \textbf{English / 中文} to switch primary help and project titles.
+Controls remain bilingual so the same button can be identified in either
+manual. Project cards select a complete guided experiment;
+\textbf{Manual controls} opens the preserved individual device controls
+for separate experiments.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2958}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7042}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Action and observation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Start simulation & Starts the owned local IOC and client; inspect
+connection, mode, quality and source age \\
+Enable outputs & Explicitly permits simulated actuators; it does not run
+a project \\
+Run experiment & Starts the selected project and profile after its
+initial-state checks \\
+STOP all & Sends the priority stop path; check
+\seqsplit{acknowledgements} rather than assuming the click succeeded \\
+Save experiment & Saves actual recorded simulator samples, project state
+and supporting files to a new directory \\
+Open report & Opens the saved HTML report; it does not write PVs \\
+Reopen & Stops live work and shows a saved record read only; it does not
+replay requests \\
+Manual controls & Opens device-level named fields and presets; use
+outside a guided sequence \\
+\end{longtable}
+
+Select \textbf{Quick preview} to learn phase transitions. Select
+\textbf{Full experiment} for the longer observation windows and stated
+\seqsplit{near-equilibrium} comparisons. Quick preview does not
+accelerate model time or change controller gains. Project switching,
+cancellation, failure, STOP, and restart are distinct states; read the
+visible state and retain an incomplete run instead of labelling it
+successful.
+
+\section{Save and interpret the complete
+result}\label{save-and-interpret-the-complete-result}
+
+Save before changing the project or restarting the simulation. Always
+use the exact directory displayed by Studio under
+\texttt{outputs/studio-\textless{}project-id\textgreater{}-YYYYMMDD-HHMMSS-microseconds/}.
+Keep the whole folder together so its configuration, recorded samples,
+command/event records, phase summary, plots and integrity hashes remain
+associated.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3834}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6166}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Saved file
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{project-report.html}} & Main Studio report opened by Open
+report \\
+\texttt{\seqsplit{project-results.json}} & Project state, profile, phase
+observations and stop confirmation \\
+\texttt{\seqsplit{project-points.csv}} & Phase or plateau sample means and actual
+final values \\
+\texttt{project-trace.csv} & Full unique source samples with time,
+quality and units \\
+\texttt{project-trend.svg} & Editable plots derived from recorded
+samples \\
+\texttt{\seqsplit{project-events.jsonl}} & Project transition and failure events \\
+\texttt{\seqsplit{project-manifest.json}} & Derived file hashes bound to the raw
+bundle manifest and project definition \\
+\texttt{manifest.json} and \texttt{report.html} & Raw bundle integrity
+manifest and general scalar report \\
+\end{longtable}
+
+CSV supports numerical inspection and SVG supports editable plots.
+Retain the raw JSONL files and their manifest alongside these derived
+project files.
+
+Record project ID, QUICK or FULL profile, actual initial values,
+completed phases, duration, quality and final status. Reported plateau
+means must come from recorded simulator samples after the phase's
+settling/hold conditions; nominal setpoints are not measured plateaus. A
+cancelled, failed or stopped partial run must retain that state in its
+report.
+
+A completed sequence may stop outputs before saving. Its final voltage,
+heater, pump or valve \seqsplit{acknowledgement} can therefore be zero.
+Compare the earlier phase samples, recorded ranges and phase results,
+not only the final card. Stopped thermal models retain temperature and
+cool passively; STOP does not instantly reset them to 22 degC.
+
+Use \textbf{Reopen} to inspect a previous result. Reopening must not
+enable outputs, run a sequence, or replay commands. Read-only records
+cannot be saved as if they were new live experiments. Start a new
+simulation for a new experiment. Keep the original result unchanged.
+
+\section{4 Experiment operation connections and
+principles}\label{experiment-operation-connections-and-principles}
+
+Use the generated lesson pages for all 41 source cases. Each contains
+the learning principle, source provenance, interface, source pin/address
+observations, physical verification questions, PV list, guided
+simulation exercises and separate acceptance records. The course groups
+digital/PWM, ADC, \seqsplit{environmental/I²C,} framed inputs, ranging,
+displays and motion without hiding individual cases.
+
+Every physical wire table must include source terminal, destination
+terminal, pin numbering scheme, signal direction, voltage domain, wire
+label and verification evidence. Separate power from logic connections
+and show the driver stage explicitly where required. Do not join source
+notebook wiring profiles simply because the simulator can run all cases
+together. Repeated GPIO numbers and the MPU6050/DS1307 0x68 collision
+require a new allocation.
+
+The optical teaching fields in case 38 are synthetic. Their heart-rate
+and oxygen validity flags remain false; they are not physiological
+measurements. Flame and gas teaching inputs are synthetic threshold
+exercises and do not establish protective functions. Motion position
+based on commanded steps stays labelled commanded, because real steps
+can be missed.
+
+\section{6 Recording scans and analysis
+workflows}\label{recording-scans-and-analysis-workflows}
+
+A run bundle should identify its \seqsplit{schema/release,}
+configuration, source catalogue hash, command history, UTC times,
+quality, scalar samples, events and any raw-file references. Preserve
+integer identifiers when acquisition formats require them. A report must
+read the bundle without issuing device commands. Keep original
+acquisition formats when integrating existing scanners or studios.
+
+For a simple teaching scan, choose one bounded request variable, state
+its limits, list the intended values and record
+\seqsplit{acknowledgement} plus quality at every point. Stop on invalid,
+stale or disconnected data according to the declared procedure. A
+synthetic curve demonstrates workflow only; it does not validate
+instrument calibration or a scientific inference.
+
+Mulberry, PyMassScanner, TrapLab, Cloudberry and GSI studios retain
+their own interfaces and environments. Later integration uses documented
+adapters or versioned file bundles. A numerical model can publish
+bounded job status without becoming a physical controller. Use the local
+laboratory catalogue and work packages to choose the next specific
+adapter family.
+
+A phase must satisfy both its wall-clock hold and the elapsed timestamps
+of observed source samples. Cached data cannot complete the source hold.
+In \texttt{\seqsplit{project-points.csv}}, \texttt{hold\_s} records wall time and
+\texttt{source\_hold\_s} records source exposure; the corresponding JSON
+field is \texttt{\seqsplit{source\_hold\_duration\_s}}. Nominal holds are minimum
+observation windows; \seqsplit{acknowledgements,} settling and
+communication add to the actual run duration.
+
+On a laptop display, scroll the experiment body vertically to reach
+results and the saved path. Start, Enable, Run and STOP remain visible
+above the scroll area.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{\seqsplit{operation-recording}}. Source hashes are recorded with
+this ID in \href{../CATALOGUE.json}{the catalogue}. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

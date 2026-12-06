@@ -1,0 +1,6 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_trap/templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+                                               
+                                                                                   
+                                                                                            
+}

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Device  protocol and PV reference</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="reference_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Device protocol and PV reference</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#device-protocol-and-pv-reference" id="toc-device-protocol-and-pv-reference">5 Device protocol and PV
+reference</a></li>
+<li><a href="#shared-kit-pv-contracts" id="toc-shared-kit-pv-contracts">Shared kit PV contracts</a></li>
+<li><a href="#device-common" id="toc-device-common">DEVICE
+COMMON</a></li>
+<li><a href="#output-common" id="toc-output-common">OUTPUT
+COMMON</a></li>
+<li><a href="#simulator-controls" id="toc-simulator-controls">SIMULATOR
+CONTROLS</a></li>
+<li><a href="#vacuum-and-gas" id="toc-vacuum-and-gas">Vacuum and
+gas</a></li>
+<li><a href="#dc-supply-and-current-limit" id="toc-dc-supply-and-current-limit">DC supply and current
+limit</a></li>
+<li><a href="#temperature-controller" id="toc-temperature-controller">Temperature controller</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="device-protocol-and-pv-reference">5 Device protocol and PV
+reference</h1>
+<p>The portable authority is <code>epics_lab/data/cases.json</code>.
+Tables in the lesson pages and website are generated from it. Production
+laboratory PV names and endpoints do not belong in the training
+configuration. The two namespace forms are
+<code>TRAIN:SIM:KIT:&lt;case&gt;:</code> and the reserved future
+<code>TRAIN:HW:KIT:&lt;case&gt;:</code>. This release rejects an
+unsupported hardware configuration.</p>
+<p>Suffixes use uppercase spelling. Units and configured limits
+accompany numeric fields. Never infer an output-enable command for every
+instrument model; capability differences belong in an adapter’s explicit
+model profile. Physical WAGO integration requires the exact controller,
+ordered terminals, register map and process image. A generic Modbus
+example is not a commissioned map.</p>
+<p>The IOC owns a bounded request stream. A late response cannot
+acknowledge a newer command. Restart and reconnect do not replay
+output-enable or motion commands. Each physical connection will have one
+owner and serialized bounded operations. Current simulator behavior and
+future physical guarantees require their own validation records.</p>
+<h1 id="shared-kit-pv-contracts">Shared kit PV contracts</h1>
+<h1 id="device-common">DEVICE COMMON</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>string</td>
+<td>ro</td>
+<td>UTC</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:CODE</code></td>
+<td>integer</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>SAMPLE:PERIOD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="even">
+<td><code>STALE:AFTER</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="odd">
+<td><code>ACQ:ENABLE</code></td>
+<td>enum</td>
+<td>rw</td>
+<td></td>
+<td>configured parameter 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="output-common">OUTPUT COMMON</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ENABLE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="odd">
+<td><code>ENABLED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>READBACK:KIND</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="simulator-controls">SIMULATOR CONTROLS</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SIM:INPUT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>fixture</td>
+<td>-1000000 .. 1000000</td>
+</tr>
+<tr class="even">
+<td><code>SIM:FAULT</code></td>
+<td>string</td>
+<td>rw</td>
+<td></td>
+<td>ASCII ≤39 chars</td>
+</tr>
+<tr class="odd">
+<td><code>SIM:DELAY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>0 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>SIM:PRESS</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="vacuum-and-gas">Vacuum and gas</h1>
+<p><code>TRAIN:SIM:LAB:VACUUM:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PUMP:CMD</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>VALVE:CMD</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="odd">
+<td><code>FLOW:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>sccm</td>
+<td>0 … 10</td>
+</tr>
+<tr class="even">
+<td><code>LEAK:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>mbar</td>
+<td>0 … 0.01</td>
+</tr>
+<tr class="odd">
+<td><code>PUMP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VALVE:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FLOW:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>sccm</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PRESSURE:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>mbar</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="dc-supply-and-current-limit">DC supply and current limit</h1>
+<p><code>TRAIN:SIM:LAB:SUPPLY:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>VOLTAGE:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V</td>
+<td>0 … 30</td>
+</tr>
+<tr class="even">
+<td><code>CURRENT:LIMIT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>A</td>
+<td>0.01 … 3</td>
+</tr>
+<tr class="odd">
+<td><code>LOAD:OHM</code></td>
+<td>float</td>
+<td>rw</td>
+<td>ohm</td>
+<td>1 … 1000</td>
+</tr>
+<tr class="even">
+<td><code>RAMP:RATE</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V/s</td>
+<td>0.05 … 30</td>
+</tr>
+<tr class="odd">
+<td><code>VOLTAGE:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VOLTAGE:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CURRENT:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>A</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>POWER:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>W</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REGULATION</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="temperature-controller">Temperature controller</h1>
+<p><code>TRAIN:SIM:LAB:THERMAL:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SETPOINT:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC</td>
+<td>22 … 65</td>
+</tr>
+<tr class="even">
+<td><code>DISTURBANCE:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC/s</td>
+<td>-0.5 … 0.5</td>
+</tr>
+<tr class="odd">
+<td><code>KP:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>%/degC</td>
+<td>1 … 30</td>
+</tr>
+<tr class="even">
+<td><code>KI:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>%/(degC*s); CA %/C/s (scale 1)</td>
+<td>0 … 5</td>
+</tr>
+<tr class="odd">
+<td><code>SETPOINT:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TEMP:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEATER:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>INTEGRAL:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The individual kit manuals contain every case-specific PV table,
+named request, range, formula and source observation. The three
+laboratory manuals contain all nine presets; the three Studio manuals
+contain complete phase definitions. Hardware prefixes remain
+reserved.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>reference</code>. Source hashes are recorded with
+this ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the
+listed maintained sources or code metadata and rebuild; generated
+manuals are not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/lab_models.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

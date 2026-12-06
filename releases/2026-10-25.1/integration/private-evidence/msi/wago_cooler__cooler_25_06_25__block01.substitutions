@@ -1,0 +1,4 @@
+file "../global_wago_templates/ai_FR_calib.template" { pattern
+{              P,     R,      PORT,           OFFSET,   BITS,   EGUL, EGUF,    PREC,        SCAN}
+{Cooler, Pressure:FR,         Cooler_AI,      20,       15,     0,    10,      4,           ".5 second"}
+}

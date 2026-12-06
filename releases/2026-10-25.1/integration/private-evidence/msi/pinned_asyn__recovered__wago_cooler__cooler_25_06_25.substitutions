@@ -1,0 +1,236 @@
+                                                    
+                                                
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_FR_calib.template" { pattern
+{              P,     R,      PORT,           OFFSET,   BITS,   EGUL, EGUF,    PREC,        SCAN}
+{Cooler, Pressure:FR,         Cooler_AI,      20,       15,     0,    10,      4,           ".5 second"}
+}
+
+
+                          
+                                   
+                                                           
+                                                                                                              
+                                                                                                               
+                                                                                
+                                                                                            
+  
+
+                 
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/bo_bit_with_HIGH.template" {
+  pattern {P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, HIGH}
+    {RFQ:, BendToTrapRelaySet, Cooler_platform_DO, 0, Straight/Laser, Trap, NO_ALARM, NO_ALARM, 0}
+    {RFQ:, BendToLaserRelaySet, Cooler_platform_DO, 1, Straight/Trap, Laser, NO_ALARM, NO_ALARM, 0}
+                                                                               
+    {RFQ:, RF:PowerSocketOnOffSet, Cooler_DO, 0, On, Off, NO_ALARM, NO_ALARM, 1}
+	{RFQ:, Platform:Discharger,    Cooler_DO, 1, "off", "on", NO_ALARM, NO_ALARM, 0}
+                                                                   
+	{RAPTOR:, Discharger,    Cooler_DO, 2, "off", "Discharging", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, RF:Trigger:Source,    Cooler_DO, 3, "continuous", "TTL", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, DO:4,    Cooler_DO, 4, "off", "on", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, DO:5,    Cooler_DO, 5, "off", "on", NO_ALARM, NO_ALARM, 0}
+    
+              
+    {Cooler:, PlatformISEG:Power,    Cooler_platform_DO, 0, "on", "off", NO_ALARM, MAJOR, 0}
+}
+
+               
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+                           
+{Cooler:, Platform:IMon, Cooler_AI, 4, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+{Cooler:, SkimmerPlateExtract:IMon, Cooler_AI, 11, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+{Cooler:, SkimmerPlateAccum:IMon, Cooler_AI, 13, 15, 0.0, 100, 0.0, 100,            1, ".5 second"}
+
+                                                                                          
+{Cooler:, Line:IMon,  Cooler_platform_AI, 16, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+
+}
+
+                         
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/ai_average.template" { pattern
+{      P,           R,      PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC,        SCAN}
+{RAPTOR:, Energy:IMon, Cooler_AI,     15,   15,    0,  100,    0,  100,    2, ".5 second"}
+                                                                           
+                                                                           
+                                                                           
+                                                                                 
+                                                                                   
+                                                                                            
+                                                                                          
+                                                                                          
+                                                                                                                
+}
+
+                 
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+                                                                                     
+}
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P     ,   R,              PORT_AO, OFFSET_AO,   PORT_AI, OFFSET_AI,PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                            ILK_PV2,                   ILK_PV3}
+{SWYard, STS5X       ,  SWYard_AO,          6,  SWYard_AI,        6,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STS5Y       ,  SWYard_AO,          7,  SWYard_AI,        7,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3A-       ,  SWYard_AO,          8,  SWYard_AI,        8,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3A+       ,  SWYard_AO,          9,  SWYard_AI,        9,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3B-       ,  SWYard_AO,         10,  SWYard_AI,       10,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3B+       ,  SWYard_AO,         11,  SWYard_AI,       11,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, FocS1       ,  SWYard_AO,         12,  SWYard_AI,       12,      0,       0,    0, 12000,      0, 20000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STQ1X       ,  SWYard_AO,         13,  SWYard_AI,       13,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STQ1Y       ,  SWYard_AO,         14,  SWYard_AI,       14,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DU2+       ,  SWYard_AO,         16,  SWYard_AI,       16,      0,       0,    0,  5000,      0,  5000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DD2-       ,  SWYard_AO,         17,  SWYard_AI,       17,      0,       0,    0, 5000,      0, 5000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DR2+       ,  SWYard_AO,         18,  SWYard_AI,       18,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DL2-       ,  SWYard_AO,         19,  SWYard_AI,       19,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+
+}
+
+                                                              
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_manual_relay.template"{ pattern
+{P,                        R,      PORT, OFFSET,     ZNAM,   ONAM}
+{SWYard,  DU2+:On, SWYard_DO,      16,      "Off",       "On"}
+{SWYard,  DD2-:On, SWYard_DO,      17,      "Off",       "On"}
+{SWYard,  DR2+:On, SWYard_DO,      18,      "Off",       "On"}
+{SWYard,  DL2-:On, SWYard_DO,      19,      "Off",       "On"}
+}
+
+                                                    
+                                                                                                             
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO.template"{ pattern
+{     P,                   R,   PORT_AO, OFFSET_AO, BITS_AO,      PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL, DRVH,   EGUL,  EGUF}
+
+                         
+
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+
+
+                    
+{Cooler,                 DE1, Cooler_AO,         0,      15,    Cooler_AI,         0,      15,       3,       0,    0, 6000,      0, 10000}
+{Cooler,                 DE2, Cooler_AO,         1,      15,    Cooler_AI,         1,      15,       3,       0,    0, 4000,      0, 10000}
+{Cooler,            Platform, Cooler_AO,         2,      15,    Cooler_AI,         2,      15,       3,       0,    0, 3000,      0,  3000}
+{Cooler,                 EE1, Cooler_AO,         3,      15,    Cooler_AI,         3,      15,       3,       0,    0, 3000,      0,  3000}
+{   RFQ,       PullPlateOpen, Cooler_AO,         6,      15,    Cooler_AI,         6,      15,       3,       0,    0,  300,      0,  2000}
+{   RFQ,     PullPlateClosed, Cooler_AO,         7,      15,    Cooler_AI,         7,      15,       3,       0,    0,  200,      0,  1000}
+{   RFQ,       PushPlatePush, Cooler_AO,        10,      15,    Cooler_AI,         8,      15,       3,       0,    0,  500,      0,  1000}
+{Cooler, SkimmerPlateExtract, Cooler_AO,        11,      15,    Cooler_AI,        10,      15,       3,       0,    0,  400,      0,  1000}
+{Cooler,   SkimmerPlateAccum, Cooler_AO,        13,      15,    Cooler_AI,        12,      15,       3,       0,    0,  500,      0,  1000}
+
+                                        
+{   RFQ,             DCMini1, Cooler-2_AO,         0,      15, Cooler-2_AO_RB,         0,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,             DCMini2, Cooler-2_AO,         1,      15, Cooler-2_AO_RB,         1,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,            DCBunch1, Cooler-2_AO,         2,      15, Cooler-2_AO_RB,         2,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,      	    DCBunch2, Cooler-2_AO,         3,      15, Cooler-2_AO_RB,         3,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,      EndPlateClosed, Cooler-2_AO,         4,      15, Cooler-2_AO_RB,         4,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,                 DC8, Cooler-2_AO,         5,      15, Cooler-2_AO_RB,         5,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,        EndPlateOpen, Cooler-2_AO,         6,      15, Cooler-2_AO_RB,         6,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,       PushPlateOpen, Cooler-2_AO,         7,      15, Cooler-2_AO_RB,         7,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,                 DC1, Cooler-2_AO,         8,      15, Cooler-2_AO_RB,         8,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,                 DC6, Cooler-2_AO,         9,      15, Cooler-2_AO_RB,         9,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,                 DC9, Cooler-2_AO,        10,      15, Cooler-2_AO_RB,        10,      15,       3,       0,    0,   10,      0,    10}
+{   RFQ,      PushPlateAccum, Cooler-2_AO,        11,      15, Cooler-2_AO_RB,        11,      15,       3,       0,    0,   10,      0,    10}
+
+
+ 
+                    
+{Laser, LQPL1, Cooler_platform_AO, 0,      15,   Cooler_platform_AI, 0,     15,       3,       0,    0,  3000,      0,  3000}
+{Laser, LQPR1, Cooler_platform_AO, 1,      15,   Cooler_platform_AI, 1,     15,       3,       0,    0,  5000,      0,  5000}
+{Laser, LQPS4, Cooler_platform_AO, 2,      15,   Cooler_platform_AI, 2,     15,       3,       0,    0,  5000,      0,  5000}
+{Laser, LQPL2, Cooler_platform_AO, 3,      15,   Cooler_platform_AI, 3,     15,       3,       0,    0,  3000,      0,  3000}
+{Laser, STL1X, Cooler_platform_AO, 4,      15,   Cooler_platform_AI, 4,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, STL1Y, Cooler_platform_AO, 5,      15,   Cooler_platform_AI, 5,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, STL2X, Cooler_platform_AO, 6,      15,   Cooler_platform_AI, 6,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, STL2Y, Cooler_platform_AO, 7,      15,   Cooler_platform_AI, 7,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, FocL1, Cooler_platform_AO, 8,      15,   Cooler_platform_AI, 8,     15,       3,       0,    0,  1000,      0,  2000}
+{Laser, STL3X, Cooler_platform_AO, 9,      15,   Cooler_platform_AI, 9,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, STL3Y, Cooler_platform_AO,10,      15,   Cooler_platform_AI,10,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, FocL2, Cooler_platform_AO,11,      15,   Cooler_platform_AI,11,     15,       3,       0,    0,  2000,      0,  2000}
+{Cooler, FocQ1,Cooler_platform_AO,12,      15,   Cooler_platform_AI,12,     15,       3,       0,    0,  3000,      0,  3000}
+{Laser, EE2  , Cooler_platform_AO,13,      15,   Cooler_platform_AI,13,     15,       3,       0,    0,  2000,      0,  2000}
+{Cooler, QPR1, Cooler_platform_AO,14,      15,   Cooler_platform_AI,14,     15,       3,       0,    0,  5500,      0,  10000}
+                                                                                                                               
+{Cooler, QPS4, Cooler_platform_AO,15,      15,   Cooler_platform_AI,15,     15,       3,       0,    0,  5000,      0,  5000}
+                                                                                  
+                                                                                                                              
+{Cooler, QPL1, Cooler_platform_AO,17,      15,   Cooler_platform_AI,17,     15,       3,       0,    0,   5000,      0,  5000}                      
+{Cooler, QPL2, Cooler_platform_AO,18,      15,   Cooler_platform_AI,18,     15,       3,       0,    0,   3000,      0,  3000}                      
+{Cooler, Line, Cooler_platform_AO,19,      15,   Cooler_platform_AI,19,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, CT_Rear, Cooler_platform_AO,20,      15,   Cooler_platform_AI,20,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, CT_Foc, Cooler_platform_AO,21,      15,   Cooler_platform_AI,21,     15,       3,       0,    0,  3000,      0,  3000}
+{Laser, CT_Front_L, Cooler_platform_AO,22,      15,   Cooler_platform_AI,22,     15,       3,       0,    0,  1000,      0,  1000}
+{Laser, CT_Front_H, Cooler_platform_AO,23,      15,   Cooler_platform_AI,23,     15,       3,       0,    0,  1000,      0,  1000}
+}
+
+
+
+
+
+                                                                    
+                           
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P,       R,                    PORT,         OFFSET, BITS, 	   EGUL,    EGUF,    LOPR,     HOPR,   PREC,  SCAN}
+{Cooler, RF1:DCsupply:current, Cooler_AI,    14,     15,          0.0,     10,      0.0,      10,     2,     ".5 second"}
+{Cooler, RF2:DCsupply:current, Cooler_AI,    15,     15,          0.0,     10,      0.0,      10,     2,     ".5 second"}
+{Cooler, RF3:DCsupply:current, Cooler_AI,    16,     15,          0.0,     10,      0.0,      10,     2,     ".5 second"}
+{Cooler, RF4:DCsupply:current, Cooler_AI,    17,     15,          0.0,     10,      0.0,      10,     2,     ".5 second"}
+
+{Cooler, Gasline:Pressure:Pi_Raw,Cooler_AI,  18,     15,          0.0,     10,      0.0,      10,     2,     ".5 second"}
+
+}
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/current_to_voltage_converter.template" { pattern
+{PV_inV,     PV_outI}
+{Cooler:RF1:DCsupply:current, Cooler:mainRF:DCsupply:X-}
+{Cooler:RF2:DCsupply:current, Cooler:mainRF:DCsupply:X+}
+{Cooler:RF3:DCsupply:current, Cooler:mainRF:DCsupply:Y+}
+{Cooler:RF4:DCsupply:current, Cooler:mainRF:DCsupply:Y-}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P,                                    R,                  PORT,OFFSET,   ZNAM,         ONAM,       ZSV,        OSV,       SCAN}
+{Cooler:Cage,         Status,    valves_fcs_etc1_DI,     2,  "Open",   "Secured",     MINOR,   NO_ALARM, "1 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+
+  
+{SWYard, STS5X:Polarity, SWYard_DO, 0, "left", "right", 0, 0}
+{SWYard, STS5Y:Polarity, SWYard_DO, 1, "up", "down", 0, 0}
+{SWYard, STQ1X:Polarity, SWYard_DO, 2, "left", "right", 0, 0}
+{SWYard, STQ1Y:Polarity, SWYard_DO, 3, "up", "down", 0, 0}
+
+{Vacuum, VQ10:ILK, Vacuum_DO, 26, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VQ60:ILK, Vacuum_DO, 28, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, Cooler:Gasline:Valve:ILK, Vacuum_DO, 29, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+
+{FCQ9,            InOutControl,         valves_fcs_etc1_DO,   0,       "In",          "Out",     MINOR,      NO_ALARM}
+{MORA:Valve,      VM1:Control,          valves_fcs_etc1_DO,   1,       "off",         "on",      0,          0}
+{MORA:Valve,      VM1:Interlock,        valves_fcs_etc1_DO,   2,       "interlocked", "ok",      MAJOR,      NO_ALARM}
+
+{Cooler,          HV:OnOff,                       Prog3_DO,   3,     "On", "Off", NO_ALARM, MAJOR}
+}
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_smooth.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{Cooler, HV:VMon_ana, Prog3_FB_AI,		1, 15, 0.0, 60000.0, 0.0, 60000.0, 2, ".5 second"}
+{Cooler,  HV:IMon_ana:Max, Prog3_FB_AI,	4, 15, 0.0, 1000.0, 0.0, 1.0, 4, ".5 second"}
+{Cooler,  HV:IMon_ana:Min, Prog3_FB_AI,	5, 15, 0.0, 1000.0, 0.0, 1.0, 4, ".5 second"}
+}
+
+
+                   
+                                 
+                                                                    
+                                                                     
+                                                                                                
+                                                                                               
+  

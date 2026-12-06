@@ -1,0 +1,24 @@
+{
+  "evidence_class": "DOCUMENT_STATIC_VALIDATION",
+  "passed": true,
+  "html_pages": 107,
+  "case_count": 41,
+  "bilingual_lesson_pages": 82,
+  "local_references_checked": 2131,
+  "runtime_pvs_indexed": 923,
+  "external_assets": 0,
+  "private_absolute_paths": 0,
+  "checks": [
+    "local links and anchors",
+    "same-page language switching",
+    "all-case EN/ZH PV coverage",
+    "all runtime PVs in offline search",
+    "matching EN/ZH command blocks",
+    "generated output hashes"
+  ],
+  "failures": [],
+  "limitations": [
+    "No browser or rendered page review is established by this static check",
+    "No physical-device or fresh-user acceptance is established"
+  ]
+}

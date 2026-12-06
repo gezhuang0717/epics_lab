@@ -1,0 +1,2 @@
+msi: Can't open file '../global_wago_templates/ai_average_v2.template'
+input: '' at 

@@ -1,0 +1,203 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Troubleshooting and recovery},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Troubleshooting and recovery}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{Troubleshoot one failure at a
+time}\label{troubleshoot-one-failure-at-a-time}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3261}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symptom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Next action and expected recovery
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No window & Run the exact interpreter command above and retain Terminal
+error text; confirm current folder and imports \\
+Address already in use & Close the laboratory instance you started; one
+owner is allowed on 6074/6075. Do not kill an unidentified process \\
+Disconnected or stale source & Preserve the failure text, STOP all,
+check the connection and restart the owned simulation; re-enable
+explicitly \\
+Run refuses to start & Read the initial-state condition, output
+permission, profile and quality; thermal projects need a fresh ambient
+start \\
+Request differs from readback & Check ACK, units, current limit, ramp
+rate and elapsed phase time; a supply in CC can correctly read below the
+voltage request \\
+A phase times out & Save the failed/partial record, inspect its command
+\seqsplit{acknowledgement} and source samples, then stop and retry from
+documented initial conditions \\
+Save fails & Check mounted PSSD, writable directory and free space;
+retain the error and retry to a new directory \\
+Report does not open & Use the displayed saved directory in Finder and
+open \texttt{\seqsplit{project-report.html}}; the raw scalar report is
+\texttt{report.html}. Do not assume a missing report was saved \\
+Chinese glyphs missing in an export & Use the project's font
+configuration and bundled renderer; preserve the failed render and
+review the new file's final pages \\
+\end{longtable}
+
+Do not clear an injected fault and assume that old requests should
+replay. The recovery path leaves outputs disabled until explicit enable.
+Do not replace a failure with an unqualified PASS because a later
+independent run succeeded.
+
+\section{Source freshness, ownership and
+restart}\label{source-freshness-ownership-and-restart}
+
+Inspect mode, connection, quality, source timestamp and output enable
+together. A connected transport may still contain an old sample. After
+STOP, restart, a fault or a device-family switch, enable explicitly; no
+automatic output replay is expected. Keep the exact error and save a
+partial run before recovery. For kit case 38, acquisition intentionally
+stops and its last sample becomes STALE: use its documented explicit
+acquisition restart. For case 9-1, a short pulse can be missed visually
+under scheduling load; its individual manual describes a three-second
+manual variation without changing the default recipe. Read each case's
+own expected quality and timeout before interpreting a retained value as
+a failure. An unexpected IOC sampling pause longer than 3 s latches STOP
+and \seqsplit{stale/disconnected} status: Reset or stop/start the owned
+simulation, then explicitly Enable outputs before another run.
+
+\section{Recording and export
+failures}\label{recording-and-export-failures}
+
+Keep an unsuccessful save distinct from a complete bundle. Do not edit
+existing run folders or replace original acquisition files with a
+derived CSV. Check free space, permissions and the displayed path, then
+save to a new folder. If a PDF or Word edition has missing glyphs,
+broken tables or clipped commands, retain its editable Markdown/TeX and
+rebuild with the configured fonts; generation alone is not visual
+acceptance.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{troubleshooting}. Source hashes are recorded with
+this ID in \href{../CATALOGUE.json}{the catalogue}. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

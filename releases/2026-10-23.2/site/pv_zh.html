@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PV 搜索 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-23.2 · 模拟器文档</small></a>
+<a id="language-switch" href="pv_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="first-steps_zh.html">第一个实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="current" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1>PV 搜索</h1><p>按完整 PV、后缀、案例号或课程名称搜索，结果链接到课程接口。</p><label for="pv-search">搜索案例或 PV 后缀</label><input id="pv-search" class="search" type="search" data-pv-search><div class="results" data-results aria-live="polite"></div><section id="common"><h2 id="device-common">DEVICE COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>string</td>
+<td>ro</td>
+<td>UTC</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:CODE</code></td>
+<td>integer</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>SAMPLE:PERIOD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="even">
+<td><code>STALE:AFTER</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="odd">
+<td><code>ACQ:ENABLE</code></td>
+<td>enum</td>
+<td>rw</td>
+<td></td>
+<td>configured parameter 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output-common">OUTPUT COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ENABLE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="odd">
+<td><code>ENABLED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>READBACK:KIND</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simulator-controls">SIMULATOR CONTROLS</h2>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SIM:INPUT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>fixture</td>
+<td>-1000000 .. 1000000</td>
+</tr>
+<tr class="even">
+<td><code>SIM:FAULT</code></td>
+<td>string</td>
+<td>rw</td>
+<td></td>
+<td>ASCII ≤39 chars</td>
+</tr>
+<tr class="odd">
+<td><code>SIM:DELAY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>0 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>SIM:PRESS</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>0 .. 1</td>
+</tr>
+</tbody>
+</table>
+</section></main></div><footer>2026-10-23.2 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

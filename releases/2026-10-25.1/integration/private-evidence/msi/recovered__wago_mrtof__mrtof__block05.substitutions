@@ -1,0 +1,4 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	            LOPR, HOPR, PREC, SCAN}
+{MRTOF, Magnetof:bias:IMon, MRTOF_AI, 5, 15, 0.0, 0.002, 0.0, 0.002, 1, ".5 second"}
+}

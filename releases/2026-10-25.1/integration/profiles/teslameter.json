@@ -1,0 +1,29 @@
+{
+  "id": "teslameter",
+  "title_en": "RBD picoammeter CA server plus separate unverified VISA teslameter probe",
+  "title_zh": "RBD 微微安计 CA 服务及独立未确认的 VISA 特斯拉计探测脚本",
+  "connection_state": "DISCONNECTED",
+  "runtime_available": false,
+  "auto_start": false,
+  "restore_outputs": false,
+  "interface": "RS232 VISA ASRL, separate TCPIP VISA candidate",
+  "dependencies": [
+    "Python",
+    "pcaspy",
+    "numpy",
+    "PyVISA",
+    "working VISA backend"
+  ],
+  "record_definition_refs": [],
+  "future_pv_names": [
+    "TRAIN:SIM:LEGACY:TESLAMETER:CURRENT",
+    "TRAIN:SIM:LEGACY:TESLAMETER:FILTER"
+  ],
+  "observed_modbus_maps": [],
+  "manual_en": "manuals/exports/server-teslameter_EN.html",
+  "manual_zh": "manuals/exports/server-teslameter_ZH.html",
+  "static_contract_test": "PASS",
+  "native_driver_test": "BLOCKED: dependency build and replacement transport required",
+  "physical_test": "UNVERIFIED: exact device, connection and commissioning required",
+  "limit": "Names identify source definitions, not expanded installed hardware channels; no legacy startup or transport is imported."
+}

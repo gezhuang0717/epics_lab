@@ -1,0 +1,27 @@
+[
+  {
+    "duty_percent": 0,
+    "period_ms": 0.5,
+    "high_time_ms": 0.0
+  },
+  {
+    "duty_percent": 25,
+    "period_ms": 0.5,
+    "high_time_ms": 0.125
+  },
+  {
+    "duty_percent": 50,
+    "period_ms": 0.5,
+    "high_time_ms": 0.25
+  },
+  {
+    "duty_percent": 75,
+    "period_ms": 0.5,
+    "high_time_ms": 0.375
+  },
+  {
+    "duty_percent": 100,
+    "period_ms": 0.5,
+    "high_time_ms": 0.5
+  }
+]

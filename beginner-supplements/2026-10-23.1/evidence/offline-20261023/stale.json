@@ -1,0 +1,32 @@
+[
+  {
+    "now_s": 0,
+    "value": 22.5,
+    "age_s": 0.0,
+    "quality": "GOOD"
+  },
+  {
+    "now_s": 1,
+    "value": 22.5,
+    "age_s": 1.0,
+    "quality": "GOOD"
+  },
+  {
+    "now_s": 2,
+    "value": 22.5,
+    "age_s": 2.0,
+    "quality": "GOOD"
+  },
+  {
+    "now_s": 3,
+    "value": 22.5,
+    "age_s": 3.0,
+    "quality": "STALE"
+  },
+  {
+    "now_s": 4,
+    "value": 22.5,
+    "age_s": 4.0,
+    "quality": "STALE"
+  }
+]

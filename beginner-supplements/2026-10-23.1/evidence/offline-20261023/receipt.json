@@ -1,0 +1,138 @@
+{
+  "scope": "bounded offline Python models only",
+  "time_utc": "2026-10-23T01:04:27.263320+00:00",
+  "python": "3.12.14",
+  "source_sha256": "e168d1ad4457f3bccddfecd6f526708a0aa9bf9f700693c8f4e7f55982aa8f82",
+  "results": [
+    {
+      "example": "ohms",
+      "rows": 4,
+      "checks": "passed",
+      "note": "Assumed 3.3 V source and 2.0 V LED drop; illustrative calculation, not approved wiring."
+    },
+    {
+      "example": "debounce",
+      "rows": 17,
+      "checks": "passed",
+      "note": "A sampled teaching filter; physical bounce and polling rate require measurement."
+    },
+    {
+      "example": "adc",
+      "rows": 6,
+      "checks": "passed",
+      "note": "Assumed 10-bit code and 3.3 V reference. Code scaling is not calibration or proof of a board's ADC."
+    },
+    {
+      "example": "smoothing",
+      "rows": 9,
+      "checks": "passed",
+      "note": "Smoothing trades noise reduction for delay; this deterministic trace is synthetic."
+    },
+    {
+      "example": "pwm",
+      "rows": 5,
+      "checks": "passed",
+      "note": "PWM toggles logic levels. It is not a general analog-voltage output."
+    },
+    {
+      "example": "protocol",
+      "rows": 12,
+      "checks": "passed",
+      "note": "In-memory line contract only; no bytes are sent to firmware or a serial port."
+    },
+    {
+      "example": "stale",
+      "rows": 5,
+      "checks": "passed",
+      "note": "A displayed number stays unchanged while its freshness becomes invalid."
+    },
+    {
+      "example": "late_reply",
+      "rows": 3,
+      "checks": "passed",
+      "note": "Sequence-aware protocol model; untagged serial protocols need a different resynchronization policy."
+    },
+    {
+      "example": "ramp",
+      "rows": 14,
+      "checks": "passed",
+      "note": "Imaginary low-range supply model. Fault handling here is not a real supply discharge or interlock."
+    },
+    {
+      "example": "scan",
+      "rows": 6,
+      "checks": "passed",
+      "note": "Finite synthetic scan cancelled before point 6; no output is sent to a device."
+    },
+    {
+      "example": "camera_metadata",
+      "rows": 3,
+      "checks": "passed",
+      "note": "Invented times with a labelled synthetic frame; no camera or clock synchronization was tested."
+    },
+    {
+      "example": "event_ids",
+      "rows": 4,
+      "checks": "passed",
+      "note": "Store uint64 identifiers as exact integers in supported formats or explicit decimal strings; avoid float conversion."
+    }
+  ],
+  "sha256": {
+    "._adc.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._adc.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._camera_metadata.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._camera_metadata.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._debounce.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._debounce.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._debounce.svg": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._event_ids.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._event_ids.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._late_reply.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._late_reply.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._ohms.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._ohms.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._protocol.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._protocol.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._pwm.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._pwm.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._ramp.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._ramp.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._report.html": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._scan.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._scan.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._smoothing.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._smoothing.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._stale.csv": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._stale.json": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "._synthetic-frame.svg": "01564d900ff6c424439a7cb8271947079ad3b5d1924260e820e2ef19aad685a5",
+    "adc.csv": "9585d3e0a3fbc10ee0c6885af21fcec23b54da1fb816eb5abc16ea47f2598b8b",
+    "adc.json": "57bb98c305c1181e3644a1d0d216cc618a2a8f575c768defbc90889f613eded4",
+    "camera_metadata.csv": "94667bef2ffeda02e49c46ae61843a490f9028b39c98a145516c0eb70e9c01cb",
+    "camera_metadata.json": "bdf872c897f9f6f67a712b9facac13eafef422fedf8c90cc79e59d18bc2b3bf3",
+    "debounce.csv": "e8ec4bf1cd651d1258eb633cc3ca289af24966b684305c579650e9143db37fea",
+    "debounce.json": "594438fa31954f53b4f3be9c8f20c9da2b45c13e50f1a9ee0fef2eeb2b64e558",
+    "debounce.svg": "90de3c2f94f588b3d14f122fe6c432e53f99b598d32f232e60de66aca9e407fd",
+    "event_ids.csv": "876a1be0f2d4fc13afdf6b57d26e3d02e7fbfc571e5c6f1bf0fc94a4ae99fe44",
+    "event_ids.json": "72e82a51b70dd8a2e81f476a70ae47df192008fa77efe4fc9f35ceb9c3a25a66",
+    "late_reply.csv": "c9fade7d7e3430205d59d7b3076902ace336a2b9333acf72b9cd61a851e4d282",
+    "late_reply.json": "109c4d585f9e07a9343af340e688893ecaecb0ca084ccd30408f3c5ce629185f",
+    "ohms.csv": "52da8bf4d361a4e986eaf9cd5e1d519677ca647f801293b28c81b26f7356f320",
+    "ohms.json": "d94e9846c161b5f74d9b401f1c56983041df1a9831b2e76d03de096cf5d2e0f9",
+    "protocol.csv": "67ba4d3879d59e3fa6034e8931865eb70ac5f23aa61c40be7c02c96319f8be1d",
+    "protocol.json": "06479010a7ad77be45c6cdac2a45091c29452c477231b2853992d3c6dedfc0f6",
+    "pwm.csv": "b7a82c5b26f5b59e777bd328f1f1fe7ca1303f8c359d42f07c17599e5796fc38",
+    "pwm.json": "079647925d076fba55f8da2a48ee077f1a86f51ec902ea921e4508ac50b34b19",
+    "ramp.csv": "dd86e42de640f5aa738158105c782342b222fc9ad4dfb49c7af209d12f5bc2d0",
+    "ramp.json": "c0bb106af7ce21477def9492b8a3213784228c8207b4c0e17de902f244570305",
+    "report.html": "afddea8b3c28c47f1a66a990d5172602fb5699949decd618f2d0e63311aed12d",
+    "scan.csv": "9b509217a96d6feca6312040ad9424fe46ce9da2ee6730fcdc9eddb196517491",
+    "scan.json": "b6a2a05307a4eabf5fd14bd05d256933a23a4848c1ca5b14cd4613f2ecc3dfdb",
+    "smoothing.csv": "fd649640a9c616b655b03281c4841b6cde3ae153495f4f887651a10c5dc9369e",
+    "smoothing.json": "6415090957835f2f446dd42ea7b41068e4c1290fdf6a3c974ebbd0a969a9ba95",
+    "stale.csv": "0f83b1a09bea44f95a19ee85fe4a236f57e53cc75730358c63a0ccd2b8d32186",
+    "stale.json": "e80c7676a011c8c758a6c1ce857b9ced1abd5f816ed2960efedcd8da3aa304ee",
+    "synthetic-frame.svg": "0dfc1d6d65c71f29baf44fdb6d6d9d9e6deee7625845de6643060e490cbc36e1"
+  },
+  "hardware": "not accessed",
+  "ioc_client": "not exercised"
+}

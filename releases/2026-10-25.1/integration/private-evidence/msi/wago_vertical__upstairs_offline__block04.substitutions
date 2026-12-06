@@ -1,0 +1,4 @@
+file "local_templates/bo_enable.template"{pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, PINI, OMSL, DOL, SCAN}
+{Offline:, SparkSource-IL:Enable, Offline_DO, 2, "disabled", "enabled", "RUNNING", "closed_loop" "Offline:SparkSource:OnOff", "Passive"}
+}

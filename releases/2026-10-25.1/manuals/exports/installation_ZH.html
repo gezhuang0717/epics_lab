@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>安装与环境搭建</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="installation_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">安装与环境搭建</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#已准备mac的最快开始方式" id="toc-已准备mac的最快开始方式">已准备Mac的最快开始方式</a></li>
+<li><a href="#需要保留的文件与软件" id="toc-需要保留的文件与软件">需要保留的文件与软件</a></li>
+<li><a href="#使用这台-mac-已安装的环境" id="toc-使用这台-mac-已安装的环境">使用这台 Mac 已安装的环境</a></li>
+<li><a href="#安装独立的-python-环境" id="toc-安装独立的-python-环境">安装独立的 Python 环境</a></li>
+<li><a href="#安装与环境排错" id="toc-安装与环境排错">2
+安装与环境排错</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<h1 id="已准备mac的最快开始方式">已准备Mac的最快开始方式</h1>
+<p>双击
+<strong>Start_Lab_Studio.command</strong>，优先使用本版本已检查的<code>.venv</code>。选择
+<strong>Voltage current sweep → Quick preview → Start simulation →
+Enable outputs → Run experiment</strong>。等待
+<strong>COMPLETED</strong>，向下滚动中间面板，找到 <strong>Open
+report</strong>、<strong>Save
+experiment</strong>和<strong>Reopen</strong>。保留整个带时间戳结果目录。锁定控制依赖不包含文档工具链或旧设备驱动。实物系统继续阅读<a href="system-build_ZH.html">系统搭建</a>和<a href="future-installation_ZH.html">原生EPICS安装</a>。</p>
+<h1 id="需要保留的文件与软件">需要保留的文件与软件</h1>
+<p>保持完整发布目录，不要只复制单个 Python 文件运行。保留早期 .1、.2
+版本、原始笔记本和已有结果目录。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Start_Lab_Studio.command</code></td>
+<td>使用所选 Python 运行时打开新 Studio</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/studio.py</code></td>
+<td>复用实验室窗口与 CA 客户端的 Studio 界面</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/projects.py</code></td>
+<td>三个项目的定义、阶段、运行档、执行器与项目结果逻辑</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>有界真空、电源和温控模型、PV 元数据与方程</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_ioc.py</code> 和 <code>lab_client.py</code></td>
+<td>本机 CA 服务与客户端</td>
+</tr>
+<tr class="even">
+<td><code>examples/lab_sim.json</code></td>
+<td>仅本机使用的实验室模拟配置</td>
+</tr>
+<tr class="odd">
+<td><code>requirements.lock</code></td>
+<td>固定的运行依赖版本</td>
+</tr>
+<tr class="even">
+<td><code>outputs/</code></td>
+<td>新实验目录与报告，以程序显示的准确路径为准</td>
+</tr>
+<tr class="odd">
+<td><code>manuals/exports/&lt;ID&gt;_ZH.*</code></td>
+<td>新中文 MD、HTML、TeX、PDF 与 Word 版本</td>
+</tr>
+<tr class="even">
+<td><code>evidence/manual-library/editions/</code></td>
+<td>文档构建日志、哈希与页面渲染审查材料</td>
+</tr>
+</tbody>
+</table>
+<p>运行锁文件包含 caproto 1.2.0、NumPy 2.2.6、PySide6 Essentials 6.8.3
+与 shiboken6 6.8.3。它不会安装实物驱动、WAGO
+寄存器映射、编译器或文档渲染工具链。</p>
+<h1 id="使用这台-mac-已安装的环境">使用这台 Mac 已安装的环境</h1>
+<p>所有者已有运行时位于本项目内部。从发布目录执行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-25.1&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<p>检查 Python 3.12 与 Studio 窗口。doctor
+检查已安装软件环境；后续实际实验独立建立
+IOC、客户端和界面证据。安装依赖、测试、复制和渲染前，PSSD 至少保留 4 GiB
+可用空间：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> /Volumes/PSSD</span></code></pre></div>
+<p>程序初始输出禁用。STOP、故障、切换设备族或新模拟之后，在界面允许时重新明确使能。Studio
+已占用端口时不要再启动另一个实验室 IOC。</p>
+<h1 id="安装独立的-python-环境">安装独立的 Python 环境</h1>
+<p>本机macOS15.3.2/arm64使用已有Python3.12.14建立了新的独立环境并安装四项锁定wheel依赖，124项软件测试、导入及pip依赖检查通过，见<a href="../../evidence/CLEAN_INSTALLATION.json">安装收据</a>。这验证已有Python基础上的环境建立，不代表空电脑安装macOS/Python或新用户计时。将完整发布版放在可写目录，并在
+4 GiB 保留空间之外为环境预留容量。使用与电脑架构对应的 Python
+3.12。若没有 <code>python3.12</code>，先通过 Python
+官方发行版或认可的本地安装流程安装，再继续。</p>
+<ol type="1">
+<li>在所选发布目录打开终端，先确认文件及解释器：</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> requirements.lock epics_lab/studio.py examples/lab_sim.json</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>如果已有
+<code>.venv</code>，先检查再复用，保持其他项目环境独立。创建本发布版环境并安装锁文件：</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .runtime/pip-cache .runtime/install-tmp</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">PIP_CACHE_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/pip-cache&quot;</span> <span class="va">TMPDIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/install-tmp&quot;</span> <span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip install <span class="at">--only-binary</span><span class="op">=</span>:all: <span class="at">-r</span> requirements.lock</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip check</span></code></pre></div>
+<ol start="3" type="1">
+<li>检查导入，再使用这个准确解释器打开程序：</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-c</span> <span class="st">&#39;import caproto, numpy, PySide6; print(&quot;Runtime imports OK&quot;)&#39;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<ol start="4" type="1">
+<li>需要让 shell 启动器使用同一环境时，从发布目录执行：</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">EPICS_LAB_PYTHON</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.venv/bin/python&quot;</span> <span class="ex">./Start_Lab_Studio.command</span></span></code></pre></div>
+<p>不要从其他电脑复制虚拟环境，在新位置按照锁文件重新创建。命令方式依据
+<a href="https://docs.python.org/3.12/library/venv.html">Python 3.12
+venv 文档</a> 与 <a href="https://pip.pypa.io/en/stable/reference/requirements-file-format/">pip
+requirements 文档</a>。</p>
+<p>本机的新独立环境已有检查；Windows、Linux、Raspberry
+Pi和新用户验收仍需各自记录。文档导出依赖额外写作工具链，运行Studio不需要它们。</p>
+<h1 id="安装与环境排错">2 安装与环境排错</h1>
+<p>新的 Python 3.12 环境应与现有 PyQt
+应用分开。本版本依赖锁定文件是测试版本的依据。计算机已安装 Python 3.12
+时，可按以下方式建立环境：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="va">PIP_CACHE_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/pip-cache&quot;</span> <span class="va">TMPDIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/install-tmp&quot;</span> <span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span></code></pre></div>
+<p>安装依赖可能需要网络。复制虚拟环境不等于可移植安装器，应使用软件包和依赖记录在接收方计算机建立环境。本地启动助手可选择已安装的兼容环境，但不能把作者环境当作可移植发行包的一部分。</p>
+<p>若无法导入 caproto，用启动程序的同一个 Python
+检查导入。若桌面依赖缺失，终端 IOC 与记录器仍可分别测试。若找不到
+PV，确认 IOC 已运行、模式为
+SIM、回环地址和端口一致，并关闭自动外部发现。进程在运行不能证明 PV
+通信成功，应读取已知 PV。</p>
+<p>出现陈旧或失联状态时，检查
+<code>QUALITY</code>、<code>CONNECTED</code>、<code>AGE</code>、<code>TIMESTAMP</code>、<code>ERROR:CODE</code>、<code>ERROR:TEXT</code>，先确认模拟故障选择，再检查网络配置。无法记录时，选择已存在且可写的项目目录、检查空间并保存错误信息，不能静默丢弃失败记录。</p>
+<p>macOS
+是首个验证目标。实际测试的系统与运行时以当前验证记录为准。Linux、Pi、Windows
+应有独立安装与流程记录，才能声明已测试。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>installation</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>manuals/overrides/installation_EN.md</code></li>
+<li><code>manuals/overrides/installation_ZH.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+<li><code>tools/merge_manual_catalogues.py</code></li>
+</ul>
+</body>
+</html>

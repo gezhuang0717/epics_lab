@@ -1,0 +1,120 @@
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+Invalid write request by zhuang (zhuangs-MacBook-Pro-1149.local): WriteNotifyRequest(data=array([31.], dtype='>f8'), data_type=<ChannelType.DOUBLE: 6>, data_count=1, sid=32, ioid=4, metadata=None)
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 611, in handle_write
+    write_status = await db_entry.auth_write(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 610, in auth_write
+    return (await self.write_from_dbr(data, data_type, metadata,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 676, in write_from_dbr
+    return (await self.write(value, flags=flags, **metadata_dict))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 736, in write
+    modified_value = await self.verify_value(value)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/server.py", line 346, in verify_value
+    value = await super().verify_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 1262, in verify_value
+    raise CannotExceedLimits(
+caproto._data.CannotExceedLimits: Cannot write data 31.0. Limits are set to 0 and 30.
+Invalid write request by zhuang (zhuangs-MacBook-Pro-1149.local): WriteNotifyRequest(data=array([nan], dtype='>f8'), data_type=<ChannelType.DOUBLE: 6>, data_count=1, sid=32, ioid=7, metadata=None)
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 611, in handle_write
+    write_status = await db_entry.auth_write(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 610, in auth_write
+    return (await self.write_from_dbr(data, data_type, metadata,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 676, in write_from_dbr
+    return (await self.write(value, flags=flags, **metadata_dict))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 736, in write
+    modified_value = await self.verify_value(value)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/server.py", line 346, in verify_value
+    value = await super().verify_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 1262, in verify_value
+    raise CannotExceedLimits(
+caproto._data.CannotExceedLimits: Cannot write data nan. Limits are set to 0 and 30.
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+Failed to send beacon to ('127.0.0.1', 6075). Try setting EPICS_CAS_AUTO_BEACON_ADDR_LIST=no and EPICS_CAS_BEACON_ADDR_LIST=<addresses>.
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/asyncio/utils.py", line 145, in send
+    self.transport.send(bytes_to_send)
+ConnectionRefusedError: [Errno 61] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 1131, in broadcast_beacon_loop
+    await sock.send(bytes_to_send)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/asyncio/utils.py", line 147, in send
+    raise ca.CaprotoNetworkError(
+caproto._utils.CaprotoNetworkError: Failed to send to 127.0.0.1:6075
+Failed to send beacon to ('127.0.0.1', 6075). Try setting EPICS_CAS_AUTO_BEACON_ADDR_LIST=no and EPICS_CAS_BEACON_ADDR_LIST=<addresses>.
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/asyncio/utils.py", line 145, in send
+    self.transport.send(bytes_to_send)
+ConnectionRefusedError: [Errno 61] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 1131, in broadcast_beacon_loop
+    await sock.send(bytes_to_send)
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/asyncio/utils.py", line 147, in send
+    raise ca.CaprotoNetworkError(
+caproto._utils.CaprotoNetworkError: Failed to send to 127.0.0.1:6075
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+Invalid write request by zhuang (zhuangs-MacBook-Pro-1149.local): WriteNotifyRequest(data=array([31.], dtype='>f8'), data_type=<ChannelType.DOUBLE: 6>, data_count=1, sid=32, ioid=4, metadata=None)
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 611, in handle_write
+    write_status = await db_entry.auth_write(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 610, in auth_write
+    return (await self.write_from_dbr(data, data_type, metadata,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 676, in write_from_dbr
+    return (await self.write(value, flags=flags, **metadata_dict))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 736, in write
+    modified_value = await self.verify_value(value)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/server.py", line 346, in verify_value
+    value = await super().verify_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 1262, in verify_value
+    raise CannotExceedLimits(
+caproto._data.CannotExceedLimits: Cannot write data 31.0. Limits are set to 0 and 30.
+Invalid write request by zhuang (zhuangs-MacBook-Pro-1149.local): WriteNotifyRequest(data=array([nan], dtype='>f8'), data_type=<ChannelType.DOUBLE: 6>, data_count=1, sid=32, ioid=7, metadata=None)
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/common.py", line 611, in handle_write
+    write_status = await db_entry.auth_write(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 610, in auth_write
+    return (await self.write_from_dbr(data, data_type, metadata,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 676, in write_from_dbr
+    return (await self.write(value, flags=flags, **metadata_dict))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 736, in write
+    modified_value = await self.verify_value(value)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/server/server.py", line 346, in verify_value
+    value = await super().verify_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/runtime/py312/lib/python3.12/site-packages/caproto/_data.py", line 1262, in verify_value
+    raise CannotExceedLimits(
+caproto._data.CannotExceedLimits: Cannot write data nan. Limits are set to 0 and 30.
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}
+{"status": "starting", "mode": "SIM", "platform": "LAB", "families": ["VACUUM", "SUPPLY", "THERMAL"], "pvs": 62, "port": 6074}

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>套件案例 38 MAX30102 光电脉搏教学传感器</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="kit-38_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">套件案例 38 MAX30102 光电脉搏教学传感器</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#做完一个完整实验" id="toc-做完一个完整实验">做完一个完整实验</a></li>
+<li><a href="#精确示例与观察结果" id="toc-精确示例与观察结果">精确示例与观察结果</a>
+<ul>
+<li><a href="#采集光学演示数据并查看无效生理标志" id="toc-采集光学演示数据并查看无效生理标志">采集光学演示数据并查看无效生理标志</a></li>
+</ul></li>
+<li><a href="#下次可自行修改的控件" id="toc-下次可自行修改的控件">下次可自行修改的控件</a></li>
+<li><a href="#这些数值表示什么" id="toc-这些数值表示什么">这些数值表示什么</a></li>
+<li><a href="#看不到预期结果时" id="toc-看不到预期结果时">看不到预期结果时</a></li>
+<li><a href="#学习目标" id="toc-学习目标">学习目标</a></li>
+<li><a href="#原理与计算示例" id="toc-原理与计算示例">原理与计算示例</a></li>
+<li><a href="#前提与器材" id="toc-前提与器材">前提与器材</a></li>
+<li><a href="#来源与静态阅读" id="toc-来源与静态阅读">来源与静态阅读</a></li>
+<li><a href="#连接与资源分配" id="toc-连接与资源分配">连接与资源分配</a></li>
+<li><a href="#pv-参考" id="toc-pv-参考">PV 参考</a></li>
+<li><a href="#模拟操作" id="toc-模拟操作">模拟操作</a></li>
+<li><a href="#故障练习与结束清理" id="toc-故障练习与结束清理">故障练习与结束清理</a></li>
+<li><a href="#验收记录" id="toc-验收记录">验收记录</a></li>
+<li><a href="#可编辑实物接线记录草案" id="toc-可编辑实物接线记录草案">可编辑实物接线记录——草案</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<p>采集光学演示数据并查看无效生理标志</p>
+<h1 id="做完一个完整实验">做完一个完整实验</h1>
+<ol type="1">
+<li>在本版本目录打开
+<strong>Start_Kit_Examples.command</strong>。在课程选择框选 <strong>案例
+38</strong>，点击 <strong>Start simulation</strong>，等待
+<strong>SIM</strong> 已连接、<strong>合成样本故障 =
+正常</strong>。新鲜的 <strong>GOOD</strong>
+数据可以开始；已连接、故障正常、采集暂停的 <strong>ACQ:ENABLE=0 /
+QUALITY=STALE</strong> 状态也可执行本案例的明确重启示例。</li>
+<li>在示例选择框选一个有名称的示例。点击 <strong>Load
+example</strong>：只填入有名称的控件，不发送设备请求。</li>
+<li>如果本页说明示例需要使能输出，点击 <strong>Enable
+outputs</strong>。载入示例不会自动使能。</li>
+<li>点击一次 <strong>Apply
+example</strong>。程序发送下面列出的有界步骤，等待预期观察，并按模型判据显示
+<strong>PASS</strong> 或
+<strong>FAIL</strong>。运行时观察数值；界面显示可能四舍五入，自动检查则使用下表的精确容差。如果步骤列出
+STOP，程序会在结束前自动发送
+STOP。也可改一个有名称的输入框，再点击相邻的
+<strong>Apply</strong>，完成你自己的单项实验。</li>
+<li>点击 <strong>Save selected lesson</strong>，再点击 <strong>Open
+saved result</strong>。桌面在
+<code>outputs/example-38-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示真实的完整结果目录。在 <code>report.html</code>
+找到本案例、读回值与质量。卡片显示最后值和 <strong>Recorded
+range（记录范围）</strong>；步骤以 STOP 结束时，最后的输出 ACK
+可能为零。通过 <strong>Scalar CSV</strong>
+链接（<code>scalars.csv</code>）查找先前各步数值，通过目录中的
+<code>commands.jsonl</code>
+查看请求，并记下完整目录。保存报错不代表已有结果。</li>
+<li>点击
+<strong>STOP</strong>，有相应状态时等到输出已禁用、停止已确认；再点击
+<strong>Stop simulation</strong>。重新打开已保存结果。打开 HTML
+报告不会发送设备请求。</li>
+</ol>
+<p>网页用于阅读，链接不会启动桌面或发送控制。这里仅使用本机模拟器，无需板卡或接线。</p>
+<h1 id="精确示例与观察结果">精确示例与观察结果</h1>
+<p><strong>案例 38：预期的 STALE 与重试。</strong>
+光学运行结束会暂停采集，因此最后样本随后老化为
+<strong>STALE</strong>。连接正常、故障为
+<strong>normal</strong>、采集已暂停时，再点 <strong>Load example → Apply
+example</strong>：第一步会明确暂停、准备时长并重启采集，无需输出使能。下表最后的
+<strong>STALE</strong>
+是预期观察，可作为历史记录保存；它不是新鲜测量，也不代表模型判据失败。真正断连或注入故障时，须先恢复再重试。</p>
+<p><strong>输出使能：本示例无需使能。</strong></p>
+<h2 id="采集光学演示数据并查看无效生理标志">采集光学演示数据并查看无效生理标志</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>Apply example 发出的请求</th>
+<th>预期软件观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>采集请求 (<code>ACQ:ENABLE</code>) → <code>0</code>;
+光学演示采集时长 (<code>RUN:DURATION</code>) → <code>2</code>; 采集请求
+(<code>ACQ:ENABLE</code>) → <code>1</code></td>
+<td>约 0.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>1</code>; 无效演示心率常数 (<code>HEART_RATE:DEMO</code>) =
+<code>72</code>; 无效演示血氧常数 (<code>SPO2:DEMO</code>) =
+<code>98</code>; 心率有效性 (<code>HR:VALID</code>) = <code>0</code>;
+血氧有效性 (<code>SPO2:VALID</code>) = <code>0</code>.
+暂停、准备两秒运行，再明确重启。生成数组出现；心率／血氧有效性仍为0。</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>不发送新请求，只观察</td>
+<td>约 3.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>0</code>; 采样质量 (<code>QUALITY</code>) = <code>STALE</code>.
+等待超过两秒运行及一秒新鲜度时限；采集停止，最后样本老化为STALE。</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>停止光学采集 (<code>ACQ:STOP</code>) → <code>1</code></td>
+<td>约 0.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>0</code>; 采样质量 (<code>QUALITY</code>) = <code>STALE</code>.
+保存前保持采集停止；保留样本属于历史记录。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="下次可自行修改的控件">下次可自行修改的控件</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>控件</th>
+<th>允许范围/选项</th>
+<th>单位</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>未使用的测试量（当前模型） (<code>SIM:INPUT</code>)</td>
+<td>0 … 255</td>
+<td>unused</td>
+<td>此案例不使用
+SIM:INPUT。请使用下方命名命令或随时间变化的通道；修改此数值不产生案例特有效果。</td>
+</tr>
+<tr class="even">
+<td>光学演示采集时长 (<code>RUN:DURATION</code>)</td>
+<td>0.1 … 60</td>
+<td>s</td>
+<td>从初始采集或最近一次由禁用到使能计时。心率／血氧始终为无效的演示常数。</td>
+</tr>
+<tr class="odd">
+<td>停止光学采集 (<code>ACQ:STOP</code>)</td>
+<td>0 … 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>采样间隔 (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>示例假定0.2秒采样；有效采样不快于此间隔。</td>
+</tr>
+<tr class="odd">
+<td>采集请求 (<code>ACQ:ENABLE</code>)</td>
+<td>暂停 (<code>0</code>); 采集 (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>合成样本故障 (<code>SIM:FAULT</code>)</td>
+<td>正常 (<code>normal</code>); 冻结 (<code>freeze</code>); 畸形
+(<code>malformed</code>); 断连 (<code>disconnect</code>)</td>
+<td></td>
+<td>冻结保持样本并最终老化为STALE；畸形使无效；断连还停止输出。恢复正常不会重新使能输出。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="这些数值表示什么">这些数值表示什么</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>读回值</th>
+<th>单位</th>
+<th>模型/公式</th>
+<th>解释</th>
+<th>证据类别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>合成红光PPG样本 (<code>PPG:RED</code>)</td>
+<td>count</td>
+<td>32样本：int(50000+1000sin(t+i/8))</td>
+<td>生成的光学教学波形；无人体验证。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>合成红外PPG样本 (<code>PPG:IR</code>)</td>
+<td>count</td>
+<td>32样本：int(60000+1500sin(t+i/8))</td>
+<td>生成波形；并非光学实物原始数据。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>无效演示心率常数 (<code>HEART_RATE:DEMO</code>)</td>
+<td>beat/min</td>
+<td>72；HR:VALID=0</td>
+<td>仅为演示值；不能作生理推断。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>无效演示血氧常数 (<code>SPO2:DEMO</code>)</td>
+<td>%</td>
+<td>98；SPO2:VALID=0</td>
+<td>仅为演示值；非医疗数据。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>心率有效性 (<code>HR:VALID</code>)</td>
+<td></td>
+<td>此教学模型中恒为0</td>
+<td>明确无效的演示输出。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>血氧有效性 (<code>SPO2:VALID</code>)</td>
+<td></td>
+<td>此教学模型中恒为0</td>
+<td>明确无效的演示输出。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>采集请求状态 (<code>ACQ:ENABLE</code>)</td>
+<td></td>
+<td>0暂停；1采样；光学运行达到RUN:DURATION后结束</td>
+<td>配置的采集状态，并非输出许可；暂停后模型最终老化为STALE。</td>
+<td>accepted_configuration</td>
+</tr>
+<tr class="even">
+<td>采样质量 (<code>QUALITY</code>)</td>
+<td></td>
+<td>正常→GOOD；冻结并超过时限→STALE；畸形→INVALID；断连→DISCONNECTED</td>
+<td>合成新鲜度与故障状态；不能认证硬件。</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="看不到预期结果时">看不到预期结果时</h1>
+<p>先检查连接与故障模式。上面所述预期的暂停 STALE
+状态可执行本案例的明确采集重启；不要一直等待已停止的采集自行刷新。确认
+<strong>Load example</strong> 之后又点了 <strong>Apply
+example</strong>，需要时已使能输出。阅读界面失败信息；请求值与 ACK
+是两个概念。STOP
+或重启后必须重新明确使能。改变实验前先保存失败证据，不要把其他案例或运行的
+PASS 当成本次结果。</p>
+<p>以上判据是自主编写的合成模型预期行为。ACK
+是模拟驱动确认，不是独立实物测量。本页不提供已核实的实物接线、引脚分配、模块身份或
+WAGO 寄存器表；连接真实设备前必须另行核实。</p>
+<p><a href="../../site/more-examples_zh.html">返回学习路线</a> · <a href="../../site/lesson-38_zh.html">早期完整案例参考</a> · <a href="../../docs/content/MORE_EXAMPLES_ZH.md">可编辑路线源码</a></p>
+<p>B8 · I2C MAX30102 FIFO</p>
+<h1 id="学习目标">学习目标</h1>
+<p>说明采样时钟/窗口、两个有效标志、原始/派生输出及教学范围。</p>
+<h1 id="原理与计算示例">原理与计算示例</h1>
+<p>辅助代码标识 MAX30102，而源文件名写成 MAX30120。红光与红外 FIFO
+样本仅用于光学波形教学。生成的心率或血氧字段是合成演示，有效标志保持为假，不能当作生理测量。原始波形与算法假设必须分开。</p>
+<h1 id="前提与器材">前提与器材</h1>
+<p>模拟只需要本版本和兼容 Python
+环境，无需板卡或源笔记本。后续实物器材暂定为已识别的MAX30102
+光电脉搏教学传感器模块、合适控制器或接口、已核实供电，以及所需驱动或电平转换。准确元件型号与额定值尚未核实。</p>
+<h1 id="来源与静态阅读">来源与静态阅读</h1>
+<p>来源引用: <code>38.MAX30120脉搏血氧及心率传感器实验.ipynb</code>.
+原始来源 SHA256:</p>
+<p><code>3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1</code></p>
+<p>标题MAX30120而助手为MAX30102，总线1地址0x57；运行15s、100样本窗；算法假设25Hz，器件配置100Hz/平均4。</p>
+<ul>
+<li>MAX30120/MAX30102命名不一致；助手打印SpO2但未使用valid_spo2，线程异常及join超时未可靠上报。</li>
+</ul>
+<h1 id="连接与资源分配">连接与资源分配</h1>
+<p>实物接线草案 准确设备尚未核实.
+这些值来自提供的源码，不是批准线表。必须按准确板卡核对 BCM
+与物理针脚编号。在分配共享管脚、地址、功率和接口所有权之前，不能同时连接多个课程。</p>
+<table>
+<thead>
+<tr class="header">
+<th>接口</th>
+<th>来源引用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源码中的 BCM GPIO</td>
+<td>未明确记录</td>
+</tr>
+<tr class="even">
+<td>源码明确的 I²C 地址</td>
+<td>0x57</td>
+</tr>
+<tr class="odd">
+<td>源码中的 ADC 通道</td>
+<td>未明确记录</td>
+</tr>
+</tbody>
+</table>
+<p>确定准确芯片型号、电源/逻辑及采样率/平均对应关系，LED寄存器限值需按型号批准。</p>
+<h1 id="pv-参考">PV 参考</h1>
+<p>SIM: <code>TRAIN:SIM:KIT:38:</code> HW:
+<code>TRAIN:HW:KIT:38:</code></p>
+<p>公共设备、输出元数据和模拟控制见手册与 PV
+搜索。下表为本案例目录中的通道。硬件命名空间为后续已核实后端预留。</p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PPG:RED</code></td>
+<td>integer_array</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>PPG:IR</code></td>
+<td>integer_array</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>HEART_RATE:DEMO</code></td>
+<td>float</td>
+<td>ro</td>
+<td>beat/min</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>SPO2:DEMO</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>HR:VALID</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>SPO2:VALID</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>RUN:DURATION</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="even">
+<td><code>ACQ:STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="模拟操作">模拟操作</h1>
+<ol type="1">
+<li>运行 <code>doctor</code>，校验
+<code>examples/sim.json</code>，再执行
+<code>python -m epics_lab run --desktop</code>。</li>
+<li>选择案例 38，确认 SIM 模式、连接、质量及最后有效样本的年龄。</li>
+<li>观察基线。输入课程使用合成输入或按键控制；输出课程先明确使能，再修改允许范围内请求并比较确认。类型与限值见表。</li>
+<li>按下表练习正常场景。通过 <code>record</code> 或桌面操作保存，使用
+<code>report</code> 重新打开，检查配置、质量、样本与输出位置。</li>
+<li>恢复 normal 故障状态，输出课程请求
+STOP，停止记录并关闭本实例拥有的模拟器。</li>
+</ol>
+<h1 id="故障练习与结束清理">故障练习与结束清理</h1>
+<p>使用 <code>SIM:FAULT</code> 选择
+<code>freeze</code>、<code>disconnect</code>、<code>malformed</code>，之后恢复
+<code>normal</code>。冻结保留最后成功时间戳，超过配置阈值后陈旧；失联必须显示失联质量。无效值应被拒绝，不能把旧确认当作新接受。<code>SIM:DELAY</code>
+用于有界延迟。输出在重连后需要明确重新使能。这里的场景是待执行程序，不是已有通过证书。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>用已知周期合成PPG，保留原始数组及每个教学派生指标有效性。</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>测试无手指、饱和、短窗、算法无效标志、FIFO溢出及线程异常，关闭须完成join或报告失败。</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>冻结成功采样；超过配置时限后 QUALITY 为 STALE，时间戳不再推进。</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>注入适配器失联；标记
+DISCONNECTED，不再发布新的有效采样，再验证有限重试及重连。</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>拒绝无效采样参数；本案例仅采集，无执行器限值测试。</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>本课无执行器；暂停采集须标记 PAUSED，并保留最后有效采样时间戳。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="验收记录">验收记录</h1>
+<p>分别记录模拟输入、预期值和观察值，IOC
+读写监视与时间戳，界面任务、保存和重开，双语内容和每种格式渲染。链接实际验证文件，未执行项目标为未测试。</p>
+<p>实物记录仍未完成。填写准确设备和固件、已批准线表、供电、操作者和日期、参考仪器、容差、实测结果与证据路径。核实身份及原始光学响应，仅比较教学波形重复性，不做医疗精度验收。</p>
+<h1 id="可编辑实物接线记录草案">可编辑实物接线记录——草案</h1>
+<p>下表仅转录源码观察，不能批准任何接线。实物使用前逐项填写目标端子、物理针脚、方向、电压域、供电/地、驱动级、总线所有权、参考图与核实人员。这里不推断电源与接地。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>源码观察</th>
+<th>准确目标端子</th>
+<th>编号体系</th>
+<th>方向/电平</th>
+<th>核实证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I2C 0x57</td>
+<td>未核实——填写准确设备</td>
+<td>仅源码地址</td>
+<td>未核实——填写准确设备</td>
+<td>未核实——填写准确设备</td>
+</tr>
+</tbody>
+</table>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>kit-38</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/principles.json</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/model.py</code></li>
+<li><code>epics_lab/recipes.py</code></li>
+<li><code>tools/build_docs.py</code></li>
+<li><code>tools/build_more_examples.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

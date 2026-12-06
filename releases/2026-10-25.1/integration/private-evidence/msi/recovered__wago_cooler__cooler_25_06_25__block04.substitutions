@@ -1,0 +1,13 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/ai_average.template" { pattern
+{      P,           R,      PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC,        SCAN}
+{RAPTOR:, Energy:IMon, Cooler_AI,     15,   15,    0,  100,    0,  100,    2, ".5 second"}
+                                                                           
+                                                                           
+                                                                           
+                                                                                 
+                                                                                   
+                                                                                            
+                                                                                          
+                                                                                          
+                                                                                                                
+}

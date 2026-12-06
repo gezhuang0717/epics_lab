@@ -1,0 +1,13 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit_with_HIGH.template" { pattern
+{     P,   R,      PORT,    OFFSET,   ZNAM,         ONAM,         ZSV,        OSV, HIGH}
+{MRTOF, DO1,  MRTOF_DO,         0,  "off",         "on",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, DO2,  MRTOF_DO,         1,  "off",         "on",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4H_type,           MRTOF_DO,         6,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4H_direction,      MRTOF_DO,         7,     "right",           "left",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4V_type,           MRTOF_DO,         8,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4V_direction,      MRTOF_DO,         9,        "up",            "down",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5H_type,           MRTOF_DO,        10,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5H_direction,      MRTOF_DO,        11,      "left",           "right",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5V_type,           MRTOF_DO,        12,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5V_direction,      MRTOF_DO,        13,      "down",            "up",   "NO_ALARM", "NO_ALARM",    0}
+}

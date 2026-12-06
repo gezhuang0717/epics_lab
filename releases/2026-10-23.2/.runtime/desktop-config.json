@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "SIM",
+  "cases": [
+    "1",
+    "6"
+  ],
+  "interfaces": [
+    "127.0.0.1"
+  ],
+  "port": 6064,
+  "repeater_port": 6065,
+  "sample_period": 0.2
+}

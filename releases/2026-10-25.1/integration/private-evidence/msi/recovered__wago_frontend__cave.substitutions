@@ -1,0 +1,53 @@
+                                                                 
+                                                                                                                              
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+                                                                                                                           
+  
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO,   PORT_AI, OFFSET_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                            ILK_PV2,                   ILK_PV3}
+{Cave , SWS1L,   Cave_AO,         0,    Cave_AI,       0,      0,       0,    0,    10000,      0, 10000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , SWS1R,   Cave_AO,         1,    Cave_AI,       1,      0,       0,    0,    10000,      0, 10000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , STS1X,   Cave_AO,         2,    Cave_AI,       2,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , STS1Y,   Cave_AO,         3,    Cave_AI,       3,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , QS1AH,   Cave_AO,         4,    Cave_AI,       4,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , QS1AV,   Cave_AO,         5,    Cave_AI,       5,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , QS1BH,   Cave_AO,         6,    Cave_AI,       6,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , QS1BV,   Cave_AO,         7,    Cave_AI,       7,      0,       0,    0,     1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{Cave , STS2X,   Cave_AO,         8,    Cave_AI,       8,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , STS2Y,   Cave_AO,         9,    Cave_AI,       9,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2A-,   Cave_AO,        10,    Cave_AI,      10,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2A+,   Cave_AO,        11,    Cave_AI,      11,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2B-,   Cave_AO,        12,    Cave_AI,      12,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2B+,   Cave_AO,        13,    Cave_AI,      13,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2C-,   Cave_AO,        14,    Cave_AI,      14,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+{Cave , QS2C+,   Cave_AO,        15,    Cave_AI,      15,      0,       0,    0,     1000,      0,  1000, IGISOL:DUMMY:INTERLOCK, IGISOL:MASTER:INTERLOCK, IGISOL:DIPOLEAREA:INTERLOCK}
+}
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Cave, STS1X:Polarity, Cave_DO, 0, "left", "right", 0, 0}
+{Cave, STS1Y:Polarity, Cave_DO, 1, "up",    "down", 0, 0}
+{Cave, STS2X:Polarity, Cave_DO, 2, "left", "right", 0, 0}
+{Cave, STS2Y:Polarity, Cave_DO, 3,   "up",  "down", 0, 0}
+}
+
+                                                                
+                               
+                                   
+  

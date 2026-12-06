@@ -1,0 +1,2 @@
+msi: Can't open file '../global_wago_templates/spellman_MPS_series_io_with_interlocks.template'
+input: '' at 

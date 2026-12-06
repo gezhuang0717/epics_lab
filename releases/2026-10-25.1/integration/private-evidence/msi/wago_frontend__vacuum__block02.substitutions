@@ -1,0 +1,44 @@
+file "../global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+{Vacuum, VE20:LSC, Vacuum_DI, 0, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VE20:LSO, Vacuum_DI, 1, "-", "open", 0, 0, "1 second"}
+{Vacuum, VE20:CST, Vacuum_DI, 3, "off", "on", 0, 0, "1 second"}
+{Vacuum, VE30:LSC, Vacuum_DI, 4, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VE30:LSO, Vacuum_DI, 5, "-", "open", 0, 0, "1 second"}
+{Vacuum, VE30:CST, Vacuum_DI, 6, "off", "on", 0, 0, "1 second"}
+{Vacuum, VE40:LSC, Vacuum_DI, 7, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VE40:LSO, Vacuum_DI, 8, "-", "open", 0, 0, "1 second"}
+{Vacuum, VE40:CST, Vacuum_DI, 9, "off", "on", 0, 0, "1 second"}
+{Vacuum, VS6:LSC, Vacuum_DI, 10, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VS6:LSO, Vacuum_DI, 11, "-", "open", 0, 0, "1 second"}
+{Vacuum, VS6:CST, Vacuum_DI, 12, "off", "on", 0, 0, "1 second"}
+{Vacuum, VS10:LSC, Vacuum_DI, 14, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VS10:LSO, Vacuum_DI, 15, "-", "open", 0, 0, "1 second"}
+{Vacuum, VS10:CST, Vacuum_DI, 17, "off", "on", 0, 0, "1 second"}
+{Vacuum, VS40:LSC, Vacuum_DI, 18, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VS40:LSO, Vacuum_DI, 19, "-", "open", 0, 0, "1 second"}
+{Vacuum, VS40:CST, Vacuum_DI, 20, "off", "on", 0, 0, "1 second"}
+{Vacuum, VT10:LSC, Vacuum_DI, 21, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VT10:LSO, Vacuum_DI, 22, "-", "open", 0, 0, "1 second"}
+{Vacuum, VT10:CST, Vacuum_DI, 23, "off", "on", 0, 0, "1 second"}
+{Vacuum, VE21:LSC, Vacuum_DI, 24, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VE21:LSO, Vacuum_DI, 25, "-", "open", 0, 0, "1 second"}
+{Vacuum, VE21:CST, Vacuum_DI, 27, "off", "on", 0, 0, "1 second"}
+{Vacuum, DFE2:On, Vacuum_DI, 28, "off", "on", 0, 0, "1 second"}
+{Vacuum, PPE2:On, Vacuum_DI, 29, "off", "on", 0, 0, "1 second"}
+{Vacuum, VE41:LSC, Vacuum_DI, 30, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VE41:LSO, Vacuum_DI, 31, "-", "open", 0, 0, "1 second"}
+{Vacuum, VE41:CST, Vacuum_DI, 33, "off", "on", 0, 0, "1 second"}
+{Vacuum, DFE4:On, Vacuum_DI, 34, "off", "on", 0, 0, "1 second"}
+{Vacuum, PPE4:On, Vacuum_DI, 35, "off", "on", 0, 0, "1 second"}
+{Vacuum, VS11:LSC, Vacuum_DI, 36, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VS11:LSO, Vacuum_DI, 37, "-", "open", 0, 0, "1 second"}
+{Vacuum, VS11:CST, Vacuum_DI, 39, "off", "on", 0, 0, "1 second"}
+{Vacuum, DFS1:On, Vacuum_DI, 40, "off", "on", 0, 0, "1 second"}
+{Vacuum, PPS1:On, Vacuum_DI, 41, "off", "on", 0, 0, "1 second"}
+{Vacuum, VS21:LSC, Vacuum_DI, 42, "-", "closed", 0, MAJOR, "1 second"}
+{Vacuum, VS21:LSO, Vacuum_DI, 43, "-", "open", 0, 0, "1 second"}
+{Vacuum, VS21:CST, Vacuum_DI, 45, "off", "on", 0, 0, "1 second"}
+{Vacuum, DFS2:On, Vacuum_DI, 46, "off", "on", 0, 0, "1 second"}
+{Vacuum, PPS2:On, Vacuum_DI, 47, "off", "on", 0, 0, "1 second"}
+}

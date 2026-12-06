@@ -1,0 +1,8 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+qt.qpa.fonts: Populating font family aliases took 127 ms. Replace uses of missing font family "Sans-serif" with one that exists to avoid this cost. 
+2026-10-25 18:17:08.409 python[75056:1097339] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-25 18:17:08.409 python[75056:1097339] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+/Volumes/PSSD/codex/epics/releases/2026-10-25.1/evidence/studio-20261025-161705-987883-supply_sweep

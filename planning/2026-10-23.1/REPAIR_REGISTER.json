@@ -1,0 +1,975 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-10-23T00:04:31.146936+00:00",
+  "scope": "Static findings; working-copy patches and tests are separately required.",
+  "repairs": [
+    {
+      "id": "R001",
+      "case_ids": [
+        "9-1"
+      ],
+      "issue": {
+        "en": "Undefined cleanup variable p_G",
+        "zh": "清理变量 p_G 未定义"
+      },
+      "source_links": [
+        {
+          "case_id": "9-1",
+          "source": {
+            "case_id": "9-1",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验.ipynb",
+            "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+            "duplicate_paths": [
+              "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验(1).ipynb"
+            ],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 39,
+            "imports_static": [
+              "gpiozero",
+              "signal",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Initialize owned output resources and clean up only initialized resources.",
+      "regression_scenario": "Interrupt before and after initialization; no cleanup NameError.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R002",
+      "case_ids": [
+        "16"
+      ],
+      "issue": {
+        "en": "Undefined destroy and incomplete boundary assignments",
+        "zh": "destroy 未定义且边界赋值不完整"
+      },
+      "source_links": [
+        {
+          "case_id": "16",
+          "source": {
+            "case_id": "16",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/16.模拟霍尔传感器实验.ipynb",
+            "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 6,
+            "code_line_count": 50,
+            "imports_static": [
+              "gpiozero",
+              "gpiozero.tools",
+              "signal",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Total bounded conversion function and explicit cleanup.",
+      "regression_scenario": "Exercise raw inputs 127,128,129,137,138,139 and cancel before initialization.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R003",
+      "case_ids": [
+        "20"
+      ],
+      "issue": {
+        "en": "status and makerobo_status diverge",
+        "zh": "status 与 makerobo_status 不一致"
+      },
+      "source_links": [
+        {
+          "case_id": "20",
+          "source": {
+            "case_id": "20",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/20.火焰报警实验.ipynb",
+            "sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 6,
+            "code_line_count": 45,
+            "imports_static": [
+              "gpiozero",
+              "gpiozero.tools",
+              "signal",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Use one state transition and explicit events.",
+      "regression_scenario": "Both edge directions update state and count once.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R004",
+      "case_ids": [
+        "25"
+      ],
+      "issue": {
+        "en": "Temperature parser lacks CRC and maps malformed input to zero",
+        "zh": "温度解析无 CRC，错误输入返回零"
+      },
+      "source_links": [
+        {
+          "case_id": "25",
+          "source": {
+            "case_id": "25",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+            "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 6,
+            "code_line_count": 42,
+            "imports_static": [
+              "os"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Validate CRC and frame; publish invalid quality without inventing zero.",
+      "regression_scenario": "CRC failure, empty/partial file, missing device and valid negative temperature.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R005",
+      "case_ids": [
+        "25"
+      ],
+      "issue": {
+        "en": "Busy polling and arbitrary last 1-wire device selection",
+        "zh": "忙循环及任意选择最后一个 1-wire 设备"
+      },
+      "source_links": [
+        {
+          "case_id": "25",
+          "source": {
+            "case_id": "25",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+            "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 6,
+            "code_line_count": 42,
+            "imports_static": [
+              "os"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Bounded scheduling and explicit configured device ID.",
+      "regression_scenario": "Multiple/missing device IDs; no unbounded poll or implicit selection.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R006",
+      "case_ids": [
+        "27"
+      ],
+      "issue": {
+        "en": "DHT cleanup object name differs",
+        "zh": "DHT 清理对象名不一致"
+      },
+      "source_links": [
+        {
+          "case_id": "27",
+          "source": {
+            "case_id": "27",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/27.湿度传感器检测实验.ipynb",
+            "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 4,
+            "code_line_count": 28,
+            "imports_static": [
+              "adafruit_dht",
+              "board",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "One owned DHT resource with defined cleanup behavior.",
+      "regression_scenario": "Read failure and cancel both close initialized object exactly once.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R007",
+      "case_ids": [
+        "32"
+      ],
+      "issue": {
+        "en": "RTC writes at import/startup",
+        "zh": "导入或启动时写 RTC"
+      },
+      "source_links": [
+        {
+          "case_id": "32",
+          "source": {
+            "case_id": "32",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+            "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 32,
+            "imports_static": [
+              "SDL_DS1307",
+              "datetime",
+              "sys",
+              "time"
+            ],
+            "helper_names": [
+              "SDL_DS1307.py"
+            ]
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Import/configuration loads are side-effect free; explicit validated set-time command.",
+      "regression_scenario": "Import and reopen config cause no write; explicit request writes once.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R008",
+      "case_ids": [
+        "34"
+      ],
+      "issue": {
+        "en": "Undefined exception name e and fragile UART frame handling",
+        "zh": "异常变量 e 未定义且 UART 帧处理脆弱"
+      },
+      "source_links": [
+        {
+          "case_id": "34",
+          "source": {
+            "case_id": "34",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/34.RFID 射频卡模块实验.ipynb",
+            "sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 53,
+            "imports_static": [
+              "gpiozero",
+              "serial"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Capture actual exception; validate complete frames with bounded timeout.",
+      "regression_scenario": "Truncated/malformed 12-byte frames, timeout and reconnect.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R009",
+      "case_ids": [
+        "36"
+      ],
+      "issue": {
+        "en": "Unbounded motion loop without cleanup",
+        "zh": "运动循环无边界且缺少清理"
+      },
+      "source_links": [
+        {
+          "case_id": "36",
+          "source": {
+            "case_id": "36",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/36.步进电机驱动模块实验.ipynb",
+            "sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 7,
+            "code_line_count": 40,
+            "imports_static": [
+              "gpiostepper",
+              "time"
+            ],
+            "helper_names": [
+              "gpiostepper.py"
+            ]
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Finite motion ownership, stop/cancel, invalidated pending commands.",
+      "regression_scenario": "Stop mid-move, disconnect, delayed reply and restart; no replay.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R010",
+      "case_ids": [
+        "38"
+      ],
+      "issue": {
+        "en": "MAX30120 filename conflicts with MAX30102 implementation",
+        "zh": "MAX30120 文件名与 MAX30102 实现不符"
+      },
+      "source_links": [
+        {
+          "case_id": "38",
+          "source": {
+            "case_id": "38",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/38.MAX30120脉搏血氧及心率传感器实验.ipynb",
+            "sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 24,
+            "imports_static": [
+              "heartrate_monitor",
+              "time"
+            ],
+            "helper_names": [
+              "max30102.py",
+              "heartrate_monitor.py",
+              "hrcalc.py"
+            ]
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Retain source alias and verify actual model before physical driver selection.",
+      "regression_scenario": "Metadata flags mismatch; simulated raw optical values remain educational.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R011",
+      "case_ids": [
+        "40"
+      ],
+      "issue": {
+        "en": "16x16 title represents two 16x8 backpacks; unrelated description and undefined display",
+        "zh": "16x16 标题实际为两个 16x8 背包；描述无关且 display 未定义"
+      },
+      "source_links": [
+        {
+          "case_id": "40",
+          "source": {
+            "case_id": "40",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/40.16X16点阵模块显示实验.ipynb",
+            "sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 87,
+            "imports_static": [
+              "PIL",
+              "adafruit_ht16k33",
+              "board",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Explicit display geometry/address mapping and initialized display object.",
+      "regression_scenario": "Both 0x70/0x71 halves, bounds, missing half and cleanup.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R012",
+      "case_ids": [
+        "41"
+      ],
+      "issue": {
+        "en": "Pressed/pressed mismatch and unreachable exit/threshold paths",
+        "zh": "Pressed/pressed 不一致及退出/阈值路径不可达"
+      },
+      "source_links": [
+        {
+          "case_id": "41",
+          "source": {
+            "case_id": "41",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/41.综合案例-智能温度测量系统.ipynb",
+            "sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 6,
+            "code_line_count": 141,
+            "imports_static": [
+              "colorzero",
+              "gpiozero",
+              "gpiozero.tools",
+              "os",
+              "signal",
+              "time"
+            ],
+            "helper_names": []
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Explicit integrated state machine with defined threshold equality and stop.",
+      "regression_scenario": "Each threshold boundary, invalid input, button event and exit.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R013",
+      "case_ids": [
+        "31",
+        "32"
+      ],
+      "issue": {
+        "en": "MPU6050 and DS1307 share default I2C address 0x68",
+        "zh": "MPU6050 与 DS1307 默认 I2C 地址均为 0x68"
+      },
+      "source_links": [
+        {
+          "case_id": "31",
+          "source": {
+            "case_id": "31",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+            "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 40,
+            "imports_static": [
+              "mpu6050",
+              "time"
+            ],
+            "helper_names": []
+          }
+        },
+        {
+          "case_id": "32",
+          "source": {
+            "case_id": "32",
+            "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+            "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+            "duplicate_paths": [],
+            "sha256_verified": true,
+            "inspection": "all notebook code cells read as JSON text, never executed",
+            "code_cell_count": 5,
+            "code_line_count": 32,
+            "imports_static": [
+              "SDL_DS1307",
+              "datetime",
+              "sys",
+              "time"
+            ],
+            "helper_names": [
+              "SDL_DS1307.py"
+            ]
+          }
+        }
+      ],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 4524,
+          "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55"
+        }
+      ],
+      "required_changed_behavior": "Reject conflicting integrated profiles; verify address/bus/multiplexer alternative.",
+      "regression_scenario": "Two devices on same bus/address fail config validation.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R014",
+      "case_ids": [],
+      "issue": {
+        "en": "Repeated GPIO assignments cannot be combined as supplied",
+        "zh": "原示例重复 GPIO，不能直接组合"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-KIT"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [],
+      "required_changed_behavior": "Exclusive resource ownership and lesson-specific wiring profiles.",
+      "regression_scenario": "Conflicting GPIO/SPI/UART allocations fail before backend start.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R015",
+      "case_ids": [],
+      "issue": {
+        "en": "Legacy WAGO endpoints, dependency paths and PINI startup writes",
+        "zh": "旧 WAGO 端点、依赖路径及 PINI 启动写"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-WAGO"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/st_wago_mrtof.cmd",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 1763,
+          "sha256": "64fd2975983df116673da4acb953c844e3bff2936903567b42642265bd62aa86"
+        },
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/mrtof.substitutions",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 3520,
+          "sha256": "0d2e0f53342c7f6e876f02ae36d097e433272be3ebbd1040b750c3fc2e11019f"
+        }
+      ],
+      "required_changed_behavior": "New reviewed configuration with resolved templates and explicit output policy.",
+      "regression_scenario": "Static startup-write inventory and mock process-image tests; no source startup execution.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R016",
+      "case_ids": [],
+      "issue": {
+        "en": "BRIF simulation uses production PV names and possible implicit live mode",
+        "zh": "BRIF 模拟使用生产 PV 名且可能隐式进入实物模式"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-BRIF"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Downloads/brif-lab-controls/README.md",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 10965,
+          "sha256": "1e695d91654d50b1c4fe273295936890416eb445ab12fd5c7df53d2be059271d"
+        }
+      ],
+      "required_changed_behavior": "Explicit mode and training namespace before reuse.",
+      "regression_scenario": "No production PVs or endpoint connections in portable simulator configuration.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R017",
+      "case_ids": [],
+      "issue": {
+        "en": "SM6000 startup writes remote mode/limits implicitly",
+        "zh": "SM6000 启动隐式写远程模式或限值"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-IGISOL"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/magnet-epics-python-drivers-main/sm6000_ioc.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 19277,
+          "sha256": "53875ff49c8b8ae45d2e10976740fceb0b9af8440f763f8b28706b2db4784e0b"
+        }
+      ],
+      "required_changed_behavior": "Separate connection/read from deliberate configuration write.",
+      "regression_scenario": "Connect/reconnect/config reopen emits no energizing or limit-setting command.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R018",
+      "case_ids": [],
+      "issue": {
+        "en": "MCS6 client lacks bounded requests and has histogram axis/count ambiguity",
+        "zh": "MCS6 请求无明确边界，直方图坐标和计数长度存疑"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-MCS6"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Documents/mcs6a-tdc/mcs6client.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 9997,
+          "sha256": "492c9788a956edb7fc25e9a944ba20d6229d114872cb37f8aaf86af64f88cb9a"
+        }
+      ],
+      "required_changed_behavior": "Explicit transport timeout and verified histogram shape contract.",
+      "regression_scenario": "Timeout, corrupt lengths, binc/binc+1 fixture and UInt64 round-trip.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R019",
+      "case_ids": [],
+      "issue": {
+        "en": "PulseBlaster protocol is multiprocessing connection, not generic text TCP",
+        "zh": "PulseBlaster 使用 multiprocessing 连接，非文本 TCP"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-PULSEBLASTER"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/1PulseBlaster-SpinCore/pulseblaster_client.py",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 3489,
+          "sha256": "b1680884d945314149946b6ac0de82dbd7ebab541528fc134e186be662ac80d5"
+        }
+      ],
+      "required_changed_behavior": "Document actual serialization/authentication and isolate service adapter.",
+      "regression_scenario": "Mock exact framing, malformed object, timeout and incompatible service version.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R020",
+      "case_ids": [],
+      "issue": {
+        "en": "WIENER MIB-named file is a binary WebArchive container",
+        "zh": "WIENER MIB 命名文件是二进制 WebArchive 容器"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "SRC-WAGO"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/WIENER-CRATE-MIB.txt",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 136099,
+          "sha256": "31389b6e2cc7285e0f0b3db817137441b2ebb11f6640ad8b7f3e5648a88b51d4"
+        }
+      ],
+      "required_changed_behavior": "Extract embedded text read-only and validate MIB before protocol implementation.",
+      "regression_scenario": "Container detection, missing resource and parser verification; no SNMP writes.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R021",
+      "case_ids": [],
+      "issue": {
+        "en": "Earlier planning asserts absent portal and exports",
+        "zh": "旧规划声称存在但缺失门户及导出"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "project_planning_history"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/MASTER_PLAN_EN.md",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 13727,
+          "sha256": "64f940248c7d3e122f52a938524c03d3d5cf1343bba3df53ec24fdb9cb3a9e60"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/MASTER_PLAN_ZH.md",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 10836,
+          "sha256": "d558217b0ceca7985ddb05421f5bd78a3107f3552b705385c2ba4dfc40f671e3"
+        }
+      ],
+      "required_changed_behavior": "Preserve earlier plans, correct current index/handoff and distinguish planned/generated/reviewed.",
+      "regression_scenario": "Every advertised current output resolves; nonexistent outputs remain pending.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    },
+    {
+      "id": "R022",
+      "case_ids": [],
+      "issue": {
+        "en": "Competing CLI/PV and P-phase conventions",
+        "zh": "CLI/PV 命名和 P 阶段规范冲突"
+      },
+      "source_links": [],
+      "source_status": "static_finding_not_runtime_failure",
+      "source_ids": [
+        "project_planning_history"
+      ],
+      "source_register_reference": "LAB_CATALOGUE.json and canonical_source_verification",
+      "representative_source_hashes": [
+        {
+          "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/CASE_REQUIREMENTS.json",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 403619,
+          "sha256": "0e8f31aa346caf0b2d8026272fcaefdf2699c8aa44b8c561d7410093c3689af3"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/CODE_UPDATE_PLAN_EN.md",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 18309,
+          "sha256": "2e60d0094b83672793c39dd89b786df4878f1ce59f96ac0ff5e2f761b9589d33"
+        },
+        {
+          "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/MANUAL_AND_USABILITY_PLAN_EN.md",
+          "exists": true,
+          "inspection": "metadata_hash_only_current_refresh",
+          "bytes": 15113,
+          "sha256": "751a098412427b705aed7eae83f10d60b2a14b0d9ea970eb65ef72262f76c4b9"
+        }
+      ],
+      "required_changed_behavior": "Uppercase case PV authority, five-command CLI and B0-B9 schedule.",
+      "regression_scenario": "Catalogue/code/manual agreement and exactly-once batch coverage.",
+      "affected_manual": [
+        "per-lesson source/repair notes",
+        "developer update guide",
+        "relevant connection/protocol reference"
+      ],
+      "working_copy_patch": null,
+      "test_evidence": [],
+      "status": "planned"
+    }
+  ]
+}

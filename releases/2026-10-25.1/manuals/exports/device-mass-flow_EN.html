@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mass flow from gas specification to measured control</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="device-mass-flow_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Mass flow from gas specification to measured
+control</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-is-being-controlled" id="toc-what-is-being-controlled">What is being controlled</a></li>
+<li><a href="#first-working-exercise-exact-controls" id="toc-first-working-exercise-exact-controls">First working exercise:
+exact controls</a></li>
+<li><a href="#what-the-current-simulator-does-and-does-not-measure" id="toc-what-the-current-simulator-does-and-does-not-measure">What the
+current simulator does and does not measure</a></li>
+<li><a href="#representative-official-products-and-documents" id="toc-representative-official-products-and-documents">Representative
+official products and documents</a></li>
+<li><a href="#mass-actual-volume-and-standard-volume" id="toc-mass-actual-volume-and-standard-volume">Mass, actual volume and
+standard volume</a></li>
+<li><a href="#design-the-gas-path-before-energizing-a-valve" id="toc-design-the-gas-path-before-energizing-a-valve">Design the gas
+path before energizing a valve</a></li>
+<li><a href="#select-exactly-one-setpoint-owner" id="toc-select-exactly-one-setpoint-owner">Select exactly one setpoint
+owner</a></li>
+<li><a href="#connector-example-still-a-draft-for-owned-equipment" id="toc-connector-example-still-a-draft-for-owned-equipment">Connector
+example, still a draft for owned equipment</a></li>
+<li><a href="#ip-addressing-and-communication-layers" id="toc-ip-addressing-and-communication-layers">IP addressing and
+communication layers</a></li>
+<li><a href="#install-software-and-verify-the-boundary" id="toc-install-software-and-verify-the-boundary">Install software and
+verify the boundary</a></li>
+<li><a href="#editable-cable-and-pin-worksheet" id="toc-editable-cable-and-pin-worksheet">Editable cable and pin
+worksheet</a></li>
+<li><a href="#read-only-and-low-flow-commissioning" id="toc-read-only-and-low-flow-commissioning">Read-only and low-flow
+commissioning</a></li>
+<li><a href="#measured-acceptance-and-rollback" id="toc-measured-acceptance-and-rollback">Measured acceptance and
+rollback</a></li>
+<li><a href="#whole-system-concept-drawing" id="toc-whole-system-concept-drawing">Whole-system concept
+drawing</a></li>
+<li><a href="#save-reopen-and-hand-off" id="toc-save-reopen-and-hand-off">Save, reopen and hand off</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. Begin with the available simulator
+exercise. Exact owned hardware and physical acceptance remain
+unverified.</p>
+<h1 id="what-is-being-controlled">What is being controlled</h1>
+<p>A mass flow controller contains a sensor and control valve. Its
+setpoint, reported flow, valve drive, upstream/downstream pressure and
+an independent flow reference are different quantities. A mass flow
+meter measures but may not actuate. An MFC control valve is not
+automatically a leak-tight isolation or emergency shutoff valve.</p>
+<h1 id="first-working-exercise-exact-controls">First working exercise:
+exact controls</h1>
+<p>This is a real available software exercise through localhost Channel
+Access. It is not a physical WAGO/iseg/valve/gauge/MFC driver. Start
+with it so that the request→ACK→trend→saved result workflow is
+understood before wiring.</p>
+<ol type="1">
+<li><p>Open <code>Start_Lab_Controls.command</code> in the release
+folder. Opening the window does not start the IOC.</p></li>
+<li><p>Select <strong>Vacuum and gas</strong> and <strong>V3 · Admit
+gas</strong>.</p></li>
+<li><p>Click <strong>Start simulation / 开始模拟</strong>, wait for
+connected fresh GOOD data, then <strong>Enable outputs /
+启用输出</strong>.</p></li>
+<li><p>Click <strong>Apply preset / 应用预设</strong>. Settings are:
+pump ON, valve OPEN, flow 2 sccm, leak 0.</p></li>
+<li><p>Pressure approaches 0.002001 mbar; close Gas valve with Apply
+controls to recover.</p></li>
+<li><p>Click <strong>Save my run / 保存本次</strong>, then <strong>Open
+my result / 打开结果</strong>. Copy the actual displayed output path
+into your notebook.</p></li>
+<li><p>Finish with <strong>STOP outputs / 停止输出 → Stop simulation /
+结束模拟</strong>. Use <strong>Reopen saved run / 重开记录</strong> to
+inspect saved data without replay.</p></li>
+</ol>
+<p>Fault practice: select <strong>Freeze sample / 冻结采样 → Apply fault
+/ 应用故障</strong> and observe STALE. Select <strong>Normal / 正常 →
+Apply fault</strong>, wait for fresh data and explicitly enable outputs
+again. A reconnect is never an automatic enable. Save the fault run
+separately and compare quality/timestamps, not just numbers.</p>
+<h1 id="what-the-current-simulator-does-and-does-not-measure">What the
+current simulator does and does not measure</h1>
+<p>VACUUM FLOW:CMD and FLOW:ACK represent a synthetic
+request/acknowledgement. FLOW:ACK is not an independently measured MFC
+flow. PRESSURE:RB follows the authored chamber model and does not prove
+a real gas line, calibration, leak rate or pumping speed. A future
+physical MFC adapter needs separate measured FLOW, gas, reference
+conditions, device status and quality.</p>
+<h1 id="representative-official-products-and-documents">Representative
+official products and documents</h1>
+<p>Checked 25 October 2026 for the stated limited scope. These are
+comparison/quotation candidates, not known owned models or guaranteed
+replacements. Finland/China quotes must identify full article number,
+accessories, protocol/software entitlement, lead time, local support and
+commercial terms; budget and quantities remain unknown.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Candidate</th>
+<th>Verified scope</th>
+<th>Official links</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alicat Scientific MC series laminar differential-pressure mass flow
+controller</td>
+<td>Measures mass/volumetric flow, pressure and temperature. Exact
+range, valve, connector and communication options must be chosen. Manual
+Rev 0 dated 2020-02-05 describes analog/serial ownership and
+representative 8 pin MiniDIN.</td>
+<td><a href="https://www.alicat.com/products/gas-flow/mass-flow-controller/laminar-dp-mass-flow-controllers/">product</a>
+· <a href="https://documents.alicat.com/manuals/DOC-MANUAL-MC.pdf">manual/reference</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="purchasing_EN.html">WAGO/iseg/MPOD supplier shortlist and
+quotation worksheet</a></p>
+<h1 id="mass-actual-volume-and-standard-volume">Mass, actual volume and
+standard volume</h1>
+<p>Record exactly what sccm/slpm means for the selected unit: standard
+reference temperature and absolute pressure must accompany the value.
+Standardized volume flow is related to mass flow by the gas density at
+those reference conditions. It is different from actual ccm at the
+current line pressure/temperature. Select the correct gas/calibration or
+mixture; do not reuse anair calibration blindly for helium.</p>
+<p>Ideal-gas teaching relation, with temperatures in kelvin and
+pressures absolute: Qref=Qactual<em>(Pactual/Pref)</em>(Tref/Tactual). A
+more general relation includes Zref/Zactual for compressibility. If
+actual flow is 100 ccm at twice the reference pressure and the same
+temperature, the ideal reference flow is 200 sccm. This is a worked
+physics example, not a calibration procedure or a claim that every MFC
+uses this simplified model.</p>
+<p>For an analog teaching fixture with full scale 20 sccm, 2 sccm is
+10%full scale. It corresponds to 0.5 V for an exact 0..5 V mapping, 1 V
+for 0..10 V, or 5.6 mA for 4..20 mA. These mappings are conditional;
+choose the device’s ordered signal and configured full scale, then prove
+it with independent measurement.</p>
+<h1 id="design-the-gas-path-before-energizing-a-valve">Design the gas
+path before energizing a valve</h1>
+<p>Identify the gas/material compatibility, cleanliness/filter, full
+scale/range, allowed inlet/outlet absolute pressures, required
+differential pressure/headroom, fittings/seals, flow direction,
+calibration, shutoff leakage and maximum pressure rating. A supply
+regulator, manual isolation, independent shutoff and safe
+exhaust/process connection are separate components. Do not assume an MFC
+can regulate correctly into any vacuum or backpressure.</p>
+<p>Start with no flowing process gas and a zero request, according to
+the approved device procedure. Mechanical assembly, pressure/leak tests
+and gas release routes must be settled before flow control trials.
+Choose an approved inert teaching medium and test conditions with the
+operator; this guide specifies no cylinder pressure or regulator setting
+for unidentified equipment.</p>
+<pre class="text"><code>approved gas/source -&gt; regulator/filter -&gt; manual isolation -&gt; MFC(direction)
+                                                           |
+                            independent flow reference &lt;- process/exhaust
+                 separately engineered shutoff + status/feedback as required</code></pre>
+<h1 id="select-exactly-one-setpoint-owner">Select exactly one setpoint
+owner</h1>
+<p>Choose the ordered interface: analog voltage/current, RS232, RS485
+ASCII, Modbus RTU or an exact Ethernet option. An RS485 connector does
+not imply Modbus, and an ASCII unit letter is not the Modbus unit ID.
+Record physical level, cable, baud/parity/framing, address, terminator
+and field mapping before writing requests.</p>
+<p>The representative Alicat documentation distinguishes analog and
+serial/front panel setpoints. An operator changing the front panel may
+override a serial value when that source is selected. Decide and record
+ownership rather than running two control programs. A zero software
+request, loss-of-communication action, power-up setpoint and independent
+shutoff are separate settings; inspect each on the actual firmware.
+Default idle behavior may retain a request, so do not assume cable loss
+stops flow.</p>
+<h1 id="connector-example-still-a-draft-for-owned-equipment">Connector
+example, still a draft for owned equipment</h1>
+<p>Only for the representative MC manual Rev 0(2020-02-05), the standard
+8 pin MiniDIN table below is a source transcription. It is not approval
+for an actual controller: other connector/options/revisions differ.
+Match the calibration label, exact pinout document and mating-face view;
+verify continuity. Colours are intentionally not assigned.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reference pin</th>
+<th>Reference function</th>
+<th>Owned device status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>RS232 RX / RS485 option as specified</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Analog setpoint</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>RS232 TX / RS485 option as specified</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Primary voltage monitor option</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Power supply input per exact rating</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Common for specified power/signals</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>1/2</td>
+<td>Option/reserved function, not a guessed power feed</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p>Use the supplied compatible cable where possible. RS232 is not TTL
+and must not be attached directly to Pi GPIO. A 4..20 mA source output
+must not be wired as a loop-powered transmitter without the required
+compatible input/isolation. Never infer supply rating from the presence
+of a barrel connector.</p>
+<h1 id="ip-addressing-and-communication-layers">IP addressing and
+communication layers</h1>
+<p>The addresses below are a fictional isolated teaching bench, not this
+owner’s network. Use a separate Ethernet adapter/switch and leave the
+office/laboratory control LAN disconnected during this exercise. Do not
+apply these addresses to an existing laboratory. Assign real addresses
+only after the device identities and an unused local subnet are
+verified.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Example only</th>
+<th>Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host / 主机</td>
+<td>192.168.50.10</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>WAGO example / 示例</td>
+<td>192.168.50.20</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>iseg controller example / 示例</td>
+<td>192.168.50.30</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>Gauge bridge example / 规管桥示例</td>
+<td>192.168.50.40</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>Ethernet MFC option / 选装MFC</td>
+<td>192.168.50.50</td>
+<td>255.255.255.0</td>
+</tr>
+</tbody>
+</table>
+<p>In this isolated example leave gateway/DNS blank; a serial-only
+device has no IP address. USB and CAN also do not acquire an IP merely
+because the computer has Ethernet. Use the selected device’s supported
+address tool or web configuration after identifying it. Record MAC,
+model, firmware, IP, mask and ownership; a link LED or ping reply proves
+neither the instrument protocol nor correct channels.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Protocol/service</th>
+<th>Port</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modbus TCP</td>
+<td>502/TCP</td>
+<td>IOC to verified WAGO/process device</td>
+</tr>
+<tr class="even">
+<td>Channel Access default</td>
+<td>5064 TCP/UDP;5065 beacons/repeater</td>
+<td>Client to IOC, not direct Modbus</td>
+</tr>
+<tr class="odd">
+<td>Kit simulator</td>
+<td>6064/6065 loopback</td>
+<td>Current first-lesson config</td>
+</tr>
+<tr class="even">
+<td>LAB/Studio simulator</td>
+<td>6074/6075 loopback</td>
+<td>Current lab_sim.json</td>
+</tr>
+<tr class="odd">
+<td>Native ZERO1</td>
+<td>6264/6265 loopback</td>
+<td>Bounded authored check; owned children stop</td>
+</tr>
+<tr class="even">
+<td>SNMP default</td>
+<td>161/UDP</td>
+<td>Only when selected controller supports SNMP</td>
+</tr>
+<tr class="odd">
+<td>Serial bridge TCP</td>
+<td>Configured, not universal</td>
+<td>Old source 4001 is not a new default</td>
+</tr>
+</tbody>
+</table>
+<h1 id="install-software-and-verify-the-boundary">Install software and
+verify the boundary</h1>
+<p>The following commands run authored software checks and source
+processing only. They do not execute the imported server startup scripts
+and do not contact hardware. Run them from the current release,
+preserving the earlier receipts.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/validate_zero1.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>Expected evidence: native ZERO1 PASS covers disabled startup,
+explicit enable, calculated echo, native ao limit, STOP, restart without
+replay, CSV reopen and owned-process cleanup. The 12 profile preflight
+passes disconnected contracts and explicitly rejects physical I/O. The
+22/22 pinned-asyn macro result is database macro expansion only. None of
+these is a physical-device pass.</p>
+<p><a href="../../integration/evidence/ZERO1_IOC_CHECK.json">ZERO1
+receipt</a> · <a href="../../integration/evidence/SERVER_PREFLIGHT.json">12 profile
+receipt</a> · <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">Macro
+receipt</a></p>
+<p><a href="future-installation_EN.html">Traditional EPICS software
+installation, pinned source build and first IOC</a></p>
+<h1 id="editable-cable-and-pin-worksheet">Editable cable and pin
+worksheet</h1>
+<p>Use the actual connector mating-face drawing, not cable colour alone.
+A plug viewed from the wire side may mirror the device view. Record both
+cable ends and continuity before applying power. The UNVERIFIED fields
+below are intentional; no source-family pin is approved for an
+unidentified owned device.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>From connector/pin</th>
+<th>To connector/pin</th>
+<th>Signal/supply</th>
+<th>Evidence/reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Supply positive</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Supply common</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Analog setpoint</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Analog monitor</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Serial RX</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Serial TX</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>RS485 pair</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Shield</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Shutoff request</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Shutoff feedback</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Gas inlet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Gas outlet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../integration/worksheets/device-mass-flow.csv">Download
+the editable CSV</a>.</p>
+<h1 id="read-only-and-low-flow-commissioning">Read-only and low-flow
+commissioning</h1>
+<p>Read identity, firmware, selected gas, reference conditions, full
+scale, units, communication mode, active setpoint source,
+pressure/temperature and device faults before any flow request. Use the
+vendor’s documented query sequence; a read-only adapter must not
+silently tare, change gas, enable the valve or alter limits at
+startup.</p>
+<p>Test a fake frame/analog fixture first: zero, low and midscale, wrong
+unit/gas, invalid status, truncated/delayed reply, stale measurement and
+disconnect. Define the future PV contract with requested setpoint,
+device ACK, measured flow, reference conditions, quality and timestamp.
+Preserve the original units in the run.</p>
+<p>With physical gas approved, compare low flow against an independent
+reference, then approved midrange. Record inlet/outlet pressure and
+control headroom, settling window, uncertainty and tolerance. Validate
+zero-request leak/shutoff behavior separately; if shutoff is required,
+measure its independent valve/contact/flow evidence.</p>
+<p>STOP must request the selected safe action and report unconfirmed
+state if communication is lost. The independent shutoff path remains
+responsible where required. Reconnect/restart must not restore flow;
+operator reset plus a fresh explicit request is needed.</p>
+<h1 id="measured-acceptance-and-rollback">Measured acceptance and
+rollback</h1>
+<p>The rows below are the physical acceptance sheet for the selected
+MFC/gas path. Define numerical tolerances and a maximum stop deadline
+from the exact equipment before the run. A software ACK or register echo
+cannot fill the independent-measurement column.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Required evidence</th>
+<th>Current physical status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity</td>
+<td>Model/suffix, serial, firmware, photo, manual revision, approved
+range</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Wiring</td>
+<td>Both connector views, pins, polarity, continuity, supply, isolation,
+driver/load</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Initial state</td>
+<td>Inactive output; actual feedback checked before explicit enable</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Read-only</td>
+<td>Identity/status plus known reference; units and quality checked</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Normal request</td>
+<td>Only one approved low energy request; independent feedback
+compared</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Fault</td>
+<td>Invalid/stale/disconnect/partial reply/late acknowledgement; new
+dependent requests inhibited</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>STOP</td>
+<td>Bounded cancel/stop confirmed independently; unconfirmed stop
+reported</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Restart</td>
+<td>No automatic enable or output replay; file reopening read-only</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Evidence</td>
+<td>Raw data, commands, quality/timestamps, source/configuration hashes,
+operator, date, tolerance</td>
+<td>NOT RUN</td>
+</tr>
+</tbody>
+</table>
+<p>Do not erase a failed trial or relabel a model test as measured
+hardware. Preserve the previous working profile, correct only the
+affected working copy, rerun the affected cases and add a new dated
+receipt.</p>
+<h1 id="whole-system-concept-drawing">Whole-system concept drawing</h1>
+<p>These editable concept diagrams show interface roles. They are not
+pinout, supply, pressure or safety approval; the exact owned-device
+worksheet governs physical wiring.</p>
+<figure>
+<svg alt="Concept only - physical connections unverified" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#276879"></path></marker></defs>
+<rect width="1200" height="700" fill="white"></rect>
+<style>text{font-family:Arial,"Songti SC",sans-serif;fill:#193541} .title{font-size:29px;font-weight:bold} .main{font-size:22px;font-weight:bold} .sub{font-size:18px} .note{font-size:19px}</style>
+<text x="35" y="45" class="title">Gas admission: command and measurement / 进气：请求与测量</text>
+<text x="35" y="78" class="note">CONCEPT / 概念图 · exact model, pinout and physical commissioning unverified / 实物未验</text>
+<path d="M310,197 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="324.3" y="164.0" width="126.4" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="185.0" text-anchor="middle" class="sub">Gas direction</text>
+<path d="M735,197 L880,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="731.1" y="164.0" width="152.8" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="185.0" text-anchor="middle" class="sub">Specified tubing</text>
+<path d="M1015,244 L1015,405" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="960.6" y="291.5" width="108.80000000000001" height="27" rx="3" fill="white"></rect>
+<text x="1015.0" y="312.5" text-anchor="middle" class="sub">Process gas</text>
+<path d="M310,452 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="289.1" y="291.5" width="196.8" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="312.5" text-anchor="middle" class="sub">One selected setpoint</text>
+<path d="M465,452 L310,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="297.9" y="419.0" width="179.20000000000002" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="440.0" text-anchor="middle" class="sub">Pressure + validity</text>
+<path d="M880,452 L735,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="753.1" y="419.0" width="108.80000000000001" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="440.0" text-anchor="middle" class="sub">Vacuum port</text>
+<rect x="40" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="186" text-anchor="middle" class="main">Approved gas supply</text>
+<text x="175" y="218" text-anchor="middle" class="sub">批准气源与减压</text>
+<rect x="465" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="186" text-anchor="middle" class="main">Exact mass flow device</text>
+<text x="600" y="218" text-anchor="middle" class="sub">准确MFC型号</text>
+<rect x="880" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="186" text-anchor="middle" class="main">Shutoff / process valve</text>
+<text x="1015" y="218" text-anchor="middle" class="sub">独立截止与过程阀</text>
+<rect x="40" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="441" text-anchor="middle" class="main">IOC + I/O driver</text>
+<text x="175" y="473" text-anchor="middle" class="sub">IOC与接口驱动</text>
+<rect x="465" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="441" text-anchor="middle" class="main">Gauge + controller</text>
+<text x="600" y="473" text-anchor="middle" class="sub">规管与控制器</text>
+<rect x="880" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="441" text-anchor="middle" class="main">Chamber + pump</text>
+<text x="1015" y="473" text-anchor="middle" class="sub">真空腔与泵</text>
+<text x="35" y="610" class="note">MFC gas/calibration, pressure differential, full scale and standard conditions must match the experiment.</text>
+<text x="35" y="638" class="note">Fail-close behavior and independent shutoff need device verification / 失效关闭与独立截止需实物核实。</text>
+<text x="35" y="666" class="note">Flow command ACK is not measured flow; coil command is not valve position / 请求确认不能替代测量。</text>
+</svg>
+<figcaption aria-hidden="true">Concept only - physical connections
+unverified</figcaption>
+</figure>
+<h1 id="save-reopen-and-hand-off">Save, reopen and hand off</h1>
+<p>Record the actual saved result folder, source/configuration versions,
+requests, acknowledgements, measured feedback, units, quality and source
+UTC. In Studio, Save/Open/Reopen controls may be below the plots: scroll
+the main content when necessary. Reopening an existing run is read-only
+and must not write hardware or replay outputs. Keep the original and
+failed receipts together with a new dated acceptance sheet.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>device-mass-flow</code>. <a href="../../integration/SYSTEM_MANUAL_CATALOGUE.json">System
+catalogue</a> · <a href="../../integration/SYSTEM_PRODUCTS.json">Product
+verification</a></p>
+<p>Source hashes bind the current model/UI/configuration, check receipts
+and diagrams. Conceptual diagrams, source inspection, simulation, native
+softIOC and physical measurements have separate status. The previous 14
+integration guides remain unchanged.</p>
+</body>
+</html>

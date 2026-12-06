@@ -1,0 +1,362 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={安装与环境搭建},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{安装与环境搭建}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{已准备Mac的最快开始方式}\label{ux5df2ux51c6ux5907macux7684ux6700ux5febux5f00ux59cbux65b9ux5f0f}
+
+双击
+\textbf{\seqsplit{Start\_Lab\_Studio.command}}，优先使用本版本已检查的\texttt{.venv}。选择
+\textbf{Voltage current sweep → Quick preview → Start simulation →
+Enable outputs → Run experiment}。等待
+\textbf{COMPLETED}，向下滚动中间面板，找到 \textbf{Open
+report}、\textbf{Save
+experiment}和\textbf{Reopen}。保留整个带时间戳结果目录。锁定控制依赖不包含文档工具链或旧设备驱动。实物系统继续阅读\href{system-build_ZH.pdf}{系统搭建}和\href{future-installation_ZH.pdf}{原生EPICS安装}。
+
+\section{需要保留的文件与软件}\label{ux9700ux8981ux4fddux7559ux7684ux6587ux4ef6ux4e0eux8f6fux4ef6}
+
+保持完整发布目录，不要只复制单个 Python 文件运行。保留早期 .1、.2
+版本、原始笔记本和已有结果目录。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5272}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4728}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+位置
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{Start\_Lab\_Studio.command}} & 使用所选 Python 运行时打开新
+Studio \\
+\texttt{\seqsplit{epics\_lab/studio.py}} & 复用实验室窗口与 CA 客户端的 Studio
+界面 \\
+\texttt{\seqsplit{epics\_lab/projects.py}} &
+三个项目的定义、阶段、运行档、执行器与项目结果逻辑 \\
+\texttt{\seqsplit{epics\_lab/lab\_models.py}} & 有界真空、电源和温控模型、PV
+元数据与方程 \\
+\texttt{\seqsplit{epics\_lab/lab\_ioc.py}} 和 \texttt{lab\_client.py} & 本机 CA
+服务与客户端 \\
+\texttt{\seqsplit{examples/lab\_sim.json}} & 仅本机使用的实验室模拟配置 \\
+\texttt{requirements.lock} & 固定的运行依赖版本 \\
+\texttt{outputs/} & 新实验目录与报告，以程序显示的准确路径为准 \\
+\texttt{manuals/exports/\textless{}ID\textgreater{}\_ZH.*} & 新中文
+\seqsplit{MD、HTML、TeX、PDF} 与 Word 版本 \\
+\texttt{\seqsplit{evidence/manual-library/editions/}} &
+文档构建日志、哈希与页面渲染审查材料 \\
+\end{longtable}
+
+运行锁文件包含 caproto 1.2.0、NumPy 2.2.6、PySide6 Essentials 6.8.3 与
+shiboken6 6.8.3。它不会安装实物驱动、WAGO
+寄存器映射、编译器或文档渲染工具链。
+
+\section{使用这台 Mac
+已安装的环境}\label{ux4f7fux7528ux8fd9ux53f0-mac-ux5df2ux5b89ux88c5ux7684ux73afux5883}
+
+所有者已有运行时位于本项目内部。从发布目录执行：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd} \StringTok{\textquotesingle{}/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1\textquotesingle{}}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}{-}version}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab.studio}
+\end{Highlighting}
+\end{Shaded}
+
+检查 Python 3.12 与 Studio 窗口。doctor
+检查已安装软件环境；后续实际实验独立建立
+IOC、客户端和界面证据。安装依赖、测试、复制和渲染前，PSSD 至少保留 4 GiB
+可用空间：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{df} \AttributeTok{{-}h}\NormalTok{ /Volumes/PSSD}
+\end{Highlighting}
+\end{Shaded}
+
+程序初始输出禁用。STOP、故障、切换设备族或新模拟之后，在界面允许时重新明确使能。Studio
+已占用端口时不要再启动另一个实验室 IOC。
+
+\section{安装独立的 Python
+环境}\label{ux5b89ux88c5ux72ecux7acbux7684-python-ux73afux5883}
+
+本机macOS15.3.2/arm64使用已有Python3.12.14建立了新的独立环境并安装四项锁定wheel依赖，124项软件测试、导入及pip依赖检查通过，见\href{../../evidence/CLEAN_INSTALLATION.json}{安装收据}。这验证已有Python基础上的环境建立，不代表空电脑安装macOS/Python或新用户计时。将完整发布版放在可写目录，并在
+4 GiB 保留空间之外为环境预留容量。使用与电脑架构对应的 Python
+3.12。若没有 \texttt{python3.12}，先通过 Python
+官方发行版或认可的本地安装流程安装，再继续。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  在所选发布目录打开终端，先确认文件及解释器：
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{pwd}
+\FunctionTok{ls}\NormalTok{ requirements.lock epics\_lab/studio.py examples/lab\_sim.json}
+\ExtensionTok{python3.12} \AttributeTok{{-}{-}version}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  如果已有
+  \texttt{.venv}，先检查再复用，保持其他项目环境独立。创建本发布版环境并安装锁文件：
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3.12} \AttributeTok{{-}m}\NormalTok{ venv .venv}
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ .runtime/pip{-}cache .runtime/install{-}tmp}
+\VariableTok{PIP\_CACHE\_DIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/pip{-}cache"} \VariableTok{TMPDIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/install{-}tmp"} \ExtensionTok{.venv/bin/python} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}{-}only{-}binary}\OperatorTok{=}\NormalTok{:all: }\AttributeTok{{-}r}\NormalTok{ requirements.lock}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}m}\NormalTok{ pip check}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  检查导入，再使用这个准确解释器打开程序：
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}c} \StringTok{\textquotesingle{}import caproto, numpy, PySide6; print("Runtime imports OK")\textquotesingle{}}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab.studio}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  需要让 shell 启动器使用同一环境时，从发布目录执行：
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{EPICS\_LAB\_PYTHON}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.venv/bin/python"} \ExtensionTok{./Start\_Lab\_Studio.command}
+\end{Highlighting}
+\end{Shaded}
+
+不要从其他电脑复制虚拟环境，在新位置按照锁文件重新创建。命令方式依据
+\href{https://docs.python.org/3.12/library/venv.html}{Python 3.12 venv
+文档} 与
+\href{https://pip.pypa.io/en/stable/reference/requirements-file-format/}{pip
+requirements 文档}。
+
+本机的新独立环境已有检查；Windows、Linux、Raspberry
+Pi和新用户验收仍需各自记录。文档导出依赖额外写作工具链，运行Studio不需要它们。
+
+\section{2
+安装与环境排错}\label{ux5b89ux88c5ux4e0eux73afux5883ux6392ux9519}
+
+新的 Python 3.12 环境应与现有 PyQt
+应用分开。本版本依赖锁定文件是测试版本的依据。计算机已安装 Python 3.12
+时，可按以下方式建立环境：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3.12} \AttributeTok{{-}m}\NormalTok{ venv .venv}
+\BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\VariableTok{PIP\_CACHE\_DIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/pip{-}cache"} \VariableTok{TMPDIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/install{-}tmp"} \ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}r}\NormalTok{ requirements.lock}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\end{Highlighting}
+\end{Shaded}
+
+安装依赖可能需要网络。复制虚拟环境不等于可移植安装器，应使用软件包和依赖记录在接收方计算机建立环境。本地启动助手可选择已安装的兼容环境，但不能把作者环境当作可移植发行包的一部分。
+
+若无法导入 caproto，用启动程序的同一个 Python
+检查导入。若桌面依赖缺失，终端 IOC 与记录器仍可分别测试。若找不到
+PV，确认 IOC 已运行、模式为
+SIM、回环地址和端口一致，并关闭自动外部发现。进程在运行不能证明 PV
+通信成功，应读取已知 PV。
+
+出现陈旧或失联状态时，检查
+\texttt{QUALITY}、\texttt{CONNECTED}、\texttt{AGE}、\texttt{TIMESTAMP}、\texttt{ERROR:CODE}、\texttt{ERROR:TEXT}，先确认模拟故障选择，再检查网络配置。无法记录时，选择已存在且可写的项目目录、检查空间并保存错误信息，不能静默丢弃失败记录。
+
+macOS
+是首个验证目标。实际测试的系统与运行时以当前验证记录为准。Linux、Pi、Windows
+应有独立安装与流程记录，才能声明已测试。
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{installation}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/installation\_EN.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/installation\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\item
+  \texttt{\seqsplit{tools/merge\_manual\_catalogues.py}}
+\end{itemize}
+
+\end{document}

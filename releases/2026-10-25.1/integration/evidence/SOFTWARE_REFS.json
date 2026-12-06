@@ -1,0 +1,66 @@
+[
+  {
+    "repository": "epics-base/epics-base",
+    "tag": "R7.0.10",
+    "object": {
+      "sha": "e1c98a459b993f0660a306d84568cc49ab093fa9",
+      "type": "tag",
+      "url": "https://api.github.com/repos/epics-base/epics-base/git/tags/e1c98a459b993f0660a306d84568cc49ab093fa9"
+    },
+    "commit": {
+      "sha": "bf11a0c31c919ba85ba2e23b72bcf0b5f9f62e77",
+      "type": "commit",
+      "url": "https://api.github.com/repos/epics-base/epics-base/git/commits/bf11a0c31c919ba85ba2e23b72bcf0b5f9f62e77"
+    },
+    "verified": true,
+    "source_url": "https://github.com/epics-base/epics-base/tree/R7.0.10"
+  },
+  {
+    "repository": "epics-modules/asyn",
+    "tag": "R4-46",
+    "object": {
+      "sha": "76f6164757d54b0b7dae22a911fe78fd20a95525",
+      "type": "commit",
+      "url": "https://api.github.com/repos/epics-modules/asyn/git/commits/76f6164757d54b0b7dae22a911fe78fd20a95525"
+    },
+    "commit": {
+      "sha": "76f6164757d54b0b7dae22a911fe78fd20a95525",
+      "type": "commit",
+      "url": "https://api.github.com/repos/epics-modules/asyn/git/commits/76f6164757d54b0b7dae22a911fe78fd20a95525"
+    },
+    "verified": true,
+    "source_url": "https://github.com/epics-modules/asyn/tree/R4-46"
+  },
+  {
+    "repository": "epics-modules/modbus",
+    "tag": "R3-4",
+    "object": {
+      "sha": "4a1276b0efa6f378a6dcbe58a10a1d73a44c7ed3",
+      "type": "commit",
+      "url": "https://api.github.com/repos/epics-modules/modbus/git/commits/4a1276b0efa6f378a6dcbe58a10a1d73a44c7ed3"
+    },
+    "commit": {
+      "sha": "4a1276b0efa6f378a6dcbe58a10a1d73a44c7ed3",
+      "type": "commit",
+      "url": "https://api.github.com/repos/epics-modules/modbus/git/commits/4a1276b0efa6f378a6dcbe58a10a1d73a44c7ed3"
+    },
+    "verified": true,
+    "source_url": "https://github.com/epics-modules/modbus/tree/R3-4"
+  },
+  {
+    "repository": "paulscherrerinstitute/StreamDevice",
+    "tag": "2.8.26",
+    "object": {
+      "sha": "668d1d525509604ab4ccd7382022dfb469c99841",
+      "type": "commit",
+      "url": "https://api.github.com/repos/paulscherrerinstitute/StreamDevice/git/commits/668d1d525509604ab4ccd7382022dfb469c99841"
+    },
+    "commit": {
+      "sha": "668d1d525509604ab4ccd7382022dfb469c99841",
+      "type": "commit",
+      "url": "https://api.github.com/repos/paulscherrerinstitute/StreamDevice/git/commits/668d1d525509604ab4ccd7382022dfb469c99841"
+    },
+    "verified": true,
+    "source_url": "https://github.com/paulscherrerinstitute/StreamDevice/tree/2.8.26"
+  }
+]

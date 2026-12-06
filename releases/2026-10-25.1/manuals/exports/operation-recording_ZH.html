@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>控制、操作、记录与分析</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="operation-recording_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">控制、操作、记录与分析</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#认识-studio-控件" id="toc-认识-studio-控件">认识 Studio
+控件</a></li>
+<li><a href="#保存并解释完整结果" id="toc-保存并解释完整结果">保存并解释完整结果</a></li>
+<li><a href="#实验操作接线与原理" id="toc-实验操作接线与原理">4
+实验操作接线与原理</a></li>
+<li><a href="#记录扫描与分析流程" id="toc-记录扫描与分析流程">6
+记录扫描与分析流程</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<h1 id="认识-studio-控件">认识 Studio 控件</h1>
+<p>使用 <strong>English / 中文</strong>
+切换主要帮助文字和项目标题。控件保持双语，方便两种手册识别同一按钮。项目卡片选择完整引导实验；<strong>Manual
+controls 手动控制</strong> 打开保留的单设备控制，用于独立实验。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>控件</th>
+<th>动作与观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start simulation 启动模拟</td>
+<td>启动自己拥有的本机 IOC 与客户端，检查连接、模式、质量和来源年龄</td>
+</tr>
+<tr class="even">
+<td>Enable outputs 使能输出</td>
+<td>明确允许模拟执行器，不会自行运行项目</td>
+</tr>
+<tr class="odd">
+<td>Run experiment 运行实验</td>
+<td>通过初始状态检查后执行所选项目和运行档</td>
+</tr>
+<tr class="even">
+<td>STOP all 全部停止</td>
+<td>使用优先停止通道；检查确认，不能只根据点击判断成功</td>
+</tr>
+<tr class="odd">
+<td>Save experiment 保存实验</td>
+<td>将真实记录的模拟样本、项目状态及配套文件保存到新目录</td>
+</tr>
+<tr class="even">
+<td>Open report 打开报告</td>
+<td>打开已保存 HTML 报告，不写 PV</td>
+</tr>
+<tr class="odd">
+<td>Reopen 重开</td>
+<td>停止实时工作，以只读方式显示保存记录，不重放请求</td>
+</tr>
+<tr class="even">
+<td>Manual controls 手动控制</td>
+<td>打开设备层命名参数和预设，在引导序列之外使用</td>
+</tr>
+</tbody>
+</table>
+<p>用 <strong>Quick preview 快速预览</strong> 熟悉阶段变化，用
+<strong>Full experiment 完整实验</strong>
+获得较长观察窗口和所述近稳态比较。快速预览不会加速模型时间或改变控制器增益。切换项目、取消、失败、STOP
+与重启是不同状态；阅读可见状态并保留未完成运行，不要标为成功。</p>
+<h1 id="保存并解释完整结果">保存并解释完整结果</h1>
+<p>切换项目或重启模拟前先保存，以 Studio 在
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示的完整目录为准。保持整个目录，避免配置、样本、命令与事件、阶段汇总、曲线和完整性哈希分离。</p>
+<table>
+<thead>
+<tr class="header">
+<th>保存文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Open report 打开的 Studio 主报告</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>项目状态、运行档、阶段观察与停止确认</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>阶段或平台样本均值及实际最后值</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>含时间、质量及单位的完整独立来源样本</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>由记录样本生成的可编辑曲线</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>项目转换与失败事件</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>与原始运行清单、项目定义绑定的派生文件哈希</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> 和 <code>report.html</code></td>
+<td>原始运行完整性清单与通用标量报告</td>
+</tr>
+</tbody>
+</table>
+<p>CSV 用于数值检查，SVG 用于编辑曲线。保持原始 JSONL
+文件及其清单与这些项目派生文件放在一起。</p>
+<p>记录项目 ID、QUICK 或 FULL
+运行档、实际初值、已完成阶段、持续时间、质量和最终状态。平台平均值必须来自满足稳定与保持条件后记录的模拟样本，不能用标称设定值冒充平台读回。取消、失败或停止的部分运行必须在报告中保留该状态。</p>
+<p>完整序列可能在保存前停止输出，所以最后的电压、加热、泵或阀确认值可以为零。比较早期阶段样本、记录范围和阶段结果，不能只看最后卡片。停止的温控模型保留温度并被动冷却，STOP
+不会瞬间重置到 22 degC。</p>
+<p>使用 <strong>Reopen 重开</strong>
+检查已有结果。重开不得使能、运行序列或重放命令。只读记录不能当成新的实时实验再次保存。新实验先启动新模拟，保持原始结果不变。</p>
+<h1 id="实验操作接线与原理">4 实验操作接线与原理</h1>
+<p>41
+个源案例均有生成的课程页面，包含学习原理、来源、接口、源码针脚与地址观察、实物核实问题、PV
+清单、模拟操作与独立验收记录。课程按数字或 PWM、ADC、环境或
+I²C、帧输入、测距、显示、运动分组，同时保留每个案例。</p>
+<p>每份实物线表应记录源端子、目标端子、编号体系、方向、电压域、线标与核实证据。电源与逻辑连接分开，必要时明确画出驱动级。模拟器能同时运行所有案例，不代表可以拼接源笔记本接线。重复
+GPIO 与 MPU6050、DS1307 的 0x68 地址冲突需要重新分配。</p>
+<p>案例 38
+光学教学字段为合成数据，心率与血氧有效标志保持为假，不能作为生理测量。火焰和气体输入用于合成阈值教学，不代表保护功能。按命令步数得到的位置必须标记为命令值，因为实际可能丢步。</p>
+<h1 id="记录扫描与分析流程">6 记录扫描与分析流程</h1>
+<p>运行包应标识格式和版本、配置、源目录哈希、命令历史、UTC
+时间、质量、标量样本、事件及原始文件引用。采集格式要求整数标识符时应保留整数。报告读取运行包而不发送命令。与扫描器或工作室集成时应保留原始采集格式。</p>
+<p>简单教学扫描先选择一个有界请求变量，说明限值、列出扫描点，并逐点记录确认和质量。按声明流程在无效、陈旧或失联时停止。合成曲线只展示流程，不能验证仪器校准或科学推断。</p>
+<p>Mulberry、PyMassScanner、TrapLab、Cloudberry 和 GSI
+工作室保留自己的界面与环境，后续通过适配器或版本化文件包连接。数值模型可发布有界任务状态，而不成为实物控制器。选择下一具体适配器族时参考项目实验室目录和工作包。</p>
+<p>每个阶段必须同时满足墙钟保持时间和已观察来源样本时间戳的跨度；缓存旧数据不能完成来源保持。<code>project-points.csv</code>
+中 <code>hold_s</code> 是墙钟时间，<code>source_hold_s</code>
+是来源观察时长，对应 JSON 字段为
+<code>source_hold_duration_s</code>。标称保持是最短观察窗口；确认、稳定与通信会增加实际总运行时间。</p>
+<p>在笔记本屏幕上，垂直滚动实验内容区域即可查看结果与保存路径；启动、使能、运行与
+STOP 控件保留在滚动区域上方。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>operation-recording</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WAGO MR-TOF I/O  Spellman analog control  temperature and relay selection</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="server-wago_mrtof_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">WAGO MR-TOF I/O Spellman analog control temperature
+and relay selection</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-this-integration-does" id="toc-what-this-integration-does">What this integration does</a></li>
+<li><a href="#get-one-useful-result-first" id="toc-get-one-useful-result-first">Get one useful result
+first</a></li>
+<li><a href="#source-entry-files-and-dependencies" id="toc-source-entry-files-and-dependencies">Source entry files and
+dependencies</a></li>
+<li><a href="#complete-local-source-list" id="toc-complete-local-source-list">Complete local source list</a></li>
+<li><a href="#device-specific-interpretation-and-repairs" id="toc-device-specific-interpretation-and-repairs">Device-specific
+interpretation and repairs</a></li>
+<li><a href="#what-is-ready-missing-or-recovered" id="toc-what-is-ready-missing-or-recovered">What is ready, missing or
+recovered</a></li>
+<li><a href="#equipment-identity-and-connection-drawing" id="toc-equipment-identity-and-connection-drawing">Equipment identity
+and connection drawing</a></li>
+<li><a href="#observed-modbus-maps-not-approved-maps" id="toc-observed-modbus-maps-not-approved-maps">Observed Modbus maps,
+not approved maps</a></li>
+<li><a href="#zero-to-one-build-and-offline-check" id="toc-zero-to-one-build-and-offline-check">Zero-to-one build and
+offline check</a></li>
+<li><a href="#physical-commissioning-acceptance" id="toc-physical-commissioning-acceptance">Physical commissioning
+acceptance</a></li>
+<li><a href="#troubleshooting-and-completion-boundary" id="toc-troubleshooting-and-completion-boundary">Troubleshooting and
+completion boundary</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This edition is a source-audited
+future-integration guide. Actual isolated tests, exported-page review
+and physical commissioning are independent evidence classes.</p>
+<h1 id="what-this-integration-does">What this integration does</h1>
+<p>Reuse MR-TOF WAGO I/O, Spellman analog scaling, temperature and
+relay-selection definitions as a future adapter specification.</p>
+<p>The target namespace is <code>TRAIN:SIM:LEGACY:WAGO_MRTOF:</code>.
+This replacement namespace identifies future fixtures; it does not mean
+an IOC for this family is already implemented.</p>
+<h1 id="get-one-useful-result-first">Get one useful result first</h1>
+<p>Open the release simulator with
+<code>Start_Lab_Studio.command</code>, run the relevant
+supply/vacuum/thermal project and open the saved report. Then run the
+static/macro checks below. This provides a repeatable learning result
+while the physical adapter remains gated.</p>
+<p><a href="future-installation_EN.html">Zero-to-one EPICS
+installation</a> · <a href="purchasing_EN.html">Equipment and supplier
+guide</a></p>
+<h1 id="source-entry-files-and-dependencies">Source entry files and
+dependencies</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Observed source value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Files</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>Direct record definitions</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>Substitution rows including historical variants</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>Modbus TCP</td>
+</tr>
+<tr class="odd">
+<td>Required dependencies</td>
+<td>EPICS Base; asyn; modbus</td>
+</tr>
+<tr class="even">
+<td>Current hardware evidence</td>
+<td>NOT PERFORMED</td>
+</tr>
+</tbody>
+</table>
+<p>Inspect these entry files as text; do not execute them:</p>
+<ul>
+<li><code>wago_mrtof/st_original.cmd</code></li>
+<li><code>wago_mrtof/st_wago_mrtof.cmd</code></li>
+</ul>
+<h1 id="complete-local-source-list">Complete local source list</h1>
+<p>Paths are relative to the nominated epics-servers-main source. Full
+hashes are in the inventory; the prefixes below are convenient
+cross-checks. Source licences are unestablished, so this guide does not
+redistribute raw legacy source.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>SHA-256 prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>wago_mrtof/alias.db</td>
+<td>06844fb9c686781c</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/commands_used_to_start_epics.txt</td>
+<td>e09cb9457731fe36</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/WAGO_analog_IO.template</td>
+<td>f08bc7aec5552993</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai.template</td>
+<td>b5fb6cac3794324f</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aiFloat64.template</td>
+<td>05d948cced715e53</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai_average.template</td>
+<td>b34fb8b4b08d42d3</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/ai_rawvalue.template</td>
+<td>d06069d47bbd96c9</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai_smooth.template</td>
+<td>60995b6c4e013b26</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/ai_smooth_linear_conversion.template</td>
+<td>fa4267f74c40c8eb</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ao.template</td>
+<td>66d808731afec513</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aoFloat64.template</td>
+<td>f8bc1a23d1032ecb</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/aoOffline.template</td>
+<td>89356c9641883269</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aoOfflineIL.template</td>
+<td>687ace7817ab02af</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/asynRecord.template</td>
+<td>294e934f65baec29</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bi_bit.template</td>
+<td>c3f8c825952e9302</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bi_word.template</td>
+<td>9e95ea1e73293e41</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/boOffline.template</td>
+<td>5e97fcfa9d1ac5a6</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bo_bit.template</td>
+<td>167b8191380d20c0</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bo_bit_with_HIGH.template</td>
+<td>b4135c848937ffe9</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bo_enable.template</td>
+<td>ac965fcacfd4b6a8</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bo_word.template</td>
+<td>517534a711c28ad5</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcPressure.template</td>
+<td>45b840e86d53cb85</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcPressureCapacitive.template</td>
+<td>47b9c1c8332edec6</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcPressureHighPressureHe.template</td>
+<td>712bda14a04e9db6</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcoutInitOnOffOffline.template</td>
+<td>c09e33a21bbdb4b3</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcoutInitValueOffline.template</td>
+<td>4a3faf29ff598b96</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcoutOffline.template</td>
+<td>0a744ab32e1e3509</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/dfanoutOffline.template</td>
+<td>fbe17089ae82b65e</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/fanoutOffline.template</td>
+<td>0d4ab9eb215b805a</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/intarray_in.template</td>
+<td>b26106162b9b5267</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/intarray_out.template</td>
+<td>4c43c1d43df9c886</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/longin.template</td>
+<td>53062f9e204aa585</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/longinInt32.template</td>
+<td>62669780185af12d</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/longout.template</td>
+<td>7219bdff44e24204</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/longoutInt32.template</td>
+<td>8e9cd584729c44df</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/mbbiDirect.template</td>
+<td>39f83a108f1e0055</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/mbboDirect.template</td>
+<td>30abc3afb5edd362</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/poll_delay.template</td>
+<td>14f80f1391100218</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/statistics.template</td>
+<td>fab31858848f7faf</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/dc1_calibration.txt</td>
+<td>e3b0c44298fc1c14</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/mrtof.substitutions</td>
+<td>0d2e0f53342c7f6e</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/spellman_calib.txt</td>
+<td>a3e103ef186e5195</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/st_original.cmd</td>
+<td>3758fac9494fc544</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/st_wago_mrtof.cmd</td>
+<td>64fd2975983df116</td>
+</tr>
+</tbody>
+</table>
+<h1 id="device-specific-interpretation-and-repairs">Device-specific
+interpretation and repairs</h1>
+<ol type="1">
+<li><p>The folder includes a large local db template library, but some
+substitutions still refer to external global templates. A similarly
+named local file is a recovery candidate, not proof of original
+equivalence.</p></li>
+<li><p>st_original.cmd is historical; choose st_wago_mrtof.cmd
+deliberately. Preserve calibration text as source evidence and
+transcribe only verified model/serial-specific coefficients into a new
+profile.</p></li>
+<li><p>aoOffline, init-value and init-on/off templates express
+offline/initialisation behavior, not proof that loading them is
+harmless. Review every PINI, forward link and initial output before any
+actual IOC load.</p></li>
+<li><p>Fixture tests must separate command voltage, AO-image echo,
+supply monitor and independent DMM. Add signedness/polarity, relay
+selection conflicts, temperature invalid/open-wire, STOP and
+restart-no-replay cases.</p></li>
+</ol>
+<h1 id="what-is-ready-missing-or-recovered">What is ready, missing or
+recovered</h1>
+<p>Original source: 0/1 full substitution files expanded; 1 remain
+blocked. Macro expansion is not database/driver/hardware validation.</p>
+<p>Read-only recovered-template candidate: 1/1 full substitution files
+expanded; 0 remain blocked. Macro expansion is not
+database/driver/hardware validation.</p>
+<p>New candidate using the recovered templates plus the pinned official
+asynRecord: 1/1 full files PASS macro expansion. The complete candidate
+set passes 22/22 files, producing 2788 record definitions. This does not
+replace the historical 19/22 receipt or establish an installed driver
+version.</p>
+<p>Disconnected profile:
+<code>integration/profiles/wago_mrtof.json</code> — <code>PASS</code>,
+53 future contract names; read/write operations explicitly reject I/O
+while disconnected. Native driver: BLOCKED; physical device:
+UNVERIFIED.</p>
+<p>Inventory found 5 unresolved load declarations (5 unique targets) and
+0 parser findings in this family. External Base/module paths are
+prerequisites; absent local templates and startup files need recovery or
+an independently authored replacement.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Unresolved original target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$(EPICS_BASE)/dbd/modbusApp.dbd</td>
+</tr>
+<tr class="even">
+<td>../global_wago_templates/ai_average.template</td>
+</tr>
+<tr class="odd">
+<td>../global_wago_templates/bo_bit_with_HIGH.template</td>
+</tr>
+<tr class="even">
+<td>&lt;LEGACY_PATH&gt;/modbus.dbd</td>
+</tr>
+<tr class="odd">
+<td>envPaths</td>
+</tr>
+</tbody>
+</table>
+<p>Recovery review found 19 global-template candidates and 5 HPRF
+source/patch candidates. All 19 selected global templates matched the
+compared sibling tree; this is a bounded file comparison, not full-tree
+identity or an installed-version guarantee.</p>
+<p>Recheck the linked receipts after repairs; do not replace a blocked
+result with a generic pass. Restored template files may differ from the
+historically installed revision.</p>
+<p><a href="../../integration/evidence/SOURCE_MACRO_CHECK.json">SOURCE_MACRO_CHECK</a>
+· <a href="../../integration/evidence/SOURCE_MACRO_RECOVERY_CHECK.json">SOURCE_MACRO_RECOVERY_CHECK</a>
+· <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">PINNED_ASYN_CHECK</a>
+· <a href="../../integration/evidence/SERVER_PREFLIGHT.json">SERVER_PREFLIGHT</a></p>
+<h1 id="equipment-identity-and-connection-drawing">Equipment identity
+and connection drawing</h1>
+<p>Identify the WAGO head/terminals, actual Spellman model/polarity and
+analog ranges, temperature sensor/interface, relays/loads and
+independent voltage/current feedback.</p>
+<p>The drawing below is a logical interface path, not approved physical
+wiring. Fill exact model/revision, supply, terminals, common/shield,
+direction and reviewer before connection.</p>
+<pre class="text"><code>CA client -&gt; isolated IOC -&gt; serialized Modbus TCP owner
+                          -&gt; exact WAGO head -&gt; ordered I/O + field feeds + end
+                          -&gt; low-energy fixture / independent measured feedback</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Connection</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ethernet</td>
+<td>IOC to exact WAGO head</td>
+<td>One owner, isolated test port; no inherited endpoint</td>
+</tr>
+<tr class="even">
+<td>System/field power</td>
+<td>Verified supply domains and fuses</td>
+<td>Calculate system/field/coil currents and jumper continuity</td>
+</tr>
+<tr class="odd">
+<td>AI/DI</td>
+<td>Known voltage/current/switch fixture</td>
+<td>Exact terminal range, common/shield, polarity and valid status</td>
+</tr>
+<tr class="even">
+<td>AO/DO</td>
+<td>DMM/dummy load only initially</td>
+<td>Rated load, suppression, disabled startup, stop state</td>
+</tr>
+<tr class="odd">
+<td>Independentfeedback</td>
+<td>Separate measured monitor/limits</td>
+<td>Do not label command/register echo as physical state</td>
+</tr>
+</tbody>
+</table>
+<p>Editable record: <a href="../../integration/reference/CONNECTION_WORKSHEET.csv">CONNECTION_WORKSHEET.csv</a>.
+No terminal numbers or voltage rails are inferred from names.</p>
+<h1 id="observed-modbus-maps-not-approved-maps">Observed Modbus maps,
+not approved maps</h1>
+<p>FC/start/length are literal source declarations. The start value is
+the driver address, not a display style 40001 reference. The length
+counts bits for bit functions and 16 bit words for register functions.
+Numeric datatype 0 must be resolved against the chosen modbus release.
+Polled AO-image echo is not independent physical feedback.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source/line</th>
+<th>Logical port</th>
+<th>FC / start / n</th>
+<th>Type/poll ms</th>
+<th>Variant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>st_original.cmd:35</td>
+<td>MRTOF_AI</td>
+<td>FC4 / 0 / 4</td>
+<td>0 / 100</td>
+<td>historical</td>
+</tr>
+<tr class="even">
+<td>st_original.cmd:37</td>
+<td>MRTOF_AO</td>
+<td>FC6 / 0 / 4</td>
+<td>0 / 1</td>
+<td>historical</td>
+</tr>
+<tr class="odd">
+<td>st_original.cmd:39</td>
+<td>MRTOF_DO</td>
+<td>FC5 / 0 / 6</td>
+<td>0 / 1</td>
+<td>historical</td>
+</tr>
+<tr class="even">
+<td>st_original.cmd:41</td>
+<td>MRTOF_DI</td>
+<td>FC2 / 0 / 2</td>
+<td>0 / 100</td>
+<td>historical</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:31</td>
+<td>MRTOF_AI_TEMP</td>
+<td>FC4 / 0 / 8</td>
+<td>4 / 1</td>
+<td>source</td>
+</tr>
+<tr class="even">
+<td>st_wago_mrtof.cmd:32</td>
+<td>MRTOF_AI</td>
+<td>FC4 / 0 / 8</td>
+<td>0 / 100</td>
+<td>source</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:34</td>
+<td>MRTOF_AO</td>
+<td>FC6 / 0 / 4</td>
+<td>0 / 1</td>
+<td>source</td>
+</tr>
+<tr class="even">
+<td>st_wago_mrtof.cmd:36</td>
+<td>MRTOF_DO</td>
+<td>FC5 / 0 / 14</td>
+<td>0 / 1</td>
+<td>source</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:38</td>
+<td>MRTOF_DI</td>
+<td>FC2 / 0 / 2</td>
+<td>0 / 100</td>
+<td>source</td>
+</tr>
+</tbody>
+</table>
+<p>Verify exact ordered modules, optional status/control bytes,
+signedness, bit/word order, scaling, watchdog and power-up behavior.
+Table rows never authorize a physical write.</p>
+<h1 id="zero-to-one-build-and-offline-check">Zero-to-one build and
+offline check</h1>
+<p>Run from the release folder. The command below uses the installed
+official EPICS <code>msi</code> macro expander; it does not start an IOC
+or execute a startup file. Raw expansions remain private and generated
+summaries are redacted.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/check_sources.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/check_with_asyn_template.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>Expected: the first check preserves original/recovered expanded and
+blocked counts. The pinned-asyn candidate passes 22/22 macro files.
+Preflight passes 12 disconnected contracts; it must reject reads/writes.
+None of these outcomes means all devices PASS. Read this family’s rows;
+another family’s pass is not transferable. Original sources are
+unchanged.</p>
+<ol type="1">
+<li><p>Read the future-installation guide; confirm the exact
+Base/asyn/modbus/StreamDevice or Python dependency chain and
+architecture.</p></li>
+<li><p>Create a new disabled profile under this project. Substitute the
+training namespace, local fixture endpoint and explicit finite timeouts;
+omit production paths, startup values and automatic output
+restore.</p></li>
+<li><p>Resolve original missing templates using the recovery receipt.
+Review source hash, macro names, field counts and effective expanded
+database; repair only in the new working copy.</p></li>
+<li><p>Build a minimal IOC using only the necessary drivers; list
+registered commands and load a read-only database. Unknown
+commands/fields or unresolved macros are failures.</p></li>
+<li><p>Attach a local family-specific fake transport and exercise the
+normal and failure fixtures above. Record CA value, source timestamp,
+quality, request ID, acknowledgement ID and independently known fixture
+value.</p></li>
+<li><p>Only after those checks, create a model-specific physical
+commissioning profile. Keep physical outputs disabled until its
+worksheet and measured acceptance are complete.</p></li>
+</ol>
+<h1 id="physical-commissioning-acceptance">Physical commissioning
+acceptance</h1>
+<p>Use these as acceptance requirements, not completed results. Set
+numerical tolerances and safe-state deadlines from the actual device
+specification before the run.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Required observation</th>
+<th>Physical status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity and wiring</td>
+<td>Model/revision/serial, ordered terminals, firmware, supply/polarity,
+cable drawing, range, isolation, reviewer</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Read-only known input</td>
+<td>Compare at least 3 known fixture points with raw+engineering values
+and approved tolerance</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Invalid/stale/disconnect</td>
+<td>Quality invalid; dependent new output requests inhibited; no cached
+GOOD permit</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Explicit low energy output</td>
+<td>Only after operator enable; measure actual output independently,
+including clamp/limit</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>STOP/cancel/timeout</td>
+<td>Bounded stop, command queue cleared, inactive state measured; failed
+confirmation clearly reported</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Reconnect/restart/reopen</td>
+<td>No reenable, motion, pulse or energizing replay; result reopen read
+only</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Record/rollback</td>
+<td>Configuration/source hash, timestamps, sample/command log,
+independent reference, tolerance, operator/date, previous working
+profile</td>
+<td>NOT RUN</td>
+</tr>
+</tbody>
+</table>
+<h1 id="troubleshooting-and-completion-boundary">Troubleshooting and
+completion boundary</h1>
+<p>Unknown IOC command: inspect the executable DBD/registrar/library
+versions; a template cannot create a missing driver. Missing template:
+use the source/dependency inventory and recovered candidate receipt.
+Wrong value: compare raw bytes/registers, status, scaling and
+independent reference before changing calibration. Repeated timeout:
+stop writes, inspect physical transport settings and stale state; do not
+repeat the last output automatically.</p>
+<p>Completion of this guide means the family has a traceable integration
+specification and check path. It does not mean physical support is
+finished. Retain failed runs, previous working releases and the exact
+configuration.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>server-wago_mrtof</code>. Full inputs and SHA-256
+are recorded in the integration manual catalogue. Rebuild after any
+source, dependency or evidence change.</p>
+<p><a href="../../integration/MANUAL_CATALOGUE.json">Integration
+catalogue</a> · <a href="../../integration/SERVER_SOURCE_INVENTORY.json">Source
+audit</a></p>
+</body>
+</html>

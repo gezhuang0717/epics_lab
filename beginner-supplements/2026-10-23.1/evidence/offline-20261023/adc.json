@@ -1,0 +1,26 @@
+[
+  {
+    "code": 0,
+    "endpoint_scaled_V": 0.0
+  },
+  {
+    "code": 1,
+    "endpoint_scaled_V": 0.0032258064516129032
+  },
+  {
+    "code": 256,
+    "endpoint_scaled_V": 0.8258064516129032
+  },
+  {
+    "code": 512,
+    "endpoint_scaled_V": 1.6516129032258065
+  },
+  {
+    "code": 768,
+    "endpoint_scaled_V": 2.4774193548387093
+  },
+  {
+    "code": 1023,
+    "endpoint_scaled_V": 3.3
+  }
+]

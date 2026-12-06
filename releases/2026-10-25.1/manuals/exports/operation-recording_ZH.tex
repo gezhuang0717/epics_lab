@@ -1,0 +1,238 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={控制、操作、记录与分析},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{控制、操作、记录与分析}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{认识 Studio 控件}\label{ux8ba4ux8bc6-studio-ux63a7ux4ef6}
+
+使用 \textbf{English / 中文}
+切换主要帮助文字和项目标题。控件保持双语，方便两种手册识别同一按钮。项目卡片选择完整引导实验；\textbf{Manual
+controls 手动控制} 打开保留的单设备控制，用于独立实验。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4397}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5603}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+控件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+动作与观察
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Start simulation 启动模拟 & 启动自己拥有的本机 IOC
+与客户端，检查连接、模式、质量和来源年龄 \\
+Enable outputs 使能输出 & 明确允许模拟执行器，不会自行运行项目 \\
+Run experiment 运行实验 & 通过初始状态检查后执行所选项目和运行档 \\
+STOP all 全部停止 &
+使用优先停止通道；检查确认，不能只根据点击判断成功 \\
+Save experiment 保存实验 &
+将真实记录的模拟样本、项目状态及配套文件保存到新目录 \\
+Open report 打开报告 & 打开已保存 HTML 报告，不写 PV \\
+Reopen 重开 & 停止实时工作，以只读方式显示保存记录，不重放请求 \\
+Manual controls 手动控制 &
+打开设备层命名参数和预设，在引导序列之外使用 \\
+\end{longtable}
+
+用 \textbf{Quick preview 快速预览} 熟悉阶段变化，用 \textbf{Full
+experiment 完整实验}
+获得较长观察窗口和所述近稳态比较。快速预览不会加速模型时间或改变控制器增益。切换项目、取消、失败、STOP
+与重启是不同状态；阅读可见状态并保留未完成运行，不要标为成功。
+
+\section{保存并解释完整结果}\label{ux4fddux5b58ux5e76ux89e3ux91caux5b8cux6574ux7ed3ux679c}
+
+切换项目或重启模拟前先保存，以 Studio 在
+\texttt{outputs/studio-\textless{}project-id\textgreater{}-YYYYMMDD-HHMMSS-microseconds/}
+下显示的完整目录为准。保持整个目录，避免配置、样本、命令与事件、阶段汇总、曲线和完整性哈希分离。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5048}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4952}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+保存文件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{project-report.html}} & Open report 打开的 Studio 主报告 \\
+\texttt{\seqsplit{project-results.json}} & 项目状态、运行档、阶段观察与停止确认 \\
+\texttt{\seqsplit{project-points.csv}} & 阶段或平台样本均值及实际最后值 \\
+\texttt{project-trace.csv} & 含时间、质量及单位的完整独立来源样本 \\
+\texttt{project-trend.svg} & 由记录样本生成的可编辑曲线 \\
+\texttt{\seqsplit{project-events.jsonl}} & 项目转换与失败事件 \\
+\texttt{\seqsplit{project-manifest.json}} &
+与原始运行清单、项目定义绑定的派生文件哈希 \\
+\texttt{manifest.json} 和 \texttt{report.html} &
+原始运行完整性清单与通用标量报告 \\
+\end{longtable}
+
+CSV 用于数值检查，SVG 用于编辑曲线。保持原始 JSONL
+文件及其清单与这些项目派生文件放在一起。
+
+记录项目 ID、QUICK 或 FULL
+运行档、实际初值、已完成阶段、持续时间、质量和最终状态。平台平均值必须来自满足稳定与保持条件后记录的模拟样本，不能用标称设定值冒充平台读回。取消、失败或停止的部分运行必须在报告中保留该状态。
+
+完整序列可能在保存前停止输出，所以最后的电压、加热、泵或阀确认值可以为零。比较早期阶段样本、记录范围和阶段结果，不能只看最后卡片。停止的温控模型保留温度并被动冷却，STOP
+不会瞬间重置到 22 degC。
+
+使用 \textbf{Reopen 重开}
+检查已有结果。重开不得使能、运行序列或重放命令。只读记录不能当成新的实时实验再次保存。新实验先启动新模拟，保持原始结果不变。
+
+\section{4
+实验操作接线与原理}\label{ux5b9eux9a8cux64cdux4f5cux63a5ux7ebfux4e0eux539fux7406}
+
+41
+个源案例均有生成的课程页面，包含学习原理、来源、接口、源码针脚与地址观察、实物核实问题、PV
+清单、模拟操作与独立验收记录。课程按数字或 PWM、ADC、环境或
+I²C、帧输入、测距、显示、运动分组，同时保留每个案例。
+
+每份实物线表应记录源端子、目标端子、编号体系、方向、电压域、线标与核实证据。电源与逻辑连接分开，必要时明确画出驱动级。模拟器能同时运行所有案例，不代表可以拼接源笔记本接线。重复
+GPIO 与 MPU6050、DS1307 的 0x68 地址冲突需要重新分配。
+
+案例 38
+光学教学字段为合成数据，心率与血氧有效标志保持为假，不能作为生理测量。火焰和气体输入用于合成阈值教学，不代表保护功能。按命令步数得到的位置必须标记为命令值，因为实际可能丢步。
+
+\section{6
+记录扫描与分析流程}\label{ux8bb0ux5f55ux626bux63cfux4e0eux5206ux6790ux6d41ux7a0b}
+
+运行包应标识格式和版本、配置、源目录哈希、命令历史、UTC
+时间、质量、标量样本、事件及原始文件引用。采集格式要求整数标识符时应保留整数。报告读取运行包而不发送命令。与扫描器或工作室集成时应保留原始采集格式。
+
+简单教学扫描先选择一个有界请求变量，说明限值、列出扫描点，并逐点记录确认和质量。按声明流程在无效、陈旧或失联时停止。合成曲线只展示流程，不能验证仪器校准或科学推断。
+
+\seqsplit{Mulberry、PyMassScanner、TrapLab、Cloudberry} 和 GSI
+工作室保留自己的界面与环境，后续通过适配器或版本化文件包连接。数值模型可发布有界任务状态，而不成为实物控制器。选择下一具体适配器族时参考项目实验室目录和工作包。
+
+每个阶段必须同时满足墙钟保持时间和已观察来源样本时间戳的跨度；缓存旧数据不能完成来源保持。\texttt{\seqsplit{project-points.csv}}
+中 \texttt{hold\_s} 是墙钟时间，\texttt{source\_hold\_s}
+是来源观察时长，对应 JSON 字段为
+\texttt{\seqsplit{source\_hold\_duration\_s}}。标称保持是最短观察窗口；确认、稳定与通信会增加实际总运行时间。
+
+在笔记本屏幕上，垂直滚动实验内容区域即可查看结果与保存路径；启动、使能、运行与
+STOP 控件保留在滚动区域上方。
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{\seqsplit{operation-recording}}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

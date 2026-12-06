@@ -1,0 +1,5 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+{Cyclotron, Beam:Status, Prog3_DI, 0, "Beam Off", "Beam On", MAJOR, NO_ALARM, ".5 second"}
+                                                                                                     
+}

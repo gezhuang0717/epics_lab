@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "release": "2026.10.23.2",
+  "evidence_class": "IOC_CLIENT_SIM",
+  "created_utc_epoch": 1792718640.293757,
+  "samples": 22,
+  "raw_file_references": [],
+  "source_hashes": {
+    "epics_lab/__init__.py": "cd3cc6db65c87218edb5668fe3b3f3c69d4f303f4d9f3e6ae500d91ff557da9f",
+    "epics_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/cli.py": "87a97ea2507413174cd58b36a29f5a721741d2811be62d164ea3aa135641ffc0",
+    "epics_lab/client.py": "7487e94d7ccfdaa1e16b6c580369619750fba496a57ec8a2a6a3d91ced30f9a5",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "epics_lab/ioc.py": "e99abdc791d3717185e222e32668c999f09242af5215be3267038695dd0fdd65",
+    "epics_lab/model.py": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d",
+    "epics_lab/recording.py": "1e45b2b0f7ee741dfdb0fab3ef0478023ac6fee9b3afa522074b545a4e8a48f8",
+    "epics_lab/ui.py": "3178952b10adb1f3a9d653d531d61fe8a710e516b80ce690266169a83c0caf34"
+  },
+  "catalogue_sha256": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c",
+  "files": {
+    "config.json": "7161dc10c4d448dc6470c967422b6e96b206bbce7d0bfaa15003dff888bfb8a6",
+    "scalars.jsonl": "08bf582f2c15f73b02151a213e4a1dbf1a40da4c4e7b729e5351ed53abce6880",
+    "commands.jsonl": "24ad2569bae8a51b576af84f0470dca37add22d8e1a729e6808be4eed4018e87",
+    "events.jsonl": "ab1ddf8b6fefcde9ce4c02b009c23bd9b24551ed2b67e3a1375bffecfe70e19c"
+  },
+  "state": "complete"
+}

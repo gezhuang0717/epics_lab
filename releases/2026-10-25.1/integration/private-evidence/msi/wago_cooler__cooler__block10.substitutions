@@ -1,0 +1,7 @@
+file "templates/current_to_voltage_converter.template" { pattern
+{PV_inV,     PV_outI}
+{Cooler:RF1:DCsupply:current, Cooler:mainRF:DCsupply:X-}
+{Cooler:RF2:DCsupply:current, Cooler:mainRF:DCsupply:X+}
+{Cooler:RF3:DCsupply:current, Cooler:mainRF:DCsupply:Y+}
+{Cooler:RF4:DCsupply:current, Cooler:mainRF:DCsupply:Y-}
+}

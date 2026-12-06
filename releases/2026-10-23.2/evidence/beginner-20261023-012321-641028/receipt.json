@@ -1,0 +1,104 @@
+{
+  "evidence_class": "NATIVE_QT_PROGRAMMATIC_FIRST_LESSON",
+  "fresh_user_timing": "not_measured",
+  "physical_hardware": "unverified_not_used",
+  "browser_rendering": "not_tested_by_this_script",
+  "url_dispatch": "QDesktopServices captured at UI module boundary; no browser launched",
+  "config": "examples/first_lesson.json",
+  "config_sha256": "7161dc10c4d448dc6470c967422b6e96b206bbce7d0bfaa15003dff888bfb8a6",
+  "source_sha256": {
+    "epics_lab/ui.py": "3178952b10adb1f3a9d653d531d61fe8a710e516b80ce690266169a83c0caf34",
+    "epics_lab/model.py": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d",
+    "epics_lab/recording.py": "1e45b2b0f7ee741dfdb0fab3ef0478023ac6fee9b3afa522074b545a4e8a48f8",
+    "tools/validate_beginner.py": "51ba269848550eba1bcc78296f57a3ffdad052b87b7276f1f93970e35375cb62"
+  },
+  "checks": {
+    "initial_simple_panel_controls_disabled": "pass",
+    "idle_button_zero_stable_1_5_seconds": "pass",
+    "named_buttons_led_ack_25_75": "pass",
+    "press_release_once_two_separate_clicks_count_1_then_2": "pass",
+    "saved_report_first_lesson_cards_red25_green75_count2": "pass",
+    "quick_save_two_unique_output_folders_no_dialog": "pass",
+    "open_my_result_actual_handler": "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/outputs/first-lesson-20261023-042400-236923/report.html",
+    "combined_guide_en_zh_actual_handlers": "pass",
+    "advanced_table_toggle": "pass",
+    "stop_button_zero_ack_and_disabled": "pass",
+    "reopen_while_live_stops_worker_ioc_persists_saved_display_no_replay": "pass",
+    "open_saved_result_after_stop": "pass"
+  },
+  "screenshots": {
+    "startup": {
+      "path": "evidence/beginner-20261023-012321-641028/startup.png",
+      "sha256": "9d656d7e8a017dd1bdf42cb353f31e8e774e0fc3b92ce1a27ebed6f2ee478e56",
+      "window_logical_size": [
+        1120,
+        797
+      ]
+    },
+    "completed-lesson": {
+      "path": "evidence/beginner-20261023-012321-641028/completed-lesson.png",
+      "sha256": "0806debb109f2a2394e1614cbab5eb6c56ca81f0220f4fee88b7fbab63bda76e",
+      "window_logical_size": [
+        1120,
+        797
+      ]
+    },
+    "reopened": {
+      "path": "evidence/beginner-20261023-012321-641028/reopened.png",
+      "sha256": "4436afd3076fc7edc1e394ca1b6a1e0198570ec726578b5ad16080b19a63ddd6",
+      "window_logical_size": [
+        1120,
+        980
+      ]
+    }
+  },
+  "status": "pass",
+  "ports_before": {
+    "ioc_tcp": {
+      "port": 6064,
+      "available": true
+    },
+    "ioc_udp": {
+      "port": 6064,
+      "available": true
+    },
+    "repeater_udp": {
+      "port": 6065,
+      "available": true
+    }
+  },
+  "saved_report_sha256": "ae17d930bcd38eb8f22958fb1b40b861071a5a84ed13dc281fd003a2ce57391a",
+  "bundles": [
+    "outputs/first-lesson-20261023-042400-168339",
+    "outputs/first-lesson-20261023-042400-236923"
+  ],
+  "stopped_owned_ioc_pid": 59920,
+  "journal_sha256_after_reopen": "88346876088510adc91da81320fd78ae13d8f8229091b0e0aafb4899c49fbe44",
+  "ports_after": {
+    "ioc_tcp": {
+      "port": 6064,
+      "available": true
+    },
+    "ioc_udp": {
+      "port": 6064,
+      "available": true
+    },
+    "repeater_udp": {
+      "port": 6065,
+      "available": true
+    }
+  },
+  "captured_urls": [
+    "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/outputs/first-lesson-20261023-042400-236923/report.html",
+    "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/site/first-steps_en.html",
+    "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/site/first-steps_zh.html",
+    "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/outputs/first-lesson-20261023-042400-236923/report.html"
+  ],
+  "warnings": [],
+  "file_dialogs_requested": [],
+  "site_screenshot": {
+    "path": "site/assets/first-lesson.png",
+    "sha256": "0806debb109f2a2394e1614cbab5eb6c56ca81f0220f4fee88b7fbab63bda76e"
+  },
+  "finished_utc": "2026-10-23T01:24:10.936649+00:00"
+}

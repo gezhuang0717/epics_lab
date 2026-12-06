@@ -1,0 +1,16 @@
+file "../global_wago_templates/ai_average_v2.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN, MDEL, ADEL}
+{Trap, Platform:IMon,      Trap_AI, 8, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+{Trap, Line:IMon, Trap_platform_AI, 3,  15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+                      
+{Trap, Helium:Pressure, Trap_AI, 9,  15, 0.1, 1121, 0.1, 1121,            1, ".5 second", 0, 0.15}
+
+                                                 
+{TrapExt, Temperature, TrapExt_AI, 12, 15, -40 , 290, -40, 290,            1, "5 second", 0, 0.1}
+{TrapExt, Humidity, TrapExt_AI, 13, 15, 0, 200, 0, 200,            1, "5 second", 0, 0.1}
+
+                                                                          
+{Trap, QPS+:IMon, Trap_platform_AI, 6, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+{Trap, QPR-:IMon, Trap_platform_AI, 8, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+
+}

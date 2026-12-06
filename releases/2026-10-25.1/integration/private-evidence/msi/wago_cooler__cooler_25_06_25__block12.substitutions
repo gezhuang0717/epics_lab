@@ -1,0 +1,19 @@
+file "../global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+
+  
+{SWYard, STS5X:Polarity, SWYard_DO, 0, "left", "right", 0, 0}
+{SWYard, STS5Y:Polarity, SWYard_DO, 1, "up", "down", 0, 0}
+{SWYard, STQ1X:Polarity, SWYard_DO, 2, "left", "right", 0, 0}
+{SWYard, STQ1Y:Polarity, SWYard_DO, 3, "up", "down", 0, 0}
+
+{Vacuum, VQ10:ILK, Vacuum_DO, 26, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VQ60:ILK, Vacuum_DO, 28, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, Cooler:Gasline:Valve:ILK, Vacuum_DO, 29, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+
+{FCQ9,            InOutControl,         valves_fcs_etc1_DO,   0,       "In",          "Out",     MINOR,      NO_ALARM}
+{MORA:Valve,      VM1:Control,          valves_fcs_etc1_DO,   1,       "off",         "on",      0,          0}
+{MORA:Valve,      VM1:Interlock,        valves_fcs_etc1_DO,   2,       "interlocked", "ok",      MAJOR,      NO_ALARM}
+
+{Cooler,          HV:OnOff,                       Prog3_DO,   3,     "On", "Off", NO_ALARM, MAJOR}
+}

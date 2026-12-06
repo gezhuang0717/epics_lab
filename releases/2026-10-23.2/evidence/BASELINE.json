@@ -1,0 +1,14 @@
+{
+  "base_release": "2026-10-23.1",
+  "new_release": "2026-10-23.2",
+  "purpose": "Beginner entry, combined L001 guide and direct controls",
+  "created_utc": "2026-10-23T01:06:17.473164+00:00",
+  "base_hashes": {
+    "epics_lab/ui.py": "99bcf7b417c0800fa7807ec3f0a840880866e296aaaa5078ea836e3fb21aa910",
+    "tools/build_docs.py": "d97ae0a4aa7c6efd84d396b4cfa5830c2211df45e6745609042ea717dd7bdbb3",
+    "README.md": "5d24f4f9d3dd3d102519942fc5c2048e4f11217c452097a50c637d3d0be7daab",
+    "site/home_en.html": "e38dcf8e7e90ca32f71a345e0ea9324abd0cf01caf45ceaf47c57a31bb32a50d",
+    "site/home_zh.html": "aa81b60d79feab915410a8e6477dc4c04bdbb23f4283c5ca8b5eb7bc461570dd"
+  },
+  "preserved": "Base release remains unchanged; selected prior manuals are inherited reference editions, not newly reviewed exports."
+}

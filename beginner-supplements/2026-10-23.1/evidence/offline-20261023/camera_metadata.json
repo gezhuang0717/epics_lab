@@ -1,0 +1,23 @@
+[
+  {
+    "frame_id": 0,
+    "request_s": 1,
+    "exposure_start_s": 1.012,
+    "receive_s": 1.08,
+    "image": "synthetic-frame.svg"
+  },
+  {
+    "frame_id": 1,
+    "request_s": 2,
+    "exposure_start_s": 2.012,
+    "receive_s": 2.08,
+    "image": "synthetic-frame.svg"
+  },
+  {
+    "frame_id": 2,
+    "request_s": 3,
+    "exposure_start_s": 3.012,
+    "receive_s": 3.08,
+    "image": "synthetic-frame.svg"
+  }
+]

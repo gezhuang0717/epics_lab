@@ -1,0 +1,53 @@
+
+                                           
+                                                                
+                               
+                                     
+  
+
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_frontend/local_templates/ai_smooth.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{Pressure:, He:Raw, SPIG_AI,		2, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, BE2:PI:Raw,    SPIG_AI, 	20, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, BE2:PE:Raw,    SPIG_AI, 	21, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Target_Chamber:PI:Raw,    SPIG_AI, 	22, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Target_Chamber:PE:Raw,    SPIG_AI, 	23, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Beam_Dump:PI:Raw, Prog3_AI, 	0, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Beam_Dump:PE:Raw, Prog3_AI, 	1, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Extraction:PI:Raw, Prog3_AI, 	2, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Extraction:PE:Raw, Prog3_AI, 	3, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, 15Deg_Bender:PI:Raw, Prog3_AI, 	4, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, 15Deg_Bender:PE:Raw, Prog3_AI, 	5, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, 90Deg_Bender:PI:Raw, Prog3_AI, 	6, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, 90Deg_Bender:PE:Raw, Prog3_AI, 	7, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Vertical_Line:PI:Raw, Prog3_AI, 8, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Vertical_Line:PE:Raw, Prog3_AI, 9, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+                                                                                               
+
+                                                    
+                                                                                         
+{Pressure:, Trap_Cross:Raw, Trap_AI, 4, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Trap_Injection:Raw, Trap_AI,    5, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Trap_Gasline:Raw, 	Trap_AI,    10, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Trap_Extraction:Raw, TrapExt_AI, 	2, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Trap_Spectroscopy:Raw, TrapExt_AI, 	3, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, SWYard:Raw, SWYard_AI, 	32, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Cooler_Injection:Raw, SWYard_AI, 	33, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Spectroscopy_Line:Raw, SWYard_AI, 	34, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{Pressure:, Spectroscopy_Setup:Raw, SWYard_AI, 	35, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Pressure:, TrapExtraction:OffOnSet, TrapExt_DO, 2, Off, On, MAJOR, NO_ALARM}
+{Pressure:, TrapSpectroscopy:OffOnSet, TrapExt_DO, 3, Off, On, MAJOR, NO_ALARM}
+{Pressure:, RFQExtraction:OffOnSet, Trap_DO, 0, Off, On, MAJOR, NO_ALARM}
+{Pressure:, TrapInjection:OffOnSet, Trap_DO, 1, Off, On, MAJOR, NO_ALARM}
+}
+
+
+                                          
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_frontend/local_templates/ai_smooth_for_keithley.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	 PREC, SCAN}
+{Ground:, Keithley2:CurrentVal, Prog3_AI, 10, 15,  0.0, 0.00000002, 9, ".1 second"}
+}

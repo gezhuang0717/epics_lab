@@ -1,0 +1,4 @@
+file "local_templates/calcPressureHighPressureHe.template"{pattern
+{P,  R,    INPVALUE}
+{Pressure:,     Offline:HighPressureHe,  "Pressure:Offline:HighPressureHeRaw"}
+}

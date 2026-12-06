@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "state": "complete",
+  "kind": "derived_project_export",
+  "project_id": "vacuum_cycle",
+  "project_state": "COMPLETED",
+  "base_manifest_sha256": "57456698ff0d39dee5aaba244c73e6e92f27fba016b12e7fe44ea5891073530d",
+  "base_files": {
+    "config.json": "7afeb5ac8d64c59111ce90dd8c7d45eac64b566dd5fbef87d48cc535f578b83e",
+    "scalars.jsonl": "82db267ac0f3a525cfec76d64ce3fab418a32c6717a2e2deeabb311c1a6b9238",
+    "commands.jsonl": "a4f0b4fac96bba5a0f69d98bd8ef53633b4a660e2f282bc15588ec56f75c86c0",
+    "events.jsonl": "85cc7fb516fa11099b389c2c16a7b0435166828b6e0843bae964ad331190d9ca"
+  },
+  "base_source_hashes": {
+    "epics_lab/__init__.py": "8d9d67e9f860a484d1451a68442a38c93e44c41db0bb6f20f8b5dd86c85e045f",
+    "epics_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/cli.py": "87a97ea2507413174cd58b36a29f5a721741d2811be62d164ea3aa135641ffc0",
+    "epics_lab/client.py": "e6637e63d5804381750ddd5c672bd7556c8b0cc3a17eb8a582ecce6936e7f4c2",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "epics_lab/lab_client.py": "8d5f900775c7206ee9f2f891f502e7d4390656f31224f0848bd94b4cfa05b78d",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ui.py": "b35eb972cc22e2c6071def60ee88c3bc832395e8cfe3ffa7a79124f293e676ad",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/ui.py": "461d1c08e3c8b3ed4857f6c959e7206adf8849a4b7ac7181cd2c7399f906863d",
+    "epics_lab/workbench.py": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536"
+  },
+  "definition": {
+    "id": "vacuum_cycle",
+    "family": "VACUUM",
+    "title_en": "Vacuum cycle: pump, leak, gas and recovery",
+    "title_zh": "\u771f\u7a7a\u5faa\u73af\uff1a\u62bd\u6c14\u3001\u6f0f\u6c14\u3001\u8fdb\u6c14\u4e0e\u6062\u590d",
+    "purpose_en": "Record a complete pressure response and show how a leak differs from a controlled gas load.",
+    "purpose_zh": "\u8bb0\u5f55\u5b8c\u6574\u538b\u5f3a\u54cd\u5e94\uff0c\u6bd4\u8f83\u6f0f\u6c14\u4e0e\u53d7\u63a7\u8fdb\u6c14\u8d1f\u8f7d\u3002",
+    "initial_conditions_en": "Start a fresh simulation for the reference 0.001 mbar starting pressure; the recorded actual starting value is retained.",
+    "initial_conditions_zh": "\u53c2\u8003\u8d77\u59cb\u538b\u5f3a\u4e3a\u65b0\u6a21\u62df\u7684 0.001 mbar\uff1b\u59cb\u7ec8\u4fdd\u7559\u8bb0\u5f55\u4e2d\u7684\u5b9e\u9645\u8d77\u59cb\u503c\u3002",
+    "expected_en": "Pumping approaches 1e-6 mbar. A 0.003 mbar leak approaches 0.003001 mbar; 2 sccm admitted gas approaches 0.002001 mbar. Recovery closes the valve and removes the leak while pumping.",
+    "expected_zh": "\u62bd\u6c14\u8d8b\u8fd1 1e-6 mbar\uff1b0.003 mbar \u6f0f\u6c14\u4f7f\u538b\u5f3a\u8d8b\u8fd1 0.003001 mbar\uff1b2 sccm \u8fdb\u6c14\u4f7f\u5176\u8d8b\u8fd1 0.002001 mbar\u3002\u6062\u590d\u9636\u6bb5\u5173\u9600\u5e76\u6e05\u9664\u6f0f\u6c14\u3001\u7ee7\u7eed\u62bd\u6c14\u3002",
+    "observables": [
+      {
+        "suffix": "PRESSURE:RB",
+        "unit": "mbar",
+        "label_en": "Pressure",
+        "label_zh": "\u538b\u5f3a"
+      },
+      {
+        "suffix": "FLOW:ACK",
+        "unit": "sccm",
+        "label_en": "Accepted flow",
+        "label_zh": "\u5df2\u63a5\u53d7\u6d41\u91cf"
+      },
+      {
+        "suffix": "PUMP:ACK",
+        "unit": "",
+        "label_en": "Pump state",
+        "label_zh": "\u6cf5\u72b6\u6001"
+      },
+      {
+        "suffix": "VALVE:ACK",
+        "unit": "",
+        "label_en": "Valve state",
+        "label_zh": "\u9600\u72b6\u6001"
+      }
+    ],
+    "plot_kind": "vacuum",
+    "phases": [
+      {
+        "id": "pump_down",
+        "title_en": "Pump down",
+        "title_zh": "\u62bd\u771f\u7a7a",
+        "commands": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 4.0,
+          "FULL": 8.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "leak",
+        "title_en": "Inject a leak",
+        "title_zh": "\u65bd\u52a0\u6f0f\u6c14",
+        "commands": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "hold_s": {
+          "QUICK": 3.0,
+          "FULL": 6.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "recover_leak",
+        "title_en": "Recover from leak",
+        "title_zh": "\u6f0f\u6c14\u540e\u6062\u590d",
+        "commands": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 3.0,
+          "FULL": 6.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "admit_gas",
+        "title_en": "Admit 2 sccm gas",
+        "title_zh": "\u901a\u5165 2 sccm \u6c14\u4f53",
+        "commands": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 3.0,
+          "FULL": 6.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "recover_gas",
+        "title_en": "Close valve and recover",
+        "title_zh": "\u5173\u9600\u6062\u590d",
+        "commands": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 4.0,
+          "FULL": 8.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      }
+    ],
+    "profiles": {
+      "QUICK": {
+        "nominal_hold_s": 17.0,
+        "ack_timeout_s": 5.0,
+        "settle_timeout_s": 10.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      },
+      "FULL": {
+        "nominal_hold_s": 34.0,
+        "ack_timeout_s": 10.0,
+        "settle_timeout_s": 20.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      }
+    },
+    "model": {
+      "title_en": "Vacuum and gas",
+      "title_zh": "\u771f\u7a7a\u4e0e\u6c14\u4f53",
+      "readback": "PRESSURE:RB",
+      "unit": "mbar",
+      "equation": "Pbase(n+1)=Ptarget+(Pbase(n)-Ptarget)*exp(-dt/1 s); Ptarget=(1e-6 if pump else 0.001)+0.001*flow*valve mbar; Pleak(n+1)=leak+(Pleak(n)-leak)*exp(-dt/1 s); P=Pbase+Pleak.",
+      "assumptions_en": "Synthetic 1 s time constant; flow 0..10 sccm; leak 0..0.01 mbar is an added equilibrium-pressure disturbance. No chamber volume, real pumping speed or WAGO register map is inferred.",
+      "assumptions_zh": "\u5408\u6210\u65f6\u95f4\u5e38\u6570\u4e3a 1 s\uff1b\u6d41\u91cf\u8303\u56f4 0..10 sccm\uff1b\u6f0f\u6c14 0..0.01 mbar \u8868\u793a\u9644\u52a0\u7684\u5e73\u8861\u538b\u5f3a\u6270\u52a8\u3002\u4e0d\u63a8\u65ad\u5b9e\u9645\u5bb9\u79ef\u3001\u62bd\u901f\u6216 WAGO \u5bc4\u5b58\u5668\u6620\u5c04\u3002",
+      "reuse": "adapters.SimulatedProcessIO connect/write/step; added independent first-order leak component",
+      "controls": [
+        "PUMP:CMD",
+        "VALVE:CMD",
+        "FLOW:CMD",
+        "LEAK:CMD"
+      ],
+      "readbacks": [
+        "PRESSURE:RB",
+        "PUMP:ACK",
+        "VALVE:ACK",
+        "FLOW:ACK"
+      ]
+    },
+    "evidence_boundary_en": "Synthetic readbacks from Studio's localhost CA worker; no physical device validation. The controller itself receives snapshots and does not create a transport.",
+    "evidence_boundary_zh": "\u6765\u81ea Studio \u672c\u673a CA \u5ba2\u6237\u7aef\u7684\u5408\u6210\u8bfb\u56de\uff1b\u672a\u9a8c\u8bc1\u5b9e\u7269\u3002\u63a7\u5236\u5668\u53ea\u63a5\u6536\u5feb\u7167\uff0c\u4e0d\u521b\u5efa\u901a\u4fe1\u8fde\u63a5\u3002",
+    "run_state": "COMPLETED"
+  },
+  "definition_sha256": "5cb26219190fd5c68894fb3fd3db6e331b59c0fc4804b349bdacf431658ed603",
+  "source_sha256": {
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a"
+  },
+  "files": {
+    "project-results.json": "c3937962acf36d45877c1d52d88408e87049e8863dfa7b4b4aba24193fb7b14d",
+    "project-events.jsonl": "b9be57a44bce66a32dbe266b1a7908e77aa752905427ae8037a1d3a78053389f",
+    "project-points.csv": "1f8bb9d742c6a6ba1e5f7677231422a9de29107f2e60e91013531d7ff1d696ef",
+    "project-trace.csv": "4b560018aefb46867ea89910c2a9a2d7fd324180009a2f8b8ba9a0c42211c347",
+    "project-trend.svg": "ced30ceffa228d203d991489cac8b8d52ebab9e7c86a472fe15a04b465cf66c7",
+    "project-report.html": "8b29692594989f9671a594476f2c58a58257371963982be875420bedb6db78ec"
+  },
+  "created_utc": "2026-10-25T15:26:09.335195+00:00",
+  "physical_hardware": "unverified_not_used",
+  "source_binding_sha256": "ea0d5da5aeadab24a2ae4063bbce5e72b9bb379919ea0e05ff6b8fdb0ec2412b"
+}

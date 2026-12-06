@@ -1,0 +1,51 @@
+                     
+
+                                                                    
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/WAGO_analog_IO.template"{pattern
+{P,     R,   PORT_AO,  OFFSET_AO, BITS_AO, PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL, DRVH, EGUL, EGUF, LOW_WARNING, HIGH_WARNING, LOW_ALARM, HIGH_ALARM}
+{MRTOF, DC1, MRTOF_AO,         0,      15, MRTOF_AI,         4,      15,       3,       3,    0, 4200,  0, 5000,         0,          1500,        -1,      1750}
+                                                                    
+                                                                                                                                                                 
+
+                                                                                                                                                                
+{MRTOF, DC3, MRTOF_AO,         2,      15, MRTOF_AI,         6,      15,       3,       3,    0, 10,    0, 10,           0,          500,        -1,        750}
+{MRTOF, DC4, MRTOF_AO,         3,      15, MRTOF_AI,         7,      15,       3,       3,    0, 10,    0, 10,           0,          500,        -1,        750}
+}
+
+                                              
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit_with_HIGH.template" { pattern
+{     P,   R,      PORT,    OFFSET,   ZNAM,         ONAM,         ZSV,        OSV, HIGH}
+{MRTOF, DO1,  MRTOF_DO,         0,  "off",         "on",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, DO2,  MRTOF_DO,         1,  "off",         "on",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4H_type,           MRTOF_DO,         6,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4H_direction,      MRTOF_DO,         7,     "right",           "left",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4V_type,           MRTOF_DO,         8,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ4V_direction,      MRTOF_DO,         9,        "up",            "down",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5H_type,           MRTOF_DO,        10,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5H_direction,      MRTOF_DO,        11,      "left",           "right",   "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5V_type,           MRTOF_DO,        12,  "steering",         "focusing",  "NO_ALARM", "NO_ALARM",    0}
+{MRTOF, STQ5V_direction,      MRTOF_DO,        13,      "down",            "up",   "NO_ALARM", "NO_ALARM",    0}
+}
+
+
+
+                                             
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/bi_bit.template" { pattern
+{  P,    R,   PORT,     OFFSET,     ZNAM,        ONAM,     ZSV,        OSV,       SCAN}
+{MRTOF, DI1,  MRTOF_DI,      0,  "-", "open", "NO_ALARM", "NO_ALARM", "1 second"}
+{MRTOF, DI2,  MRTOF_DI,      1,  "-", "closed", "NO_ALARM", "MAJOR", "1 second"}
+}
+
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/ai_rawvalue.template" { pattern
+{   P,      R,           PORT, OFFSET,  BITS, PREC,          SCAN,   MDEL, ASLO}
+{MRTOF, :TUBE,  MRTOF_AI_TEMP,      0,    15,    6,    "1 second",     0 , 0.01}               
+{MRTOF, :FAN:EXIT,  MRTOF_AI_TEMP,      1,    15,    6,    "1 second",     0 , 0.01}               
+                                                                             
+                                                                             
+
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	            LOPR, HOPR, PREC, SCAN}
+{MRTOF, Magnetof:bias:IMon, MRTOF_AI, 5, 15, 0.0, 0.002, 0.0, 0.002, 1, ".5 second"}
+}

@@ -1,0 +1,20 @@
+test_all_start_disabled_and_reject_energizing_requests (test_lab_controls.LabModelsTest.test_all_start_disabled_and_reject_energizing_requests) ... ok
+test_configuration_rejects_real_mode_and_other_networks (test_lab_controls.LabModelsTest.test_configuration_rejects_real_mode_and_other_networks) ... ok
+test_deterministic_tick_sequences_and_virtual_session_ownership (test_lab_controls.LabModelsTest.test_deterministic_tick_sequences_and_virtual_session_ownership) ... ok
+test_freeze_age_disconnect_and_reconnect_no_replay (test_lab_controls.LabModelsTest.test_freeze_age_disconnect_and_reconnect_no_replay) ... ok
+test_gas_and_leak_equilibria (test_lab_controls.LabModelsTest.test_gas_and_leak_equilibria) ... ok
+test_invalid_finite_range_fractional_boolean_and_readonly (test_lab_controls.LabModelsTest.test_invalid_finite_range_fractional_boolean_and_readonly) ... ok
+test_slow_journal_does_not_block_enqueue_or_model_stop (test_lab_controls.LabModelsTest.test_slow_journal_does_not_block_enqueue_or_model_stop) ... ok
+test_stop_then_enable_stays_unenergized_and_fresh_restart (test_lab_controls.LabModelsTest.test_stop_then_enable_stays_unenergized_and_fresh_restart) ... ok
+test_supply_cc_and_lowered_limit_clamp (test_lab_controls.LabModelsTest.test_supply_cc_and_lowered_limit_clamp) ... ok
+test_supply_ohms_law_cv_and_power (test_lab_controls.LabModelsTest.test_supply_ohms_law_cv_and_power) ... ok
+test_supply_ramp_each_increment_and_final (test_lab_controls.LabModelsTest.test_supply_ramp_each_increment_and_final) ... ok
+test_thermal_disturbance_changes_equilibrium_heater (test_lab_controls.LabModelsTest.test_thermal_disturbance_changes_equilibrium_heater) ... ok
+test_thermal_first_step_exact_plant_and_pi_convergence (test_lab_controls.LabModelsTest.test_thermal_first_step_exact_plant_and_pi_convergence) ... ok
+test_thermal_pi_and_state_bounds_extreme_allowed_settings (test_lab_controls.LabModelsTest.test_thermal_pi_and_state_bounds_extreme_allowed_settings) ... ok
+test_vacuum_matches_independent_analytic_exponential (test_lab_controls.LabModelsTest.test_vacuum_matches_independent_analytic_exponential) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.058s
+
+OK

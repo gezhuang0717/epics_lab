@@ -1,0 +1,9 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Igisol, HV:Ilck, Prog3_DO, 0, Inhibit, Allow,MAJOR,NO_ALARM}
+                                                               
+{Cyclotron, Beam:Request, Prog3_DO, 2, Off, On,MAJOR,NO_ALARM}
+{Cooler,HV:OnOff, Prog3_DO, 3, On, Off, NO_ALARM, MAJOR}
+{Cyclotron, Beam:Ilck, Prog3_DO, 1, Inhibit, Allow,MAJOR,NO_ALARM}
+{Cyclotron, Beam:Ilck:Reset, Prog3_DO, 5, Off, On,NO_ALARM,NO_ALARM}
+}

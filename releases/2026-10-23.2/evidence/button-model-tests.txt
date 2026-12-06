@@ -1,0 +1,9 @@
+test_explicit_numeric_input_can_press_and_release (test_beginner_input.BeginnerButtonTests.test_explicit_numeric_input_can_press_and_release) ... ok
+test_idle_button_stays_released_until_explicit_input (test_beginner_input.BeginnerButtonTests.test_idle_button_stays_released_until_explicit_input) ... ok
+test_other_automatic_analog_and_digital_fixtures_are_unchanged (test_beginner_input.BeginnerButtonTests.test_other_automatic_analog_and_digital_fixtures_are_unchanged) ... ok
+test_sampled_press_hold_release_and_repress (test_beginner_input.BeginnerButtonTests.test_sampled_press_hold_release_and_repress) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

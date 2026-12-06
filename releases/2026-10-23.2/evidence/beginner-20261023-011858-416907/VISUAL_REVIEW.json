@@ -1,0 +1,27 @@
+{
+  "evidence_class": "MODEL_VISUAL_INSPECTION_OF_NATIVE_QT_WIDGET_GRABS",
+  "status": "pass_with_minor_layout_observation",
+  "scope": "Full native Qt window renders viewed using view_image; not an external OS screenshot, browser rendering or fresh-user task",
+  "images": [
+    {
+      "file": "startup.png",
+      "sha256": "9d656d7e8a017dd1bdf42cb353f31e8e774e0fc3b92ce1a27ebed6f2ee478e56",
+      "review": "SIM banner, selected L001, startup instruction, zero ACK circles/count, disabled quick actions, STOP, Guide and output-root path readable. No text clipping observed."
+    },
+    {
+      "file": "completed-lesson.png",
+      "sha256": "830f2a27695fc266d6cf6962a77a44ba0dcf4b38400c1d3e55727ab5a6fea1e0",
+      "review": "25% ACK red, 75% ACK green, count 2, all six checklist ticks and full timestamped result path readable. No text clipping observed. This exact image was copied to site/assets/first-lesson.png."
+    },
+    {
+      "file": "reopened.png",
+      "sha256": "1fc0c691662b27b5044eca551a3bab9f91fef8acb6c96e6dac7e7586b854d4a8",
+      "review": "Read-only/no-replay status, saved 25%/75% ACK values, count 2, disabled live quick actions, enabled Open my result and complete reopened path readable. No text clipping observed."
+    }
+  ],
+  "minor_observations": [
+    "After showing and hiding advanced controls, Qt retains the enlarged 1120x980 logical window; startup/completed were 1120x797. The complete widget render is readable, but this does not establish that the taller window fits every physical screen.",
+    "The reopened panel retains its completed live-lesson next-step text mentioning STOP, while the status explicitly states saved snapshots/no commands replayed."
+  ],
+  "limitations": "No fresh-user timing, physical hardware, operating-system viewport fitting or browser-rendering acceptance is claimed."
+}

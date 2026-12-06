@@ -1,0 +1,184 @@
+{
+  "project_id": "supply_sweep",
+  "profile": "QUICK",
+  "status": "pass",
+  "checks": {
+    "english_chinese_titles": true,
+    "manual_controls_access": true,
+    "ports_free_before": true,
+    "explicit_enable_before_project": true,
+    "completed_stop_ack_autosave": true,
+    "results": {
+      "raw_reopen_integrity": true,
+      "project_manifest_hashes": true,
+      "project_verifier": true,
+      "derived_csv_json_consistency": true,
+      "phase_count": 9,
+      "trace_rows": 121,
+      "raw_snapshots": 149,
+      "svg_html_present_and_parsed": true,
+      "physics": {
+        "kind": "measured_plateaus_ohms_law_current_limit_power",
+        "points": [
+          {
+            "phase": "zero",
+            "target_v": 0.0,
+            "voltage_v": 0.0,
+            "current_a": 0.0,
+            "power_w": 0.0,
+            "regulation": "CV"
+          },
+          {
+            "phase": "v2",
+            "target_v": 2.0,
+            "voltage_v": 2.0,
+            "current_a": 0.2,
+            "power_w": 0.4,
+            "regulation": "CV"
+          },
+          {
+            "phase": "v4",
+            "target_v": 4.0,
+            "voltage_v": 4.0,
+            "current_a": 0.4,
+            "power_w": 1.6,
+            "regulation": "CV"
+          },
+          {
+            "phase": "v6",
+            "target_v": 4.0,
+            "voltage_v": 4.0,
+            "current_a": 0.4,
+            "power_w": 1.6,
+            "regulation": "CC"
+          },
+          {
+            "phase": "v8",
+            "target_v": 4.0,
+            "voltage_v": 4.0,
+            "current_a": 0.4000000000000001,
+            "power_w": 1.6000000000000003,
+            "regulation": "CC"
+          },
+          {
+            "phase": "v10",
+            "target_v": 4.0,
+            "voltage_v": 4.0,
+            "current_a": 0.4,
+            "power_w": 1.6,
+            "regulation": "CC"
+          },
+          {
+            "phase": "higher_limit",
+            "target_v": 8.0,
+            "voltage_v": 8.0,
+            "current_a": 0.8,
+            "power_w": 6.4,
+            "regulation": "CC"
+          },
+          {
+            "phase": "return6",
+            "target_v": 6.0,
+            "voltage_v": 6.0,
+            "current_a": 0.6,
+            "power_w": 3.599999999999999,
+            "regulation": "CV"
+          },
+          {
+            "phase": "return0",
+            "target_v": 0.0,
+            "voltage_v": 0.0,
+            "current_a": 0.0,
+            "power_w": 0.0,
+            "regulation": "CV"
+          }
+        ]
+      }
+    },
+    "actual_report_url_dispatch": true,
+    "corrupted_derivative_reopen_refused_restored": true,
+    "stop_reopen_read_only_no_replay": true,
+    "manual_controls_access_after_reopen": true,
+    "ports_released": true,
+    "shared_owner_lock_released": true
+  },
+  "evidence_class": "NATIVE_STUDIO_ACTUAL_LOCALHOST_CA_SIM",
+  "physical_hardware": "unverified_not_used",
+  "fresh_user_timing": "not_measured",
+  "url_dispatch_scope": "captured Qt dispatch; external browser rendering not observed",
+  "source_sha256_at_start": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "ports": [
+    6074,
+    6075
+  ],
+  "run_preconditions": {
+    "wall_time": 1792944079.297048,
+    "source_timestamp": 1792944078.9186244,
+    "values": {
+      "MODE": "SIM",
+      "CONNECTED": 1,
+      "OUTPUT:ENABLE": 1,
+      "OUTPUT:ENABLED": 1,
+      "STOP": 0,
+      "STOP:ACK": 0,
+      "FAULT:MODE": 0,
+      "QUALITY": "GOOD",
+      "DATA:AGE": 0.0,
+      "TIMESTAMP": 1792944078.9186244,
+      "HEARTBEAT": 10,
+      "ERROR:TEXT": "",
+      "VOLTAGE:CMD": 0.0,
+      "CURRENT:LIMIT": 1.0,
+      "LOAD:OHM": 10.0,
+      "RAMP:RATE": 5.0,
+      "VOLTAGE:ACK": 0.0,
+      "VOLTAGE:RB": 0.0,
+      "CURRENT:RB": 0.0,
+      "POWER:RB": 0.0,
+      "REGULATION": "CV"
+    }
+  },
+  "bundle": "outputs/studio-supply_sweep-20261025-180138-018020",
+  "screenshot": {
+    "path": "evidence/studio-20261025-160114-818019-supply_sweep/supply.png",
+    "sha256": "c9aa46f88924f06ea36c4f3cd5301357cc65ff27cd40f4f9241042d922266e83",
+    "logical_size": [
+      1320,
+      796
+    ]
+  },
+  "qt_slot_errors": [],
+  "source_sha256": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "source_changes_during_run": {},
+  "elapsed_s": 28.191319500001555,
+  "manual_image": {
+    "path": "evidence/studio-current.png",
+    "sha256": "c9aa46f88924f06ea36c4f3cd5301357cc65ff27cd40f4f9241042d922266e83"
+  }
+}

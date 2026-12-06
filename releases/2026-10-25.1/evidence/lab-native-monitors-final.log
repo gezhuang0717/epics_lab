@@ -1,0 +1,7 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+2026-10-25 17:54:31.005 python[55594:1015497] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-25 17:54:31.005 python[55594:1015497] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+{"status": "passed", "receipt": "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/evidence/lab-controls-20261025-155428-818962/receipt.json"}

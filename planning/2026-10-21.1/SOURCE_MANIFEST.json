@@ -1,0 +1,759 @@
+{
+  "date": "2026-10-21",
+  "timezone": "Europe/Helsinki",
+  "scope": "Planning inventory and selected static reading only; no source execution",
+  "generator_python": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:47:09) \n[Clang 15.0.7 ]",
+  "source_roots": [
+    "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026",
+    "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab"
+  ],
+  "notebook_count": 52,
+  "distinct_case_count": 41,
+  "duplicate_count": 11,
+  "notebooks": [
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验(1).ipynb",
+      "bytes": 4064,
+      "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+      "cells": 10,
+      "case_id": "1"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验.ipynb",
+      "bytes": 4064,
+      "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+      "cells": 10,
+      "case_id": "1"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验(1).ipynb",
+      "bytes": 4777,
+      "sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+      "cells": 10,
+      "case_id": "10"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验.ipynb",
+      "bytes": 4777,
+      "sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+      "cells": 10,
+      "case_id": "10"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验(1).ipynb",
+      "bytes": 7727,
+      "sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+      "cells": 10,
+      "case_id": "11"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验.ipynb",
+      "bytes": 7727,
+      "sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+      "cells": 10,
+      "case_id": "11"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/12.ADC模数转换模块实验.ipynb",
+      "bytes": 2631,
+      "sha256": "831dc560f28c511f91a8042a02e35d4c0cad3c8c1efecbb4cfbb6e37ad70223f",
+      "cells": 7,
+      "case_id": "12"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/13.雨滴探测传感器实验.ipynb",
+      "bytes": 2505168,
+      "sha256": "d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3",
+      "cells": 11,
+      "case_id": "13"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/14.PS2操纵杆实验.ipynb",
+      "bytes": 5545,
+      "sha256": "5708b1c26e51a5f607c543e5f84813718a233937cf449b6354eea4866dea5be7",
+      "cells": 12,
+      "case_id": "14"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/15.电位器传感器实验.ipynb",
+      "bytes": 3930,
+      "sha256": "f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01",
+      "cells": 10,
+      "case_id": "15"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/16.模拟霍尔传感器实验.ipynb",
+      "bytes": 5386,
+      "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+      "cells": 12,
+      "case_id": "16"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/17.模拟温度传感器实验.ipynb",
+      "bytes": 5467,
+      "sha256": "32980aca4ac0e8014260a337f2eae5ba3b0f5ca4f73e4acdc06c0a9b543e05a9",
+      "cells": 12,
+      "case_id": "17"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/18.声音传感器模块实验.ipynb",
+      "bytes": 205008,
+      "sha256": "5f73e49e3591c53be1428411de4fdb2e177cea738af81ec900dea5684d2cfd44",
+      "cells": 10,
+      "case_id": "18"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/19.光敏传感器实验.ipynb",
+      "bytes": 3945,
+      "sha256": "e6ecb553063fcab35b3073db08233ac0980b2556bf42af483f52a076b6bbda8a",
+      "cells": 10,
+      "case_id": "19"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验(1).ipynb",
+      "bytes": 3028,
+      "sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+      "cells": 9,
+      "case_id": "2"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验.ipynb",
+      "bytes": 3028,
+      "sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+      "cells": 9,
+      "case_id": "2"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/20.火焰报警实验.ipynb",
+      "bytes": 126795,
+      "sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+      "cells": 12,
+      "case_id": "20"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/21.烟雾传感器检测.ipynb",
+      "bytes": 223884,
+      "sha256": "e37d2c6ed16a6446f9c889e660b3f8334a1670526eb0c4f2ed22db1fea5a7623",
+      "cells": 12,
+      "case_id": "21"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/22.红外遥控器控制.ipynb",
+      "bytes": 8215,
+      "sha256": "cfe2eed4bd9a9a8cb7258c447abfe9848dcc64e002dac1c06f8da4428a30f4e9",
+      "cells": 19,
+      "case_id": "22"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/23.触摸开关传感器实验.ipynb",
+      "bytes": 8475,
+      "sha256": "9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833",
+      "cells": 9,
+      "case_id": "23"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/24.超声波传感器距离检测.ipynb",
+      "bytes": 2831,
+      "sha256": "69b4ab680c845bc18a644e6beeceb80931c0257d7af7c53ad6d486073c85e064",
+      "cells": 7,
+      "case_id": "24"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+      "bytes": 5061,
+      "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+      "cells": 12,
+      "case_id": "25"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/26.旋转编码器实验.ipynb",
+      "bytes": 5204,
+      "sha256": "348eb13965cf9d423cdc2e3320ea811852ee8f4cd6eb08eca96df9388785951e",
+      "cells": 11,
+      "case_id": "26"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/27.湿度传感器检测实验.ipynb",
+      "bytes": 3608,
+      "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+      "cells": 9,
+      "case_id": "27"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/28.红外避障传感器实验.ipynb",
+      "bytes": 3493,
+      "sha256": "2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f",
+      "cells": 7,
+      "case_id": "28"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/29.I2C LCD1602液晶显示实验.ipynb",
+      "bytes": 7721,
+      "sha256": "953d14dda6118bcccc32b329918301a1dae40e0d8cbc3342a9f85223066eba02",
+      "cells": 9,
+      "case_id": "29"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/30.BMP280气压传感器实验.ipynb",
+      "bytes": 3820,
+      "sha256": "445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e",
+      "cells": 10,
+      "case_id": "30"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+      "bytes": 4524,
+      "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+      "cells": 10,
+      "case_id": "31"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+      "bytes": 4243,
+      "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+      "cells": 11,
+      "case_id": "32"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/33.循迹传感器实验.ipynb",
+      "bytes": 103985,
+      "sha256": "4801a189a1999ba925fb3fa8ef301475073dc1b5948d8c9c745dca16a9a6a0b9",
+      "cells": 7,
+      "case_id": "33"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/34.RFID 射频卡模块实验.ipynb",
+      "bytes": 4929,
+      "sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+      "cells": 10,
+      "case_id": "34"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/35.直流电机风扇模块实验.ipynb",
+      "bytes": 3778,
+      "sha256": "6bcdb927ff698a45f8435856886a69e1a15c218ff4421ef080e4e40201497dd7",
+      "cells": 10,
+      "case_id": "35"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/36.步进电机驱动模块实验.ipynb",
+      "bytes": 5467,
+      "sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+      "cells": 13,
+      "case_id": "36"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/37.PIR人热释电感应模块实验.ipynb",
+      "bytes": 3739,
+      "sha256": "2ceb6200e8dba4cfe1f903dd90fc3202a874325d22e00a3501bf6c6b852175d8",
+      "cells": 10,
+      "case_id": "37"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/38.MAX30120脉搏血氧及心率传感器实验.ipynb",
+      "bytes": 14660,
+      "sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+      "cells": 10,
+      "case_id": "38"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/39.VL53L0X ToF激光雷达距离传感器实验.ipynb",
+      "bytes": 3037,
+      "sha256": "52df51020c182e800edd6f2ee59a5dc8d9da7b2091c67e7ef5ad91ec8ebd8b56",
+      "cells": 8,
+      "case_id": "39"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验(1).ipynb",
+      "bytes": 3458,
+      "sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+      "cells": 10,
+      "case_id": "4"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验.ipynb",
+      "bytes": 3458,
+      "sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+      "cells": 10,
+      "case_id": "4"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/40.16X16点阵模块显示实验.ipynb",
+      "bytes": 5833,
+      "sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+      "cells": 10,
+      "case_id": "40"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/41.综合案例-智能温度测量系统.ipynb",
+      "bytes": 10271,
+      "sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+      "cells": 11,
+      "case_id": "41"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验(1).ipynb",
+      "bytes": 3326,
+      "sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+      "cells": 9,
+      "case_id": "5"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验.ipynb",
+      "bytes": 3326,
+      "sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+      "cells": 9,
+      "case_id": "5"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验(1).ipynb",
+      "bytes": 5908,
+      "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+      "cells": 9,
+      "case_id": "6"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验.ipynb",
+      "bytes": 5908,
+      "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+      "cells": 9,
+      "case_id": "6"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验(1).ipynb",
+      "bytes": 4446,
+      "sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+      "cells": 9,
+      "case_id": "7"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验.ipynb",
+      "bytes": 4446,
+      "sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+      "cells": 9,
+      "case_id": "7"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验(1).ipynb",
+      "bytes": 11248,
+      "sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+      "cells": 9,
+      "case_id": "8"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验.ipynb",
+      "bytes": 11248,
+      "sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+      "cells": 9,
+      "case_id": "8"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验(1).ipynb",
+      "bytes": 4324,
+      "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+      "cells": 11,
+      "case_id": "9-1"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验.ipynb",
+      "bytes": 4324,
+      "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+      "cells": 11,
+      "case_id": "9-1"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验(1).ipynb",
+      "bytes": 6598,
+      "sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+      "cells": 14,
+      "case_id": "9-2"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验.ipynb",
+      "bytes": 6598,
+      "sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+      "cells": 14,
+      "case_id": "9-2"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "1",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验.ipynb",
+      "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "2",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验.ipynb",
+      "sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "4",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验.ipynb",
+      "sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "5",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验.ipynb",
+      "sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "6",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验.ipynb",
+      "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "7",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验.ipynb",
+      "sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "8",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验.ipynb",
+      "sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "9-1",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验.ipynb",
+      "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "9-2",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验.ipynb",
+      "sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "10",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验.ipynb",
+      "sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "11",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验.ipynb",
+      "sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+      "duplicate_paths": [
+        "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验(1).ipynb"
+      ]
+    },
+    {
+      "case_id": "12",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/12.ADC模数转换模块实验.ipynb",
+      "sha256": "831dc560f28c511f91a8042a02e35d4c0cad3c8c1efecbb4cfbb6e37ad70223f",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "13",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/13.雨滴探测传感器实验.ipynb",
+      "sha256": "d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "14",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/14.PS2操纵杆实验.ipynb",
+      "sha256": "5708b1c26e51a5f607c543e5f84813718a233937cf449b6354eea4866dea5be7",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "15",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/15.电位器传感器实验.ipynb",
+      "sha256": "f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "16",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/16.模拟霍尔传感器实验.ipynb",
+      "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "17",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/17.模拟温度传感器实验.ipynb",
+      "sha256": "32980aca4ac0e8014260a337f2eae5ba3b0f5ca4f73e4acdc06c0a9b543e05a9",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "18",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/18.声音传感器模块实验.ipynb",
+      "sha256": "5f73e49e3591c53be1428411de4fdb2e177cea738af81ec900dea5684d2cfd44",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "19",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/19.光敏传感器实验.ipynb",
+      "sha256": "e6ecb553063fcab35b3073db08233ac0980b2556bf42af483f52a076b6bbda8a",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "20",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/20.火焰报警实验.ipynb",
+      "sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "21",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/21.烟雾传感器检测.ipynb",
+      "sha256": "e37d2c6ed16a6446f9c889e660b3f8334a1670526eb0c4f2ed22db1fea5a7623",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "22",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/22.红外遥控器控制.ipynb",
+      "sha256": "cfe2eed4bd9a9a8cb7258c447abfe9848dcc64e002dac1c06f8da4428a30f4e9",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "23",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/23.触摸开关传感器实验.ipynb",
+      "sha256": "9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "24",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/24.超声波传感器距离检测.ipynb",
+      "sha256": "69b4ab680c845bc18a644e6beeceb80931c0257d7af7c53ad6d486073c85e064",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "25",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+      "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "26",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/26.旋转编码器实验.ipynb",
+      "sha256": "348eb13965cf9d423cdc2e3320ea811852ee8f4cd6eb08eca96df9388785951e",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "27",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/27.湿度传感器检测实验.ipynb",
+      "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "28",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/28.红外避障传感器实验.ipynb",
+      "sha256": "2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "29",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/29.I2C LCD1602液晶显示实验.ipynb",
+      "sha256": "953d14dda6118bcccc32b329918301a1dae40e0d8cbc3342a9f85223066eba02",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "30",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/30.BMP280气压传感器实验.ipynb",
+      "sha256": "445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "31",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+      "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "32",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+      "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "33",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/33.循迹传感器实验.ipynb",
+      "sha256": "4801a189a1999ba925fb3fa8ef301475073dc1b5948d8c9c745dca16a9a6a0b9",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "34",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/34.RFID 射频卡模块实验.ipynb",
+      "sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "35",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/35.直流电机风扇模块实验.ipynb",
+      "sha256": "6bcdb927ff698a45f8435856886a69e1a15c218ff4421ef080e4e40201497dd7",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "36",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/36.步进电机驱动模块实验.ipynb",
+      "sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "37",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/37.PIR人热释电感应模块实验.ipynb",
+      "sha256": "2ceb6200e8dba4cfe1f903dd90fc3202a874325d22e00a3501bf6c6b852175d8",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "38",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/38.MAX30120脉搏血氧及心率传感器实验.ipynb",
+      "sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "39",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/39.VL53L0X ToF激光雷达距离传感器实验.ipynb",
+      "sha256": "52df51020c182e800edd6f2ee59a5dc8d9da7b2091c67e7ef5ad91ec8ebd8b56",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "40",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/40.16X16点阵模块显示实验.ipynb",
+      "sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+      "duplicate_paths": []
+    },
+    {
+      "case_id": "41",
+      "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/41.综合案例-智能温度测量系统.ipynb",
+      "sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+      "duplicate_paths": []
+    }
+  ],
+  "helpers": [
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/LCD1602.py",
+      "bytes": 3217,
+      "sha256": "7256e9f35b7445fdea94e64673e92373b79f2be8f51c231a1f50bbe8d0f4b584"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/SDL_DS1307.py",
+      "bytes": 5078,
+      "sha256": "0e8eb00f2978cfab089b01640fcb66399f980c854d7eabe4a60b22a65a13885c"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/gpiostepper.py",
+      "bytes": 2837,
+      "sha256": "0a5f965ed036e8ab5cf76a04052f4cf632d3c92a9c312492a41b5f2d8d153afc"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/heartrate_monitor.py",
+      "bytes": 2305,
+      "sha256": "52ce7269322ae05748578cdcd3b2f51b53cdd02d5a2113b631f9c1081ecb2713"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/hrcalc.py",
+      "bytes": 7235,
+      "sha256": "0eeb6e1ebe1a5fa9532edbd7fc912426f07a6146fd62fc4f631ae12bb41b782a"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/max30102.py",
+      "bytes": 5195,
+      "sha256": "6b934f6318c33cbf7d557a1c46e78a013ad0920832e2f88e85c1a5540ccb1335"
+    }
+  ],
+  "selected_references": [
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/st_wago_mrtof.cmd",
+      "bytes": 1763,
+      "sha256": "64fd2975983df116673da4acb953c844e3bff2936903567b42642265bd62aa86"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/mrtof.substitutions",
+      "bytes": 3520,
+      "sha256": "0d2e0f53342c7f6e876f02ae36d097e433272be3ebbd1040b750c3fc2e11019f"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/bo_bit.template",
+      "bytes": 281,
+      "sha256": "167b8191380d20c04b42d0f01c436b46224a9751395e934833cfe4264f13ddc1"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/labctl/labctl/ioc/sim_ioc.py",
+      "bytes": 3169,
+      "sha256": "dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/epics-web-main/igisol_pressures/app.py",
+      "bytes": 9309,
+      "sha256": "585bf6d2062f562993cfb577629633af1c06040f374208e0718a603669202818"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/simple_epics_server.py",
+      "bytes": 1657,
+      "sha256": "7572a5211a64d06c0da60d18ba073d103f6ecb522d02019349e55aad76293f5a"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/pymassscanner-zhuang/epics_GUI_demo.py",
+      "bytes": 1698,
+      "sha256": "ccebf77038d14d664cfd1d3a0ca7896a828569bbe4125f86235f2fce66e58d31"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/magnet-epics-python-drivers-main/README.md",
+      "bytes": 5976,
+      "sha256": "f47a80d1f505499bf537fdf8f844e6aa562a97e0a9ba7bb491415321fe6f868b"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1_codes_IGISOL_control-gitlab/higisol-platform-control_arduino-master/higisol_platform_ver02.ino",
+      "bytes": 18450,
+      "sha256": "898738872cbd2d3cd1d902698eafec80ddb0d86e7ae0fb3e33566e7fc74acceb"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/1recent/Laboratory_Electronics_Instrumentation_Control_ZH_APS_v3/English/code_examples/wago_modbus_readonly_template.py",
+      "bytes": 1159,
+      "sha256": "d4902690f346990f8c2842576a79ec372998df047ba11e18e6702666782c2b18"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/mulberry/memory/gui-features-20261018/integration/epics_commands.py",
+      "bytes": 1825,
+      "sha256": "5c734456d0af316569d6a17eb96d7f51481519c970b510486b200be9d58d8b96"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/树莓派5 传感器入门套件客户资料 2024-4-11/树莓派code-good-2024-4-11/6.轻触按键实验.ipynb",
+      "bytes": 5908,
+      "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/树莓派5 传感器入门套件客户资料 2024-4-11/树莓派code-good-2024-4-11/16.模拟霍尔传感器实验.ipynb",
+      "bytes": 5386,
+      "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31"
+    },
+    {
+      "path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/树莓派5 传感器入门套件客户资料 2024-4-11/树莓派code-good-2024-4-11/27.湿度传感器检测实验.ipynb",
+      "bytes": 3608,
+      "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672"
+    }
+  ],
+  "limits": [
+    "Physical BOM is unverified",
+    "Full cell audit and source-version comparison remain pending",
+    "No credentials or archive contents included",
+    "Hashes bind source bytes at generation, not hardware behavior"
+  ]
+}

@@ -1,0 +1,565 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Kit case 34  UART RFID reader},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Kit case 34 UART RFID reader}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+Read the fixed valid frame and disable the reader
+
+\section{Do one complete experiment}\label{do-one-complete-experiment}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Open \textbf{\seqsplit{Start\_Kit\_Examples.command}} in this release.
+  Select \textbf{case 34} in the lesson selector and click \textbf{Start
+  simulation}. Wait for connected, fresh \textbf{SIM} data.
+\item
+  Choose a named example in the example selector. Click \textbf{Load
+  example}: this fills the named controls and sends no device request.
+\item
+  If this page says the example requires output enable, click
+  \textbf{Enable outputs}. Loading an example never enables outputs.
+\item
+  Click \textbf{Apply example} once. It sends the listed bounded
+  sequence, waits for its observations and displays \textbf{PASS} or
+  \textbf{FAIL} against model criteria. Watch the values while it runs;
+  the panel may round them, while the automatic checks use the precise
+  tolerances below. If the sequence lists STOP, it sends STOP
+  automatically before finishing. Alternatively, edit one named field
+  and click its adjacent \textbf{Apply}; those individual changes are
+  your own experiment.
+\item
+  Click \textbf{Save selected lesson}, then \textbf{Open saved result}.
+  The desktop displays the exact folder path under
+  \texttt{\seqsplit{outputs/example-34-YYYYMMDD-HHMMSS-microseconds/}}. In
+  \texttt{report.html}, find this case, its saved readbacks and quality.
+  Cards show the final value and \textbf{Recorded range}; after a
+  sequence ends with STOP, a final output ACK can be zero. Use the
+  \textbf{Scalar CSV} link (\texttt{scalars.csv}) to locate the earlier
+  step values, and \texttt{commands.jsonl} in the saved folder for
+  requests. Record the folder path with your notes. A failed save is not
+  a saved result.
+\item
+  Click \textbf{STOP} and wait for disabled outputs/stop
+  \seqsplit{acknowledgement} where present; then click \textbf{Stop
+  simulation}. Open the saved result again. Opening the HTML report
+  sends no device requests.
+\end{enumerate}
+
+The website is a reading guide. Its links do not start the desktop or
+send controls. Only the localhost simulator is used; no board or wire is
+required.
+
+\section{Exact examples and
+observations}\label{exact-examples-and-observations}
+
+\textbf{Output enable: required before Apply example.}
+
+\subsection{Read the fixed valid frame and disable the
+reader}\label{read-the-fixed-valid-frame-and-disable-the-reader}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1210}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2409}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6381}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requests sent by Apply example
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected software observation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & RFID reader command (\texttt{READER:ENABLE}) → \texttt{1} & After
+approximately 0.5 s: Reader enabled ACK (\texttt{READER:ENABLE:ACK}) =
+\texttt{1}; Synthetic RFID frame flag (\texttt{FRAME:VALID}) =
+\texttt{1}; Fixed synthetic card identifier (\texttt{CARD:ID}) =
+\texttt{0123456789}; RFID successful sample count (\texttt{READ:COUNT})
+≥ \texttt{1}. Explicitly enable the reader after global output
+permission; inspect fixed card 0123456789. \\
+2 & RFID reader command (\texttt{READER:ENABLE}) → \texttt{0} & After
+approximately 0.5 s: Reader enabled ACK (\texttt{READER:ENABLE:ACK}) =
+\texttt{0}. Disable the reader; the last frame/card may remain displayed
+as historical values. \\
+3 & STOP and disable outputs (\texttt{STOP}) → \texttt{1} & After
+approximately 0.5 s: Output permission ACK (\texttt{ENABLED}) =
+\texttt{0}; STOP:ACK (\texttt{STOP:ACK}) = \texttt{1}. The example sends
+STOP; confirm outputs are disabled before saving the run. \\
+\end{longtable}
+
+\section{Named controls for your next
+attempt}\label{named-controls-for-your-next-attempt}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2141}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2863}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1236}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3760}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accepted range/options
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unused fixture (this model) (\texttt{SIM:INPUT}) & 0 \ldots{} 255 &
+unused & This case does not consume SIM:INPUT. Use the named commands or
+time-based channels below; changing this number has no
+\seqsplit{device-specific} effect. \\
+RFID reader command (\texttt{READER:ENABLE}) & Disable reader
+(\texttt{0}); Enable reader (\texttt{1}) & & Requires global ENABLE
+first. Model repeats one fixed valid card every successful sample;
+READ:COUNT counts samples, not unique cards. \\
+Sample interval (\texttt{SAMPLE:PERIOD}) & 0.05 \ldots{} 10 & s & The
+examples assume 0.2 s sampling; a sample occurs no more often than this
+interval. \\
+Acquisition request (\texttt{ACQ:ENABLE}) & Pause (\texttt{0}); Acquire
+(\texttt{1}) & & \\
+Synthetic sample fault (\texttt{SIM:FAULT}) & Normal (\texttt{normal});
+Freeze (\texttt{freeze}); Malformed (\texttt{malformed}); Disconnect
+(\texttt{disconnect}) & & Freeze holds samples and eventually ages
+STALE; malformed invalidates; disconnect also stops outputs. Restoring
+normal does not re-enable outputs. \\
+Enable outputs explicitly (\texttt{ENABLE}) & 0 \ldots{} 1 & & \\
+STOP and disable outputs (\texttt{STOP}) & 0 \ldots{} 1 & & \\
+\end{longtable}
+
+\section{What the numbers mean}\label{what-the-numbers-mean}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1970}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1131}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2797}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2637}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1465}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Readback
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Model/equation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence kind
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fixed synthetic card identifier (\texttt{CARD:ID}) & & 0123456789 while
+reader is acknowledged enabled & Parsed fixed test frame; not an
+observed card or \seqsplit{user-programmable} fixture. &
+\seqsplit{synthetic\_sample} \\
+Synthetic RFID frame flag (\texttt{FRAME:VALID}) & & Fixed valid frame→1
+& Last frame flag may remain 1 after reader disable; check
+\seqsplit{READER:ENABLE:ACK} and QUALITY. &
+\seqsplit{synthetic\_sample} \\
+RFID successful sample count (\texttt{READ:COUNT}) & count & +1 per
+sample with reader enabled & Counts repeated fixed-frame samples, not
+distinct card presentations. & \seqsplit{synthetic\_sample} \\
+Reader enabled ACK (\texttt{READER:ENABLE:ACK}) & & Explicit reader
+enable→1; reader disable/STOP→0 & Simulated reader permission, separate
+from global ENABLED. & \seqsplit{accepted\_command} \\
+Output permission ACK (\texttt{ENABLED}) & & Explicit ENABLE → 1; STOP →
+0 & Accepted simulator permission, not observed electrical energization.
+& \seqsplit{accepted\_command} \\
+Sample quality (\texttt{QUALITY}) & & normal → GOOD; freeze with age
+\textgreater{} stale limit → STALE; malformed → INVALID; disconnect →
+DISCONNECTED & Synthetic freshness and fault status; does not certify
+hardware. & \seqsplit{synthetic\_sample} \\
+\end{longtable}
+
+\section{If the expected result does not
+appear}\label{if-the-expected-result-does-not-appear}
+
+Check \seqsplit{connected/fresh} data first. Confirm \textbf{Load
+example} was followed by \textbf{Apply example}, and enable outputs only
+when required. Read the displayed failure; a requested value is
+different from an ACK. After STOP or restart, output enable must be
+requested again. Save any failure evidence before changing the
+experiment. Do not reuse a PASS from another case or run.
+
+The checks above are expected behavior of authored synthetic models. An
+ACK is a simulated driver \seqsplit{acknowledgement;} it is not
+independent physical measurement. This page supplies no verified
+physical wiring, pin allocation, module identity or WAGO register map.
+Those require separate verification before connecting actual equipment.
+
+\href{../../site/more-examples_en.html}{Return to the learning route} ·
+\href{../../site/lesson-34_en.html}{Earlier full case reference} ·
+\href{../../docs/content/MORE_EXAMPLES_EN.md}{Editable route source}
+
+B6 · UART 2400 8N1 + GPIO enable
+
+\section{Learning goal}\label{learning-goal}
+
+Show RX/TX signal direction, enable polarity, framing and identity
+privacy handling.
+
+\section{Principle and worked
+example}\label{principle-and-worked-example}
+
+The supplied RFID example uses UART 2400 baud, eight data bits, no
+parity and one stop bit, with a 12-byte frame. Serial reads can split or
+combine frames; a bounded parser must resynchronize and validate before
+incrementing a read count. Card identifiers are data, not authentication
+evidence.
+
+\section{Prerequisites and equipment}\label{prerequisites-and-equipment}
+
+For simulation, use this release and its compatible Python environment;
+no board or source notebook is required. The later physical equipment is
+an identified UART RFID reader module, a suitable
+\seqsplit{controller/interface,} verified power and any required
+driver/level translation. Exact part numbers and ratings remain
+unverified.
+
+\section{Source and inspection}\label{source-and-inspection}
+
+Source reference: \texttt{\seqsplit{34.RFID\ 射频卡模块实验.ipynb}}. Original
+source SHA256:
+
+\texttt{\seqsplit{10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e}}
+
+\seqsplit{/dev/ttyAMA0,2400baud8N1,timeout1s;} ENABLE17 active
+low;12-byte frame LF +10 chars+CR.
+
+\begin{itemize}
+\tightlist
+\item
+  except Exception does not bind e but prints e; no reliable finally
+  cleanup; short serial reads assumed complete.
+\end{itemize}
+
+\section{Connections and resource
+allocation}\label{connections-and-resource-allocation}
+
+Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5415}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4585}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Interface
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source reference
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BCM GPIO observed in source & 17 \\
+I2C addresses observed in source & Not explicitly recorded \\
+ADC channels observed in source & Not explicitly recorded \\
+\end{longtable}
+
+Verify actual reader model/protocol and TTL versus RS232 levels; confirm
+Pi4 UART mapping and console ownership, not Pi5 comment alone.
+
+\section{PV reference}\label{pv-reference}
+
+SIM: \texttt{TRAIN:SIM:KIT:34:} HW: \texttt{TRAIN:HW:KIT:34:}
+
+Common device/output metadata and simulator controls are listed in the
+handbook and PV search. The table below gives this case's catalogue
+channels. The hardware namespace is reserved for later verified
+backends.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2450}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1769}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1683}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1592}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2507}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Suffix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Access
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning and limits
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CARD:ID} & string & ro & & sample \\
+\texttt{FRAME:VALID} & enum & ro & & sample \\
+\texttt{READ:COUNT} & integer & ro & count & sample \\
+\texttt{READER:ENABLE} & enum & wo & & command 0 .. 1 \\
+\texttt{READER:ENABLE:ACK} & enum & ro & & driver ack \\
+\end{longtable}
+
+\section{Guided simulation}\label{guided-simulation}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Run \texttt{doctor}, validate \texttt{examples/sim.json}, then start
+  \texttt{\seqsplit{python\ -m\ epics\_lab\ run\ -\/-desktop}}.
+\item
+  Select case 34. Confirm SIM mode, connection, quality and the age of
+  the last valid sample.
+\item
+  Observe the baseline. Use the synthetic input or press control for
+  input cases. For outputs, explicitly enable, change a permitted
+  request and compare the \seqsplit{acknowledgement.} Use the table for
+  types and limits.
+\item
+  Exercise the normal scenario below. Save a run with \texttt{record} or
+  the desktop action, reopen it with \texttt{report} and verify
+  configuration, quality, samples and output location.
+\item
+  Restore normal fault mode, request STOP for outputs, stop recording
+  and close the owned simulator.
+\end{enumerate}
+
+\section{Fault exercises and cleanup}\label{fault-exercises-and-cleanup}
+
+Use \texttt{SIM:FAULT} with \texttt{freeze}, \texttt{disconnect} or
+\texttt{malformed}, and restore \texttt{normal} afterwards.
+\texttt{freeze} retains the last successful timestamp and becomes stale
+after the configured threshold. \texttt{disconnect} must be visible as
+disconnected quality. Reject invalid values without treating an old
+\seqsplit{acknowledgement} as a fresh acceptance. \texttt{SIM:DELAY}
+demonstrates bounded latency. Reconnection requires explicit re-enable
+for outputs. A scenario listed here is a procedure to verify, not a
+pre-existing pass certificate.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2060}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7940}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scenario
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Procedure
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+normal & Stream valid card frames across arbitrary byte boundaries and
+handle repeat policy. \\
+invalid & \seqsplit{Partial/concatenated/non-ASCII/incorrect} delimiters
+and serial timeout must not accept false IDs. \\
+stale & Freeze successful samples; QUALITY becomes STALE after
+configured age and timestamp does not advance. \\
+disconnect & Inject adapter loss; mark DISCONNECTED, stop publishing
+fresh valid samples, then test bounded \seqsplit{retry/reconnect.} \\
+limits & Use the explicit proposed PV validation bounds; approve
+physical limits from the exact module before enabling its hardware
+backend. \\
+stop & STOP requests the \seqsplit{lesson-specific} inactive state;
+verify \seqsplit{acknowledgement} deadline in simulation and later
+observe the physical state. \seqsplit{Reconnect/restart} requires
+explicit re-enable. \\
+\end{longtable}
+
+\section{Acceptance records}\label{acceptance-records}
+
+Record separately: simulator input/expected value/observed value; IOC
+\seqsplit{get-put-monitor} result and timestamps; desktop
+\seqsplit{task/save/reopen} result; EN/ZH content and each rendered
+format. Link the actual validation file and mark unexecuted scenarios
+untested.
+
+Physical record remains open. Record exact device and firmware, approved
+wire table, supply, operator/date, reference instrument, tolerance,
+measured result and evidence path. Read known purchased tags, record
+IDs/protocol, test disable and physical serial
+\seqsplit{disconnect/reconnect.}
+
+\section{Editable physical connection record ---
+draft}\label{editable-physical-connection-record-draft}
+
+The rows below transcribe source observations only. No wire is approved
+by this table. Complete the destination terminal, physical-pin number,
+direction, voltage domain, supply/ground, driver stage, bus ownership,
+reference drawing and reviewer before physical use. Power and ground are
+deliberately not inferred.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1606}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2140}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1972}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2140}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2140}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Observed source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact destination
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Numbering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction / voltage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verification evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BCM 17 & UNVERIFIED --- record exact equipment & BCM; physical pin
+unverified & UNVERIFIED --- record exact equipment & UNVERIFIED ---
+record exact equipment \\
+\end{longtable}
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{kit-34}. Source hashes are recorded with this ID in
+\href{../CATALOGUE.json}{the catalogue}. Edit the listed maintained
+sources or code metadata and rebuild; generated manuals are not the
+authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/principles.json}}
+\item
+  \texttt{\seqsplit{epics\_lab/catalogue.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/data/cases.json}}
+\item
+  \texttt{\seqsplit{epics\_lab/model.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/recipes.py}}
+\item
+  \texttt{\seqsplit{tools/build\_docs.py}}
+\item
+  \texttt{\seqsplit{tools/build\_more\_examples.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

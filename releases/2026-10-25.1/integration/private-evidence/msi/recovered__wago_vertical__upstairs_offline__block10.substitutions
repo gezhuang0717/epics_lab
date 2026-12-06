@@ -1,0 +1,5 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P,                            R,                 PORT, OFFSET,      ZNAM,        ONAM,       ZSV,        OSV,       SCAN}
+{Upstairs_offline,             Cage:Status,    Upstairs_Ground_DI,      0,    "Open",   "Secured",     MINOR,   NO_ALARM, "1 second"}
+{Upstairs_offline,             HePressure:Status,  Upstairs_Ground_DI,      1,    "Too low",   "OK",     MINOR,   NO_ALARM, "1 second"}
+}

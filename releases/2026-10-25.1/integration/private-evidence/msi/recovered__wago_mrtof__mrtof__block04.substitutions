@@ -1,0 +1,8 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_mrtof/db/ai_rawvalue.template" { pattern
+{   P,      R,           PORT, OFFSET,  BITS, PREC,          SCAN,   MDEL, ASLO}
+{MRTOF, :TUBE,  MRTOF_AI_TEMP,      0,    15,    6,    "1 second",     0 , 0.01}               
+{MRTOF, :FAN:EXIT,  MRTOF_AI_TEMP,      1,    15,    6,    "1 second",     0 , 0.01}               
+                                                                             
+                                                                             
+
+}

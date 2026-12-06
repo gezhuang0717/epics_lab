@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-21",
+  "timezone": "Europe/Helsinki",
+  "evidence": "Planning metadata and static document checks only",
+  "checks": {
+    "notebook_count": true,
+    "distinct_cases": true,
+    "duplicate_count": true,
+    "helpers": true,
+    "all_expected_case_ids": true,
+    "local_markdown_links": true,
+    "both_plans_present": true
+  },
+  "missing_links": [],
+  "files": [
+    {
+      "path": "/Volumes/PSSD/codex/epics/AGENTS.md",
+      "bytes": 1684,
+      "sha256": "9dcd9b1f59535edcd53bb1de5a70c9d40977311536b913fb1e3c31e3d71a6b9d"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/HANDOFF.md",
+      "bytes": 3864,
+      "sha256": "915bb4b97d57611bcc96ba86e24a3473c9fd5d1803c48b1c121b423d14be2fd7"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/OUTPUT_INDEX.md",
+      "bytes": 1271,
+      "sha256": "ca55338178261e179f080d8b81d8be24f12172a7f462224e50baf35c5c9024dc"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/README.md",
+      "bytes": 1702,
+      "sha256": "fca92703c0e119ad28837975f57c08ba0b557a49f2938e1f272a1c0b9ed67c7d"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/PROJECT_PLAN_EN.md",
+      "bytes": 13403,
+      "sha256": "55f252430901587e15b6a7da1e472cf78c0c36e1067fdeb058b6d85410336adb"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/PROJECT_PLAN_ZH.md",
+      "bytes": 11668,
+      "sha256": "d80e5e76355a5b63e6424b7f11c4a44f56c7ae70e15321ba94e16bfc6e3a44fb"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/SOURCE_MANIFEST.json",
+      "bytes": 34111,
+      "sha256": "60ec4f859aef28d54de4e7a6cd15136591fa3e0a7c2b569a63b04f1d9a244953"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/create_source_manifest.py",
+      "bytes": 3934,
+      "sha256": "913d98fdfc6ed795e2c25234bacb3d045c11da3dbaef3c9e0eb1fc3e02fd07bd"
+    }
+  ],
+  "limits": [
+    "No product software, IOC, GUI or simulator executed",
+    "No physical device validation",
+    "No manual export or website generated",
+    "Selected source reading is not a complete audit"
+  ]
+}

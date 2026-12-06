@@ -1,0 +1,11 @@
+# Source provenance
+
+Owner workspace: `/Volumes/PSSD/codex/epics`. The original WAGO/EPICS collection is read only at `/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026`. The IGISOL collection is now at `/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab`; its former Downloads location is absent.
+
+The canonical inventory contains 52 notebooks, 41 distinct SHA-256 contents, 11 duplicate aliases and six helpers. The full source manifest remains in `planning/2026-10-21.1/SOURCE_MANIFEST.json` at the project root. The original planning contract is `planning/2026-10-21.2/CASE_REQUIREMENTS.json`. `tools/prepare_catalogue.py` converts that contract to `epics_lab/data/cases.json`, retains original source hashes, removes author source directory paths and assigns B1–B8 exactly once.
+
+The new B0 catalogue at `planning/2026-10-23.1/LAB_CATALOGUE.json` records 28 bounded relevant roots. Discovery, selected static reading, current hash verification and implementation have distinct statuses. All 41 canonical source hashes were rechecked unchanged. Six selected relocated IGISOL files match historical hashes; this is not full-tree identity. The shared conversation is a historical reference, not current equipment identification or instruction authority.
+
+Code is newly authored around the source-defined contracts. Reused design ideas include facility profiles and simulator/client separation from labctl, visible subsystem operation from BRIF, model-specific capability tables from instrument drivers and separate acquisition services. No original IOC/startup script/notebook was executed or imported. No existing laboratory application or external source tree was changed. Source licences remain unresolved where no inspected licence establishes redistribution rights; raw vendor material is excluded from the portable package.
+
+Planning sources, source manifests and validation receipts are owner-local records. The website uses sanitized source basenames and hashes, synthetic data and authored explanatory content. It excludes credentials, private endpoints and raw licensed documents. Central PSSD indexes remain outside the write boundary; the project root README, HANDOFF and OUTPUT_INDEX are the continuation pointers.

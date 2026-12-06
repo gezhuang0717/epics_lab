@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备与协议 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="devices_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="current" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="设备与协议">设备与协议</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>案例</th>
+<th>全部课程</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="lesson-1_zh.html">双色 LED</a></td>
+<td>GPIO PWM</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="lesson-2_zh.html">RGB LED 灯</a></td>
+<td>GPIO PWM</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><a href="lesson-4_zh.html">继电器</a></td>
+<td>GPIO digital output</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><a href="lesson-5_zh.html">激光模块输出</a></td>
+<td>GPIO digital output</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><a href="lesson-6_zh.html">轻触按键</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td><a href="lesson-7_zh.html">倾斜开关</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td><a href="lesson-8_zh.html">振动开关</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="even">
+<td>9-1</td>
+<td><a href="lesson-9-1_zh.html">有源蜂鸣器</a></td>
+<td>GPIO digital output</td>
+</tr>
+<tr class="odd">
+<td>9-2</td>
+<td><a href="lesson-9-2_zh.html">无源音调蜂鸣器</a></td>
+<td>GPIO tone/PWM</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="lesson-10_zh.html">干簧管开关</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="lesson-11_zh.html">U 型光电开关</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><a href="lesson-12_zh.html">ADC 模数转换模块</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><a href="lesson-13_zh.html">雨滴探测</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><a href="lesson-14_zh.html">PS2 操纵杆</a></td>
+<td>SPI MCP3008</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><a href="lesson-15_zh.html">电位器</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><a href="lesson-16_zh.html">模拟霍尔传感器</a></td>
+<td>SPI MCP3008</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><a href="lesson-17_zh.html">模拟温度/热敏电阻</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><a href="lesson-18_zh.html">声音传感器</a></td>
+<td>SPI MCP3008</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><a href="lesson-19_zh.html">光敏传感器</a></td>
+<td>SPI MCP3008</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><a href="lesson-20_zh.html">火焰检测教学输入</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td><a href="lesson-21_zh.html">烟雾/气体模块教学输入</a></td>
+<td>SPI MCP3008 + GPIO</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><a href="lesson-22_zh.html">红外遥控解码及 RGB</a></td>
+<td>LIRC receiver + GPIO RGB</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td><a href="lesson-23_zh.html">触摸开关</a></td>
+<td>GPIO digital input + indicator outputs</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td><a href="lesson-24_zh.html">超声波测距</a></td>
+<td>GPIO trigger/echo timing</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td><a href="lesson-25_zh.html">DS18B20 温度</a></td>
+<td>Linux 1-wire sysfs</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td><a href="lesson-26_zh.html">旋转编码器</a></td>
+<td>GPIO quadrature + button</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><a href="lesson-27_zh.html">DHT11 温湿度</a></td>
+<td>GPIO DHT timing</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td><a href="lesson-28_zh.html">红外避障开关</a></td>
+<td>GPIO digital input</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><a href="lesson-29_zh.html">I²C LCD1602液晶</a></td>
+<td>I2C LCD backpack</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td><a href="lesson-30_zh.html">BMP280 气压/温度</a></td>
+<td>I2C BMP280</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td><a href="lesson-31_zh.html">MPU6050 加速度/陀螺仪</a></td>
+<td>I2C MPU6050</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td><a href="lesson-32_zh.html">DS1307 实时时钟</a></td>
+<td>I2C DS1307</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td><a href="lesson-33_zh.html">循迹开关</a></td>
+<td>GPIO digital input</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td><a href="lesson-34_zh.html">UART RFID 读卡器</a></td>
+<td>UART 2400 8N1 + GPIO enable</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td><a href="lesson-35_zh.html">直流电机/风扇</a></td>
+<td>GPIO motor-driver inputs</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td><a href="lesson-36_zh.html">减速步进电机</a></td>
+<td>GPIO four-coil driver</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td><a href="lesson-37_zh.html">PIR 热释电运动指示</a></td>
+<td>GPIO PIR + RGB outputs</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td><a href="lesson-38_zh.html">MAX30102 光电脉搏教学传感器</a></td>
+<td>I2C MAX30102 FIFO</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td><a href="lesson-39_zh.html">VL53L0X ToF 测距</a></td>
+<td>I2C VL53L0X</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td><a href="lesson-40_zh.html">双 HT16K33 16×8 点阵背包</a></td>
+<td>I2C HT16K33</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td><a href="lesson-41_zh.html">综合温度教学系统</a></td>
+<td>1-wire + SPI MCP3008 + GPIO RGB/buzzer</td>
+</tr>
+</tbody>
+</table>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

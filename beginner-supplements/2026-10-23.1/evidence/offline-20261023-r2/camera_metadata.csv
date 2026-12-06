@@ -1,0 +1,4 @@
+frame_id,request_s,exposure_start_s,receive_s,image
+0,1,1.012,1.08,synthetic-frame.svg
+1,2,2.012,2.08,synthetic-frame.svg
+2,3,3.012,3.08,synthetic-frame.svg

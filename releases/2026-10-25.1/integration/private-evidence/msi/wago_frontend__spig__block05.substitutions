@@ -1,0 +1,9 @@
+file "../global_wago_templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+{EA_PSU, V_set, SPIG_AO, 8, 15, 0.0, 560.0, 0.0, 500.0, 2, 500.0}
+{EA_PSU, I_set, SPIG_AO, 9, 15, 0.0, 33.0, 0.0, 30.0, 4, 30.0}
+                                           
+{SPIG:Spark_Supply, ISet, SPIG_AO, 15, 15, 0.0, 10.0, 0.0, 10.0, 4, 10.0}
+{EA_PSU, P_set, SPIG_AO, 10, 15, 0.0, 5600.0, 0.0, 5000.0, 2, 5000.0}
+{LAMBDA_PSU, I_set, SPIG_AO, 11, 15, 0.0, 65.0, 0.0, 65.0, 2, 65.0}
+}

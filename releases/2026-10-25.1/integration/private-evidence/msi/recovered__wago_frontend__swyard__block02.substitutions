@@ -1,0 +1,13 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+                                                              
+                                                              
+                                                              
+                                                              
+{SWYard, STN1X:Polarity, SWYard_DO, 4, "left", "right", 0, 0}
+{SWYard, STN1Y:Polarity, SWYard_DO, 5, "up", "down", 0, 0}
+{SWYard, STN2X:Polarity, SWYard_DO, 6, "left", "right", 0, 0}
+{SWYard, STN2Y:Polarity, SWYard_DO, 7, "up", "down", 0, 0}
+{SWYard, STY1X:Polarity, SWYard_DO, 8, "left", "right", 0, 0}
+{SWYard, STY1Y:Polarity, SWYard_DO, 9, "up", "down", 0, 0}
+}

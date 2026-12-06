@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L001 · 第一步到第一次结果 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="first-steps_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="handbook_zh.html">参考手册</a></nav>
+<main id="main"><h1 id="第一个虚拟实验led-和按键">第一个虚拟实验：LED 和按键</h1>
+<p>在这台 Mac 上预计用 5–10
+分钟完成。这是学习时间估计，尚不是新用户实测成绩。 你将设置两盏虚拟
+LED、记录一次按键、保存报告，再停止实验。 开始前不用读完整手册、不用懂
+Python，也不用连接电子元件。</p>
+<h2 id="从这里开始">从这里开始</h2>
+<p>网站负责提供阅读指南，另一个桌面窗口负责运行虚拟实验。
+在网站点击课程链接，不会启动模拟。 这台 Mac 已安装本项目依赖。请保持
+PSSD 硬盘连接。 使用本次 <code>2026-10-23.3</code>
+版本，保留此前版本。</p>
+<h3 id="打开桌面程序约一分钟">1. 打开桌面程序——约一分钟</h3>
+<p><strong>操作：</strong> 在 Finder 中按
+<strong>Command–Shift–G</strong>，粘贴以下文件夹路径并按回车：</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-23.3</code></pre>
+<p>双击 <strong>Start_First_Lesson.command</strong>。可能同时出现
+Terminal 窗口，暂时让它保持打开。 <strong>应看到：</strong> EPICS Lab
+桌面和 <strong>L001</strong> 课程，其中组合了案例 <strong>1</strong> 和
+<strong>6</strong>。 <strong>如果没出现：</strong> 检查 PSSD
+是否已挂载、文件夹名称是否一致。双击无法启动时，使用下方 Terminal
+备用方法。</p>
+<h3 id="启动虚拟实验约一分钟">2. 启动虚拟实验——约一分钟</h3>
+<p><strong>操作：</strong> 保持选择 <strong>L001</strong>，点击一次
+<strong>Start simulation</strong>（启动模拟）。等待几秒建立连接。
+<strong>应看到：</strong> <strong>SIM</strong>
+模式、已连接且正在更新的数据、两个彩色 LED 圆圈和醒目的按键计数。
+全新模拟启动后，计数从 <strong>0</strong> 开始，LED 初始处于未输出状态。
+<strong>如果显示断连或数据过期：</strong>
+先等待连接再继续。若另有一个训练模拟器正在运行，请关闭它；训练端口一次只能由一个实例使用。</p>
+<h3 id="允许虚拟输出几秒钟">3. 允许虚拟输出——几秒钟</h3>
+<p><strong>操作：</strong> 点击 <strong>Enable
+outputs</strong>（使能输出）。 <strong>应看到：</strong> 输出状态变成
+enabled。发出设置请求前，两盏 LED 的数值仍为零。
+<strong>如果仍未使能：</strong>
+检查模拟是否已连接。停止或重启后，需要再次明确点击使能。</p>
+<h3 id="设置两盏-led约一分钟">4. 设置两盏 LED——约一分钟</h3>
+<p><strong>操作：</strong> 点击 <strong>Red 25%</strong>（红灯
+25%），等待确认，再点击 <strong>Green 75%</strong>（绿灯 75%）。
+<strong>应看到：</strong> 红色圆圈的 <strong>ACK</strong> 数值为
+<strong>25%</strong>，绿色圆圈为 <strong>75%</strong>。
+圆圈提供直观提示，比较设置时以数字为准。 <strong>如果 ACK
+没变化：</strong>
+检查使能及连接状态。只有请求值发生变化，还不能说明模拟器接受了请求。
+若数据过期或断连，点击
+<strong>STOP</strong>，停止并重新启动模拟，重新使能，再做本步骤。</p>
+<h3 id="记录一次按键约一分钟">5. 记录一次按键——约一分钟</h3>
+<p><strong>操作：</strong> 记下当前醒目的计数。点击一次 <strong>Press +
+release once</strong>（按下并松开一次），等待下次更新。
+<strong>应看到：</strong> 计数增加 <strong>一</strong>；通常为 <strong>0
+→ 1</strong>，也可以是所记数值 <strong>N → N + 1</strong>。
+不用一直按住键盘按键，也不用连接实物按钮。
+<strong>如果计数没增加：</strong>
+检查是否有已连接的最新数据。等待更新后再点击，避免额外点击造成混淆。
+屏幕上的步骤清单可帮助你确认已完成哪些入门操作。</p>
+<h3 id="保存并查看结果约两分钟">6. 保存并查看结果——约两分钟</h3>
+<p><strong>操作：</strong> LED 确认值仍为 <strong>25% / 75%</strong>
+时，点击一次 <strong>Save my first run</strong>（保存我的首次运行）。
+<strong>应看到：</strong> 桌面显示完整结果文件夹路径。接着点击
+<strong>Open my result</strong>（打开我的结果），在浏览器查看 HTML
+报告。 这里不会弹出选择文件夹的对话框。程序在本版本的
+<code>outputs</code> 文件夹中自动新建目录：</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-23.3/outputs/first-lesson-YYYYMMDD-HHMMSS-microseconds/</code></pre>
+<p>日期时间部分会替换为实际保存时间。查找结果时，使用桌面显示的真实完整路径。
+在报告中找到保存的 LED 确认值和按键计数。这是已保存的模拟数据记录。
+<strong>如果浏览器没打开：</strong> 点击 <strong>Open my
+result</strong>（打开我的结果）；或在 Finder 按
+<strong>Command–Shift–G</strong>，粘贴显示的结果目录，再双击
+<code>report.html</code>。 <strong>如果保存报错：</strong>
+保持桌面打开，检查 PSSD
+是否可用且有剩余空间，再重试。不能把错误提示当作保存成功。</p>
+<h3 id="正确停止再打开保存的结果约一分钟">7.
+正确停止，再打开保存的结果——约一分钟</h3>
+<p><strong>操作：</strong> 点击 <strong>STOP</strong>。等待两盏 LED
+的确认值都回到 <strong>0%</strong>，输出变为 disabled。 然后点击
+<strong>Stop simulation</strong>（停止模拟）。 <strong>应看到：</strong>
+虚拟实验停止，结果文件夹路径仍可找到。 点击 <strong>Open my
+result</strong>，再次阅读保存的报告。其中仍是第 6 步保存时的数值。
+<strong>如果 LED 确认值未归零：</strong>
+检查连接和状态提示，不能直接认定 STOP
+已获得确认。停止模拟并保留错误文字。
+打开报告不会发送设备命令。以后可用高级 <strong>Reopen</strong>
+操作选择已保存文件夹进行检查。</p>
+<p><span id="after-first-result"></span></p>
+<h2 id="做完以后再理解这些词">做完以后，再理解这些词</h2>
+<p><strong>EPICS</strong>
+是一套工具，让控制面板与实验设备交换带名称的数值和命令。
+<strong>PV</strong>（过程变量）就是一个有名称的值，例如 LED
+占空比或按键计数。本课可以一直隐藏 <strong>Advanced PV
+table</strong>（高级 PV 表）。 <strong>IOC</strong>
+是提供这些数值、处理请求的程序；这里由它在本机提供虚拟设备。
+<strong>Duty</strong>（占空比）表示每个重复开关周期中“开”的时间百分比。这里的
+<strong>25% / 75%</strong> 是模拟设置。 <strong>ACK</strong>
+表示模拟驱动已确认设置，不代表独立仪器测得的实物亮度。
+保存的报告说明你完成了一次本机软件实验，没有测试实物设备。</p>
+<h2 id="启动文件打不开时">启动文件打不开时</h2>
+<p>打开 Terminal，把下面两行一起粘贴进去，按回车：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-23.3&#39;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/first_lesson.json <span class="at">--desktop</span></span></code></pre></div>
+<p>使用桌面期间保持这个 Terminal 窗口打开。若出现错误，请保留完整原文。
+“Address already in use”
+通常表示已有训练实例占用了端口；关闭该实例后再重试。 若提示找不到
+<code>epics_lab</code>，检查 <code>cd</code> 路径。若 Python
+文件不存在，说明项目运行时不可用；只打开文档网页不能运行实验。</p>
+<h2 id="接下来学什么">接下来学什么</h2>
+<p>完成 L001 后，依次尝试 <strong>案例 15：电位器</strong>、<strong>案例
+25：DS18B20 温度</strong>、<strong>案例 12：ADC 模数转换模块</strong>。
+一次跟随一个案例的指南；L001 的百分比快捷按钮属于本入门课。
+它们依次帮助你理解变化的输入、带单位和质量状态的温度，以及如何将模拟输入转换成数值。
+进入实物阶段前，必须核实该设备的准确板卡/模块身份、供电、信号电平、接线和总线分配。</p>
+<h2 id="三个自检问题">三个自检问题</h2>
+<ol type="1">
+<li>哪两个 ACK 数字说明模拟器接受了你的 LED 请求？</li>
+<li>点击一次 <strong>Press + release once</strong>
+前后，计数分别是多少？</li>
+<li>能否找到保存的
+<code>report.html</code>，并在停止模拟后重新打开？</li>
+</ol>
+<p>能回答这三个问题，就完成了第一节虚拟实验课。请把桌面显示的结果路径记在笔记中。</p>
+<p><a href="../docs/content/FIRST_STEPS_ZH.md">可编辑指南</a></p></main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

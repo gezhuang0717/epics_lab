@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无源音调蜂鸣器 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="lesson-9-2_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><!-- EPICS .3 PRACTICE LINK START --><aside class="card"><a href="practice_9-2_zh.html"><strong>用有名称的控件做实验</strong></a><p>当前 .3 控件、精确示例、保存与停止操作。</p></aside><!-- EPICS .3 PRACTICE LINK END --><h1 id="案例-9-2-无源音调蜂鸣器">案例 9-2 无源音调蜂鸣器</h1>
+<p>B7 · GPIO tone/PWM</p>
+<h2 id="学习目标">学习目标</h2>
+<p>说明频率、周期和时长，单独记录乐谱数据来源及许可。</p>
+<h2 id="原理与计算示例">原理与计算示例</h2>
+<p>无源蜂鸣器需要交变波形。周期 T = 1 / 频率，1000 Hz 对应 1
+ms。音调命令应有明确时长并支持取消。模拟频率是命令值，不是声学测量值。</p>
+<h2 id="前提与器材">前提与器材</h2>
+<p>模拟只需要本版本和兼容 Python
+环境，无需板卡或源笔记本。后续实物器材暂定为已识别的无源音调蜂鸣器模块、合适控制器或接口、已核实供电，以及所需驱动或电平转换。准确元件型号与额定值尚未核实。</p>
+<h2 id="来源与静态阅读">来源与静态阅读</h2>
+<p>来源引用: <code>9-2.无源蜂鸣器实验.ipynb</code>. 原始来源 SHA256:</p>
+<p><code>cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd</code></p>
+<p>GPIO17 TonalBuzzer；源音表为 220..880 Hz，节拍以 0.5 s
+为倍数，循环从索引 1 开始。</p>
+<ul>
+<li>源歌曲从索引 1 开始，跳过首音；资源关闭及音符/节拍长度待复核。</li>
+</ul>
+<h2 id="连接与资源分配">连接与资源分配</h2>
+<p>实物接线草案 准确设备尚未核实.
+这些值来自提供的源码，不是批准线表。必须按准确板卡核对 BCM
+与物理针脚编号。在分配共享管脚、地址、功率和接口所有权之前，不能同时连接多个课程。</p>
+<table>
+<thead>
+<tr class="header">
+<th>接口</th>
+<th>来源引用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源码中的 BCM GPIO</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>源码明确的 I²C 地址</td>
+<td>未明确记录</td>
+</tr>
+<tr class="odd">
+<td>源码中的 ADC 通道</td>
+<td>未明确记录</td>
+</tr>
+</tbody>
+</table>
+<p>核实无源器件、驱动与支持频率；源频率仅为示例，不是器件限值。</p>
+<h2 id="pv-reference">PV 参考</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:9-2:</code> HW:
+<code>TRAIN:HW:KIT:9-2:</code></p>
+<p>公共设备、输出元数据和模拟控制见手册与 PV
+搜索。下表为本案例目录中的通道。硬件命名空间为后续已核实后端预留。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TONE:FREQUENCY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>Hz</td>
+<td>configured parameter 20 .. 10000</td>
+</tr>
+<tr class="even">
+<td><code>TONE:DURATION</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="odd">
+<td><code>PLAY</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>PLAYING</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+</tbody>
+</table>
+<h2 id="模拟操作">模拟操作</h2>
+<ol type="1">
+<li>运行 <code>doctor</code>，校验
+<code>examples/sim.json</code>，再执行
+<code>python -m epics_lab run --desktop</code>。</li>
+<li>选择案例 9-2，确认 SIM 模式、连接、质量及最后有效样本的年龄。</li>
+<li>观察基线。输入课程使用合成输入或按键控制；输出课程先明确使能，再修改允许范围内请求并比较确认。类型与限值见表。</li>
+<li>按下表练习正常场景。通过 <code>record</code> 或桌面操作保存，使用
+<code>report</code> 重新打开，检查配置、质量、样本与输出位置。</li>
+<li>恢复 normal 故障状态，输出课程请求
+STOP，停止记录并关闭本实例拥有的模拟器。</li>
+</ol>
+<h2 id="故障练习与结束清理">故障练习与结束清理</h2>
+<p>使用 <code>SIM:FAULT</code> 选择
+<code>freeze</code>、<code>disconnect</code>、<code>malformed</code>，之后恢复
+<code>normal</code>。冻结保留最后成功时间戳，超过配置阈值后陈旧；失联必须显示失联质量。无效值应被拒绝，不能把旧确认当作新接受。<code>SIM:DELAY</code>
+用于有界延迟。输出在重连后需要明确重新使能。这里的场景是待执行程序，不是已有通过证书。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>播放新生成短音序及间隔，保持停止可响应。</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>拒绝不支持频率/时长及错误音序，校验音符与节拍长度。</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>冻结成功采样；超过配置时限后 QUALITY 为 STALE，时间戳不再推进。</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>注入适配器失联；标记
+DISCONNECTED，不再发布新的有效采样，再验证有限重试及重连。</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>按拟定 PV
+边界校验输入；启用实物后端前，依据准确模块型号批准电气及工作限值。</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>STOP
+请求本课的非激活状态；模拟验证确认时限，实物阶段观察输出。重连或重启后必须明确重新使能。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="验收记录">验收记录</h2>
+<p>分别记录模拟输入、预期值和观察值，IOC
+读写监视与时间戳，界面任务、保存和重开，双语内容和每种格式渲染。链接实际验证文件，未执行项目标为未测试。</p>
+<p>实物记录仍未完成。填写准确设备和固件、已批准线表、供电、操作者和日期、参考仪器、容差、实测结果与证据路径。验证少量受限音调与停止后静音，有设备时测量频率。</p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

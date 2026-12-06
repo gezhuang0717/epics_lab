@@ -1,0 +1,22 @@
+file "../global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{SPIG, SWR:Reflected:Raw, SPIG_AI, 	0, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, SWR:Forward:Raw, SPIG_AI, 	1, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, Repeller_Pos:IMon, SPIG_AI, 	5, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Repeller_Neg:IMon, SPIG_AI, 	7, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, DC1:IMon, SPIG_AI, 		9, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, DC2:IMon, SPIG_AI, 		11, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, End_Electrode:IMon, SPIG_AI, 	13, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Extraction_1:IMon, SPIG_AI, 	15, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Extraction_2:IMon, SPIG_AI, 	17, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, RF:Phase1:Mon:Raw, SPIG_AI, 	18, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, RF:Phase2:Mon:Raw, SPIG_AI, 	19, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, Amplifier:Temperature, SPIG_AI, 24, -16, -3276.7, 3276.7, -200.0, 850.0, 1, ".5 second"}
+                                           
+{SPIG, Spark_Supply:IMon, SPIG_AI, 	33, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{EA_PSU, V_mon, SPIG_AI, 26, 15, 0.0, 500.0, 0.0, 500.0, 2, ".5 second"}
+{EA_PSU, I_mon, SPIG_AI, 27, 15, 0.0, 30.0,  0.0, 30.0, 4, ".5 second"}
+{LAMBDA_PSU, V_mon, SPIG_AI, 28, 15, 0.0, 30.0,  0.0, 30.0, 4, ".5 second"}
+{LAMBDA_PSU, I_mon, SPIG_AI, 29, 15, 0.0, 65.0,  0.0, 65.0, 4, ".5 second"}
+{IonGuide, Temperature, SPIG_AI, 30, -16, -3276.7, 3276.7, -200.0, 850.0, 1, ".5 second"}
+}

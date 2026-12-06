@@ -1,0 +1,1999 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "id": "F",
+      "title": {
+        "en": "Electrical and computer foundations",
+        "zh": "电气与电脑基础"
+      },
+      "resource_topic": "software",
+      "prerequisite_note": "BASICS"
+    },
+    {
+      "id": "A",
+      "title": {
+        "en": "Arduino and firmware",
+        "zh": "Arduino与固件"
+      },
+      "resource_topic": "arduino-mcu",
+      "prerequisite_note": "identified UNO; onboard lesson before external wiring"
+    },
+    {
+      "id": "P",
+      "title": {
+        "en": "Pi, Pico and BeagleBone",
+        "zh": "Pi、Pico与BeagleBone"
+      },
+      "resource_topic": "raspberry-pi",
+      "prerequisite_note": "exact board and image identified; software-only comparison first"
+    },
+    {
+      "id": "C",
+      "title": {
+        "en": "Cameras and images",
+        "zh": "相机与图像"
+      },
+      "resource_topic": "camera",
+      "prerequisite_note": "BASICS camera chapters; exact Pi/camera/cable identified"
+    },
+    {
+      "id": "E",
+      "title": {
+        "en": "EPICS and operator interfaces",
+        "zh": "EPICS与操作界面"
+      },
+      "resource_topic": "epics",
+      "prerequisite_note": "existing SIM release first; no physical driver is created here"
+    },
+    {
+      "id": "I",
+      "title": {
+        "en": "Instrument and acquisition models",
+        "zh": "仪器与采集模型"
+      },
+      "resource_topic": "instruments",
+      "prerequisite_note": "model only until exact manufacturer/model/protocol is verified"
+    },
+    {
+      "id": "W",
+      "title": {
+        "en": "Data, software and operation",
+        "zh": "数据、软件与运行"
+      },
+      "resource_topic": "workflows",
+      "prerequisite_note": "saved offline data; no publishing or service installation performed here"
+    },
+    {
+      "id": "D",
+      "title": {
+        "en": "Drawing, PCB, circuits and RF",
+        "zh": "绘图、PCB、电路与RF"
+      },
+      "resource_topic": "design",
+      "prerequisite_note": "simulation/drawing first; physical design requires component and electrical review"
+    }
+  ],
+  "cards": [
+    {
+      "id": "F001",
+      "group": "F",
+      "title": {
+        "en": "Identify the system",
+        "zh": "辨认整个系统"
+      },
+      "action": {
+        "en": "Draw client, IOC, backend, device and supply as separate boxes.",
+        "zh": "分别画出客户端、IOC、后端、设备与电源。"
+      },
+      "expected": {
+        "en": "Every connection has a named purpose.",
+        "zh": "每条连接都有明确用途。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F002",
+      "group": "F",
+      "title": {
+        "en": "Working directory",
+        "zh": "当前工作目录"
+      },
+      "action": {
+        "en": "Locate a file using pwd, ls and a quoted path; explain relative paths.",
+        "zh": "用pwd、ls和带引号路径定位文件，解释相对路径。"
+      },
+      "expected": {
+        "en": "The same file can be found again after reopening a terminal.",
+        "zh": "重开终端后仍能找到同一文件。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F003",
+      "group": "F",
+      "title": {
+        "en": "Environment identity",
+        "zh": "环境身份"
+      },
+      "action": {
+        "en": "Record the interpreter path/version and distinguish pip from python -m pip.",
+        "zh": "记录解释器路径/版本，区分pip与python -m pip。"
+      },
+      "expected": {
+        "en": "Package installation target is unambiguous.",
+        "zh": "明确包安装到哪个解释器。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F004",
+      "group": "F",
+      "title": {
+        "en": "LED resistor calculation",
+        "zh": "LED电阻计算"
+      },
+      "action": {
+        "en": "Compare estimated current for four resistor values under stated assumptions.",
+        "zh": "在明确假设下比较四种电阻的估计电流。"
+      },
+      "expected": {
+        "en": "680 ohm gives about 1.912 mA for the stated 1.3 V drop.",
+        "zh": "按给定1.3 V压降，680欧对应约1.912 mA。"
+      },
+      "local_example": "ohms",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F005",
+      "group": "F",
+      "title": {
+        "en": "Ground and return",
+        "zh": "地与回流路径"
+      },
+      "action": {
+        "en": "Label signal reference, supply return, chassis and protective earth on a conceptual drawing.",
+        "zh": "在概念图标出信号参考、电源回流、机壳和保护地。"
+      },
+      "expected": {
+        "en": "No automatic instruction to join isolated references.",
+        "zh": "不把隔离参考点自动连接。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F006",
+      "group": "F",
+      "title": {
+        "en": "Supply versus signal",
+        "zh": "供电与信号"
+      },
+      "action": {
+        "en": "Make separate supply-range and I/O-level columns for an identified module.",
+        "zh": "为已识别模块分别列出供电范围与I/O电平。"
+      },
+      "expected": {
+        "en": "A 5 V supply label is not accepted as 5 V GPIO tolerance.",
+        "zh": "不把5 V供电标记当成GPIO耐受5 V。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F007",
+      "group": "F",
+      "title": {
+        "en": "Connector orientation",
+        "zh": "连接器方向"
+      },
+      "action": {
+        "en": "Draw pin 1, contact side and viewing direction for a verified connector.",
+        "zh": "为已核对连接器标出1脚、触点面与观察方向。"
+      },
+      "expected": {
+        "en": "A mirrored plug cannot silently reverse the wire table.",
+        "zh": "插头镜像不会悄悄颠倒接线表。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F008",
+      "group": "F",
+      "title": {
+        "en": "Breadboard continuity",
+        "zh": "面包板连通性"
+      },
+      "action": {
+        "en": "With power removed, map rails and strip connections using the meter's continuity mode.",
+        "zh": "断电后用万用表通断档绘制电源轨与插孔连接。"
+      },
+      "expected": {
+        "en": "Split rails and unconnected strips are documented.",
+        "zh": "记录分段电源轨与未连通孔组。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F009",
+      "group": "F",
+      "title": {
+        "en": "Units and prefixes",
+        "zh": "单位与前缀"
+      },
+      "action": {
+        "en": "Convert 2 mA, 500 microseconds and 2 kHz; keep units in every calculation.",
+        "zh": "换算2 mA、500微秒与2 kHz，每步保留单位。"
+      },
+      "expected": {
+        "en": "A factor-of-1000 mistake is detectable.",
+        "zh": "能够发现1000倍单位错误。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F010",
+      "group": "F",
+      "title": {
+        "en": "Binary and hexadecimal",
+        "zh": "二进制与十六进制"
+      },
+      "action": {
+        "en": "Convert a byte between decimal, binary and hex; label each bit.",
+        "zh": "把一个字节在十进制、二进制、十六进制间转换并标出各位。"
+      },
+      "expected": {
+        "en": "Bit masks and byte values remain distinct concepts.",
+        "zh": "区分位掩码与字节数值。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F011",
+      "group": "F",
+      "title": {
+        "en": "Datasheet reading",
+        "zh": "阅读数据手册"
+      },
+      "action": {
+        "en": "Find recommended operating conditions, absolute limits and pin function tables.",
+        "zh": "找出推荐工作条件、绝对极限与引脚功能表。"
+      },
+      "expected": {
+        "en": "An absolute maximum is not used as an operating target.",
+        "zh": "不把绝对最大值当作正常工作目标。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "F012",
+      "group": "F",
+      "title": {
+        "en": "Measure voltage correctly",
+        "zh": "正确测电压"
+      },
+      "action": {
+        "en": "Plan a parallel voltage measurement with correct mode, range, leads and reference.",
+        "zh": "按正确档位、量程、表笔与参考点规划并联电压测量。"
+      },
+      "expected": {
+        "en": "No current-mode short is introduced across a supply.",
+        "zh": "不把电流档直接并接电源。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A001",
+      "group": "A",
+      "title": {
+        "en": "Onboard Blink",
+        "zh": "板载闪灯"
+      },
+      "action": {
+        "en": "Compile and upload Blink to the identified board; compare two periods.",
+        "zh": "向已识别板卡编译上传Blink，比较两种周期。"
+      },
+      "expected": {
+        "en": "Upload evidence and observed complete cycle are saved.",
+        "zh": "保存上传证据与观察到的完整周期。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A002",
+      "group": "A",
+      "title": {
+        "en": "Input pull-up",
+        "zh": "输入上拉"
+      },
+      "action": {
+        "en": "Read a verified switch using an internal pull-up and document active-low meaning.",
+        "zh": "用内部上拉读取已核对开关，记录低有效含义。"
+      },
+      "expected": {
+        "en": "Released and pressed states are explained electrically.",
+        "zh": "从电路解释松开与按下状态。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A003",
+      "group": "A",
+      "title": {
+        "en": "Debounced edge count",
+        "zh": "去抖边沿计数"
+      },
+      "action": {
+        "en": "Compare raw bouncing samples against a three-sample stable filter.",
+        "zh": "比较抖动原始样本与连续三点稳定滤波。"
+      },
+      "expected": {
+        "en": "The supplied sequence produces two accepted presses.",
+        "zh": "给定序列得到两次有效按下。"
+      },
+      "local_example": "debounce",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A004",
+      "group": "A",
+      "title": {
+        "en": "Responsive timing",
+        "zh": "可响应定时"
+      },
+      "action": {
+        "en": "Replace long delay-based blinking with a millis-based state machine.",
+        "zh": "将长delay闪灯改为基于millis的状态机。"
+      },
+      "expected": {
+        "en": "Button and serial handling continue during blinking.",
+        "zh": "闪灯时仍处理按钮与串口。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A005",
+      "group": "A",
+      "title": {
+        "en": "Integer wraparound",
+        "zh": "整数回绕"
+      },
+      "action": {
+        "en": "Review elapsed-time subtraction across an unsigned timer wrap.",
+        "zh": "检查无符号定时器回绕前后的时间差计算。"
+      },
+      "expected": {
+        "en": "A wrap does not create a huge blocking wait.",
+        "zh": "回绕不会导致异常长等待。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A006",
+      "group": "A",
+      "title": {
+        "en": "Serial framing",
+        "zh": "串口帧边界"
+      },
+      "action": {
+        "en": "Compare LF, CRLF, incomplete messages and multiple messages in one read.",
+        "zh": "比较LF、CRLF、半帧与一次读取多帧。"
+      },
+      "expected": {
+        "en": "Only complete bounded messages reach command parsing.",
+        "zh": "只有完整且长度受限的帧进入命令解析。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A007",
+      "group": "A",
+      "title": {
+        "en": "ADC endpoint scaling",
+        "zh": "ADC端点换算"
+      },
+      "action": {
+        "en": "Convert assumed 10-bit codes using a declared endpoint-scale convention.",
+        "zh": "按明确的端点换算约定转换假定10位码值。"
+      },
+      "expected": {
+        "en": "0 and 1023 map to 0 and 3.3 V; invalid codes fail.",
+        "zh": "0与1023映射至0与3.3 V，非法码值被拒绝。"
+      },
+      "local_example": "adc",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A008",
+      "group": "A",
+      "title": {
+        "en": "Smoothing and lag",
+        "zh": "平滑与延迟"
+      },
+      "action": {
+        "en": "Apply a three-point moving mean to a noisy step.",
+        "zh": "对含噪阶跃使用三点滑动平均。"
+      },
+      "expected": {
+        "en": "Noise and response delay are considered together.",
+        "zh": "同时评价噪声与响应延迟。"
+      },
+      "local_example": "smoothing",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A009",
+      "group": "A",
+      "title": {
+        "en": "Two-channel joystick",
+        "zh": "双通道摇杆"
+      },
+      "action": {
+        "en": "After identification, log both ADC channels and establish a neutral deadband.",
+        "zh": "识别后记录两个ADC通道并建立中位死区。"
+      },
+      "expected": {
+        "en": "Raw codes and scaled coordinates are both retained.",
+        "zh": "同时保留原始码值与换算坐标。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A010",
+      "group": "A",
+      "title": {
+        "en": "PWM timing",
+        "zh": "PWM定时"
+      },
+      "action": {
+        "en": "Calculate high time for 2 kHz at 0, 25, 50, 75 and 100 percent duty.",
+        "zh": "计算2 kHz下0、25、50、75、100百分比占空比的高电平时间。"
+      },
+      "expected": {
+        "en": "25 percent corresponds to 0.125 ms; invalid duty is rejected.",
+        "zh": "25百分比对应0.125 ms，非法占空比被拒绝。"
+      },
+      "local_example": "pwm",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A011",
+      "group": "A",
+      "title": {
+        "en": "LCD status display",
+        "zh": "LCD状态显示"
+      },
+      "action": {
+        "en": "Identify controller/address and display status plus a stale-data indicator.",
+        "zh": "确认控制器/地址后显示状态与数据过期标志。"
+      },
+      "expected": {
+        "en": "Display success does not imply sensor freshness.",
+        "zh": "显示成功不代表传感器数据新鲜。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "A012",
+      "group": "A",
+      "title": {
+        "en": "Small instrument protocol",
+        "zh": "小型仪器协议"
+      },
+      "action": {
+        "en": "Send valid, malformed, oversized and incomplete messages to the local model.",
+        "zh": "向本地模型发送合法、错误、过长和不完整消息。"
+      },
+      "expected": {
+        "en": "Invalid requests return errors without changing the LED latch.",
+        "zh": "错误请求返回错误且不改变LED锁存状态。"
+      },
+      "local_example": "protocol",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P001",
+      "group": "P",
+      "title": {
+        "en": "Pi OS identity",
+        "zh": "Pi系统身份"
+      },
+      "action": {
+        "en": "Record board model, OS release, architecture and supply specification.",
+        "zh": "记录板卡型号、系统发行版、架构与电源规格。"
+      },
+      "expected": {
+        "en": "Linux Pi and Pico are not confused.",
+        "zh": "不会混淆Linux Pi与Pico。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P002",
+      "group": "P",
+      "title": {
+        "en": "OS imaging checklist",
+        "zh": "系统写卡检查"
+      },
+      "action": {
+        "en": "Identify the destination storage before following the official Imager procedure.",
+        "zh": "按官方Imager流程前先确认目标存储设备。"
+      },
+      "expected": {
+        "en": "No unrelated disk is selected for erasure.",
+        "zh": "不会选中无关磁盘进行擦写。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P003",
+      "group": "P",
+      "title": {
+        "en": "SSH first login",
+        "zh": "SSH初次登录"
+      },
+      "action": {
+        "en": "Configure access on the identified Pi and record the host identity privately.",
+        "zh": "在已识别Pi上配置访问，私下记录主机身份。"
+      },
+      "expected": {
+        "en": "No password or private host address appears in public screenshots.",
+        "zh": "公开截图不包含密码或私有主机地址。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P004",
+      "group": "P",
+      "title": {
+        "en": "GPIO numbering",
+        "zh": "GPIO编号"
+      },
+      "action": {
+        "en": "Translate one verified physical pin to BCM and label the connector view.",
+        "zh": "将一个已核对物理脚转换为BCM并标明观察方向。"
+      },
+      "expected": {
+        "en": "A physical number is never silently used as BCM.",
+        "zh": "不会悄悄把物理编号当成BCM。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P005",
+      "group": "P",
+      "title": {
+        "en": "GPIO resource lifecycle",
+        "zh": "GPIO资源生命周期"
+      },
+      "action": {
+        "en": "Plan one owner, startup input state, bounded output and cleanup.",
+        "zh": "规划单一所有者、启动输入状态、有界输出与资源释放。"
+      },
+      "expected": {
+        "en": "Restart does not replay output commands.",
+        "zh": "重启不重放输出命令。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P006",
+      "group": "P",
+      "title": {
+        "en": "External ADC on Pi",
+        "zh": "Pi外部ADC"
+      },
+      "action": {
+        "en": "Choose a documented ADC and verify supply, bus and input range separately.",
+        "zh": "选择有文档的ADC，分别核对供电、总线与输入范围。"
+      },
+      "expected": {
+        "en": "The Pi GPIO header is not treated as an analog input.",
+        "zh": "不把Pi GPIO排针当模拟输入。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P007",
+      "group": "P",
+      "title": {
+        "en": "Pico MicroPython Blink",
+        "zh": "Pico MicroPython闪灯"
+      },
+      "action": {
+        "en": "Use the exact Pico variant's official firmware and onboard LED recipe.",
+        "zh": "使用精确Pico版本对应的官方固件与板载LED例程。"
+      },
+      "expected": {
+        "en": "Wireless/non-wireless LED differences are checked.",
+        "zh": "核对无线与非无线版本LED差异。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P008",
+      "group": "P",
+      "title": {
+        "en": "Pico ADC and external DAC",
+        "zh": "Pico ADC与外部DAC"
+      },
+      "action": {
+        "en": "Read the official ADC example; separately select and document an external DAC.",
+        "zh": "阅读官方ADC例程，另行选择并记录外部DAC。"
+      },
+      "expected": {
+        "en": "ADC capability is not mistaken for a general analog output.",
+        "zh": "不把ADC能力误认为通用模拟输出。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P009",
+      "group": "P",
+      "title": {
+        "en": "Pico PIO timing",
+        "zh": "Pico PIO定时"
+      },
+      "action": {
+        "en": "Study a bounded official PIO pulse example and its clock/pin allocation.",
+        "zh": "学习有界官方PIO脉冲例程及其时钟/引脚分配。"
+      },
+      "expected": {
+        "en": "Firmware timing is measured independently of Linux scheduling.",
+        "zh": "固件定时与Linux调度分开测量。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P010",
+      "group": "P",
+      "title": {
+        "en": "BBB local I/O",
+        "zh": "BBB本地I/O"
+      },
+      "action": {
+        "en": "Check board image, pinmux and per-pin electrical limits before a local lesson.",
+        "zh": "本地练习前核对系统镜像、引脚复用与每脚电气限制。"
+      },
+      "expected": {
+        "en": "Analog and digital ranges are not assumed identical.",
+        "zh": "不假定模拟与数字电压范围相同。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P011",
+      "group": "P",
+      "title": {
+        "en": "BBB second IOC",
+        "zh": "BBB第二个IOC"
+      },
+      "action": {
+        "en": "Design two device owners and monitor both without duplicate hardware ownership.",
+        "zh": "设计两个设备所有者并同时监视，避免重复拥有硬件。"
+      },
+      "expected": {
+        "en": "One IOC can disconnect without hiding the other's status.",
+        "zh": "一个IOC断线不会隐藏另一个的状态。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "P012",
+      "group": "P",
+      "title": {
+        "en": "PRU pulse comparison",
+        "zh": "PRU脉冲比较"
+      },
+      "action": {
+        "en": "Follow the PRU cookbook with verified pinmux; compare measured jitter classes.",
+        "zh": "按PRU教程核对引脚复用后比较实测抖动类别。"
+      },
+      "expected": {
+        "en": "No promise of hard timing is inferred from an EPICS update.",
+        "zh": "不从EPICS更新推断硬件定时保证。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C001",
+      "group": "C",
+      "title": {
+        "en": "Identify CSI or USB",
+        "zh": "辨认CSI或USB"
+      },
+      "action": {
+        "en": "Photograph model labels and identify the camera interface before choosing software.",
+        "zh": "先拍清型号标签、辨认接口，再选择软件。"
+      },
+      "expected": {
+        "en": "A USB webcam is not assumed to use Picamera2.",
+        "zh": "不假定USB摄像头都使用Picamera2。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C002",
+      "group": "C",
+      "title": {
+        "en": "CSI cable orientation",
+        "zh": "CSI排线方向"
+      },
+      "action": {
+        "en": "Compare both connectors against the exact-model official installation drawing.",
+        "zh": "按精确型号官方安装图核对两端连接器。"
+      },
+      "expected": {
+        "en": "Contact side, pitch and pin count are recorded with power disconnected.",
+        "zh": "断电记录触点面、间距与针数。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C003",
+      "group": "C",
+      "title": {
+        "en": "List cameras",
+        "zh": "列出相机"
+      },
+      "action": {
+        "en": "Use the modern rpicam camera-list step on the identified supported Pi OS.",
+        "zh": "在确认支持的Pi OS上使用现代rpicam列举步骤。"
+      },
+      "expected": {
+        "en": "Sensor identity is captured; an empty list remains a fault.",
+        "zh": "保存传感器身份，空列表仍标为故障。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C004",
+      "group": "C",
+      "title": {
+        "en": "First still image",
+        "zh": "第一张静态图"
+      },
+      "action": {
+        "en": "Save one image and open it to inspect focus, brightness and framing.",
+        "zh": "保存一张图并打开检查对焦、亮度与构图。"
+      },
+      "expected": {
+        "en": "A successful exit alone is not image acceptance.",
+        "zh": "仅程序正常退出不算图像验收。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C005",
+      "group": "C",
+      "title": {
+        "en": "Headless capture",
+        "zh": "无桌面采集"
+      },
+      "action": {
+        "en": "Distinguish capture success from preview display availability over SSH.",
+        "zh": "区分采集成功与SSH环境预览显示能力。"
+      },
+      "expected": {
+        "en": "Missing preview does not automatically mean missing camera.",
+        "zh": "没有预览不自动等于没有相机。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C006",
+      "group": "C",
+      "title": {
+        "en": "Exposure and gain",
+        "zh": "曝光与增益"
+      },
+      "action": {
+        "en": "Compare controlled illumination with recorded exposure/gain settings.",
+        "zh": "在可控照明下比较并记录曝光/增益设置。"
+      },
+      "expected": {
+        "en": "Brightness changes are not confused with target changes.",
+        "zh": "不把曝光导致的亮度变化误认为目标变化。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C007",
+      "group": "C",
+      "title": {
+        "en": "Image timing metadata",
+        "zh": "图像时间元数据"
+      },
+      "action": {
+        "en": "Compare synthetic request, exposure and receive times plus frame ID.",
+        "zh": "比较合成请求、曝光、接收时间与帧编号。"
+      },
+      "expected": {
+        "en": "Request time differs from exposure time and is labelled correctly.",
+        "zh": "请求时间与曝光时间不同且正确标记。"
+      },
+      "local_example": "camera_metadata",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C008",
+      "group": "C",
+      "title": {
+        "en": "Event-associated image",
+        "zh": "事件关联图像"
+      },
+      "action": {
+        "en": "Associate one event identifier with an image path and acquisition outcome.",
+        "zh": "将一个事件编号关联到图片路径与采集结果。"
+      },
+      "expected": {
+        "en": "The association survives reopen without assuming exact simultaneity.",
+        "zh": "重开后关联仍存在，不假定严格同时。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C009",
+      "group": "C",
+      "title": {
+        "en": "Bounded image queue",
+        "zh": "有界图像队列"
+      },
+      "action": {
+        "en": "Specify queue size, busy behavior and dropped-request reporting.",
+        "zh": "规定队列容量、忙状态行为与丢弃请求记录。"
+      },
+      "expected": {
+        "en": "Repeated button presses cannot create an unlimited queue.",
+        "zh": "连续按键不会形成无界队列。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C010",
+      "group": "C",
+      "title": {
+        "en": "Camera disconnect",
+        "zh": "相机断线"
+      },
+      "action": {
+        "en": "Plan a disconnect test that reports a fault while the GUI remains responsive.",
+        "zh": "规划断线测试，在界面继续响应时报告故障。"
+      },
+      "expected": {
+        "en": "Old thumbnails are labelled stale.",
+        "zh": "旧缩略图标记为过期。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C011",
+      "group": "C",
+      "title": {
+        "en": "ROI statistics",
+        "zh": "ROI统计"
+      },
+      "action": {
+        "en": "Calculate mean and saturation fraction in a fixed image region.",
+        "zh": "计算固定图像区域均值与饱和像素比例。"
+      },
+      "expected": {
+        "en": "ROI coordinates, dtype and image scaling are stored.",
+        "zh": "保存ROI坐标、数据类型与图像缩放。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "C012",
+      "group": "C",
+      "title": {
+        "en": "Image provenance",
+        "zh": "图像来源追溯"
+      },
+      "action": {
+        "en": "Record checksum, camera identity, settings, raw path and derived-image generator.",
+        "zh": "记录哈希、相机身份、设置、原始路径与派生图生成器。"
+      },
+      "expected": {
+        "en": "A processed image can be traced back to its original.",
+        "zh": "处理图可追溯至原图。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E001",
+      "group": "E",
+      "title": {
+        "en": "PV and IOC vocabulary",
+        "zh": "PV与IOC术语"
+      },
+      "action": {
+        "en": "Identify one IOC, client, PV and backend in the local learning release.",
+        "zh": "在本地学习版中辨认IOC、客户端、PV与后端。"
+      },
+      "expected": {
+        "en": "A PV is a named interface, not a wire or a driver by itself.",
+        "zh": "知道PV是命名接口，本身不是导线或驱动。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E002",
+      "group": "E",
+      "title": {
+        "en": "Read and monitor",
+        "zh": "读取与监视"
+      },
+      "action": {
+        "en": "Read one SIM PV, then monitor changes using the release's documented client route.",
+        "zh": "按发布版客户端说明读取一个SIM PV并监视变化。"
+      },
+      "expected": {
+        "en": "Actual namespace, discovery profile and update time are saved.",
+        "zh": "保存实际命名空间、发现配置与更新时间。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E003",
+      "group": "E",
+      "title": {
+        "en": "Requested and accepted",
+        "zh": "请求与确认"
+      },
+      "action": {
+        "en": "Compare the kit request value against backend acknowledgement and physical evidence class.",
+        "zh": "比较套件请求值、后端确认值与物理证据类别。"
+      },
+      "expected": {
+        "en": "Acknowledgement is not labelled independent measurement.",
+        "zh": "不把确认值写成独立测量。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E004",
+      "group": "E",
+      "title": {
+        "en": "Units and limits",
+        "zh": "单位与范围"
+      },
+      "action": {
+        "en": "Find a PV's units, allowed range and invalid-write behavior in the catalogue.",
+        "zh": "在目录中查PV单位、范围与非法写入行为。"
+      },
+      "expected": {
+        "en": "Out-of-range requests have visible outcomes.",
+        "zh": "越界请求的处理结果可见。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E005",
+      "group": "E",
+      "title": {
+        "en": "Freshness and quality",
+        "zh": "新鲜度与质量"
+      },
+      "action": {
+        "en": "Keep a synthetic value constant while its age crosses a freshness threshold.",
+        "zh": "保持合成数值不变，让数据年龄跨过新鲜度阈值。"
+      },
+      "expected": {
+        "en": "The unchanged number becomes STALE after the threshold.",
+        "zh": "数值虽不变，超过阈值后变为STALE。"
+      },
+      "local_example": "stale",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E006",
+      "group": "E",
+      "title": {
+        "en": "Duplicate instance",
+        "zh": "重复实例"
+      },
+      "action": {
+        "en": "Read the existing port-ownership diagnostic and choose one training IOC owner.",
+        "zh": "阅读已有端口所有权诊断，只保留一个训练IOC所有者。"
+      },
+      "expected": {
+        "en": "The conflict is resolved without changing to hardware mode.",
+        "zh": "解决冲突时不切换实物模式。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E007",
+      "group": "E",
+      "title": {
+        "en": "Disconnect and reconnect",
+        "zh": "断线与重连"
+      },
+      "action": {
+        "en": "Use the documented SIM fault workflow and observe monitoring recovery.",
+        "zh": "使用已有SIM故障流程并观察监视恢复。"
+      },
+      "expected": {
+        "en": "Reconnection does not replay an enable or motion command.",
+        "zh": "重连不重放使能或运动命令。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E008",
+      "group": "E",
+      "title": {
+        "en": "Late reply fencing",
+        "zh": "迟到回复隔离"
+      },
+      "action": {
+        "en": "Feed old-sequence and old-session replies into a tagged-request model.",
+        "zh": "向带标识请求模型送入旧序列与旧会话回复。"
+      },
+      "expected": {
+        "en": "Only the current generation/sequence pair is accepted.",
+        "zh": "只接受当前会话代次与序列组合。"
+      },
+      "local_example": "late_reply",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E009",
+      "group": "E",
+      "title": {
+        "en": "Operator panel layout",
+        "zh": "操作界面布局"
+      },
+      "action": {
+        "en": "Locate mode, start, enable, stop, quality and output location in a real screenshot.",
+        "zh": "在实际截图中找到模式、启动、使能、停止、质量与输出位置。"
+      },
+      "expected": {
+        "en": "A new user can point to each control and its effect.",
+        "zh": "新用户能够指出各控件及其作用。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E010",
+      "group": "E",
+      "title": {
+        "en": "Save and reopen",
+        "zh": "保存与重开"
+      },
+      "action": {
+        "en": "Save a new SIM run, close its view and reopen the bundle read-only.",
+        "zh": "保存新的SIM运行，关闭视图后以只读方式重开。"
+      },
+      "expected": {
+        "en": "Reopen produces no device command.",
+        "zh": "重开不发送设备命令。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E011",
+      "group": "E",
+      "title": {
+        "en": "Base record comparison",
+        "zh": "Base记录对比"
+      },
+      "action": {
+        "en": "Study a separate soft record after a verified EPICS Base installation.",
+        "zh": "确认EPICS Base安装后单独学习软记录。"
+      },
+      "expected": {
+        "en": "Base tools and caproto package commands are distinguished.",
+        "zh": "区分Base工具与caproto包命令。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "E012",
+      "group": "E",
+      "title": {
+        "en": "StreamDevice comparison",
+        "zh": "StreamDevice对比"
+      },
+      "action": {
+        "en": "Map a documented teaching protocol into a separate Base/asyn/StreamDevice exercise.",
+        "zh": "把有文档的教学协议映射为独立Base/asyn/StreamDevice练习。"
+      },
+      "expected": {
+        "en": "No real instrument is addressed by copied tutorial endpoints.",
+        "zh": "不使用教程中的复制地址连接真实仪器。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I001",
+      "group": "I",
+      "title": {
+        "en": "Instrument identity",
+        "zh": "仪器身份"
+      },
+      "action": {
+        "en": "Find exact model, interface option and programming manual before defining commands.",
+        "zh": "定义命令前查精确型号、接口选件与编程手册。"
+      },
+      "expected": {
+        "en": "A vendor family name is not treated as a complete driver specification.",
+        "zh": "不把厂商系列名当完整驱动规格。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I002",
+      "group": "I",
+      "title": {
+        "en": "Ramp and fault model",
+        "zh": "斜坡与故障模型"
+      },
+      "action": {
+        "en": "Run a finite synthetic ramp and inject a latched fault after completion.",
+        "zh": "运行有限合成斜坡，完成后注入锁存故障。"
+      },
+      "expected": {
+        "en": "State distinguishes RAMPING, ON and FAULT.",
+        "zh": "状态区分RAMPING、ON与FAULT。"
+      },
+      "local_example": "ramp",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I003",
+      "group": "I",
+      "title": {
+        "en": "PyVISA-sim session",
+        "zh": "PyVISA模拟会话"
+      },
+      "action": {
+        "en": "In a separate environment, select an explicit simulated backend and read identity.",
+        "zh": "在独立环境中明确选择模拟后端并读取身份。"
+      },
+      "expected": {
+        "en": "No default backend silently opens a physical instrument.",
+        "zh": "默认后端不会悄悄打开实物仪器。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I004",
+      "group": "I",
+      "title": {
+        "en": "SCPI framing",
+        "zh": "SCPI帧边界"
+      },
+      "action": {
+        "en": "Document termination, query/response rules and timeout for one selected simulator.",
+        "zh": "为选定模拟器记录结束符、问答规则与超时。"
+      },
+      "expected": {
+        "en": "Command dialect is not generalized across all supplies.",
+        "zh": "不把一种命令方言推广到所有电源。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I005",
+      "group": "I",
+      "title": {
+        "en": "Capability differences",
+        "zh": "能力差异"
+      },
+      "action": {
+        "en": "Compare models with and without an output-enable command.",
+        "zh": "比较具备和不具备输出使能命令的型号。"
+      },
+      "expected": {
+        "en": "Unsupported operations are explicit.",
+        "zh": "明确标出不支持的操作。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I006",
+      "group": "I",
+      "title": {
+        "en": "Modbus map worksheet",
+        "zh": "Modbus映射表"
+      },
+      "action": {
+        "en": "Record function code, register convention, word order and scale without sending requests.",
+        "zh": "不发请求，先记录功能码、寄存器编号约定、字序与比例。"
+      },
+      "expected": {
+        "en": "A generic address is not claimed to be a WAGO process image.",
+        "zh": "不把通用地址当WAGO实际过程映像。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I007",
+      "group": "I",
+      "title": {
+        "en": "CAN and SNMP identity",
+        "zh": "CAN与SNMP身份"
+      },
+      "action": {
+        "en": "List required node/OID, bitrate/network and model-specific access permissions.",
+        "zh": "列出所需节点/OID、波特率/网络与型号特定访问权限。"
+      },
+      "expected": {
+        "en": "No broadcast write or guessed command is issued.",
+        "zh": "不广播写入，也不猜测命令。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I008",
+      "group": "I",
+      "title": {
+        "en": "Finite cancelled scan",
+        "zh": "有限扫描与取消"
+      },
+      "action": {
+        "en": "Run a synthetic scan that cancels before point six.",
+        "zh": "运行在第六号点前取消的合成扫描。"
+      },
+      "expected": {
+        "en": "Exactly six earlier points are preserved and no later point runs.",
+        "zh": "只保留此前六点，不执行后续点。"
+      },
+      "local_example": "scan",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I009",
+      "group": "I",
+      "title": {
+        "en": "Ultrasonic timeout",
+        "zh": "超声测距超时"
+      },
+      "action": {
+        "en": "Model no-echo and valid pulse durations before verified physical wiring.",
+        "zh": "核对实物接线前先模拟无回波与有效脉宽。"
+      },
+      "expected": {
+        "en": "Timeout becomes invalid data, not zero distance.",
+        "zh": "超时标记无效数据，不当作零距离。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I010",
+      "group": "I",
+      "title": {
+        "en": "Wetness hysteresis",
+        "zh": "湿度板阈值回差"
+      },
+      "action": {
+        "en": "Choose separate enter/exit thresholds and test a noisy synthetic trace.",
+        "zh": "选择不同进入/退出阈值并测试含噪合成信号。"
+      },
+      "expected": {
+        "en": "Alarm does not toggle on every threshold crossing.",
+        "zh": "报警不会在每次附近波动时反复切换。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I011",
+      "group": "I",
+      "title": {
+        "en": "Motion state estimate",
+        "zh": "运动状态估计"
+      },
+      "action": {
+        "en": "Plan finite steps, software limits, timeout and a measured reference.",
+        "zh": "规划有限步数、软件限位、超时与实测参考。"
+      },
+      "expected": {
+        "en": "Step count is labelled estimated position until independently verified.",
+        "zh": "独立验证前，步数标为估计位置。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "I012",
+      "group": "I",
+      "title": {
+        "en": "Acquisition file handoff",
+        "zh": "采集文件交接"
+      },
+      "action": {
+        "en": "Keep raw waveform/event files separate and publish status plus immutable references.",
+        "zh": "单独保留原始波形/事件文件，发布状态与不可变引用。"
+      },
+      "expected": {
+        "en": "A PV scalar summary does not replace the raw acquisition format.",
+        "zh": "PV标量摘要不代替原始采集格式。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W001",
+      "group": "W",
+      "title": {
+        "en": "CSV and JSON",
+        "zh": "CSV与JSON"
+      },
+      "action": {
+        "en": "Open the same saved example in both formats and compare types and units.",
+        "zh": "以两种格式打开同一例程结果，比较类型与单位。"
+      },
+      "expected": {
+        "en": "Headers, units and missing values are explicit.",
+        "zh": "列名、单位与缺失值含义明确。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W002",
+      "group": "W",
+      "title": {
+        "en": "Time semantics",
+        "zh": "时间含义"
+      },
+      "action": {
+        "en": "Label source time, receive time, UTC wall clock and monotonic elapsed time.",
+        "zh": "标明源时间、接收时间、UTC墙钟与单调经过时间。"
+      },
+      "expected": {
+        "en": "Clock synchronization is not inferred from similar timestamps.",
+        "zh": "不因时间戳接近就认定时钟同步。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W003",
+      "group": "W",
+      "title": {
+        "en": "Calibration version",
+        "zh": "标定版本"
+      },
+      "action": {
+        "en": "Retain raw values and save the calibration coefficients/version separately.",
+        "zh": "保留原始值，另存标定系数与版本。"
+      },
+      "expected": {
+        "en": "Changing calibration does not overwrite raw measurements.",
+        "zh": "改变标定不覆盖原始测量。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W004",
+      "group": "W",
+      "title": {
+        "en": "Uncertainty budget",
+        "zh": "不确定度预算"
+      },
+      "action": {
+        "en": "List repeatability, reference, resolution and model contributions with units.",
+        "zh": "列出重复性、参考、分辨率与模型贡献并标单位。"
+      },
+      "expected": {
+        "en": "Fit precision is not automatically instrument accuracy.",
+        "zh": "不把拟合精度自动当仪器准确度。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W005",
+      "group": "W",
+      "title": {
+        "en": "Sampling and aliasing",
+        "zh": "采样与混叠"
+      },
+      "action": {
+        "en": "Compare sampled versions of a synthetic waveform at several rates.",
+        "zh": "用不同采样率比较同一合成波形。"
+      },
+      "expected": {
+        "en": "A smooth plot is not accepted as proof that fast signals were resolved.",
+        "zh": "不因图平滑就认为已分辨快速信号。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W006",
+      "group": "W",
+      "title": {
+        "en": "Exact event identifiers",
+        "zh": "精确事件编号"
+      },
+      "action": {
+        "en": "Round-trip decimal identifiers around 2^53 and near the uint64 limit.",
+        "zh": "往返读写2^53附近与uint64上限附近的十进制编号。"
+      },
+      "expected": {
+        "en": "Decimal strings preserve IDs that binary64 cannot exactly store.",
+        "zh": "十进制字符串保留binary64无法精确存储的编号。"
+      },
+      "local_example": "event_ids",
+      "status": "offline-model-code",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W007",
+      "group": "W",
+      "title": {
+        "en": "Logging without secrets",
+        "zh": "不含秘密的日志"
+      },
+      "action": {
+        "en": "Record errors and versions while redacting credentials/private endpoints from shared evidence.",
+        "zh": "记录错误与版本，分享证据中去除凭据与私有地址。"
+      },
+      "expected": {
+        "en": "A diagnostic log remains useful without exposing account details.",
+        "zh": "诊断日志仍有用且不暴露账户信息。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W008",
+      "group": "W",
+      "title": {
+        "en": "Configuration provenance",
+        "zh": "配置来源追溯"
+      },
+      "action": {
+        "en": "Hash the active configuration and store it beside a run.",
+        "zh": "对当前配置计算哈希并与运行结果一起保存。"
+      },
+      "expected": {
+        "en": "The settings behind a plot can be recovered.",
+        "zh": "能够恢复图对应的设置。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W009",
+      "group": "W",
+      "title": {
+        "en": "Git local history",
+        "zh": "Git本地历史"
+      },
+      "action": {
+        "en": "Practise a local diff and commit in a separate training repository.",
+        "zh": "在独立训练仓库练习本地diff与提交。"
+      },
+      "expected": {
+        "en": "Code and wiring changes have readable history; no push is implied.",
+        "zh": "代码与接线变更有可读历史，不隐含推送。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W010",
+      "group": "W",
+      "title": {
+        "en": "Node-RED read-only flow",
+        "zh": "Node-RED只读流程"
+      },
+      "action": {
+        "en": "Design a read-only simulated value-to-log flow before output control.",
+        "zh": "控制输出前先设计模拟值到日志的只读流程。"
+      },
+      "expected": {
+        "en": "Deploy/restart cannot replay an energizing action.",
+        "zh": "部署或重启不会重放加电动作。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W011",
+      "group": "W",
+      "title": {
+        "en": "Service and timer roles",
+        "zh": "服务与定时器角色"
+      },
+      "action": {
+        "en": "Compare a continuously running IOC service with a short reporting job.",
+        "zh": "比较持续运行IOC服务与短时报告任务。"
+      },
+      "expected": {
+        "en": "Scheduling is not used for precise experimental pulse timing.",
+        "zh": "不用调度器产生精密实验脉冲。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "W012",
+      "group": "W",
+      "title": {
+        "en": "Friend handoff",
+        "zh": "交给朋友使用"
+      },
+      "action": {
+        "en": "Follow open, environment check, lesson, run, save, stop and reopen on a clean setup.",
+        "zh": "在干净环境完成打开、检查、选课、运行、保存、停止与重开。"
+      },
+      "expected": {
+        "en": "Time and failures are measured; untested platforms stay labelled.",
+        "zh": "记录耗时与失败，未测平台继续明确标记。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D001",
+      "group": "D",
+      "title": {
+        "en": "Editable schematic",
+        "zh": "可编辑原理图"
+      },
+      "action": {
+        "en": "Draw a low-voltage teaching circuit with power, reference and net labels.",
+        "zh": "画低压教学电路，标明电源、参考点与网络名。"
+      },
+      "expected": {
+        "en": "Editable source and exported figure remain linked.",
+        "zh": "可编辑源文件与导出图保持关联。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D002",
+      "group": "D",
+      "title": {
+        "en": "BOM and footprint",
+        "zh": "BOM与封装"
+      },
+      "action": {
+        "en": "Compare exact part number, symbol pin numbers and footprint dimensions.",
+        "zh": "核对精确料号、符号引脚编号与封装尺寸。"
+      },
+      "expected": {
+        "en": "A visually similar library model is not accepted without checking.",
+        "zh": "不直接接受外形相似但未核对的库模型。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D003",
+      "group": "D",
+      "title": {
+        "en": "Electrical rule checks",
+        "zh": "电气规则检查"
+      },
+      "action": {
+        "en": "Run schematic checks and explain each intentional exception.",
+        "zh": "运行原理图检查并解释每个有意保留的例外。"
+      },
+      "expected": {
+        "en": "A clean rule check is not claimed as physical validation.",
+        "zh": "不把规则检查通过当实物验证。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D004",
+      "group": "D",
+      "title": {
+        "en": "Connector test points",
+        "zh": "连接器与测试点"
+      },
+      "action": {
+        "en": "Label accessible test points, pin 1 and mating connector in the design.",
+        "zh": "设计中标出可接近测试点、1脚与配对连接器。"
+      },
+      "expected": {
+        "en": "Measurements can be reproduced without guessing a pad.",
+        "zh": "无需猜测焊盘即可重复测量。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D005",
+      "group": "D",
+      "title": {
+        "en": "Harness and terminals",
+        "zh": "线束与端子"
+      },
+      "action": {
+        "en": "Create a wire table and connector drawing with both endpoint references.",
+        "zh": "制作接线表与连接器图，写明两端参考位置。"
+      },
+      "expected": {
+        "en": "Wire colour is supplementary, never the only identification.",
+        "zh": "颜色只是辅助，不是唯一标识。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D006",
+      "group": "D",
+      "title": {
+        "en": "Enclosure fit",
+        "zh": "外壳装配"
+      },
+      "action": {
+        "en": "Compare a simple mechanical model against actual connector clearances.",
+        "zh": "把简单机械模型与实际连接器间隙比较。"
+      },
+      "expected": {
+        "en": "Cable bend and mounting access are documented.",
+        "zh": "记录线缆弯曲与安装可达性。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D007",
+      "group": "D",
+      "title": {
+        "en": "RC step model",
+        "zh": "RC阶跃模型"
+      },
+      "action": {
+        "en": "Simulate an RC step with declared R, C and initial condition.",
+        "zh": "明确R、C与初值后模拟RC阶跃。"
+      },
+      "expected": {
+        "en": "Time constant and measurement assumptions are stated.",
+        "zh": "写明时间常数与测量假设。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D008",
+      "group": "D",
+      "title": {
+        "en": "MOSFET driver concept",
+        "zh": "MOSFET驱动概念"
+      },
+      "action": {
+        "en": "Draw a verified low-voltage load driver with gate reference and protection paths.",
+        "zh": "画经核对的低压负载驱动，标门极参考与保护路径。"
+      },
+      "expected": {
+        "en": "A motor is not connected directly to GPIO.",
+        "zh": "不将电机直接接GPIO。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D009",
+      "group": "D",
+      "title": {
+        "en": "Op-amp limits",
+        "zh": "运放限制"
+      },
+      "action": {
+        "en": "Compare an amplifier model with supply, common-mode and output swing specifications.",
+        "zh": "将放大器模型与供电、共模及输出摆幅规格比较。"
+      },
+      "expected": {
+        "en": "A mathematically valid gain does not imply reachable output.",
+        "zh": "数学增益有效不代表输出能达到。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D010",
+      "group": "D",
+      "title": {
+        "en": "RF network analysis",
+        "zh": "RF网络分析"
+      },
+      "action": {
+        "en": "Study a documented S-parameter dataset with impedance and frequency units.",
+        "zh": "研究有文档的S参数数据，注明阻抗与频率单位。"
+      },
+      "expected": {
+        "en": "Magnitude conventions and calibration plane are explicit.",
+        "zh": "明确幅度约定与标定参考面。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D011",
+      "group": "D",
+      "title": {
+        "en": "Logic analyzer decode",
+        "zh": "逻辑分析仪解码"
+      },
+      "action": {
+        "en": "Capture only a verified voltage-compatible low-energy bus and record decoder settings.",
+        "zh": "仅采集已核对电压兼容的低能总线并记录解码设置。"
+      },
+      "expected": {
+        "en": "A decode result is checked against raw transitions.",
+        "zh": "把解码结果与原始边沿核对。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    },
+    {
+      "id": "D012",
+      "group": "D",
+      "title": {
+        "en": "Manufacturing release",
+        "zh": "制造资料发布检查"
+      },
+      "action": {
+        "en": "Prepare schematic, BOM, layout, drawings and revision checks without ordering or publishing.",
+        "zh": "准备原理图、BOM、布局、图纸与版本检查，不下单或发布。"
+      },
+      "expected": {
+        "en": "Simulation, fabrication and bench acceptance remain separate gates.",
+        "zh": "模拟、制造与台架验收分开记录。"
+      },
+      "local_example": null,
+      "status": "guided-exercise-unexecuted",
+      "wiring": "not approved by this card",
+      "physical_acceptance": "not performed"
+    }
+  ]
+}

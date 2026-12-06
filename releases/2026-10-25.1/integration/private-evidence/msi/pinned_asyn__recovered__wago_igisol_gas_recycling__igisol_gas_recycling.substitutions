@@ -1,0 +1,20 @@
+                             
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template"{pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{IGISOL,      Valve:helium_recycling,    valves_fcs_etc1_DO,  0,       "to exhaust",  "to recycling", NO_ALARM,   MINOR}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P,                                    R,                  PORT, OFFSET,      ZNAM,        ONAM,       ZSV,        OSV,       SCAN}
+{IGISOL,   EmergencyExhaustBlower:Status,    Upstairs_Ground_DI,      0,    "Off",    "Running",     MINOR,   NO_ALARM, "1 second"}
+}
+
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/wago_DO_control_with_interlocks.template"{ pattern
+{P      ,             R,                PORT,    OFFSET,          ZNAM,            ONAM,        ZSV,     OSV,                                ILK1_PV}
+{IGISOL , gas:recycling,  valves_fcs_etc1_DO,         0,  "to exhaust",  "to recycling", "NO_ALARM", "MINOR", "IGISOL:EmergencyExhaustBlower:Status"}
+
+}

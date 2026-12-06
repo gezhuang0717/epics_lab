@@ -1,0 +1,400 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={设备、协议与 PV 参考},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{设备、协议与 PV 参考}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{5 设备协议与 PV
+参考}\label{ux8bbeux5907ux534fux8baeux4e0e-pv-ux53c2ux8003}
+
+可移植权威目录为
+\texttt{\seqsplit{epics\_lab/data/cases.json}}，课程和网站表格均由其生成。教学配置不得包含生产实验室
+PV 名称和端点。命名空间形式为
+\texttt{TRAIN:SIM:KIT:\textless{}case\textgreater{}:}，未来预留
+\texttt{TRAIN:HW:KIT:\textless{}case\textgreater{}:}。本版拒绝尚未支持的硬件配置。
+
+后缀统一大写，数值附带单位和配置限值。不能假设每个仪器型号都有输出使能命令，能力差异应在适配器型号配置中明确。WAGO
+实物集成需要准确控制器、端子顺序、寄存器映射与过程映像，通用 Modbus
+示例不是已调试映射。
+
+IOC
+管理有界请求流，迟到应答不能确认较新的命令。重启和重连不能回放输出使能或运动命令。每个实物连接将由一个所有者管理，串行执行有超时操作。当前模拟行为与未来实物保证应分别验证。
+
+\section{套件公共 PV
+契约}\label{ux5957ux4ef6ux516cux5171-pv-ux5951ux7ea6}
+
+\section{DEVICE COMMON}\label{device-common}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2207}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1771}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1258}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1593}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3171}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义与限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & string & ro & & sample \\
+\texttt{CONNECTED} & enum & ro & & sample \\
+\texttt{QUALITY} & string & ro & & sample \\
+\texttt{TIMESTAMP} & string & ro & UTC & sample \\
+\texttt{AGE} & float & ro & s & sample \\
+\texttt{HEARTBEAT} & integer & ro & count & sample \\
+\texttt{ERROR:CODE} & integer & ro & & sample \\
+\texttt{ERROR:TEXT} & string & ro & & sample \\
+\texttt{SAMPLE:PERIOD} & float & rw & s & configured parameter 0.05 ..
+10 \\
+\texttt{STALE:AFTER} & float & rw & s & configured parameter 0.1 ..
+60 \\
+\texttt{ACQ:ENABLE} & enum & rw & & configured parameter 0 .. 1 \\
+\end{longtable}
+
+\section{OUTPUT COMMON}\label{output-common}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2605}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1935}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1387}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1387}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2687}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义与限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ENABLE} & enum & wo & & command 0 .. 1 \\
+\texttt{STOP} & enum & wo & & command 0 .. 1 \\
+\texttt{ENABLED} & enum & ro & & driver ack \\
+\texttt{STOP:ACK} & enum & ro & & driver ack \\
+\texttt{READBACK:KIND} & string & ro & & sample \\
+\end{longtable}
+
+\section{SIMULATOR CONTROLS}\label{simulator-controls}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1819}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1327}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1918}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2835}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义与限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{SIM:INPUT} & float & rw & fixture & -1000000 .. 1000000 \\
+\texttt{SIM:FAULT} & string & rw & & ASCII ≤39 chars \\
+\texttt{SIM:DELAY} & float & rw & s & 0 .. 5 \\
+\texttt{SIM:PRESS} & enum & wo & & 0 .. 1 \\
+\end{longtable}
+
+\section{真空与气体}\label{ux771fux7a7aux4e0eux6c14ux4f53}
+
+\texttt{\seqsplit{TRAIN:SIM:LAB:VACUUM:}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2736}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1965}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1402}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1713}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & string & ro & 1 & \\
+\texttt{CONNECTED} & int & ro & 1 & \\
+\texttt{OUTPUT:ENABLE} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{OUTPUT:ENABLED} & int & ro & 1 & \\
+\texttt{STOP} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{STOP:ACK} & int & ro & 1 & \\
+\texttt{FAULT:MODE} & int & rw & 1 & 0 \ldots{} 2 \\
+\texttt{QUALITY} & string & ro & 1 & \\
+\texttt{DATA:AGE} & float & ro & s & \\
+\texttt{TIMESTAMP} & float & ro & s & \\
+\texttt{HEARTBEAT} & int & ro & 1 & \\
+\texttt{ERROR:TEXT} & string & ro & 1 & \\
+\texttt{PUMP:CMD} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{VALVE:CMD} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{FLOW:CMD} & float & rw & sccm & 0 \ldots{} 10 \\
+\texttt{LEAK:CMD} & float & rw & mbar & 0 \ldots{} 0.01 \\
+\texttt{PUMP:ACK} & int & ro & 1 & \\
+\texttt{VALVE:ACK} & int & ro & 1 & \\
+\texttt{FLOW:ACK} & float & ro & sccm & \\
+\texttt{PRESSURE:RB} & float & ro & mbar & \\
+\end{longtable}
+
+\section{直流电源与限流}\label{ux76f4ux6d41ux7535ux6e90ux4e0eux9650ux6d41}
+
+\texttt{\seqsplit{TRAIN:SIM:LAB:SUPPLY:}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1973}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1407}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1574}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2296}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & string & ro & 1 & \\
+\texttt{CONNECTED} & int & ro & 1 & \\
+\texttt{OUTPUT:ENABLE} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{OUTPUT:ENABLED} & int & ro & 1 & \\
+\texttt{STOP} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{STOP:ACK} & int & ro & 1 & \\
+\texttt{FAULT:MODE} & int & rw & 1 & 0 \ldots{} 2 \\
+\texttt{QUALITY} & string & ro & 1 & \\
+\texttt{DATA:AGE} & float & ro & s & \\
+\texttt{TIMESTAMP} & float & ro & s & \\
+\texttt{HEARTBEAT} & int & ro & 1 & \\
+\texttt{ERROR:TEXT} & string & ro & 1 & \\
+\texttt{VOLTAGE:CMD} & float & rw & V & 0 \ldots{} 30 \\
+\texttt{CURRENT:LIMIT} & float & rw & A & 0.01 \ldots{} 3 \\
+\texttt{LOAD:OHM} & float & rw & ohm & 1 \ldots{} 1000 \\
+\texttt{RAMP:RATE} & float & rw & V/s & 0.05 \ldots{} 30 \\
+\texttt{VOLTAGE:ACK} & float & ro & V & \\
+\texttt{VOLTAGE:RB} & float & ro & V & \\
+\texttt{CURRENT:RB} & float & ro & A & \\
+\texttt{POWER:RB} & float & ro & W & \\
+\texttt{REGULATION} & string & ro & 1 & \\
+\end{longtable}
+
+\section{温度控制器}\label{ux6e29ux5ea6ux63a7ux5236ux5668}
+
+\texttt{\seqsplit{TRAIN:SIM:LAB:THERMAL:}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2237}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1629}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1229}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2978}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1927}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & string & ro & 1 & \\
+\texttt{CONNECTED} & int & ro & 1 & \\
+\texttt{OUTPUT:ENABLE} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{OUTPUT:ENABLED} & int & ro & 1 & \\
+\texttt{STOP} & int & rw & 1 & 0 \ldots{} 1 \\
+\texttt{STOP:ACK} & int & ro & 1 & \\
+\texttt{FAULT:MODE} & int & rw & 1 & 0 \ldots{} 2 \\
+\texttt{QUALITY} & string & ro & 1 & \\
+\texttt{DATA:AGE} & float & ro & s & \\
+\texttt{TIMESTAMP} & float & ro & s & \\
+\texttt{HEARTBEAT} & int & ro & 1 & \\
+\texttt{ERROR:TEXT} & string & ro & 1 & \\
+\texttt{SETPOINT:CMD} & float & rw & degC & 22 \ldots{} 65 \\
+\texttt{DISTURBANCE:CMD} & float & rw & degC/s & -0.5 \ldots{} 0.5 \\
+\texttt{KP:CMD} & float & rw & \%/degC & 1 \ldots{} 30 \\
+\texttt{KI:CMD} & float & rw & \%/(degC*s); CA \%/C/s (scale 1) & 0
+\ldots{} 5 \\
+\texttt{SETPOINT:ACK} & float & ro & degC & \\
+\texttt{TEMP:RB} & float & ro & degC & \\
+\texttt{HEATER:RB} & float & ro & \% & \\
+\texttt{ERROR:RB} & float & ro & degC & \\
+\texttt{INTEGRAL:RB} & float & ro & \% & \\
+\end{longtable}
+
+各套件手册包含每个案例的专用 PV
+表、有名称的请求、范围、公式和源码观察。三个实验室设备族手册包含全部九个预设，三个
+Studio 项目手册包含完整阶段定义。硬件前缀仍为预留。
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{reference}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{epics\_lab/catalogue.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/data/cases.json}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

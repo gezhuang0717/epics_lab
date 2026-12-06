@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PV search | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-23.2 · Simulator documentation</small></a>
+<a id="language-switch" href="pv_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="first-steps_en.html">First experiment</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="current" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1>PV search</h1><p>Search by full PV, suffix, source case or lesson title. Results link to the lesson contract.</p><label for="pv-search">Search cases or PV suffixes</label><input id="pv-search" class="search" type="search" data-pv-search><div class="results" data-results aria-live="polite"></div><section id="common"><h2 id="device-common">DEVICE COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>string</td>
+<td>ro</td>
+<td>UTC</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:CODE</code></td>
+<td>integer</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>SAMPLE:PERIOD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="even">
+<td><code>STALE:AFTER</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="odd">
+<td><code>ACQ:ENABLE</code></td>
+<td>enum</td>
+<td>rw</td>
+<td></td>
+<td>configured parameter 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output-common">OUTPUT COMMON</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ENABLE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="odd">
+<td><code>ENABLED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>READBACK:KIND</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simulator-controls">SIMULATOR CONTROLS</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SIM:INPUT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>fixture</td>
+<td>-1000000 .. 1000000</td>
+</tr>
+<tr class="even">
+<td><code>SIM:FAULT</code></td>
+<td>string</td>
+<td>rw</td>
+<td></td>
+<td>ASCII ≤39 chars</td>
+</tr>
+<tr class="odd">
+<td><code>SIM:DELAY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>0 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>SIM:PRESS</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>0 .. 1</td>
+</tr>
+</tbody>
+</table>
+</section></main></div><footer>2026-10-23.2 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

@@ -1,0 +1,5 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, 	  EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{SWYard2, FC:Position, SWYard2_AI, 7, 15, 0.0, 10.0, 0.0, 10.0, 1, ".1 second"}
+{SWYard2, Temperature, SWYard2_AI, 8, 15, 0.0, 3276.7, 0.0, 3276.7, 1, "1 second"}
+}

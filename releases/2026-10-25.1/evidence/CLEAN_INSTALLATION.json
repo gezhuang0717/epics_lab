@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "new isolated venv and four locked wheel packages on this macOS/arm64 host, not fresh-user or other-platform acceptance",
+  "venv": ".venv",
+  "system_site_packages": false,
+  "python": "3.12.14",
+  "platform": "macOS-15.3.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "caproto": "1.2.0",
+    "numpy": "2.2.6",
+    "PySide6-Essentials": "6.8.3",
+    "shiboken6": "6.8.3"
+  },
+  "regression_tests": 124,
+  "warnings": [
+    "pip reports invalid-distribution notices for AppleDouble metadata sidecars; official locked packages import and pip check finds no broken requirements. No files cleaned."
+  ],
+  "inputs": {
+    "requirements.lock": "c0798adcfb25364df0bdf7d53f68c761bd068d20fe241dee0dad3d04efdda1da"
+  },
+  "logs": {
+    "evidence/clean-install.log": "8cc79b6cc79f86212312cca45eaff82cf0cfa4400be8410fa68f2eed667bc734",
+    "evidence/clean-install-tests.log": "ee705426dc7d59277158b7ba4ef91a99e09ceab6da0a5f4e8d9a369964a79b66",
+    "evidence/clean-install-doctor.log": "b432c28114f3b3f9cfb9c3c2b28ac5b5d586391eb3c8147aed0ad35afcf6a054",
+    "evidence/clean-install-pip-check.log": "f0b9c894e4b0d713833813ce2b517430bfd8b1ca3ec8f9d84222f482edcf8e7f"
+  },
+  "hardware": "not_used",
+  "fresh_user": "not_measured",
+  "native_studio_check": {
+    "receipt": "evidence/studio-20261025-161705-987883-supply_sweep/receipt.json",
+    "sha256": "ce7e8641c0674433e75a42a8ceefe06ca1cd63ba45dad7e7d473a6677c65904f",
+    "project": "supply_sweep",
+    "scope": "native Qt/localCA/save/reopen with new venv"
+  }
+}

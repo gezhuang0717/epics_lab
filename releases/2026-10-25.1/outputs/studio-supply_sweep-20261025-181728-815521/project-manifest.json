@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "state": "complete",
+  "kind": "derived_project_export",
+  "project_id": "supply_sweep",
+  "project_state": "COMPLETED",
+  "base_manifest_sha256": "2dd06c61fb8094edcf6a9d1cd2d7baea8e8861f65d92c554c2b21c374d9fbab7",
+  "base_files": {
+    "config.json": "7afeb5ac8d64c59111ce90dd8c7d45eac64b566dd5fbef87d48cc535f578b83e",
+    "scalars.jsonl": "339184e9b143e38bf88cc2c55ff33b1fbe5dafdcd6a5da330da461a24afff737",
+    "commands.jsonl": "eb3a65bd554ad26c56c16584e9a1828e38ca591c548b3144e3527ed03922916a",
+    "events.jsonl": "1b782bccd4a540cea46d37ecadb3c35eab6f0c4422d6bf901c7db203ba25b46b"
+  },
+  "base_source_hashes": {
+    "epics_lab/__init__.py": "8d9d67e9f860a484d1451a68442a38c93e44c41db0bb6f20f8b5dd86c85e045f",
+    "epics_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/cli.py": "87a97ea2507413174cd58b36a29f5a721741d2811be62d164ea3aa135641ffc0",
+    "epics_lab/client.py": "e6637e63d5804381750ddd5c672bd7556c8b0cc3a17eb8a582ecce6936e7f4c2",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/ui.py": "461d1c08e3c8b3ed4857f6c959e7206adf8849a4b7ac7181cd2c7399f906863d",
+    "epics_lab/workbench.py": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536"
+  },
+  "definition": {
+    "id": "supply_sweep",
+    "family": "SUPPLY",
+    "title_en": "Voltage and current sweep with measured plateaus",
+    "title_zh": "\u7535\u538b\u7535\u6d41\u626b\u63cf\u4e0e\u5e73\u53f0\u8bfb\u56de",
+    "purpose_en": "Sweep a 10 ohm load through CV and CC regulation, average actual readbacks at each stable plateau, then compare a higher current limit.",
+    "purpose_zh": "\u5bf9 10 ohm \u8d1f\u8f7d\u626b\u63cf\uff0c\u8de8\u8d8a CV/CC \u72b6\u6001\uff0c\u5e73\u5747\u6bcf\u4e2a\u5e73\u53f0\u7684\u5b9e\u9645\u8bfb\u56de\uff0c\u518d\u6bd4\u8f83\u8f83\u9ad8\u9650\u6d41\u503c\u3002",
+    "initial_conditions_en": "The first phase commands zero volts. The simulated ramp stays 10 V/s; no model time acceleration is used.",
+    "initial_conditions_zh": "\u9996\u9636\u6bb5\u8bf7\u6c42\u96f6\u7535\u538b\u3002\u6a21\u62df\u659c\u7387\u59cb\u7ec8\u4e3a 10 V/s\uff0c\u4e0d\u52a0\u901f\u6a21\u578b\u65f6\u95f4\u3002",
+    "expected_en": "At 0.4 A limit and 10 ohm, 2 V gives 0.2 A; requests above 4 V plateau at about 4 V/0.4 A. Raising the limit to 0.8 A permits about 8 V/0.8 A for a 10 V request. Accepted request and calculated readback remain separate.",
+    "expected_zh": "0.4 A \u9650\u6d41\u300110 ohm \u8d1f\u8f7d\u4e0b\uff0c2 V \u5bf9\u5e94 0.2 A\uff1b\u8bf7\u6c42\u8d85\u8fc7 4 V \u540e\u5e73\u53f0\u7ea6\u4e3a 4 V/0.4 A\u3002\u9650\u6d41\u5347\u81f3 0.8 A \u65f6\uff0c\u8bf7\u6c42 10 V \u5f97\u5230\u7ea6 8 V/0.8 A\u3002\u8bf7\u6c42\u786e\u8ba4\u4e0e\u8ba1\u7b97\u8bfb\u56de\u5206\u522b\u4fdd\u7559\u3002",
+    "observables": [
+      {
+        "suffix": "VOLTAGE:ACK",
+        "unit": "V",
+        "label_en": "Accepted voltage request",
+        "label_zh": "\u5df2\u63a5\u53d7\u7535\u538b\u8bf7\u6c42"
+      },
+      {
+        "suffix": "VOLTAGE:RB",
+        "unit": "V",
+        "label_en": "Voltage readback",
+        "label_zh": "\u7535\u538b\u8bfb\u56de"
+      },
+      {
+        "suffix": "CURRENT:RB",
+        "unit": "A",
+        "label_en": "Current readback",
+        "label_zh": "\u7535\u6d41\u8bfb\u56de"
+      },
+      {
+        "suffix": "POWER:RB",
+        "unit": "W",
+        "label_en": "Power readback",
+        "label_zh": "\u529f\u7387\u8bfb\u56de"
+      },
+      {
+        "suffix": "REGULATION",
+        "unit": "",
+        "label_en": "Regulation",
+        "label_zh": "\u8c03\u8282\u72b6\u6001"
+      }
+    ],
+    "plot_kind": "iv",
+    "phases": [
+      {
+        "id": "zero",
+        "title_en": "Zero-volt baseline",
+        "title_zh": "\u96f6\u7535\u538b\u57fa\u7ebf",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "v2",
+        "title_en": "Request 2 V at 0.4 A limit",
+        "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 2 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 2.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "v4",
+        "title_en": "Request 4 V at 0.4 A limit",
+        "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 4 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 4.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "v6",
+        "title_en": "Request 6 V at 0.4 A limit",
+        "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 6 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 6.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "v8",
+        "title_en": "Request 8 V at 0.4 A limit",
+        "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 8 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 8.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "v10",
+        "title_en": "Request 10 V at 0.4 A limit",
+        "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 10 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.4,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 10.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "higher_limit",
+        "title_en": "Raise limit to 0.8 A",
+        "title_zh": "\u9650\u6d41\u5347\u81f3 0.8 A",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.8,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 10.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "return6",
+        "title_en": "Return to 6 V in CV",
+        "title_zh": "\u4ee5 CV \u8fd4\u56de 6 V",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.8,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 6.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      },
+      {
+        "id": "return0",
+        "title_en": "Return to zero",
+        "title_zh": "\u8fd4\u56de\u96f6\u7535\u538b",
+        "commands": {
+          "LOAD:OHM": 10.0,
+          "CURRENT:LIMIT": 0.8,
+          "RAMP:RATE": 10.0,
+          "VOLTAGE:CMD": 0.0
+        },
+        "hold_s": {
+          "QUICK": 1.0,
+          "FULL": 3.0
+        },
+        "plateau": true,
+        "minimum_samples": 3
+      }
+    ],
+    "profiles": {
+      "QUICK": {
+        "nominal_hold_s": 9.0,
+        "ack_timeout_s": 5.0,
+        "settle_timeout_s": 10.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      },
+      "FULL": {
+        "nominal_hold_s": 27.0,
+        "ack_timeout_s": 10.0,
+        "settle_timeout_s": 20.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      }
+    },
+    "model": {
+      "title_en": "DC supply and current limit",
+      "title_zh": "\u76f4\u6d41\u7535\u6e90\u4e0e\u9650\u6d41",
+      "readback": "VOLTAGE:RB",
+      "unit": "V",
+      "equation": "Vtarget=min(Vset,Ilimit*R); Vnext=V+clip(Vtarget-V,-ramp*dt,+ramp*dt); Vnext=min(Vnext,Ilimit*R); I=Vnext/R; power=Vnext*I.",
+      "assumptions_en": "Ideal resistive load 1..1000 ohm, 0..30 V, 0.01..3 A; slew 0.05..30 V/s. Lower current limits clamp immediately. CV/CC are calculated model states. No high voltage, inductance, SCPI model or hardware readback is represented.",
+      "assumptions_zh": "\u7406\u60f3\u7535\u963b\u8d1f\u8f7d 1..1000 ohm\u3001\u7535\u538b 0..30 V\u3001\u9650\u6d41 0.01..3 A\u3001\u659c\u7387 0.05..30 V/s\uff1b\u964d\u4f4e\u9650\u6d41\u7acb\u5373\u94b3\u4f4d\u3002CV/CC \u662f\u8ba1\u7b97\u72b6\u6001\uff0c\u4e0d\u4ee3\u8868\u9ad8\u538b\u3001\u7535\u611f\u3001\u5177\u4f53 SCPI \u578b\u53f7\u6216\u5b9e\u6d4b\u53cd\u9988\u3002",
+      "reuse": "Owned-session semantics and finite/range checks follow adapters; generic DC model authored separately because existing SimulatedSCPI is a function generator",
+      "controls": [
+        "VOLTAGE:CMD",
+        "CURRENT:LIMIT",
+        "LOAD:OHM",
+        "RAMP:RATE"
+      ],
+      "readbacks": [
+        "VOLTAGE:ACK",
+        "VOLTAGE:RB",
+        "CURRENT:RB",
+        "POWER:RB",
+        "REGULATION"
+      ]
+    },
+    "evidence_boundary_en": "Synthetic readbacks from Studio's localhost CA worker; no physical device validation. The controller itself receives snapshots and does not create a transport.",
+    "evidence_boundary_zh": "\u6765\u81ea Studio \u672c\u673a CA \u5ba2\u6237\u7aef\u7684\u5408\u6210\u8bfb\u56de\uff1b\u672a\u9a8c\u8bc1\u5b9e\u7269\u3002\u63a7\u5236\u5668\u53ea\u63a5\u6536\u5feb\u7167\uff0c\u4e0d\u521b\u5efa\u901a\u4fe1\u8fde\u63a5\u3002",
+    "run_state": "COMPLETED"
+  },
+  "definition_sha256": "bd1ec9dc7f83507814ae278e0e1d6acd7aa9d22f4b4c1941d87bb55220ef8aaf",
+  "source_sha256": {
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a"
+  },
+  "files": {
+    "project-results.json": "7196e5126c8fce11c95cec0e83c1d1f169dd5dcfad13b8dea19241f9de66dd60",
+    "project-events.jsonl": "a59b149ed37833276247d56c69570fd73e4cd106085c4aeeefe12fbb74b1ed63",
+    "project-points.csv": "b802f53bb179a538691f140f953528a01fa0e41f4ab1f8ec38a2c643baa50e70",
+    "project-trace.csv": "011630e526d231d17e41763d7a08f6cc931a0cb1fd6f030bf5ed846fb5c04d3c",
+    "project-trend.svg": "4a66f7e02288cd7272ca2b091877297f3dbefa45273529446f13702bc4c45b7d",
+    "project-report.html": "6f54c6e8ba4d6865f297fcfa6e23c3c7def93fb3eb5f9f3922ae3eb5d48814a6"
+  },
+  "created_utc": "2026-10-25T16:17:28.974082+00:00",
+  "physical_hardware": "unverified_not_used",
+  "source_binding_sha256": "ea0d5da5aeadab24a2ae4063bbce5e72b9bb379919ea0e05ff6b8fdb0ec2412b"
+}

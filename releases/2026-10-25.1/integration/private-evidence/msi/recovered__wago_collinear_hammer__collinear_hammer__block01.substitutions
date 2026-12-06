@@ -1,0 +1,5 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit_with_HIGH.template" {
+pattern {     P,                R,               PORT, OFFSET,             ZNAM,             ONAM,          ZSV,      OSV, HIGH}
+        {Laser,     DoorGreenLight,   collinear_hammer_DO,      4,            Off,                On,        MINOR, NO_ALARM,    0}
+        {Laser,     DoorRedLight,     collinear_hammer_DO,      5,            Off,                On,        MINOR, NO_ALARM,    0}
+}

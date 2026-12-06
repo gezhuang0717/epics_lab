@@ -1,0 +1,45 @@
+{
+  "renderer": "existing PySide6 QtSvg, offscreen",
+  "figures": [
+    {
+      "source": "assets/epics-path.svg",
+      "source_sha256": "d6acf9abf292e54608224634decb48f405f823fc5fbb4d5604ea4fe5c66053aa",
+      "render": "evidence/figure-review/epics-path.png",
+      "render_sha256": "2fe382f74c93ecb20364ce89e5944df5986314b6cd41071ac0f813ec070bc06a",
+      "pixels": [
+        2160,
+        940
+      ]
+    },
+    {
+      "source": "assets/voltage-and-uart.svg",
+      "source_sha256": "6409dee5b9a60fa23b6ccfce41aeaa76e3cea573380146732251da9b37b1b081",
+      "render": "evidence/figure-review/voltage-and-uart.png",
+      "render_sha256": "c0db090df254f3918d5ee9f825ba754cfef3a42b8ab4c39b6b44a757624c5e6a",
+      "pixels": [
+        2160,
+        1000
+      ]
+    },
+    {
+      "source": "evidence/offline-20261023-r2/debounce.svg",
+      "source_sha256": "90de3c2f94f588b3d14f122fe6c432e53f99b598d32f232e60de66aca9e407fd",
+      "render": "evidence/figure-review/debounce.png",
+      "render_sha256": "1bb32a7d5fda2fca0259496b97c3e45d1c50f5cb8fa7fc5871ca8c3074ec8b5f",
+      "pixels": [
+        1640,
+        620
+      ]
+    },
+    {
+      "source": "evidence/offline-20261023-r2/synthetic-frame.svg",
+      "source_sha256": "0dfc1d6d65c71f29baf44fdb6d6d9d9e6deee7625845de6643060e490cbc36e1",
+      "render": "evidence/figure-review/synthetic-frame.png",
+      "render_sha256": "cb9a7fe96032e58c77256df830afa1a5b77e71597ec3536623ad11e474a2763e",
+      "pixels": [
+        1280,
+        480
+      ]
+    }
+  ]
+}

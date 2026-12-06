@@ -1,0 +1,116 @@
+{
+  "project_id": "vacuum_cycle",
+  "profile": "QUICK",
+  "status": "pass",
+  "checks": {
+    "english_chinese_titles": true,
+    "manual_controls_access": true,
+    "ports_free_before": true,
+    "explicit_enable_before_project": true,
+    "completed_stop_ack_autosave": true,
+    "results": {
+      "raw_reopen_integrity": true,
+      "project_manifest_hashes": true,
+      "project_verifier": true,
+      "derived_csv_json_consistency": true,
+      "phase_count": 5,
+      "trace_rows": 128,
+      "raw_snapshots": 157,
+      "svg_html_present_and_parsed": true,
+      "physics": {
+        "kind": "observed_pump_leak_admission_recovery_directions",
+        "last_pressure_mbar": {
+          "pump_down": 1.481594042283674e-05,
+          "leak": 0.002888471806648006,
+          "recover_leak": 0.00012319083533746718,
+          "admit_gas": 0.0019191450323221108,
+          "recover_gas": 3.119199146166654e-05
+        }
+      }
+    },
+    "actual_report_url_dispatch": true,
+    "corrupted_derivative_reopen_refused_restored": true,
+    "stop_reopen_read_only_no_replay": true,
+    "manual_controls_access_after_reopen": true,
+    "ports_released": true,
+    "shared_owner_lock_released": true
+  },
+  "evidence_class": "NATIVE_STUDIO_ACTUAL_LOCALHOST_CA_SIM",
+  "physical_hardware": "unverified_not_used",
+  "fresh_user_timing": "not_measured",
+  "url_dispatch_scope": "captured Qt dispatch; external browser rendering not observed",
+  "source_sha256_at_start": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "ports": [
+    6074,
+    6075
+  ],
+  "run_preconditions": {
+    "wall_time": 1792943913.402415,
+    "source_timestamp": 1792943912.9605823,
+    "values": {
+      "MODE": "SIM",
+      "CONNECTED": 1,
+      "OUTPUT:ENABLE": 1,
+      "OUTPUT:ENABLED": 1,
+      "STOP": 0,
+      "STOP:ACK": 0,
+      "FAULT:MODE": 0,
+      "QUALITY": "GOOD",
+      "DATA:AGE": 0.0,
+      "TIMESTAMP": 1792943912.9605823,
+      "HEARTBEAT": 9,
+      "ERROR:TEXT": "",
+      "PUMP:CMD": 0,
+      "VALVE:CMD": 0,
+      "FLOW:CMD": 0.0,
+      "LEAK:CMD": 0.0,
+      "PUMP:ACK": 0,
+      "VALVE:ACK": 0,
+      "FLOW:ACK": 0.0,
+      "PRESSURE:RB": 0.001
+    }
+  },
+  "bundle": "outputs/studio-vacuum_cycle-20261025-175852-812019",
+  "screenshot": {
+    "path": "evidence/studio-20261025-155829-093634-vacuum_cycle/vacuum.png",
+    "sha256": "01203fc6f44e3db626a8f0e5b8bfb0f84600a915fdcc8838262084f9adf12c47",
+    "logical_size": [
+      1320,
+      796
+    ]
+  },
+  "qt_slot_errors": [],
+  "source_sha256": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "2b60a2203ec33bb119d54e64b0a8e90f3c3830e521ca222d419fbcf4fa4e9112"
+  },
+  "source_changes_during_run": {},
+  "elapsed_s": 27.901287041000614,
+  "manual_image": {
+    "path": "evidence/studio-current.png",
+    "sha256": "01203fc6f44e3db626a8f0e5b8bfb0f84600a915fdcc8838262084f9adf12c47"
+  }
+}

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Installation and environment setup</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="installation_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Installation and environment setup</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-quickest-start-on-the-prepared-mac" id="toc-the-quickest-start-on-the-prepared-mac">The quickest start on
+the prepared Mac</a></li>
+<li><a href="#files-and-software-you-need" id="toc-files-and-software-you-need">Files and software you
+need</a></li>
+<li><a href="#use-the-installed-mac-environment" id="toc-use-the-installed-mac-environment">Use the installed Mac
+environment</a></li>
+<li><a href="#set-up-a-clean-python-environment" id="toc-set-up-a-clean-python-environment">Set up a clean Python
+environment</a></li>
+<li><a href="#installation-and-environment-troubleshooting" id="toc-installation-and-environment-troubleshooting">2 Installation and
+environment troubleshooting</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="the-quickest-start-on-the-prepared-mac">The quickest start on
+the prepared Mac</h1>
+<p>Double-click <strong>Start_Lab_Studio.command</strong>. It now
+selects this release’s checked <code>.venv</code> first. Choose
+<strong>Voltage current sweep → Quick preview → Start simulation →
+Enable outputs → Run experiment</strong>. Wait for
+<strong>COMPLETED</strong>, then scroll the central panel down to
+<strong>Open report</strong>, <strong>Save experiment</strong> and
+<strong>Reopen</strong>. Keep the whole timestamped result folder. The
+pinned control dependencies do not include the document toolchain or
+legacy device drivers. For physical systems continue with <a href="system-build_EN.html">system build</a> and <a href="future-installation_EN.html">native EPICS installation</a>.</p>
+<h1 id="files-and-software-you-need">Files and software you need</h1>
+<p>Keep a complete release folder together. Do not launch a single
+copied Python file. Preserve the earlier .1 and .2 releases, original
+notebooks, and existing result folders.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Start_Lab_Studio.command</code></td>
+<td>Opens the new Studio using the chosen Python runtime</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/studio.py</code></td>
+<td>Studio interface over the existing laboratory window and CA
+client</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/projects.py</code></td>
+<td>Three project definitions, phases, profiles, runner, and project
+result logic</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>Bounded vacuum, supply, and thermal models, PV metadata and
+equations</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_ioc.py</code> and
+<code>lab_client.py</code></td>
+<td>Local CA service and client</td>
+</tr>
+<tr class="even">
+<td><code>examples/lab_sim.json</code></td>
+<td>Localhost-only laboratory simulator configuration</td>
+</tr>
+<tr class="odd">
+<td><code>requirements.lock</code></td>
+<td>Pinned runtime package versions</td>
+</tr>
+<tr class="even">
+<td><code>outputs/</code></td>
+<td>New experiment folders and reports; use the displayed exact
+path</td>
+</tr>
+<tr class="odd">
+<td><code>manuals/exports/&lt;ID&gt;_EN.*</code></td>
+<td>English per-topic and complete MD, HTML, TeX, PDF and Word
+editions</td>
+</tr>
+<tr class="even">
+<td><code>evidence/manual-library/editions/</code></td>
+<td>Document build logs, hashes and rendered-page review material</td>
+</tr>
+</tbody>
+</table>
+<p>The runtime lock contains caproto 1.2.0, NumPy 2.2.6, PySide6
+Essentials 6.8.3 and shiboken6 6.8.3. It does not install a physical
+driver, WAGO register map, compiler, or document-rendering suite.</p>
+<h1 id="use-the-installed-mac-environment">Use the installed Mac
+environment</h1>
+<p>The existing owner runtime is inside this project. Start from the
+release directory:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-25.1&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<p>Look for Python 3.12 and the Studio window. The doctor command checks
+the installed software environment; the subsequent actual experiment
+establishes its own IOC/client and GUI evidence. Keep at least 4 GiB
+free on PSSD before dependencies, tests, copying or rendering:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> /Volumes/PSSD</span></code></pre></div>
+<p>The program deliberately starts with outputs disabled. After STOP, a
+fault, a family change or a fresh simulation, explicitly enable again
+when the program permits it. Do not start another laboratory IOC while
+Studio owns its ports.</p>
+<h1 id="set-up-a-clean-python-environment">Set up a clean Python
+environment</h1>
+<p>A new isolated environment was created and the four locked wheel
+packages installed on this macOS15.3.2/arm64 host with Python3.12.14;
+all124 software tests, imports and pip dependency checks passed. See <a href="../../evidence/CLEAN_INSTALLATION.json">the installation
+receipt</a>. This verifies environment creation using an existing
+Python, not installation of macOS/Python from an empty computer or
+fresh-user timings. Use a complete release copy in a writable folder
+with space above the 4 GiB reserve. Use Python 3.12 of the correct
+architecture for your computer. If <code>python3.12</code> is absent,
+obtain Python through the official Python distribution or your approved
+local installation procedure before continuing.</p>
+<ol type="1">
+<li>Open Terminal in the chosen release folder. Confirm its contents
+before installing:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> requirements.lock epics_lab/studio.py examples/lab_sim.json</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>If <code>.venv</code> already exists, inspect it before reusing it;
+keep another project’s environment separate. Create this release’s
+environment and install its lock file:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .runtime/pip-cache .runtime/install-tmp</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">PIP_CACHE_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/pip-cache&quot;</span> <span class="va">TMPDIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/install-tmp&quot;</span> <span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip install <span class="at">--only-binary</span><span class="op">=</span>:all: <span class="at">-r</span> requirements.lock</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip check</span></code></pre></div>
+<ol start="3" type="1">
+<li>Check imports, then open the program with that exact
+interpreter:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-c</span> <span class="st">&#39;import caproto, numpy, PySide6; print(&quot;Runtime imports OK&quot;)&#39;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<ol start="4" type="1">
+<li>To use the shell launcher with the same environment, from the
+release folder run:</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">EPICS_LAB_PYTHON</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.venv/bin/python&quot;</span> <span class="ex">./Start_Lab_Studio.command</span></span></code></pre></div>
+<p>Do not copy a virtual environment from another computer. Recreate it
+from the lock file at its new location. The command patterns follow the
+<a href="https://docs.python.org/3.12/library/venv.html">Python 3.12
+venv documentation</a> and <a href="https://pip.pypa.io/en/stable/reference/requirements-file-format/">pip
+requirements documentation</a>.</p>
+<p>This new environment is checked on this Mac. Windows, Linux,
+Raspberry Pi and fresh-user acceptance still need their own recorded
+runs. Document exports use an additional authoring toolchain described
+later; they are not prerequisites for running Studio.</p>
+<h1 id="installation-and-environment-troubleshooting">2 Installation and
+environment troubleshooting</h1>
+<p>Keep the new Python 3.12 environment separate from existing PyQt
+applications. The release dependency lock is the authority for tested
+versions. A general setup on a computer that already has Python 3.12
+is:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="va">PIP_CACHE_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/pip-cache&quot;</span> <span class="va">TMPDIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.runtime/install-tmp&quot;</span> <span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span></code></pre></div>
+<p>Installing dependencies may need network access. A copied virtual
+environment is not a portable installer. Use the package files and
+dependency record to create an environment on the receiving computer. A
+project-local launch helper may choose an already installed compatible
+environment, but that convenience does not make the owner’s environment
+part of the portable distribution.</p>
+<p>If Python cannot import caproto, run the import using the same
+executable that starts the program. If the desktop dependency is
+unavailable, the terminal IOC and recorder remain separately testable.
+If no PV is discovered, confirm that an IOC is running, mode is SIM, the
+loopback address and ports match and automatic external discovery is
+disabled. A running process is not proof of successful PV communication;
+read a known PV.</p>
+<p>If a stale or disconnected state appears, inspect
+<code>QUALITY</code>, <code>CONNECTED</code>, <code>AGE</code>,
+<code>TIMESTAMP</code>, <code>ERROR:CODE</code> and
+<code>ERROR:TEXT</code>. Check the simulator fault selection before
+inspecting network settings. If the application cannot record, select an
+existing writable project folder, check free space and preserve the
+error message. Do not silently discard a failed recording.</p>
+<p>macOS is the first validation target. Read the current validation
+record for the actual tested OS and runtime. Linux, Pi and Windows need
+their own installation and workflow records before being advertised as
+tested.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>installation</code>. Source hashes are recorded with
+this ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the
+listed maintained sources or code metadata and rebuild; generated
+manuals are not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>manuals/overrides/installation_EN.md</code></li>
+<li><code>manuals/overrides/installation_ZH.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+<li><code>tools/merge_manual_catalogues.py</code></li>
+</ul>
+</body>
+</html>

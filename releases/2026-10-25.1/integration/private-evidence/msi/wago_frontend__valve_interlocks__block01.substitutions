@@ -1,0 +1,18 @@
+file "local_templates/valve_interlock.template" { pattern
+{ILK_PV,                             SIDE1_P, SIDE1_P_LIM,                     SIDE2_P, SIDE2_P_LIM,       SCAN}
+                                         
+{"Vacuum:VE20:ILK", "Pressure:BE2:PE",               1e-4, "Pressure:BE2:PE",                   1e-4, ".5 second"}
+{"Vacuum:VE30:ILK", "Pressure:Target_Chamber:PI",       1, "Pressure:BE2:PE",                   2e-4, ".5 second"}
+{"Vacuum:VE40:ILK", "Pressure:Target_Chamber:PI",       1, "Pressure:Beam_Dump:PI",             1e-1, ".5 second"}
+{"Vacuum:VS40:ILK", "Pressure:15Deg_Bender:PE",      1e-4, "Pressure:90Deg_Bender:PE",          1e-4, ".5 second"}
+{"Vacuum:VT20:ILK", "Pressure:Offline:Lower",        1e-4, "Pressure:Vertical_Line:PE",         1e-4, ".5 second"}
+{"Vacuum:VT40:ILK", "Pressure:90Deg_Bender:PE",      1e-4, "Pressure:Vertical_Line:PE",         1e-4, ".5 second"}
+{"Vacuum:VS70:ILK", "Pressure:90Deg_Bender:PE",      1e-4, "Pressure:SWYard",                   1e-4, ".5 second"}
+{"Vacuum:VS80:ILK", "Pressure:Cooler_Injection",     1e-4, "Pressure:SWYard",                   1e-4, ".5 second"}
+{"Vacuum:VN10:ILK", "Pressure:Spectroscopy_Line",    1e-4, "Pressure:SWYard",                   1e-4, ".5 second"}
+
+                                              
+{"Vacuum:VY10:ILK", "Pressure:SWYard",               1e-4, "Pressure:SWYard",                   1e-4, ".5 second"}
+                                                    
+{"Vacuum:VQ10:ILK", "Pressure:Cooler_Injection",     1e-4, "Pressure:Cooler_Injection",                   1e-4, ".5 second"}
+}

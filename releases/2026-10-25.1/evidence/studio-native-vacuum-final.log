@@ -1,0 +1,21 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+qt.qpa.fonts: Populating font family aliases took 155 ms. Replace uses of missing font family "Sans-serif" with one that exists to avoid this cost. 
+2026-10-25 17:20:39.372 python[13276:877767] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-25 17:20:39.373 python[13276:877767] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+/Volumes/PSSD/codex/epics/releases/2026-10-25.1/evidence/studio-20261025-152034-994950-vacuum_cycle
+Traceback (most recent call last):
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 380, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 375, in main
+    validate(args)
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 272, in validate
+    receipt["checks"]["results"] = verify_export(window.last_bundle, definition)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py", line 135, in verify_export
+    assert last["admit_gas"] > 4 * last["recover_leak"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

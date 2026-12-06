@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-23T00:04:31.146936+00:00",
+  "evidence_class": "inventory_static_and_record_consistency_only",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "platform": "macOS-15.3.2-x86_64-i386-64bit-Mach-O",
+  "storage": {
+    "/Volumes/PSSD/codex/epics": {
+      "free_bytes": 13320585216,
+      "total_bytes": 2000380493824
+    },
+    "/Users/zhuang": {
+      "free_bytes": 2351808512,
+      "total_bytes": 494384795648
+    }
+  },
+  "checks": {
+    "canonical_cases": 41,
+    "assignments_exactly_once": true,
+    "missing_case_3_retained": true,
+    "canonical_sources_compared": 41,
+    "canonical_source_hash_matches": 41,
+    "catalogue_roots": 28,
+    "existing_roots": 28,
+    "relocated_reference_files": 6,
+    "relocated_reference_matches": 6,
+    "no_imported_source_executed": true
+  },
+  "input_records": [
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.1/SOURCE_MANIFEST.json",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 34111,
+      "sha256": "60ec4f859aef28d54de4e7a6cd15136591fa3e0a7c2b569a63b04f1d9a244953"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-21.2/CASE_REQUIREMENTS.json",
+      "exists": true,
+      "inspection": "metadata_hash_only_current_refresh",
+      "bytes": 403619,
+      "sha256": "0e8f31aa346caf0b2d8026272fcaefdf2699c8aa44b8c561d7410093c3689af3"
+    }
+  ],
+  "generated_records": [
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/LAB_CATALOGUE.json",
+      "exists": true,
+      "inspection": "generated_json_parsed",
+      "bytes": 103966,
+      "sha256": "647c0c3e2d5f9368dac8db470fd3ea34fd0f305ae2575a118543d59d04bed0e6"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/REPAIR_REGISTER.json",
+      "exists": true,
+      "inspection": "generated_json_parsed",
+      "bytes": 36221,
+      "sha256": "132dfb8547150ebad49180ee6651a53dd2652b9bc4dda82f85ef350558c908e3"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/WORK_PACKAGES.json",
+      "exists": true,
+      "inspection": "generated_json_parsed",
+      "bytes": 15723,
+      "sha256": "2459a2e82124122fcbc1ad1568d8960770a3c29bae44301d3f138cbd55f3e5e2"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/ACCEPTANCE_MATRIX.json",
+      "exists": true,
+      "inspection": "generated_json_parsed",
+      "bytes": 120632,
+      "sha256": "d960966ec2edaed3b29eba6b4b699ead237f5e207e966d0cb84a5136f3c7ca9e"
+    }
+  ],
+  "document_records": [
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/MASTER_PLAN_EN.md",
+      "exists": true,
+      "inspection": "authored_separate_language_document",
+      "bytes": 15100,
+      "sha256": "e85c25998315044c960a45e536ede2758c77e5ede5d8055b025df0f08f2a8af3"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/MASTER_PLAN_ZH.md",
+      "exists": true,
+      "inspection": "authored_separate_language_document",
+      "bytes": 12626,
+      "sha256": "ea020601f75756c6439b8ca3bdaa09c4e3110586e36d8f926bce3f9d5113daa3"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/SOURCE_REUSE_REGISTER_EN.md",
+      "exists": true,
+      "inspection": "authored_separate_language_document",
+      "bytes": 5064,
+      "sha256": "c5984554fbdb9d6577555bbaf479778058a8d192bca163be73df075cd23f4938"
+    },
+    {
+      "path": "/Volumes/PSSD/codex/epics/planning/2026-10-23.1/SOURCE_REUSE_REGISTER_ZH.md",
+      "exists": true,
+      "inspection": "authored_separate_language_document",
+      "bytes": 4103,
+      "sha256": "4ebec9072666db7d8104b7df56ea1f58bc7060067e0a1f5e1e0349bd48f11b68"
+    }
+  ],
+  "document_structure_checks": [
+    {
+      "document": "MASTER_PLAN",
+      "language_structure": {
+        "EN": {
+          "lines": 91,
+          "table_rows": 22
+        },
+        "ZH": {
+          "lines": 91,
+          "table_rows": 22
+        }
+      },
+      "matching_line_and_table_row_counts": true,
+      "limitation": "Structure check only; not export, visual or fresh-user acceptance."
+    },
+    {
+      "document": "SOURCE_REUSE_REGISTER",
+      "language_structure": {
+        "EN": {
+          "lines": 27,
+          "table_rows": 17
+        },
+        "ZH": {
+          "lines": 27,
+          "table_rows": 17
+        }
+      },
+      "matching_line_and_table_row_counts": true,
+      "limitation": "Structure check only; not export, visual or fresh-user acceptance."
+    }
+  ],
+  "not_established": [
+    "source licence clearance",
+    "all MacBook files read",
+    "product execution",
+    "model/IOC/UI tests",
+    "document exports or visual acceptance",
+    "fresh-user acceptance",
+    "physical device behavior"
+  ],
+  "historical_corrections": [
+    "2026-10-21.2 planning portal and export success claims were not backed by outputs at foundation inspection.",
+    "Old Downloads IGISOL path is absent; current source is on PSSD.",
+    "Root record refresh is owned separately; this generator does not alter root files."
+  ]
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference / 参考 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-23.2 · 模拟器文档</small></a>
+<a id="language-switch" href="handbook_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="first-steps_zh.html">第一个实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><p><a href="first-steps_zh.html">开始约 10 分钟的第一课 →</a></p><h1 id="epics-实验室模拟器手册">EPICS 实验室模拟器手册</h1>
+<p>版本
+2026-10-23.1。本手册帮助学习者运行虚拟实验、理解信号、保存证据，并准备后续实物测试。软件包包含
+41 个源案例的可移植目录，原资料缺少案例 3。L001 在同一面板组合案例 1 和
+6，同时保留各自的 PV 前缀。</p>
+<p>当前程序使用合成设备。命令成功、模拟测试通过或手册生成，均不能证明电气行为或接入设备的性能。当前测试结果应记录在版本验证文件中；下列步骤用于复现结果，不代表新用户或实物已经通过。</p>
+<h2 id="从这里开始与第一个实验">1 从这里开始与第一个实验</h2>
+<h3 id="所需条件">所需条件</h3>
+<p>准备安装 Python 3.12
+及本版本依赖的计算机。模拟不需要传感器板、面包板或作者 Downloads
+文件夹。分享时应保留整个版本目录。离线网站入口为
+<code>site/index.html</code>，包含课程、PV 搜索和下载。</p>
+<p>macOS 可打开 <code>Start_Simulator.command</code>
+使用启动助手，它依次检查 <code>.venv</code>、项目运行时和已安装的 Python
+3.12，不会安装依赖。也可在版本目录启用选定 Python 环境，然后运行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab validate-config examples/sim.json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/sim.json <span class="at">--desktop</span></span></code></pre></div>
+<p>继续前先阅读环境报告。模拟器在回环接口 <code>127.0.0.1</code>
+上监听，Channel Access 服务端口为 6064，中继端口为
+6065。只允许一个教学实例占用这些端口。若被占用，先关闭上一个教学实例或查明占用进程，再重启。程序应给出可操作的冲突提示。</p>
+<h3 id="完成-l001">完成 L001</h3>
+<ol type="1">
+<li>选择 L001，即双色 LED 与按键组合课程，点击“启动模拟”。确认显示 SIM
+模式且连接正常。</li>
+<li>观察输出初始未激活状态。点击“使能”，选择案例 1 和后缀 RED:SET，输入
+25，点击“发送请求”；选择 GREEN:SET，输入 75
+后发送。在表格中比较请求与确认。</li>
+<li>如需指示灯，明确使能案例
+6。使用模拟按下和释放控制三次，每次间隔大于配置的消抖时间。观察按键状态与事件计数。合成按键是模拟器输入，不是接在实物板上的按键。</li>
+<li>点击“保存”，选择名称明确的新输出目录。点击“打开结果”，检查时间戳、配置、证据类别与标量样本。通过“重开记录”只读查看，不使能输出。</li>
+<li>点击 STOP，检查停止确认与输出未激活状态。结束时点击“结束模拟”。</li>
+</ol>
+<p>案例 1 前缀为 <code>TRAIN:SIM:KIT:1:</code>，案例 6 为
+<code>TRAIN:SIM:KIT:6:</code>。不要换成另一套课程专用前缀。<code>RED:SET</code>
+和 <code>GREEN:SET</code> 是占空比百分数请求；<code>RED:ACK</code> 和
+<code>GREEN:ACK</code> 是模拟驱动状态，不是光学亮度测量。案例 6 的
+<code>EVENT:COUNT</code> 统计已接受的合成事件，<code>BUTTON:STATE</code>
+表示模拟状态。</p>
+<h3 id="复现-channel-access-操作">复现 Channel Access 操作</h3>
+<p>保持模拟器运行，在相同版本环境另开 Python
+进程。导入客户端前先设置发现地址：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>os.environ.update({</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_ADDR_LIST&quot;</span>: <span class="st">&quot;127.0.0.1:6064&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_AUTO_ADDR_LIST&quot;</span>: <span class="st">&quot;NO&quot;</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_SERVER_PORT&quot;</span>: <span class="st">&quot;6064&quot;</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;EPICS_CA_REPEATER_PORT&quot;</span>: <span class="st">&quot;6065&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> caproto.sync.client <span class="im">import</span> read, write</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>led <span class="op">=</span> <span class="st">&quot;TRAIN:SIM:KIT:1:&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>button <span class="op">=</span> <span class="st">&quot;TRAIN:SIM:KIT:6:&quot;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;ENABLE&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;RED:SET&quot;</span>, <span class="dv">25</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;GREEN:SET&quot;</span>, <span class="dv">75</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(led <span class="op">+</span> <span class="st">&quot;RED:ACK&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(led <span class="op">+</span> <span class="st">&quot;GREEN:ACK&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>write(button <span class="op">+</span> <span class="st">&quot;SIM:PRESS&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>write(button <span class="op">+</span> <span class="st">&quot;SIM:PRESS&quot;</span>, <span class="dv">0</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="fl">0.3</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(read(button <span class="op">+</span> <span class="st">&quot;EVENT:COUNT&quot;</span>, timeout<span class="op">=</span><span class="dv">2</span>).data)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>write(led <span class="op">+</span> <span class="st">&quot;STOP&quot;</span>, <span class="dv">1</span>, timeout<span class="op">=</span><span class="dv">2</span>, notify<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<p>还可独立于桌面保存操作进行记录：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab record <span class="at">--seconds</span> 5 <span class="at">--output</span> runs/first-virtual-run</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab report runs/first-virtual-run</span></code></pre></div>
+<p>每次使用新的输出目录。目录不可写或磁盘不可用时，应保留记录失败状态。报告命令只读取保存数据，不能回放设备命令。</p>
+<h3 id="预期观察与计算示例">预期观察与计算示例</h3>
+<p>PWM 占空比百分数 = 100 × 导通时间 / 周期。在 2000 Hz 下，周期为 0.5
+ms；25% 请求对应每周期理想导通 0.125
+ms。该计算解释命令含义，不能证明实际波形。源颜色字节 128 采用 100 × 128
+/ 255 换算后约为 50.2%。</p>
+<p>先记下按键起始计数，再比较三次有效按下后的增量。消抖策略内的快速重复跳变可能被忽略。轮询不能保证捕获任意短脉冲。结果中应保留当时消抖配置。</p>
+<h3 id="b1-连接概念与暂定器材">B1 连接概念与暂定器材</h3>
+<p>模拟连接为 桌面客户端 → 本机 Channel Access IOC →
+合成后端。可编辑双语图位于
+<code>docs/diagrams/connection_concept.svg</code>。</p>
+<p>后续实物 BOM 仍是草案：已识别板卡、已识别双色 LED
+或模块、已核实限流元件、已识别按键或模块、跳线、合适供电及测量仪器。准确型号、元件值和电压均未核实。案例
+1 源码提到 BCM17、BCM18；案例 6 提到
+BCM17、BCM18、BCM27，二者冲突。因此不能直接把两个笔记本的接线合并，必须重新分配实物配置。</p>
+<table>
+<thead>
+<tr class="header">
+<th>连接字段</th>
+<th>必须记录的实物信息</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>板卡与模块</td>
+<td>准确型号、版本、连接器标签及照片</td>
+</tr>
+<tr class="even">
+<td>供电与参考</td>
+<td>批准电压、电流预算和地或参考路径</td>
+</tr>
+<tr class="odd">
+<td>LED 通道</td>
+<td>极性、共阳或共阴、电阻与驱动计算</td>
+</tr>
+<tr class="even">
+<td>按键输入</td>
+<td>有效电平、上下拉、输入限值及消抖表现</td>
+</tr>
+<tr class="odd">
+<td>引脚编号</td>
+<td>BCM 与板上物理针脚同时记录，按准确板卡资料核对</td>
+</tr>
+<tr class="even">
+<td>观察</td>
+<td>实测波形或可见状态、仪器及声明的容差</td>
+</tr>
+</tbody>
+</table>
+<p>不能按通用板卡假设补上未核实的物理针脚。若需要限流电阻，可用 R ≥
+(供电电压 − 正向压降 − 驱动压降) /
+选定电流，并采用已核实值和额定参数。这是设计方法，不是已批准的元件选择。</p>
+<h2 id="安装与环境排错">2 安装与环境排错</h2>
+<p>新的 Python 3.12 环境应与现有 PyQt
+应用分开。本版本依赖锁定文件是测试版本的依据。计算机已安装 Python 3.12
+时，可按以下方式建立环境：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.lock</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> epics_lab doctor</span></code></pre></div>
+<p>安装依赖可能需要网络。复制虚拟环境不等于可移植安装器，应使用软件包和依赖记录在接收方计算机建立环境。本地启动助手可选择已安装的兼容环境，但不能把作者环境当作可移植发行包的一部分。</p>
+<p>若无法导入 caproto，用启动程序的同一个 Python
+检查导入。若桌面依赖缺失，终端 IOC 与记录器仍可分别测试。若找不到
+PV，确认 IOC 已运行、模式为
+SIM、回环地址和端口一致，并关闭自动外部发现。进程在运行不能证明 PV
+通信成功，应读取已知 PV。</p>
+<p>出现陈旧或失联状态时，检查
+<code>QUALITY</code>、<code>CONNECTED</code>、<code>AGE</code>、<code>TIMESTAMP</code>、<code>ERROR:CODE</code>、<code>ERROR:TEXT</code>，先确认模拟故障选择，再检查网络配置。无法记录时，选择已存在且可写的项目目录、检查空间并保存错误信息，不能静默丢弃失败记录。</p>
+<p>macOS
+是首个验证目标。实际测试的系统与运行时以当前验证记录为准。Linux、Pi、Windows
+应有独立安装与流程记录，才能声明已测试。</p>
+<h2 id="电子接口与-epics-基础">3 电子接口与 EPICS 基础</h2>
+<p>IOC 发布过程变量 PV，客户端通过 Channel Access
+读取、监视或写入，后端产生设备状态。桌面程序是客户端，显示数值时应附带质量与年龄。模拟器帮助理解这些边界而无需设备。</p>
+<p>区分四种含义：请求是用户想要的值；驱动确认是后端接受的状态；样本是后端的输入观察；独立实物测量由合适仪器和记录方法获得。网络写入成功不能替代最后一种证据。</p>
+<p>数字接口表示状态或跳变，PWM 改变导通比例，ADC
+把模拟电压转换为有限码。I²C 用共享时钟和数据寻址器件，SPI
+用时钟、数据和片选，UART 传输帧字节，1-wire
+在共享数据线上识别器件。电气规则依赖准确设备。课程中源设置仅是观察，不是批准接线。</p>
+<p>公共元数据包括模式、连接、质量、时间戳、年龄、心跳、错误、采样周期、陈旧阈值和采集使能。输出课程还提供明确使能、停止、使能状态、停止确认及读回含义。暂停或冻结的数据源不能发布新的成功时间戳。大型图像、事件流和波形保存在合适文件或服务中，PV
+用于控制、摘要和引用。</p>
+<p>模拟故障值为
+<code>normal</code>、<code>disconnect</code>、<code>freeze</code>、<code>malformed</code>。<code>SIM:INPUT</code>
+提供合成数值，<code>SIM:PRESS</code>
+提供合成数字跳变，<code>SIM:DELAY</code>
+注入有界延迟。类型、范围与案例含义见自动生成的 PV
+参考。合成传感器数值不是校准测量。</p>
+<h2 id="实验操作接线与原理">4 实验操作接线与原理</h2>
+<p>41
+个源案例均有生成的课程页面，包含学习原理、来源、接口、源码针脚与地址观察、实物核实问题、PV
+清单、模拟操作与独立验收记录。课程按数字或 PWM、ADC、环境或
+I²C、帧输入、测距、显示、运动分组，同时保留每个案例。</p>
+<p>每份实物线表应记录源端子、目标端子、编号体系、方向、电压域、线标与核实证据。电源与逻辑连接分开，必要时明确画出驱动级。模拟器能同时运行所有案例，不代表可以拼接源笔记本接线。重复
+GPIO 与 MPU6050、DS1307 的 0x68 地址冲突需要重新分配。</p>
+<p>案例 38
+光学教学字段为合成数据，心率与血氧有效标志保持为假，不能作为生理测量。火焰和气体输入用于合成阈值教学，不代表保护功能。按命令步数得到的位置必须标记为命令值，因为实际可能丢步。</p>
+<h2 id="设备协议与-pv-参考">5 设备协议与 PV 参考</h2>
+<p>可移植权威目录为
+<code>epics_lab/data/cases.json</code>，课程和网站表格均由其生成。教学配置不得包含生产实验室
+PV 名称和端点。命名空间形式为
+<code>TRAIN:SIM:KIT:&lt;case&gt;:</code>，未来预留
+<code>TRAIN:HW:KIT:&lt;case&gt;:</code>。本版拒绝尚未支持的硬件配置。</p>
+<p>后缀统一大写，数值附带单位和配置限值。不能假设每个仪器型号都有输出使能命令，能力差异应在适配器型号配置中明确。WAGO
+实物集成需要准确控制器、端子顺序、寄存器映射与过程映像，通用 Modbus
+示例不是已调试映射。</p>
+<p>IOC
+管理有界请求流，迟到应答不能确认较新的命令。重启和重连不能回放输出使能或运动命令。每个实物连接将由一个所有者管理，串行执行有超时操作。当前模拟行为与未来实物保证应分别验证。</p>
+<h2 id="记录扫描与分析流程">6 记录扫描与分析流程</h2>
+<p>运行包应标识格式和版本、配置、源目录哈希、命令历史、UTC
+时间、质量、标量样本、事件及原始文件引用。采集格式要求整数标识符时应保留整数。报告读取运行包而不发送命令。与扫描器或工作室集成时应保留原始采集格式。</p>
+<p>简单教学扫描先选择一个有界请求变量，说明限值、列出扫描点，并逐点记录确认和质量。按声明流程在无效、陈旧或失联时停止。合成曲线只展示流程，不能验证仪器校准或科学推断。</p>
+<p>Mulberry、PyMassScanner、TrapLab、Cloudberry 和 GSI
+工作室保留自己的界面与环境，后续通过适配器或版本化文件包连接。数值模型可发布有界任务状态，而不成为实物控制器。选择下一具体适配器族时参考项目实验室目录和工作包。</p>
+<h2 id="开发更新测试与发行">7 开发更新测试与发行</h2>
+<p>保留原始资料和早期版本，在项目内具名工作版本更新。每次修复记录原始引用、哈希、行为变化、回归场景与受影响课程。不能仅为阅读而运行导入的启动脚本或笔记本单元，旧示例可能在导入或启动时写输出。</p>
+<p>运行受改动影响的测试，再重新生成相关文档：</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tools/build_docs.py</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tools/build_docs.py <span class="at">--formats</span> md,html,tex,docx,pdf</span></code></pre></div>
+<p>默认生成可编辑 Markdown 与离线网站。Pandoc 生成导出源与 DOCX，XeLaTeX
+生成 PDF。导出命令日志与文件哈希保存在
+<code>docs/</code>。生成不代表视觉验收，应渲染 PDF 和
+DOCX、逐页检查、记录审查并修复版式后再交付。使用浏览器检查网站导航、PV
+搜索和语言切换，所有资源应为本地文件。</p>
+<p>分别记录来源阅读、实现、模型行为、IOC
+与客户端、界面流程、双语内容、各格式和实物证据。清点来源、单元测试通过和操作员实物观察分别说明不同事实。保留失败与未测范围。新版本通过声明范围前，保留旧可用版本。</p>
+<p>新用户目标仍需测量：依赖安装后 15 分钟内得到首个虚拟结果，5
+秒内识别模式，1 分钟内找到保存文件，按指南 3
+分钟内恢复注入失联。重新打开配置不能产生意外命令。记录测试者、平台、时间、提示和失败后，才能声明目标已达到。</p>
+<h2 id="实物调试与维护">8 实物调试与维护</h2>
+<p>实物调试是后续独立轨道。准确板卡、一个输入和低能输出的接线与电气配置核实后，再开始首个实物测试。模块未识别不阻塞模拟器开发。启用实物后端前记录准确型号或版本、固件和库、接线、供电、电平、驱动级、总线分配与批准限值。</p>
+<p>每次测试记录操作者和日期、配置和来源哈希、独立参考仪器、预期结果、容差、观察与证据文件。按有限流程测试未激活启动、明确使能、请求和读回关系、STOP、失联及重启。用批准标准比较实测结果，软件确认不能完成实物验收。</p>
+<p>维护接线版本与校准记录。替换模块、更换电源或重接总线后，重新检查受影响配置和测试。保留初始竣工记录及后续变更，不覆盖历史。网站不得发布凭据、私有端点或受许可限制的原始资料。</p>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li>caproto 官方文档 https://caproto.github.io/caproto/v1.2.0/</li>
+<li>EPICS Modbus 文档
+https://epics-modbus.readthedocs.io/en/latest/</li>
+<li>Qt for Python 文档 https://doc.qt.io/qtforpython-6/</li>
+</ul>
+</main></div><footer>2026-10-23.2 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

@@ -1,0 +1,27 @@
+{
+  "schema": "epics-lab-adapter-examples/1",
+  "evidence_class": "model-simulation",
+  "live_transport_implemented": false,
+  "process_io": {
+    "resource": "SIM:WAGO:PROCESS",
+    "map_kind": "virtual-teaching-only",
+    "virtual_registers": [
+      {"name": "PRESSURE", "address": 0, "unit": "mbar", "writable": false},
+      {"name": "VALVE", "address": 1, "unit": "", "writable": true},
+      {"name": "PUMP", "address": 2, "unit": "", "writable": true},
+      {"name": "FLOW", "address": 3, "unit": "sccm", "writable": true},
+      {"name": "TEMPERATURE", "address": 4, "unit": "degC", "writable": false}
+    ],
+    "physical_map_verified": false
+  },
+  "scpi_models": [
+    {"model": "33120A", "channels": 1, "output_enable_command": false},
+    {"model": "33500", "channels": 2, "output_enable_command": true}
+  ],
+  "teaching_limits": {"frequency_hz": [0.001, 1000000.0], "amplitude_vpp": [0.0, 10.0]},
+  "acquisition": {"max_events": 10000, "record_bytes": 20, "event_id_type": "uint64", "timestamp_type": "uint64_ns", "channel_type": "uint32"},
+  "motion": {"travel_mm": [-10.0, 10.0], "speed_mm_s": [0.01, 5.0]},
+  "camera": {"file_format": "PGM-P5", "maximum_width": 256, "maximum_height": 256},
+  "numerical_job": {"model": "dN/dt=-rate*N", "steps": 100, "timestep_s": 0.1, "decay_rate_s": 1.0},
+  "physical_gates": ["exact device identity", "electrical and wiring profile", "protocol and limits", "measured acceptance", "independent stop and protection"]
+}

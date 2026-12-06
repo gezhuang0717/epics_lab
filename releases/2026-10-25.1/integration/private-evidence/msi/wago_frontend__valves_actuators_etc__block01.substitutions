@@ -1,0 +1,19 @@
+file "../global_wago_templates/bo_bit.template" { pattern
+{P,                R,                    PORT,                 OFFSET,   ZNAM,         ONAM,      ZSV,        OSV}
+                                                                                                                       
+                                                                                                                
+                                                                                                                       
+{IGISOL,      FCS1:SetPosition,          valves_fcs_etc1_DO,   3,       "in",         "out",      MINOR,   NO_ALARM}
+{IGISOL,      FCT2:SetPosition,          valves_fcs_etc1_DO,   4,       "in",         "out",      MINOR,   NO_ALARM}
+{IGISOL,      FCS3:SetPosition,          valves_fcs_etc1_DO,   5,       "in",         "out",      MINOR,   NO_ALARM}
+                                                                                                                       
+{IGISOL,      FCT2:Readout,              valves_fcs_etc1_DO,   7,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCS3:Readout,              valves_fcs_etc1_DO,   8,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCSW:Readout,              valves_fcs_etc1_DO,   9,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCQ2:Readout,              valves_fcs_etc1_DO,  10,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCQ10:Readout,             valves_fcs_etc1_DO,  11,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCNIN:Readout,             valves_fcs_etc1_DO,  12,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+{IGISOL,      FCMORA:Readout,            valves_fcs_etc1_DO,  13,       "50 Ohm",      "connected", NO_ALARM,   MINOR}
+                                                                                                                              
+                                                                                                                          
+}

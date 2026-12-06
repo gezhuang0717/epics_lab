@@ -1,0 +1,2273 @@
+{
+  "project_id": "vacuum_cycle",
+  "profile": "QUICK",
+  "status": "failed",
+  "checks": {
+    "english_chinese_titles": true,
+    "manual_controls_access": true,
+    "ports_free_before": true,
+    "explicit_enable_before_project": true,
+    "completed_stop_ack_autosave": true,
+    "ports_released": true,
+    "shared_owner_lock_released": true
+  },
+  "evidence_class": "NATIVE_STUDIO_ACTUAL_LOCALHOST_CA_SIM",
+  "physical_hardware": "unverified_not_used",
+  "fresh_user_timing": "not_measured",
+  "url_dispatch_scope": "captured Qt dispatch; external browser rendering not observed",
+  "source_sha256_at_start": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "36279ed9d6a52d36c96abe4d95a765792b1285feeaebe8ebdd902815d3234076",
+    "epics_lab/lab_ui.py": "b35eb972cc22e2c6071def60ee88c3bc832395e8cfe3ffa7a79124f293e676ad",
+    "epics_lab/lab_client.py": "8d5f900775c7206ee9f2f891f502e7d4390656f31224f0848bd94b4cfa05b78d",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "db1316596fb4e057b9a2ed15af07f4f72ea0bac101f9c5157f835a2fc87de9fd"
+  },
+  "ports": [
+    6074,
+    6075
+  ],
+  "run_preconditions": {
+    "wall_time": 1792941643.478536,
+    "source_timestamp": 1792941643.1337378,
+    "values": {
+      "MODE": "SIM",
+      "CONNECTED": 1,
+      "OUTPUT:ENABLE": 1,
+      "OUTPUT:ENABLED": 1,
+      "STOP": 0,
+      "STOP:ACK": 0,
+      "FAULT:MODE": 0,
+      "QUALITY": "GOOD",
+      "DATA:AGE": 0.0,
+      "TIMESTAMP": 1792941643.1337378,
+      "HEARTBEAT": 32,
+      "ERROR:TEXT": "",
+      "PUMP:CMD": 0,
+      "VALVE:CMD": 0,
+      "FLOW:CMD": 0.0,
+      "LEAK:CMD": 0.0,
+      "PUMP:ACK": 0,
+      "VALVE:ACK": 0,
+      "FLOW:ACK": 0.0,
+      "PRESSURE:RB": 0.001
+    }
+  },
+  "bundle": "outputs/studio-vacuum_cycle-20261025-172105-297346",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py\", line 272, in validate\n    receipt[\"checks\"][\"results\"] = verify_export(window.last_bundle, definition)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/PSSD/codex/epics/releases/2026-10-25.1/tools/validate_studio.py\", line 135, in verify_export\n    assert last[\"admit_gas\"] > 4 * last[\"recover_leak\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "studio_message": "Saved experiment. Open report for curves, phase results and reproduction details. / 实验已保存，打开报告查看曲线、分阶段结果与复现信息。",
+  "last_controller_state": "COMPLETED",
+  "last_controller_results": {
+    "schema_version": 1,
+    "project_id": "vacuum_cycle",
+    "family": "VACUUM",
+    "profile": "QUICK",
+    "state": "COMPLETED",
+    "started_utc": 1792941643.478709,
+    "maximum_duration_s": 127.0,
+    "source_evidence_class": "STUDIO_LOCALHOST_CA_SIM",
+    "initial_values": {
+      "MODE": "SIM",
+      "CONNECTED": 1,
+      "OUTPUT:ENABLE": 1,
+      "OUTPUT:ENABLED": 1,
+      "STOP": 0,
+      "STOP:ACK": 0,
+      "FAULT:MODE": 0,
+      "QUALITY": "GOOD",
+      "DATA:AGE": 0.0,
+      "TIMESTAMP": 1792941643.1337378,
+      "HEARTBEAT": 32,
+      "ERROR:TEXT": "",
+      "PUMP:CMD": 0,
+      "VALVE:CMD": 0,
+      "FLOW:CMD": 0.0,
+      "LEAK:CMD": 0.0,
+      "PUMP:ACK": 0,
+      "VALVE:ACK": 0,
+      "FLOW:ACK": 0.0,
+      "PRESSURE:RB": 0.001
+    },
+    "points": [
+      {
+        "phase_id": "pump_down",
+        "title_en": "Pump down",
+        "title_zh": "抽真空",
+        "elapsed_s": 4.412842833000468,
+        "hold_duration_s": 4.041905167003279,
+        "nominal_hold_s": 4.0,
+        "samples": 19,
+        "means": {
+          "PRESSURE:RB": 0.0002423751378584669,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1.0,
+          "VALVE:ACK": 0.0
+        },
+        "minima": {
+          "PRESSURE:RB": 1.5027807528353026e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "maxima": {
+          "PRESSURE:RB": 0.0006672322134745965,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "last_values": {
+          "PRESSURE:RB": 1.5027807528353026e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+        "quality": "GOOD"
+      },
+      {
+        "phase_id": "leak",
+        "title_en": "Inject a leak",
+        "title_zh": "施加漏气",
+        "elapsed_s": 7.747783332997642,
+        "hold_duration_s": 3.185611541994149,
+        "nominal_hold_s": 3.0,
+        "samples": 9,
+        "means": {
+          "PRESSURE:RB": 0.0014809702367086079,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1.0,
+          "VALVE:ACK": 0.0
+        },
+        "minima": {
+          "PRESSURE:RB": 0.0003015547585582073,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "maxima": {
+          "PRESSURE:RB": 0.002199304235609042,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "last_values": {
+          "PRESSURE:RB": 0.002199304235609042,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+        "quality": "GOOD"
+      },
+      {
+        "phase_id": "recover_leak",
+        "title_en": "Recover from leak",
+        "title_zh": "漏气后恢复",
+        "elapsed_s": 12.436513708002167,
+        "hold_duration_s": 4.526626833001501,
+        "nominal_hold_s": 3.0,
+        "samples": 13,
+        "means": {
+          "PRESSURE:RB": 0.001288518810703406,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1.0,
+          "VALVE:ACK": 0.0
+        },
+        "minima": {
+          "PRESSURE:RB": 0.00042230134357059416,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "maxima": {
+          "PRESSURE:RB": 0.0026232403245660184,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "last_values": {
+          "PRESSURE:RB": 0.00042230134357059416,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+        "quality": "GOOD"
+      },
+      {
+        "phase_id": "admit_gas",
+        "title_en": "Admit 2 sccm gas",
+        "title_zh": "通入 2 sccm 气体",
+        "elapsed_s": 16.86771637500351,
+        "hold_duration_s": 4.114486042002682,
+        "nominal_hold_s": 3.0,
+        "samples": 9,
+        "means": {
+          "PRESSURE:RB": 0.001083238824859635,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1.0,
+          "VALVE:ACK": 1.0
+        },
+        "minima": {
+          "PRESSURE:RB": 0.00039277181759010655,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        },
+        "maxima": {
+          "PRESSURE:RB": 0.001524821828456504,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        },
+        "last_values": {
+          "PRESSURE:RB": 0.001524821828456504,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        },
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+        "quality": "GOOD"
+      },
+      {
+        "phase_id": "recover_gas",
+        "title_en": "Close valve and recover",
+        "title_zh": "关阀恢复",
+        "elapsed_s": 21.533678790998238,
+        "hold_duration_s": 4.0636968329999945,
+        "nominal_hold_s": 4.0,
+        "samples": 25,
+        "means": {
+          "PRESSURE:RB": 0.00032728128905163355,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1.0,
+          "VALVE:ACK": 0.0
+        },
+        "minima": {
+          "PRESSURE:RB": 2.4870997319682365e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "maxima": {
+          "PRESSURE:RB": 0.001268147453756621,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "last_values": {
+          "PRESSURE:RB": 2.4870997319682365e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        },
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+        "quality": "GOOD"
+      }
+    ],
+    "trace": [
+      {
+        "timestamp": 1792941643.460615,
+        "elapsed_s": 0.06785800000216113,
+        "phase_id": "pump_down",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 32,
+        "source_timestamp": 1792941643.1337378,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 0,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941643.5940218,
+        "elapsed_s": 0.23402570799953537,
+        "phase_id": "pump_down",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 33,
+        "source_timestamp": 1792941643.2351322,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 0,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941643.721632,
+        "elapsed_s": 0.37093766599718947,
+        "phase_id": "pump_down",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 34,
+        "source_timestamp": 1792941643.3363717,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0009038127744435545,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941643.982383,
+        "elapsed_s": 0.5117916660019546,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 37,
+        "source_timestamp": 1792941643.6402485,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006672322134745965,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.1111848,
+        "elapsed_s": 0.6875900000013644,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 38,
+        "source_timestamp": 1792941643.741257,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006032243116653545,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.2408168,
+        "elapsed_s": 0.827688791003311,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 39,
+        "source_timestamp": 1792941643.8424246,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0005452791832152856,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.3685539,
+        "elapsed_s": 0.9695039159996668,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 41,
+        "source_timestamp": 1792941644.0447826,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.000445568502147498,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.4992309,
+        "elapsed_s": 1.1114429160006694,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 42,
+        "source_timestamp": 1792941644.1452386,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0004030788926144064,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.63124,
+        "elapsed_s": 1.2786563749978086,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 43,
+        "source_timestamp": 1792941644.2466702,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.000364295491264503,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941644.89084,
+        "elapsed_s": 1.422426249999262,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 46,
+        "source_timestamp": 1792941644.5493288,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0002694213718125272,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.018286,
+        "elapsed_s": 1.559475708003447,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 47,
+        "source_timestamp": 1792941644.6505246,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0002435874331939023,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.1484401,
+        "elapsed_s": 1.7287656659973436,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 48,
+        "source_timestamp": 1792941644.751708,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00022024256873437077,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.276277,
+        "elapsed_s": 1.8701017909988877,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 50,
+        "source_timestamp": 1792941644.9534178,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00018019399441151379,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.408471,
+        "elapsed_s": 2.0116391249976004,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 51,
+        "source_timestamp": 1792941645.0537004,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0001630956395540402,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.538811,
+        "elapsed_s": 2.179191458002606,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 52,
+        "source_timestamp": 1792941645.1548662,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0001474992881866554,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.665992,
+        "elapsed_s": 2.3175585409990163,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 53,
+        "source_timestamp": 1792941645.2560751,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0001333978883889427,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941645.798583,
+        "elapsed_s": 2.462605540997174,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 55,
+        "source_timestamp": 1792941645.4570928,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00010928797478058952,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941646.9809542,
+        "elapsed_s": 3.799721249997674,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 65,
+        "source_timestamp": 1792941646.5867784,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 3.5991618789316466e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941647.416116,
+        "elapsed_s": 3.9858519159970456,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 70,
+        "source_timestamp": 1792941647.0918758,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 2.211557993695527e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941647.549414,
+        "elapsed_s": 4.1239569160024985,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 71,
+        "source_timestamp": 1792941647.1934848,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 2.007544812428449e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941647.709255,
+        "elapsed_s": 4.267346665998048,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 73,
+        "source_timestamp": 1792941647.4002464,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 1.6512411487776362e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941647.849067,
+        "elapsed_s": 4.412842833000468,
+        "phase_id": "pump_down",
+        "stage": "holding",
+        "source_heartbeat": 74,
+        "source_timestamp": 1792941647.5008452,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 1.5027807528353026e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941647.980285,
+        "elapsed_s": 4.562171791003493,
+        "phase_id": "leak",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 75,
+        "source_timestamp": 1792941647.601919,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 1.367926400621373e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.109285,
+        "elapsed_s": 4.7344393329985905,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 76,
+        "source_timestamp": 1792941647.7032497,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0003015547585582073,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.240355,
+        "elapsed_s": 4.8782761660040705,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 78,
+        "source_timestamp": 1792941647.9051805,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0007951446957683088,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.373558,
+        "elapsed_s": 5.017944207997061,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 79,
+        "source_timestamp": 1792941648.006349,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0010073904762415327,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.63442,
+        "elapsed_s": 5.183891416003462,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 82,
+        "source_timestamp": 1792941648.3097563,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.001529121412238854,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.764784,
+        "elapsed_s": 5.328424207997159,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 83,
+        "source_timestamp": 1792941648.410993,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0016708353896307399,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941648.892371,
+        "elapsed_s": 5.475443540999549,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 84,
+        "source_timestamp": 1792941648.511282,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0017977647221959873,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941649.018982,
+        "elapsed_s": 5.628647083001852,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 85,
+        "source_timestamp": 1792941648.6125865,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0019136870689375099,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941649.155634,
+        "elapsed_s": 5.771680249999918,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 87,
+        "source_timestamp": 1792941648.8161266,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.0021139293711972896,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941649.289431,
+        "elapsed_s": 5.913619666003797,
+        "phase_id": "leak",
+        "stage": "holding",
+        "source_heartbeat": 88,
+        "source_timestamp": 1792941648.917322,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.003
+        },
+        "values": {
+          "PRESSURE:RB": 0.002199304235609042,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941651.3606231,
+        "elapsed_s": 7.909886875000666,
+        "phase_id": "recover_leak",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 108,
+        "source_timestamp": 1792941651.0149188,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.002902590990900972,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941651.491742,
+        "elapsed_s": 8.061571707999974,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 109,
+        "source_timestamp": 1792941651.116149,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0026232403245660184,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941651.6199071,
+        "elapsed_s": 8.208735915999569,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 110,
+        "source_timestamp": 1792941651.2173617,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.002370825415547826,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941651.753987,
+        "elapsed_s": 8.358764500000689,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 112,
+        "source_timestamp": 1792941651.4194632,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0019371759560338907,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941651.885016,
+        "elapsed_s": 8.515121415999602,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 113,
+        "source_timestamp": 1792941651.5202198,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0017515993308998075,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.019304,
+        "elapsed_s": 8.671490958004142,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 114,
+        "source_timestamp": 1792941651.622227,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0015818314678710036,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.157614,
+        "elapsed_s": 8.81737370799965,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 116,
+        "source_timestamp": 1792941651.8242412,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0012926711293412025,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.2883358,
+        "elapsed_s": 8.975322958001925,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 117,
+        "source_timestamp": 1792941651.925504,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0011682773130827623,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.441587,
+        "elapsed_s": 9.129616874997737,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 119,
+        "source_timestamp": 1792941652.1352222,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0009474433815330461,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.637936,
+        "elapsed_s": 9.277463040998555,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 120,
+        "source_timestamp": 1792941652.2365167,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0008562694513691011,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.779876,
+        "elapsed_s": 9.422204665999743,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 122,
+        "source_timestamp": 1792941652.4389174,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006995563861650586,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941652.914622,
+        "elapsed_s": 9.561350582996965,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 123,
+        "source_timestamp": 1792941652.5401247,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006323173121958976,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941653.173995,
+        "elapsed_s": 9.730716083002335,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 126,
+        "source_timestamp": 1792941652.843242,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00046723572696807085,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941653.30392,
+        "elapsed_s": 9.870052541002224,
+        "phase_id": "recover_leak",
+        "stage": "holding",
+        "source_heartbeat": 127,
+        "source_timestamp": 1792941652.9445848,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00042230134357059416,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941656.066188,
+        "elapsed_s": 12.613153416001296,
+        "phase_id": "admit_gas",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 153,
+        "source_timestamp": 1792941655.71258,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 2.745257217025305e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941656.1991181,
+        "elapsed_s": 12.753230333000829,
+        "phase_id": "admit_gas",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 154,
+        "source_timestamp": 1792941655.8147552,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00021914064926855794,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941656.32997,
+        "elapsed_s": 12.924355415998434,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 155,
+        "source_timestamp": 1792941655.9172795,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00039277181759010655,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941656.459831,
+        "elapsed_s": 13.073864457997843,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 157,
+        "source_timestamp": 1792941656.122715,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006914317782405972,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941656.5922198,
+        "elapsed_s": 13.223682499999995,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 158,
+        "source_timestamp": 1792941656.2240345,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0008176162255881155,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941656.720215,
+        "elapsed_s": 13.366650083000422,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 159,
+        "source_timestamp": 1792941656.3252168,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0009314952068821419,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941656.9840581,
+        "elapsed_s": 13.532154749998881,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 162,
+        "source_timestamp": 1792941656.6286657,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0012114191625386323,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941657.118386,
+        "elapsed_s": 13.662908250000328,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 163,
+        "source_timestamp": 1792941656.7302353,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0012876783596664004,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941657.256099,
+        "elapsed_s": 13.836669707998226,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 165,
+        "source_timestamp": 1792941656.9316657,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0014178163314356245,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941657.38897,
+        "elapsed_s": 13.981789457997365,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 166,
+        "source_timestamp": 1792941657.0331545,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0014740987133385946,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941657.520184,
+        "elapsed_s": 14.11062820799998,
+        "phase_id": "admit_gas",
+        "stage": "holding",
+        "source_heartbeat": 167,
+        "source_timestamp": 1792941657.1343758,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 1,
+          "FLOW:CMD": 2.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001524821828456504,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941660.21068,
+        "elapsed_s": 17.029258832997584,
+        "phase_id": "recover_gas",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 194,
+        "source_timestamp": 1792941659.9809587,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0019733615198469527,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941660.534467,
+        "elapsed_s": 17.16369066599873,
+        "phase_id": "recover_gas",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 196,
+        "source_timestamp": 1792941660.1934967,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001978653468135867,
+          "FLOW:ACK": 2.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 1
+        }
+      },
+      {
+        "timestamp": 1792941660.728105,
+        "elapsed_s": 17.469981957998243,
+        "phase_id": "recover_gas",
+        "stage": "awaiting_ack",
+        "source_heartbeat": 198,
+        "source_timestamp": 1792941660.40432,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001602735307635727,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941660.973253,
+        "elapsed_s": 17.6287176659971,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 200,
+        "source_timestamp": 1792941660.6386395,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.001268147453756621,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.192848,
+        "elapsed_s": 17.787683791000745,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 202,
+        "source_timestamp": 1792941660.852248,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0010244299598735562,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.346921,
+        "elapsed_s": 17.920098249996954,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 203,
+        "source_timestamp": 1792941660.9670708,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0009134124893531551,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.514739,
+        "elapsed_s": 18.22852362500271,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 205,
+        "source_timestamp": 1792941661.1772196,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0007404770615319902,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.6947079,
+        "elapsed_s": 18.37379612500081,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 206,
+        "source_timestamp": 1792941661.284485,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0006652627664356708,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.8389509,
+        "elapsed_s": 18.51836862500204,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 208,
+        "source_timestamp": 1792941661.4904783,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0005416026824328778,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941661.976743,
+        "elapsed_s": 18.669874666004034,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 209,
+        "source_timestamp": 1792941661.592724,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0004890603239096895,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941662.144991,
+        "elapsed_s": 18.822315833000175,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 211,
+        "source_timestamp": 1792941661.7977216,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0003985979607139533,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941662.337085,
+        "elapsed_s": 18.95874095799809,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 213,
+        "source_timestamp": 1792941662.0053287,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0003240588122057978,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941662.484888,
+        "elapsed_s": 19.132592791000206,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 214,
+        "source_timestamp": 1792941662.1070852,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0002928026874012871,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941662.614356,
+        "elapsed_s": 19.27414433300146,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 215,
+        "source_timestamp": 1792941662.2076926,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0002648736712902659,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941662.8815,
+        "elapsed_s": 19.422052832996997,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 218,
+        "source_timestamp": 1792941662.5094266,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00019614371825289867,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.007465,
+        "elapsed_s": 19.561824625001464,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 219,
+        "source_timestamp": 1792941662.610639,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00017735940219210542,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.139936,
+        "elapsed_s": 19.709048290998908,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 221,
+        "source_timestamp": 1792941662.812781,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00014508189393124527,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.266338,
+        "elapsed_s": 19.88111220800056,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 222,
+        "source_timestamp": 1792941662.9132648,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0001313076481375729,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.394422,
+        "elapsed_s": 20.025171708002745,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 223,
+        "source_timestamp": 1792941663.0146217,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.00011874735900161135,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.5239968,
+        "elapsed_s": 20.16459879100148,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 224,
+        "source_timestamp": 1792941663.1157906,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 0.0001074177501576187,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941663.649909,
+        "elapsed_s": 20.482932375001837,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 226,
+        "source_timestamp": 1792941663.3176527,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 8.796539698923717e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.049628,
+        "elapsed_s": 20.627264082999318,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 229,
+        "source_timestamp": 1792941663.700437,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 6.0306911211436046e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.190015,
+        "elapsed_s": 20.768432333003148,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 230,
+        "source_timestamp": 1792941663.8018172,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 5.4589101692940956e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.3194501,
+        "elapsed_s": 20.911088916000153,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 232,
+        "source_timestamp": 1792941664.003355,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 4.4807626743268456e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.449103,
+        "elapsed_s": 21.083604083003593,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 233,
+        "source_timestamp": 1792941664.1045644,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 4.059086907581658e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.579678,
+        "elapsed_s": 21.223432208003942,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 234,
+        "source_timestamp": 1792941664.2057633,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 3.678037782816453e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.709383,
+        "elapsed_s": 21.364004333001503,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 235,
+        "source_timestamp": 1792941664.3069415,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 3.333730485237593e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      },
+      {
+        "timestamp": 1792941664.968257,
+        "elapsed_s": 21.533678790998238,
+        "phase_id": "recover_gas",
+        "stage": "holding",
+        "source_heartbeat": 238,
+        "source_timestamp": 1792941664.6104987,
+        "quality": "GOOD",
+        "data_age_s": 0.0,
+        "requested": {
+          "PUMP:CMD": 1,
+          "VALVE:CMD": 0,
+          "FLOW:CMD": 0.0,
+          "LEAK:CMD": 0.0
+        },
+        "values": {
+          "PRESSURE:RB": 2.4870997319682365e-05,
+          "FLOW:ACK": 0.0,
+          "PUMP:ACK": 1,
+          "VALVE:ACK": 0
+        }
+      }
+    ],
+    "stop_confirmed": true,
+    "evidence_boundary": "Controller derives observations from supplied snapshots; transport evidence belongs to Studio and the base recording; no hardware validation.",
+    "reason": "All phases recorded",
+    "finished_utc": 1792941665.297184,
+    "duration_s": 21.818448457997874
+  },
+  "last_snapshot": {
+    "timestamp": 1792941665.232568,
+    "values": {
+      "VACUUM": {
+        "MODE": "SIM",
+        "CONNECTED": 1,
+        "OUTPUT:ENABLE": 0,
+        "OUTPUT:ENABLED": 0,
+        "STOP": 0,
+        "STOP:ACK": 1,
+        "FAULT:MODE": 0,
+        "QUALITY": "GOOD",
+        "DATA:AGE": 0.0,
+        "TIMESTAMP": 1792941664.9144106,
+        "HEARTBEAT": 241,
+        "ERROR:TEXT": "",
+        "PUMP:CMD": 0,
+        "VALVE:CMD": 0,
+        "FLOW:CMD": 0.0,
+        "LEAK:CMD": 0.0,
+        "PUMP:ACK": 0,
+        "VALVE:ACK": 0,
+        "FLOW:ACK": 0.0,
+        "PRESSURE:RB": 0.0002019215780979096
+      },
+      "SUPPLY": {
+        "MODE": "SIM",
+        "CONNECTED": 1,
+        "OUTPUT:ENABLE": 0,
+        "OUTPUT:ENABLED": 0,
+        "STOP": 0,
+        "STOP:ACK": 0,
+        "FAULT:MODE": 0,
+        "QUALITY": "GOOD",
+        "DATA:AGE": 0.0,
+        "TIMESTAMP": 1792941664.9144106,
+        "HEARTBEAT": 241,
+        "ERROR:TEXT": "",
+        "VOLTAGE:CMD": 0.0,
+        "CURRENT:LIMIT": 1.0,
+        "LOAD:OHM": 10.0,
+        "RAMP:RATE": 5.0,
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "OFF"
+      },
+      "THERMAL": {
+        "MODE": "SIM",
+        "CONNECTED": 1,
+        "OUTPUT:ENABLE": 0,
+        "OUTPUT:ENABLED": 0,
+        "STOP": 0,
+        "STOP:ACK": 0,
+        "FAULT:MODE": 0,
+        "QUALITY": "GOOD",
+        "DATA:AGE": 0.0,
+        "TIMESTAMP": 1792941664.9144106,
+        "HEARTBEAT": 241,
+        "ERROR:TEXT": "",
+        "SETPOINT:CMD": 22.0,
+        "DISTURBANCE:CMD": 0.0,
+        "KP:CMD": 8.0,
+        "KI:CMD": 0.6,
+        "SETPOINT:ACK": 22.0,
+        "TEMP:RB": 22.0,
+        "HEATER:RB": 0.0,
+        "ERROR:RB": 0.0,
+        "INTEGRAL:RB": 0.0
+      }
+    }
+  },
+  "qt_slot_errors": [],
+  "source_sha256": {
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/projects.py": "36279ed9d6a52d36c96abe4d95a765792b1285feeaebe8ebdd902815d3234076",
+    "epics_lab/lab_ui.py": "b35eb972cc22e2c6071def60ee88c3bc832395e8cfe3ffa7a79124f293e676ad",
+    "epics_lab/lab_client.py": "8d5f900775c7206ee9f2f891f502e7d4390656f31224f0848bd94b4cfa05b78d",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "examples/lab_sim.json": "e468faa5dd0602005a93fa18196815189d3b6a5d70e03beabb4327dba3aa925f",
+    "tools/validate_studio.py": "db1316596fb4e057b9a2ed15af07f4f72ea0bac101f9c5157f835a2fc87de9fd"
+  },
+  "source_changes_during_run": {},
+  "elapsed_s": 36.420389500002784
+}

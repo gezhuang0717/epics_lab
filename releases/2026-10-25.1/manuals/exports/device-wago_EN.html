@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WAGO from supply and terminals to measured I/O</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="device-wago_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">WAGO from supply and terminals to measured I/O</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-a-wago-node-is" id="toc-what-a-wago-node-is">What a
+WAGO node is</a></li>
+<li><a href="#first-working-exercise-exact-controls" id="toc-first-working-exercise-exact-controls">First working exercise:
+exact controls</a></li>
+<li><a href="#identify-and-select-the-terminals" id="toc-identify-and-select-the-terminals">Identify and select the
+terminals</a></li>
+<li><a href="#power-domains-cable-and-load-budget" id="toc-power-domains-cable-and-load-budget">Power domains, cable and
+load budget</a></li>
+<li><a href="#ip-addressing-and-communication-layers" id="toc-ip-addressing-and-communication-layers">IP addressing and
+communication layers</a></li>
+<li><a href="#build-the-real-process-image" id="toc-build-the-real-process-image">Build the real process
+image</a></li>
+<li><a href="#install-software-and-verify-the-boundary" id="toc-install-software-and-verify-the-boundary">Install software and
+verify the boundary</a></li>
+<li><a href="#commission-di-do-ai-and-ao-in-order" id="toc-commission-di-do-ai-and-ao-in-order">Commission DI, DO, AI and
+AO in order</a></li>
+<li><a href="#editable-cable-and-pin-worksheet" id="toc-editable-cable-and-pin-worksheet">Editable cable and pin
+worksheet</a></li>
+<li><a href="#diagnose-a-value-that-is-wrong-or-missing" id="toc-diagnose-a-value-that-is-wrong-or-missing">Diagnose a value that
+is wrong or missing</a></li>
+<li><a href="#measured-acceptance-and-rollback" id="toc-measured-acceptance-and-rollback">Measured acceptance and
+rollback</a></li>
+<li><a href="#whole-system-concept-drawing" id="toc-whole-system-concept-drawing">Whole-system concept
+drawing</a></li>
+<li><a href="#save-reopen-and-hand-off" id="toc-save-reopen-and-hand-off">Save, reopen and hand off</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. Begin with the available simulator
+exercise. Exact owned hardware and physical acceptance remain
+unverified.</p>
+<h1 id="what-a-wago-node-is">What a WAGO node is</h1>
+<p>A node combines a head station, ordered I/O terminals, required
+supply feeds and an end module. The head station translates network data
+to the local I/O bus. A coupler exposes process I/O; a programmable PLC
+may also execute its own logic. Decide who owns outputs before allowing
+an IOC and PLC to write the same channel.</p>
+<h1 id="first-working-exercise-exact-controls">First working exercise:
+exact controls</h1>
+<p>This is a real available software exercise through localhost Channel
+Access. It is not a physical WAGO/iseg/valve/gauge/MFC driver. Start
+with it so that the request→ACK→trend→saved result workflow is
+understood before wiring.</p>
+<ol type="1">
+<li><p>Open <code>Start_Lab_Controls.command</code> in the release
+folder. Opening the window does not start the IOC.</p></li>
+<li><p>Select <strong>DC supply and current limit</strong> and
+<strong>S2 · Current limit</strong>.</p></li>
+<li><p>Click <strong>Start simulation / 开始模拟</strong>, wait for
+connected fresh GOOD data, then <strong>Enable outputs /
+启用输出</strong>.</p></li>
+<li><p>Click <strong>Apply preset / 应用预设</strong>. Settings are: 12
+V request, 0.2 A current limit, 10 ohm load, 5 V/s ramp.</p></li>
+<li><p>After about 2 s the model reaches 2 V, 0.2 A, 0.4 W and CC, while
+the requested voltage remains 12 V.</p></li>
+<li><p>Click <strong>Save my run / 保存本次</strong>, then <strong>Open
+my result / 打开结果</strong>. Copy the actual displayed output path
+into your notebook.</p></li>
+<li><p>Finish with <strong>STOP outputs / 停止输出 → Stop simulation /
+结束模拟</strong>. Use <strong>Reopen saved run / 重开记录</strong> to
+inspect saved data without replay.</p></li>
+</ol>
+<p>Fault practice: select <strong>Freeze sample / 冻结采样 → Apply fault
+/ 应用故障</strong> and observe STALE. Select <strong>Normal / 正常 →
+Apply fault</strong>, wait for fresh data and explicitly enable outputs
+again. A reconnect is never an automatic enable. Save the fault run
+separately and compare quality/timestamps, not just numbers.</p>
+<h1 id="identify-and-select-the-terminals">Identify and select the
+terminals</h1>
+<p>The existing source mentions 750-352; the current official shortlist
+includes 750-362 as a candidate, not an approved replacement. Match the
+actual head and firmware. For the learning bench, the shortlist includes
+750-430 DI, 750-530 DO, 750-468 voltage AI and 750-559 AO, plus
+appropriate feeds/end module. Exact suffixes, current budget and module
+support must be confirmed before ordering.</p>
+<p>750-468 accepts single-ended voltage; it is not an RTD terminal. An
+RTD/thermocouple/current input must match the sensor and exact terminal
+variant. Use only the selected model’s service tool/web configuration;
+do not follow old instructions that mix a fieldbus coupler with a
+different PLC programming environment.</p>
+<h1 id="power-domains-cable-and-load-budget">Power domains, cable and
+load budget</h1>
+<p>Draw system power and field power separately. Some terminals do not
+pass every field-power contact; a correct data-bus connection does not
+prove that a downstream coil has the right supply. Add feeds only where
+required by the actual ordered assembly and permitted current.</p>
+<p>Worked budget example, not a parts specification: if the verified
+head/system demand is 0.20 A and two field loads each require 0.10 A,
+the continuous total is 0.40 A before other loads, losses and
+startup/inrush. The supply must also meet the manufacturer’s head/system
+rules, load transients and fuse coordination. A nominal 5 A supply does
+not make every individual terminal 5 A capable.</p>
+<p>Choose wire cross-section, strip length, ferrules, fusing, shield and
+bonding from the actual drawings. DC common and protective earth have
+different jobs. Where isolation is required, an arbitrary common jumper
+can defeat it.</p>
+<h1 id="ip-addressing-and-communication-layers">IP addressing and
+communication layers</h1>
+<p>The addresses below are a fictional isolated teaching bench, not this
+owner’s network. Use a separate Ethernet adapter/switch and leave the
+office/laboratory control LAN disconnected during this exercise. Do not
+apply these addresses to an existing laboratory. Assign real addresses
+only after the device identities and an unused local subnet are
+verified.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Example only</th>
+<th>Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host / 主机</td>
+<td>192.168.50.10</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>WAGO example / 示例</td>
+<td>192.168.50.20</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>iseg controller example / 示例</td>
+<td>192.168.50.30</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>Gauge bridge example / 规管桥示例</td>
+<td>192.168.50.40</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>Ethernet MFC option / 选装MFC</td>
+<td>192.168.50.50</td>
+<td>255.255.255.0</td>
+</tr>
+</tbody>
+</table>
+<p>In this isolated example leave gateway/DNS blank; a serial-only
+device has no IP address. USB and CAN also do not acquire an IP merely
+because the computer has Ethernet. Use the selected device’s supported
+address tool or web configuration after identifying it. Record MAC,
+model, firmware, IP, mask and ownership; a link LED or ping reply proves
+neither the instrument protocol nor correct channels.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Protocol/service</th>
+<th>Port</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modbus TCP</td>
+<td>502/TCP</td>
+<td>IOC to verified WAGO/process device</td>
+</tr>
+<tr class="even">
+<td>Channel Access default</td>
+<td>5064 TCP/UDP;5065 beacons/repeater</td>
+<td>Client to IOC, not direct Modbus</td>
+</tr>
+<tr class="odd">
+<td>Kit simulator</td>
+<td>6064/6065 loopback</td>
+<td>Current first-lesson config</td>
+</tr>
+<tr class="even">
+<td>LAB/Studio simulator</td>
+<td>6074/6075 loopback</td>
+<td>Current lab_sim.json</td>
+</tr>
+<tr class="odd">
+<td>Native ZERO1</td>
+<td>6264/6265 loopback</td>
+<td>Bounded authored check; owned children stop</td>
+</tr>
+<tr class="even">
+<td>SNMP default</td>
+<td>161/UDP</td>
+<td>Only when selected controller supports SNMP</td>
+</tr>
+<tr class="odd">
+<td>Serial bridge TCP</td>
+<td>Configured, not universal</td>
+<td>Old source 4001 is not a new default</td>
+</tr>
+</tbody>
+</table>
+<p>Inspect the chosen adapter in macOS System Settings → Network or the
+Linux network settings. Set only the isolated adapter, not Wi-Fi or a
+shared control interface. On macOS
+<code>networksetup -listallhardwareports</code> lists adapters; on Linux
+<code>ip -br addr</code> displays configured interfaces. These are
+diagnostic commands, not an instruction to reconfigure a production
+network.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Only after assigning this example to an isolated bench:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ping</span> <span class="at">-c</span> 2 192.168.50.20</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nc</span> <span class="at">-vz</span> <span class="at">-w</span> 2 192.168.50.20 502</span></code></pre></div>
+<p>Expected: a reachable verified bench node may answer ping and accept
+TCP 502. Some devices disable ping. A timeout is a network/service
+diagnostic, not permission to try random registers, reset firmware or
+enable outputs. No physical network command was executed for this
+guide.</p>
+<h1 id="build-the-real-process-image">Build the real process image</h1>
+<p>Never derive addresses just from front-panel channel count. For each
+ordered module record its input/output words or bits, optional
+status/control bytes, alignment and any special registers. Record Modbus
+function, PDU start address, length, data type, status mask and scale
+for each block. The address displayed as 40001 in some documents is not
+automatically the driver start 40001.</p>
+<p>The inherited source has 81 observed map declarations across
+different historical families. These remain evidence of old
+configurations, not approved addresses for this node. Numeric datatype 0
+must be resolved against the chosen driver release. Output-image
+readback is an echo, not a measured voltage or valve position.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Position</th>
+<th>Actual module/suffix</th>
+<th>Input/output width</th>
+<th>FC/start/length</th>
+<th>Status/scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<h1 id="install-software-and-verify-the-boundary">Install software and
+verify the boundary</h1>
+<p>The following commands run authored software checks and source
+processing only. They do not execute the imported server startup scripts
+and do not contact hardware. Run them from the current release,
+preserving the earlier receipts.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/validate_zero1.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>Expected evidence: native ZERO1 PASS covers disabled startup,
+explicit enable, calculated echo, native ao limit, STOP, restart without
+replay, CSV reopen and owned-process cleanup. The 12 profile preflight
+passes disconnected contracts and explicitly rejects physical I/O. The
+22/22 pinned-asyn macro result is database macro expansion only. None of
+these is a physical-device pass.</p>
+<p><a href="../../integration/evidence/ZERO1_IOC_CHECK.json">ZERO1
+receipt</a> · <a href="../../integration/evidence/SERVER_PREFLIGHT.json">12 profile
+receipt</a> · <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">Macro
+receipt</a></p>
+<p><a href="future-installation_EN.html">Traditional EPICS software
+installation, pinned source build and first IOC</a></p>
+<h1 id="commission-di-do-ai-and-ao-in-order">Commission DI, DO, AI and
+AO in order</h1>
+<p>DI: with outputs disconnected, apply only the rated switch/contact
+circuit and record both states. Prove the selected raw bit belongs to
+that physical terminal; toggle one input at a time.</p>
+<p>DO: start with a rated indicator or dummy driver. Verify startup OFF,
+explicit enable, ON, OFF and STOP using a meter/indicator. Check
+per-channel/total current and suppression for any inductive load.</p>
+<p>AI: inject a known reference within the approved input type and
+record raw/status/engineering values at zero, midrange and high
+reference. Single-ended channels need the specified common reference and
+allowed common-mode range.</p>
+<p>AO: disconnect actual supplies. Measure a known approved low output
+with an independent DMM, then a midrange point; stop and restart to
+confirm zero/inactive behavior. Do not assume 12 bit resolution means
+the raw word is 0..4095; the module may align data/status
+differently.</p>
+<p>Only after these steps connect an external instrument through its
+verified analog interface, including enable, monitor and interlock
+semantics. A signal cable must not defeat galvanic isolation or connect
+an unexpected power rail.</p>
+<h1 id="editable-cable-and-pin-worksheet">Editable cable and pin
+worksheet</h1>
+<p>Use the actual connector mating-face drawing, not cable colour alone.
+A plug viewed from the wire side may mirror the device view. Record both
+cable ends and continuity before applying power. The UNVERIFIED fields
+below are intentional; no source-family pin is approved for an
+unidentified owned device.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>From connector/pin</th>
+<th>To connector/pin</th>
+<th>Signal/supply</th>
+<th>Evidence/reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System 24 V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>System 0 V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Field 24 V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Field 0 V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Protective bonding</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>DI channel</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>DO channel</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>AI signal/common</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>AO signal/common</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Shield</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Ethernet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../integration/worksheets/device-wago.csv">Download the
+editable CSV</a>.</p>
+<h1 id="diagnose-a-value-that-is-wrong-or-missing">Diagnose a value that
+is wrong or missing</h1>
+<p>No link: check the selected adapter, cable, power and one unused IP.
+TCP 502 refused: confirm the correct head/service, not CA settings.
+Protocol timeout: check unit ID, function, block length and supported
+addressing; do not scan arbitrary blocks. Plausible but wrong value:
+inspect raw word, status bits, signedness, word order and scale before
+changing calibration. Wrong output: STOP and verify the physical channel
+map with all process loads disconnected.</p>
+<p>A software freeze, actual cable loss, head reboot and IOC restart are
+different tests. Save each result with source timestamp and quality.
+Unknown, invalid or stale data inhibits dependent new output requests.
+Reconnect never re-enables the output or restores the last setpoint.</p>
+<h1 id="measured-acceptance-and-rollback">Measured acceptance and
+rollback</h1>
+<p>The rows below are the physical acceptance sheet for WAGO. Define
+numerical tolerances and a maximum stop deadline from the exact
+equipment before the run. A software ACK or register echo cannot fill
+the independent-measurement column.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Required evidence</th>
+<th>Current physical status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity</td>
+<td>Model/suffix, serial, firmware, photo, manual revision, approved
+range</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Wiring</td>
+<td>Both connector views, pins, polarity, continuity, supply, isolation,
+driver/load</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Initial state</td>
+<td>Inactive output; actual feedback checked before explicit enable</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Read-only</td>
+<td>Identity/status plus known reference; units and quality checked</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Normal request</td>
+<td>Only one approved low energy request; independent feedback
+compared</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Fault</td>
+<td>Invalid/stale/disconnect/partial reply/late acknowledgement; new
+dependent requests inhibited</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>STOP</td>
+<td>Bounded cancel/stop confirmed independently; unconfirmed stop
+reported</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="even">
+<td>Restart</td>
+<td>No automatic enable or output replay; file reopening read-only</td>
+<td>NOT RUN</td>
+</tr>
+<tr class="odd">
+<td>Evidence</td>
+<td>Raw data, commands, quality/timestamps, source/configuration hashes,
+operator, date, tolerance</td>
+<td>NOT RUN</td>
+</tr>
+</tbody>
+</table>
+<p>Do not erase a failed trial or relabel a model test as measured
+hardware. Preserve the previous working profile, correct only the
+affected working copy, rerun the affected cases and add a new dated
+receipt.</p>
+<h1 id="whole-system-concept-drawing">Whole-system concept drawing</h1>
+<p>These editable concept diagrams show interface roles. They are not
+pinout, supply, pressure or safety approval; the exact owned-device
+worksheet governs physical wiring.</p>
+<figure>
+<svg alt="Concept only - physical connections unverified" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#276879"></path></marker></defs>
+<rect width="1200" height="700" fill="white"></rect>
+<style>text{font-family:Arial,"Songti SC",sans-serif;fill:#193541} .title{font-size:29px;font-weight:bold} .main{font-size:22px;font-weight:bold} .sub{font-size:18px} .note{font-size:19px}</style>
+<text x="35" y="45" class="title">First WAGO bench: dummy loads and meter check / 首次低能台架</text>
+<text x="35" y="78" class="note">CONCEPT / 概念图 · exact model, pinout and physical commissioning unverified / 实物未验</text>
+<path d="M310,197 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="319.9" y="164.0" width="135.20000000000002" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="185.0" text-anchor="middle" class="sub">Ethernet / 502</text>
+<path d="M735,197 L880,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="731.1" y="164.0" width="152.8" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="185.0" text-anchor="middle" class="sub">Internal I/O bus</text>
+<path d="M310,452 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="289.1" y="291.5" width="196.8" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="312.5" text-anchor="middle" class="sub">Verify supply domains</text>
+<path d="M880,197 L735,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="700.3" y="291.5" width="214.4" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="312.5" text-anchor="middle" class="sub">0..10V only, if matched</text>
+<path d="M1015,244 L1015,405" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="951.8" y="291.5" width="126.4" height="27" rx="3" fill="white"></rect>
+<text x="1015.0" y="312.5" text-anchor="middle" class="sub">Ordered stack</text>
+<rect x="40" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="186" text-anchor="middle" class="main">PC / local IOC</text>
+<text x="175" y="218" text-anchor="middle" class="sub">电脑与本机IOC</text>
+<rect x="465" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="186" text-anchor="middle" class="main">750-362 candidate</text>
+<text x="600" y="218" text-anchor="middle" class="sub">候选耦合器</text>
+<rect x="880" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="186" text-anchor="middle" class="main">DI / DO / AI / AO</text>
+<text x="1015" y="218" text-anchor="middle" class="sub">完整有序端子表</text>
+<rect x="40" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="441" text-anchor="middle" class="main">Enclosed 24V supply</text>
+<text x="175" y="473" text-anchor="middle" class="sub">封闭限流电源</text>
+<rect x="465" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="441" text-anchor="middle" class="main">Meter + dummy input</text>
+<text x="600" y="473" text-anchor="middle" class="sub">电表与模拟输入</text>
+<rect x="880" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="441" text-anchor="middle" class="main">750-600 end module</text>
+<text x="1015" y="473" text-anchor="middle" class="sub">端站模块</text>
+<text x="35" y="610" class="note">Candidate terminals:750-430 DI,750-530 DO,750-468 voltage AI,750-559 AO; verify every suffix.</text>
+<text x="35" y="638" class="note">Do not infer register offsets or terminal numbers from this diagram / 不由此图推断地址或针脚。</text>
+<text x="35" y="666" class="note">24V field I/O is not Pi3.3V GPIO; independent meter reading is not an AO register echo.</text>
+</svg>
+<figcaption aria-hidden="true">Concept only - physical connections
+unverified</figcaption>
+</figure>
+<h1 id="save-reopen-and-hand-off">Save, reopen and hand off</h1>
+<p>Record the actual saved result folder, source/configuration versions,
+requests, acknowledgements, measured feedback, units, quality and source
+UTC. In Studio, Save/Open/Reopen controls may be below the plots: scroll
+the main content when necessary. Reopening an existing run is read-only
+and must not write hardware or replay outputs. Keep the original and
+failed receipts together with a new dated acceptance sheet.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>device-wago</code>. <a href="../../integration/SYSTEM_MANUAL_CATALOGUE.json">System
+catalogue</a> · <a href="../../integration/SYSTEM_PRODUCTS.json">Product
+verification</a></p>
+<p>Source hashes bind the current model/UI/configuration, check receipts
+and diagrams. Conceptual diagrams, source inspection, simulation, native
+softIOC and physical measurements have separate status. The previous 14
+integration guides remain unchanged.</p>
+</body>
+</html>

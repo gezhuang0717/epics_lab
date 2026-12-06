@@ -1,0 +1,4 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ao.template"{pattern
+{P,           R,           PORT,            OFFSET,  BITS,   EGUL,   EGUF, PREC, DRVH}
+{Offline,    SparkSource:ISet,  Offline_AO,  19, 15, 0, 20, 3, 20}
+}

@@ -1,0 +1,1091 @@
+{
+  "schema_version": "1.0",
+  "release": "2026-10-23.2",
+  "generated_utc": "2026-10-23T01:13:01.739468+00:00",
+  "case_count": 41,
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "formats_requested": [
+    "html",
+    "md"
+  ],
+  "export_scope": "all",
+  "export_languages": [
+    "en",
+    "zh"
+  ],
+  "free_bytes_before_build": 9816768512,
+  "inputs": [
+    {
+      "path": "docs/ADAPTERS_EN.md",
+      "sha256": "b0402861252f3dfff48300def0d17373d23f70d6e8f63e527ed3043b9da2a358"
+    },
+    {
+      "path": "docs/ADAPTERS_ZH.md",
+      "sha256": "42766c776d34d4862f16ea17e32f4c77622aa47eeb421cc06523a6450d1193b9"
+    },
+    {
+      "path": "docs/content/FIRST_STEPS_EN.md",
+      "sha256": "83d0743538470c911e5dd9d5bb7fbed9ec84ccd8fa8a97d586b2177cc197f0a2"
+    },
+    {
+      "path": "docs/content/FIRST_STEPS_ZH.md",
+      "sha256": "26db95a48ea082666a1a50f94cf0c7c8e276df48578ae52a1e7394d3d9cedc7d"
+    },
+    {
+      "path": "docs/content/HANDBOOK_EN.md",
+      "sha256": "badba0477ef08a0de04d5e669c08edc0b7b88e113e6e016171dfee08c6e0ded8"
+    },
+    {
+      "path": "docs/content/HANDBOOK_ZH.md",
+      "sha256": "2654d3a8c1c60fdae7ff4e0575547fabc556da3008f7d54bec292c88c73f9166"
+    },
+    {
+      "path": "docs/principles.json",
+      "sha256": "fcea3e3877a9fd9d13585e7dd583536fc0552402ebc1bd26110243e4b1046a42"
+    },
+    {
+      "path": "epics_lab/catalogue.py",
+      "sha256": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8"
+    },
+    {
+      "path": "epics_lab/data/cases.json",
+      "sha256": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c"
+    },
+    {
+      "path": "epics_lab/model.py",
+      "sha256": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d"
+    },
+    {
+      "path": "epics_lab/ui.py",
+      "sha256": "3178952b10adb1f3a9d653d531d61fe8a710e516b80ce690266169a83c0caf34"
+    },
+    {
+      "path": "tools/build_beginner.py",
+      "sha256": "4cb634661f0a7ed08fa70923b66622af04cb249907e132916c2105f49d0e064c"
+    },
+    {
+      "path": "tools/build_docs.py",
+      "sha256": "4b488fcdf1cbdcba838e8d0cf2dcb75d3900ab07fd25aca1e8dd85e60240c186"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/exports/HANDBOOK_EN.docx",
+      "bytes": 122245,
+      "sha256": "2f40a0a8794516d7771b66e1e28d6e2be9d64941db7a4cee01839eb6184df8ea"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_EN.pdf",
+      "bytes": 467054,
+      "sha256": "31e02aa1f55ceb1a11ae05a993a2afb935aa74f8d37a8ec612ebde682be60c23"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_EN.tex",
+      "bytes": 315104,
+      "sha256": "d5dff4d27fd6f6213f98e341c683da2737cf6821abe735611789b52081d3d157"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.docx",
+      "bytes": 116569,
+      "sha256": "ca57fa9d46353ac0bbdf3b4421d21f9ea633a3862c35e1fe3ef5d931ac175e20"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.pdf",
+      "bytes": 655231,
+      "sha256": "949d1c00ab649b39fc39a1b637ebaf5085076e68bde73fcd28c2cd5c4df47ddb"
+    },
+    {
+      "path": "docs/exports/HANDBOOK_ZH.tex",
+      "bytes": 283549,
+      "sha256": "0cb741c4af06f872e412b4d550d1a754e346299aca2b361824e33622fe539e43"
+    },
+    {
+      "path": "docs/generated/HANDBOOK_EN.md",
+      "bytes": 238874,
+      "sha256": "369fbbbdd4a52ada4047f556ac63af17e5320450dc1d75d588708ab95cc18331"
+    },
+    {
+      "path": "docs/generated/HANDBOOK_ZH.md",
+      "bytes": 204739,
+      "sha256": "57d7629edcdc944ee75d3e113799a1b6e917d5f6895e86ab8f8667992c652744"
+    },
+    {
+      "path": "docs/lessons/CASE_10_EN.md",
+      "bytes": 5144,
+      "sha256": "8a6894d8c1f6c441f6befab5a4c119aa6d081986ea1fd70adaa80045e7ddbcda"
+    },
+    {
+      "path": "docs/lessons/CASE_10_ZH.md",
+      "bytes": 4435,
+      "sha256": "001f292f596fbdbcc25dbdb24a731b62ac9def657ad1260bebffe9da2cb52c44"
+    },
+    {
+      "path": "docs/lessons/CASE_11_EN.md",
+      "bytes": 5157,
+      "sha256": "da887d1c2f4ef0126acbd5e64851c05dd8724793b976bdcf3429b8f7f224089b"
+    },
+    {
+      "path": "docs/lessons/CASE_11_ZH.md",
+      "bytes": 4440,
+      "sha256": "a065c8e190a434e303f3d2d43e89c797bf4ad72d067e519ec2358d439e05946c"
+    },
+    {
+      "path": "docs/lessons/CASE_12_EN.md",
+      "bytes": 5216,
+      "sha256": "ccd1e5a3f67655821767d697a47afe8090ab49c8fc5607a55c35585b749e0fbe"
+    },
+    {
+      "path": "docs/lessons/CASE_12_ZH.md",
+      "bytes": 4516,
+      "sha256": "3191953f516c1eea773e5e3e6bb420610c60c63d04697669e04ba9dcefce9c73"
+    },
+    {
+      "path": "docs/lessons/CASE_13_EN.md",
+      "bytes": 4844,
+      "sha256": "9cc852588b8c6a4610dcb5e37b3cf2fc419f600646e48d3030efa82faa41e8f2"
+    },
+    {
+      "path": "docs/lessons/CASE_13_ZH.md",
+      "bytes": 4182,
+      "sha256": "a99d82869ad377b2c20aa950322eb9d5a84ccd06da6bf06c5be1917f6cb627bc"
+    },
+    {
+      "path": "docs/lessons/CASE_14_EN.md",
+      "bytes": 4999,
+      "sha256": "ac81b1e4a18fa1b24b9527b83703876f4aab60c0d1b4acbf1334336e9b1e6673"
+    },
+    {
+      "path": "docs/lessons/CASE_14_ZH.md",
+      "bytes": 4326,
+      "sha256": "05da3b8022885ba2aecba0ffa462830a0fba4b0e5c6f5a0e06f6ecf5c846d02f"
+    },
+    {
+      "path": "docs/lessons/CASE_15_EN.md",
+      "bytes": 4955,
+      "sha256": "f3e368b9257222bd774acee0c6a448a048d613dd148291eae16ae84a8fb2e35f"
+    },
+    {
+      "path": "docs/lessons/CASE_15_ZH.md",
+      "bytes": 4261,
+      "sha256": "7e5e70d6083af9b76b4aef6d12458dd2934b6d57062903b4c2a7e00a1c800b7a"
+    },
+    {
+      "path": "docs/lessons/CASE_16_EN.md",
+      "bytes": 5002,
+      "sha256": "04d97f35633b916804a9e9e36bfb90a44e0c863d175227e375de3efeee0f9a7d"
+    },
+    {
+      "path": "docs/lessons/CASE_16_ZH.md",
+      "bytes": 4349,
+      "sha256": "7e143aed8e34dd20f186b39d241e1b18fd8d069ef5441079ccb54dd9661f239d"
+    },
+    {
+      "path": "docs/lessons/CASE_17_EN.md",
+      "bytes": 5304,
+      "sha256": "3c97ff76891b13478d5e94eac3ae8fbdd144d00fbb6b9b33c9779135b46c775f"
+    },
+    {
+      "path": "docs/lessons/CASE_17_ZH.md",
+      "bytes": 4609,
+      "sha256": "e85acf493ce85f18852223d86be1f8d4d9eb95db6c385035f1135e472e9fba79"
+    },
+    {
+      "path": "docs/lessons/CASE_18_EN.md",
+      "bytes": 5003,
+      "sha256": "97dce21738d4d894372a5fbee88ead94fabddb1cc166366b767ad532fc93be0e"
+    },
+    {
+      "path": "docs/lessons/CASE_18_ZH.md",
+      "bytes": 4328,
+      "sha256": "c3ac2921e7ee61ee2da2d578b3fc50d38061da16c579768a6d9c3b6b2cddbab8"
+    },
+    {
+      "path": "docs/lessons/CASE_19_EN.md",
+      "bytes": 4753,
+      "sha256": "bfdbe0a2566ca1bc446dd6211a13a58c6790482606bf031d0e3449af38daf9bc"
+    },
+    {
+      "path": "docs/lessons/CASE_19_ZH.md",
+      "bytes": 4076,
+      "sha256": "4bc8101900fe76cbc1db9147eb4b92867af3523e14123e4fd9bcd3d8dec1a622"
+    },
+    {
+      "path": "docs/lessons/CASE_1_EN.md",
+      "bytes": 5263,
+      "sha256": "5ad4fbb9b69fc6848a4458e068e274490906c1b9f75f9108887e0a996da4a462"
+    },
+    {
+      "path": "docs/lessons/CASE_1_ZH.md",
+      "bytes": 4554,
+      "sha256": "a81415c2e856ed5c9dbb5559840ad3326d7194ab6bd44dda50acef250561f006"
+    },
+    {
+      "path": "docs/lessons/CASE_20_EN.md",
+      "bytes": 4837,
+      "sha256": "8775b778e052ae2a0976342270b4cb0af0ce3185c96c2a4afacd229413a1909d"
+    },
+    {
+      "path": "docs/lessons/CASE_20_ZH.md",
+      "bytes": 4166,
+      "sha256": "c838932e847e301d8bd2e3859e9bb9213afff6a290776d9d8b30484c1389f70b"
+    },
+    {
+      "path": "docs/lessons/CASE_21_EN.md",
+      "bytes": 5219,
+      "sha256": "70b270d2b38ed8bba1f86199317a650d8be92cadd12c2804c07141acceb327e2"
+    },
+    {
+      "path": "docs/lessons/CASE_21_ZH.md",
+      "bytes": 4512,
+      "sha256": "4cd2b431867407221fdc532d54b57278462cabf58e6d4a91217041744984f147"
+    },
+    {
+      "path": "docs/lessons/CASE_22_EN.md",
+      "bytes": 5013,
+      "sha256": "c11b0f1b8617e3451b59b41dbb9d15ce89f8d011324da3a3adacfd818b0388a3"
+    },
+    {
+      "path": "docs/lessons/CASE_22_ZH.md",
+      "bytes": 4317,
+      "sha256": "6f192d3064c6e9e377a357176818d0f223076cf9ca53ee4bcc544eefd1d663d9"
+    },
+    {
+      "path": "docs/lessons/CASE_23_EN.md",
+      "bytes": 5095,
+      "sha256": "81d9a5b7410339f297345338e0aa41c6e744efde0260a5d7f9e91fc7d007b280"
+    },
+    {
+      "path": "docs/lessons/CASE_23_ZH.md",
+      "bytes": 4389,
+      "sha256": "1afa5526be24b6dcb404dd1fa989c965e9bd6a26880bf0811088d0e4817dbcfc"
+    },
+    {
+      "path": "docs/lessons/CASE_24_EN.md",
+      "bytes": 4990,
+      "sha256": "69c8f9da0821a4d71c6d3c8d5811dd80f419f67d6a8399c607e0efd217ef1eda"
+    },
+    {
+      "path": "docs/lessons/CASE_24_ZH.md",
+      "bytes": 4309,
+      "sha256": "aad55f7f8ce7f130a2da9a9669ed88efc3ea56dda96dc2cbf29b85d32416a957"
+    },
+    {
+      "path": "docs/lessons/CASE_25_EN.md",
+      "bytes": 4969,
+      "sha256": "367ae575b27c6a8dacc39ef8eea98448d63731d1f320ba2ac86c4ac573898b55"
+    },
+    {
+      "path": "docs/lessons/CASE_25_ZH.md",
+      "bytes": 4317,
+      "sha256": "f703150148b79366352d0b5542eb1f94cf047c1d394ddccc8eaa5e4e6c0bad65"
+    },
+    {
+      "path": "docs/lessons/CASE_26_EN.md",
+      "bytes": 4928,
+      "sha256": "f61d7e822466b573827ce3991d26404c854b339e6b68e7cc990a0ba6d77f1409"
+    },
+    {
+      "path": "docs/lessons/CASE_26_ZH.md",
+      "bytes": 4212,
+      "sha256": "aea718abc27ab8dc75dff8c141dc77d44b818230f789b5860587d4d3eaa81db7"
+    },
+    {
+      "path": "docs/lessons/CASE_27_EN.md",
+      "bytes": 4868,
+      "sha256": "06868d2af33def737eb1c5afc7d6090f2421795df168e11733d79cb9c60b26d8"
+    },
+    {
+      "path": "docs/lessons/CASE_27_ZH.md",
+      "bytes": 4133,
+      "sha256": "0787f3771fe8a226ef501c7dda95190d8b1b4f473fa780e7d97fe3b1ab1393d9"
+    },
+    {
+      "path": "docs/lessons/CASE_28_EN.md",
+      "bytes": 4777,
+      "sha256": "d8d17fd7395c0288abf892b278652fc2b086d933d30db2ccfffe6e7f1cf4ee20"
+    },
+    {
+      "path": "docs/lessons/CASE_28_ZH.md",
+      "bytes": 4063,
+      "sha256": "6113c22618630fbf3832b96a1ade7fc2159ee6c636086cea04a170a13701da4d"
+    },
+    {
+      "path": "docs/lessons/CASE_29_EN.md",
+      "bytes": 5204,
+      "sha256": "3928b449b238b85f96698e28fb0c4de9eeb713e23cbe2b107e57ae463c806bc0"
+    },
+    {
+      "path": "docs/lessons/CASE_29_ZH.md",
+      "bytes": 4457,
+      "sha256": "4c2572d54b15aac8b67fbe97d5b5c9b10fc4428a546cf1374cbc094db36bc701"
+    },
+    {
+      "path": "docs/lessons/CASE_2_EN.md",
+      "bytes": 5120,
+      "sha256": "a705a30ad7508ea308a8388cce72b215dd0a033386af17d590aa6e0725934ad8"
+    },
+    {
+      "path": "docs/lessons/CASE_2_ZH.md",
+      "bytes": 4357,
+      "sha256": "d321be8a825ec6a1caa69df9b38d12a68f777078524b55492bb07d579ed1d50f"
+    },
+    {
+      "path": "docs/lessons/CASE_30_EN.md",
+      "bytes": 4971,
+      "sha256": "2cd21095d788f720b618f120838793ccf67632994837433aa996e1492b53f270"
+    },
+    {
+      "path": "docs/lessons/CASE_30_ZH.md",
+      "bytes": 4231,
+      "sha256": "592069ec462b12f45ad8ef05d9db206d045a54096fac31f271c01f59c9ce980d"
+    },
+    {
+      "path": "docs/lessons/CASE_31_EN.md",
+      "bytes": 5172,
+      "sha256": "b902fc1b448eae86216f1c414428a40c092ab72808e3e8e5d3e302e43d9030f6"
+    },
+    {
+      "path": "docs/lessons/CASE_31_ZH.md",
+      "bytes": 4436,
+      "sha256": "4dce6042fec2a9a9fd7a9621a4c912aeec57773fd340a52aab69c6d9e086f8a4"
+    },
+    {
+      "path": "docs/lessons/CASE_32_EN.md",
+      "bytes": 5182,
+      "sha256": "2cf3baf757016e7ce9e33460d265746177e5eafa6a909a8b712149353c452e4f"
+    },
+    {
+      "path": "docs/lessons/CASE_32_ZH.md",
+      "bytes": 4448,
+      "sha256": "40881f92dbd0b9e1d7583898cd2ceb8cd53ff5748004de70e84175d1d5733e83"
+    },
+    {
+      "path": "docs/lessons/CASE_33_EN.md",
+      "bytes": 4801,
+      "sha256": "cb5158b3f1d75351af4d6842414130b796bf717e9c885a9f78a1da84e1282968"
+    },
+    {
+      "path": "docs/lessons/CASE_33_ZH.md",
+      "bytes": 4089,
+      "sha256": "1f4eabe0f72da312626074859f2f66cb973eeecd3e375794f3d31bdd5a7ef687"
+    },
+    {
+      "path": "docs/lessons/CASE_34_EN.md",
+      "bytes": 5199,
+      "sha256": "d25cf5d8e946c7852d227a71ab48df9d9eb3f0cd793123a59f4b11cb7fcfc68c"
+    },
+    {
+      "path": "docs/lessons/CASE_34_ZH.md",
+      "bytes": 4490,
+      "sha256": "2857d6f7535cd16cf441eff3cc95fe1b815de970659d7d99d4f40475ccf78479"
+    },
+    {
+      "path": "docs/lessons/CASE_35_EN.md",
+      "bytes": 5175,
+      "sha256": "bea0aa4081c3d66e328d5e0f10f8da3d1f7dcd17233984236870bcdf2c1652ee"
+    },
+    {
+      "path": "docs/lessons/CASE_35_ZH.md",
+      "bytes": 4465,
+      "sha256": "4838ee702a79295618862ec8546187ff8df011a41b6ab2d6ad62a61c2c00f5d0"
+    },
+    {
+      "path": "docs/lessons/CASE_36_EN.md",
+      "bytes": 5417,
+      "sha256": "52eb2a4799c8bb0762817ddc610648d9d5533285bee9e9f49d1b6db9fa7ec8b7"
+    },
+    {
+      "path": "docs/lessons/CASE_36_ZH.md",
+      "bytes": 4673,
+      "sha256": "fb1660aceb9b3e275aec820fb29ca428304eeeb75001024fa2ef268754ba45ad"
+    },
+    {
+      "path": "docs/lessons/CASE_37_EN.md",
+      "bytes": 5020,
+      "sha256": "dc44f7db9919939464b5b2b27bb55bb23a3f5efd71ddba78eed49b761963aa43"
+    },
+    {
+      "path": "docs/lessons/CASE_37_ZH.md",
+      "bytes": 4317,
+      "sha256": "0728cbadcf8f09660f02cbe5dfc65467bd58567cc8fe593bdfa3f5b052fe42a2"
+    },
+    {
+      "path": "docs/lessons/CASE_38_EN.md",
+      "bytes": 5486,
+      "sha256": "a3e7d588515214442dc380ccdf99119ade57949e54f0f96f95e94c454349aabb"
+    },
+    {
+      "path": "docs/lessons/CASE_38_ZH.md",
+      "bytes": 4763,
+      "sha256": "16c9162510be78ea19a93b97ce3496498f8abc9fd89ed09eaa0fa4d21857ccc0"
+    },
+    {
+      "path": "docs/lessons/CASE_39_EN.md",
+      "bytes": 4958,
+      "sha256": "ff6ba63b6eceaa227b22535382388ef27322f2e3b7c31dd1dd05a937a2c2d736"
+    },
+    {
+      "path": "docs/lessons/CASE_39_ZH.md",
+      "bytes": 4250,
+      "sha256": "c010ffade3ef6b17b5908fab34a9a6beec53ebd4ef9de23d7a0e2ff3a05b5de9"
+    },
+    {
+      "path": "docs/lessons/CASE_40_EN.md",
+      "bytes": 5353,
+      "sha256": "24f1a1549329f9a73bbbdd117a09ca13f5d3a6aea4a2dae8df0c2ab9429769fd"
+    },
+    {
+      "path": "docs/lessons/CASE_40_ZH.md",
+      "bytes": 4585,
+      "sha256": "68c343f86d4c88c400a9d81d8eb65c17444b71b1703f834162ca870af5b1d867"
+    },
+    {
+      "path": "docs/lessons/CASE_41_EN.md",
+      "bytes": 5725,
+      "sha256": "03b42139bb759a154172cb98ff348fa87f4ccf4c87775f3551db082a0daf2524"
+    },
+    {
+      "path": "docs/lessons/CASE_41_ZH.md",
+      "bytes": 4921,
+      "sha256": "e8f48bdb7808a0cc798fbc1a88e975bd62c99c49ca64a2669c2c4b2f2cdd4b2c"
+    },
+    {
+      "path": "docs/lessons/CASE_4_EN.md",
+      "bytes": 4933,
+      "sha256": "00d7f34b1c99939a258dda72f27b378cc5126aefb7496abf2b09e3ca32dc38c2"
+    },
+    {
+      "path": "docs/lessons/CASE_4_ZH.md",
+      "bytes": 4212,
+      "sha256": "5cdb99bec2abb872eb5def5d76a58089b5d33519c998fcdee3120b848ac8c17c"
+    },
+    {
+      "path": "docs/lessons/CASE_5_EN.md",
+      "bytes": 5067,
+      "sha256": "a4f20352284f6a1c2831da931d61cda133c27b484be59e16fb8743f6d62a0dbd"
+    },
+    {
+      "path": "docs/lessons/CASE_5_ZH.md",
+      "bytes": 4327,
+      "sha256": "17778f2a6b6ea133e7e6f238fc58d84c99ca226598add6af81bd76567e503355"
+    },
+    {
+      "path": "docs/lessons/CASE_6_EN.md",
+      "bytes": 5214,
+      "sha256": "8cae1b869148e447f234216a98be1c53b7730e1335e3a381fba5d3a0aaabcf33"
+    },
+    {
+      "path": "docs/lessons/CASE_6_ZH.md",
+      "bytes": 4481,
+      "sha256": "b0946c07b8bfce5b1423cfe924a16db926752894ccce0e1298d8f7d376def8d7"
+    },
+    {
+      "path": "docs/lessons/CASE_7_EN.md",
+      "bytes": 5091,
+      "sha256": "ece8c6fb3429b0a47dbf116102fc8a4a5dfa3224452f2ab8e91c82c8c152a595"
+    },
+    {
+      "path": "docs/lessons/CASE_7_ZH.md",
+      "bytes": 4369,
+      "sha256": "4c64f319beaf3a2b335077e5ef0a6e6b0cdcbd2df85ea1a43b234241d978176f"
+    },
+    {
+      "path": "docs/lessons/CASE_8_EN.md",
+      "bytes": 5147,
+      "sha256": "ad6290e2ef6bf2d5f14b35bbe9bc3c340e7739efb813f6aa852291a22ffc7733"
+    },
+    {
+      "path": "docs/lessons/CASE_8_ZH.md",
+      "bytes": 4383,
+      "sha256": "a90ddd15265f9fddb7afa269083f7c79c46935ed69b75708b2a65c6a6481f750"
+    },
+    {
+      "path": "docs/lessons/CASE_9-1_EN.md",
+      "bytes": 4889,
+      "sha256": "25616be169034b22711ec06485a24e57b9b75e40cb88143378ffc08d1303eb01"
+    },
+    {
+      "path": "docs/lessons/CASE_9-1_ZH.md",
+      "bytes": 4144,
+      "sha256": "18975076d5e82157182f79012df6fb936bfe16ed3bfdca024be935a3171aa4dc"
+    },
+    {
+      "path": "docs/lessons/CASE_9-2_EN.md",
+      "bytes": 5127,
+      "sha256": "ddd42d3f8b04ed13f5370e3f789147538369a99512409dbcef781641462464b7"
+    },
+    {
+      "path": "docs/lessons/CASE_9-2_ZH.md",
+      "bytes": 4359,
+      "sha256": "2cbb9a52c7e4d9b8e777db9f8b1290d73b975ae37b5b1de0bd7c1500ff3363ad"
+    },
+    {
+      "path": "site/adapters_en.html",
+      "bytes": 19812,
+      "sha256": "1cfa19463bef31c3f5db0a1ca5477865bac07a75f7ea39becd3b825194f43153"
+    },
+    {
+      "path": "site/adapters_zh.html",
+      "bytes": 18217,
+      "sha256": "26bf8355430862ff133ae2b8812c352188d9db61ad39a95a32dbd46fa60f396e"
+    },
+    {
+      "path": "site/assets/connection_concept.svg",
+      "bytes": 2344,
+      "sha256": "ccd45cee3330f1f56ed8ae7aca0e5da9cc50fc9ef51e957da9c3e51cde42ecf2"
+    },
+    {
+      "path": "site/assets/first-lesson.png",
+      "bytes": 308293,
+      "sha256": "0806debb109f2a2394e1614cbab5eb6c56ca81f0220f4fee88b7fbab63bda76e"
+    },
+    {
+      "path": "site/assets/search-data.js",
+      "bytes": 269893,
+      "sha256": "db696f6141256516beff85ec2a35a06b761821c874620f369c35006b6acb093d"
+    },
+    {
+      "path": "site/assets/site.css",
+      "bytes": 4123,
+      "sha256": "b8bd7e07d8fe15c6568ab4812410ca722f296273fe43cb97f0314508bf5e59c4"
+    },
+    {
+      "path": "site/assets/site.js",
+      "bytes": 1238,
+      "sha256": "6367ff6c4452b636d416c05b28a712289714bb8a21797bc686d710af327b16c8"
+    },
+    {
+      "path": "site/connections_en.html",
+      "bytes": 2033,
+      "sha256": "ff56f319887e17cf583bfd223b2887488a4f3c2e1c03478e6ff1a05d20e3172b"
+    },
+    {
+      "path": "site/connections_zh.html",
+      "bytes": 1901,
+      "sha256": "c7d80eb4bf3a9db4bcc661b0780bc1e909a3e096e8c9abeafab9dc655e24f9b4"
+    },
+    {
+      "path": "site/developer_en.html",
+      "bytes": 2563,
+      "sha256": "851ed3334333314231884c9ddaa71650344e67cc9116cffed3023cffe3f4270f"
+    },
+    {
+      "path": "site/developer_zh.html",
+      "bytes": 2367,
+      "sha256": "eb789cc708be80b3a34407c24572628b44af4b379a0e20a33d8249acc545baf1"
+    },
+    {
+      "path": "site/devices_en.html",
+      "bytes": 6893,
+      "sha256": "e1ca8b059ca0b5a045ee3366abf61ffc8cecf26ab07e2c728571781623d39750"
+    },
+    {
+      "path": "site/devices_zh.html",
+      "bytes": 6780,
+      "sha256": "34c6502eae5bc6c2192bf85882c8fa45025fc24fe761af69b146791388d06c37"
+    },
+    {
+      "path": "site/downloads_en.html",
+      "bytes": 1945,
+      "sha256": "0e3bf6da25f9f3dac306e98ff8f97ad5a7d96ee0d936b1a419d79e9953984783"
+    },
+    {
+      "path": "site/downloads_zh.html",
+      "bytes": 1869,
+      "sha256": "973688e8dba48f0ffcce0b9f7f8b0541476c91a060c0e6233db2ca0eaa87a361"
+    },
+    {
+      "path": "site/evidence_en.html",
+      "bytes": 2439,
+      "sha256": "041c82cc5f7cb8fb5ad5210fbf68b2f8d75d87d3667c05c4e44c268a4a6eefcd"
+    },
+    {
+      "path": "site/evidence_zh.html",
+      "bytes": 2160,
+      "sha256": "39da7cac021b546f3ecfce6d9c7cd2dae3b550db2893ca751606e2b76f847537"
+    },
+    {
+      "path": "site/first-steps_en.html",
+      "bytes": 10421,
+      "sha256": "ac9eb983666df86b2ff0eca24617dbf8d54de551f7a4e608dab8915e990f2ca4"
+    },
+    {
+      "path": "site/first-steps_zh.html",
+      "bytes": 10190,
+      "sha256": "ce3edeb83351347393ac5973735edf2a4a9656efe011c82937f12dac15d1debe"
+    },
+    {
+      "path": "site/handbook_en.html",
+      "bytes": 26606,
+      "sha256": "8310f2d1974b1d91075cc4a927e850d61a71b1552083aa3a9eb55db844f2a96f"
+    },
+    {
+      "path": "site/handbook_zh.html",
+      "bytes": 22997,
+      "sha256": "68260a13bcaee9d5788be85fdd1f5bfbb97cf68b3021a59bed2eba0378a46b9a"
+    },
+    {
+      "path": "site/home_en.html",
+      "bytes": 3154,
+      "sha256": "7aa2554bf5a89f880e495c716b0f5249c9ab457fa94922346690bbfb62e8a12e"
+    },
+    {
+      "path": "site/home_zh.html",
+      "bytes": 3095,
+      "sha256": "c086381a3aacb936b241d969e60a5df090077afa3762a3f9420719bb4040da32"
+    },
+    {
+      "path": "site/index.html",
+      "bytes": 547,
+      "sha256": "4c29641f967690eac291a95d82ab7dc40f09082681f2d395123e55b16872297e"
+    },
+    {
+      "path": "site/lesson-10_en.html",
+      "bytes": 8157,
+      "sha256": "feb8c4f700b92bb45975f6679344ce5214c5bf8587eaad766fbebf418f9ee1f3"
+    },
+    {
+      "path": "site/lesson-10_zh.html",
+      "bytes": 7334,
+      "sha256": "aa544410f9b9459359e774a4bac7b57a7d7bb720b09f95e1a2ec7609c62e1b48"
+    },
+    {
+      "path": "site/lesson-11_en.html",
+      "bytes": 8202,
+      "sha256": "2a5e2058ef52be122b3a9894c73bdb2316758325a713f3410101e4774d384323"
+    },
+    {
+      "path": "site/lesson-11_zh.html",
+      "bytes": 7343,
+      "sha256": "e9bd0d8565f5e36a2e74c8b6237c41d2c8120539ca1886a7375ff5dda032adc8"
+    },
+    {
+      "path": "site/lesson-12_en.html",
+      "bytes": 8182,
+      "sha256": "15d8710363aca70cccfe03e205f760a2b5a007d188e2a488ca4a337bb3bcb362"
+    },
+    {
+      "path": "site/lesson-12_zh.html",
+      "bytes": 7362,
+      "sha256": "668ccb78007470c04a2fdcac26781845fe6979696b72e3329ca9b1bb0c2938a8"
+    },
+    {
+      "path": "site/lesson-13_en.html",
+      "bytes": 7794,
+      "sha256": "eacdc23a38ba3705e0bb013232c665c564c2cc8d23dc66b6379e52c6578a019e"
+    },
+    {
+      "path": "site/lesson-13_zh.html",
+      "bytes": 7008,
+      "sha256": "acfeaf4c415cd9aa5006f46ee35116015658cbcfb90bb1cac6388fa558c47566"
+    },
+    {
+      "path": "site/lesson-14_en.html",
+      "bytes": 8014,
+      "sha256": "ad93437f94eb150c8545bdf864dcb1b51c146fee9a9c91585e5a90c7730914de"
+    },
+    {
+      "path": "site/lesson-14_zh.html",
+      "bytes": 7221,
+      "sha256": "8383942a2d558b3c5c2fdd74e311b7582ef9d58d60712461c3f1a77ddc2127c6"
+    },
+    {
+      "path": "site/lesson-15_en.html",
+      "bytes": 7905,
+      "sha256": "788ab5bd1a39d8ef54bfe99a620268bbb1dd93f50fc84c4f0a4b2a670c113081"
+    },
+    {
+      "path": "site/lesson-15_zh.html",
+      "bytes": 7081,
+      "sha256": "f219fc471cf2c843f4a1372833fdadb5b94dcaa8442521ce684e955cdcae6bf1"
+    },
+    {
+      "path": "site/lesson-16_en.html",
+      "bytes": 8035,
+      "sha256": "702aaec250ecd637965ed3000ef60d393813078d7cf24fd3adbb94306f0f1363"
+    },
+    {
+      "path": "site/lesson-16_zh.html",
+      "bytes": 7266,
+      "sha256": "1b2f0f584f020ca6791762df1acb3bdd5d2a621f96cc81e27c237bbe5ae4df35"
+    },
+    {
+      "path": "site/lesson-17_en.html",
+      "bytes": 8716,
+      "sha256": "e7c31b58776bc892c7ffe185f3b957706431f4a1f09feae95c29458f5b12ad3c"
+    },
+    {
+      "path": "site/lesson-17_zh.html",
+      "bytes": 7888,
+      "sha256": "d759431b7c8bfb062b81943fa8cfaedcb8cb72c5c11bd1ba35af69232d0d9d96"
+    },
+    {
+      "path": "site/lesson-18_en.html",
+      "bytes": 8021,
+      "sha256": "839a23a356f3a76911f01d5d51305d2c6db6d852288c0cd95a3ef98ca13d989c"
+    },
+    {
+      "path": "site/lesson-18_zh.html",
+      "bytes": 7230,
+      "sha256": "38056ea7740845e62c4ba333b2e38f39d5d5498a2e08b9eb092f9254e0d8d38f"
+    },
+    {
+      "path": "site/lesson-19_en.html",
+      "bytes": 7635,
+      "sha256": "ae85ca8208c25d595d6d09807f70b566f1b495414961978c29836bcb62703650"
+    },
+    {
+      "path": "site/lesson-19_zh.html",
+      "bytes": 6840,
+      "sha256": "63a5ad1cbc1ed6df30020e70b57d8000021b8c3fdd9bec8eea331d21ca2d97a9"
+    },
+    {
+      "path": "site/lesson-1_en.html",
+      "bytes": 8285,
+      "sha256": "9dbae92ddc2a29f76268760d436fff5761f360648ce70bbc6416da971099a888"
+    },
+    {
+      "path": "site/lesson-1_zh.html",
+      "bytes": 7441,
+      "sha256": "9e438937998859a2d2dd9c4a20ae5599aed379fad8da0abae8aefa212b68909a"
+    },
+    {
+      "path": "site/lesson-20_en.html",
+      "bytes": 7819,
+      "sha256": "860089550327eb1df581f9e5d33e11f81bc20f65dcceb19df1363e02b323b2a0"
+    },
+    {
+      "path": "site/lesson-20_zh.html",
+      "bytes": 7016,
+      "sha256": "86ca5d6a23cb177ef070ae1431c808d5bbeda9988d37532c72932b767642ec97"
+    },
+    {
+      "path": "site/lesson-21_en.html",
+      "bytes": 8342,
+      "sha256": "c0b7a87f02f7da07dfd9eb303f15a547c9130e21e0794b80937ed509a5e11a38"
+    },
+    {
+      "path": "site/lesson-21_zh.html",
+      "bytes": 7510,
+      "sha256": "6d70760baeee2b893ec2af91b6f091ca70d0ad356741198c653f4db8569504f0"
+    },
+    {
+      "path": "site/lesson-22_en.html",
+      "bytes": 7989,
+      "sha256": "6dd046dcfd372059b1377a65e5db313f61a2771bdcead13626497c561f31cae1"
+    },
+    {
+      "path": "site/lesson-22_zh.html",
+      "bytes": 7169,
+      "sha256": "dd0928284585725db2f047a7256e22e3113fd8b261f3965098237ae04bd05917"
+    },
+    {
+      "path": "site/lesson-23_en.html",
+      "bytes": 8110,
+      "sha256": "c134c1813072a9f776705b6901e08de0af81cf588b2425bf87ce6ff77df4150e"
+    },
+    {
+      "path": "site/lesson-23_zh.html",
+      "bytes": 7282,
+      "sha256": "c3a458187eae022569fbce6493e9dc194f3ff02f9ab32ada0c3fc2bc830bb482"
+    },
+    {
+      "path": "site/lesson-24_en.html",
+      "bytes": 7946,
+      "sha256": "be64ed250937566bad748bb958302d0d3b22e21de5ec8fb924a0b84f7335ca63"
+    },
+    {
+      "path": "site/lesson-24_zh.html",
+      "bytes": 7141,
+      "sha256": "344db8696dca86469f267efb1488eb8c4473adf8e48d4446cc99bf7be902e94b"
+    },
+    {
+      "path": "site/lesson-25_en.html",
+      "bytes": 7863,
+      "sha256": "66e65a98da91842effcd2b21aab568033ac1a22eaa1173fadd20feb5c0e48538"
+    },
+    {
+      "path": "site/lesson-25_zh.html",
+      "bytes": 7079,
+      "sha256": "d5f41f389ca0cc34321176b87c62f560e2e17f9a196d6204c6e7b14dc2023305"
+    },
+    {
+      "path": "site/lesson-26_en.html",
+      "bytes": 7880,
+      "sha256": "9118528583f24b299fb26cda4bf5bf49194ea1bc4f4ad3755d793e449480f97f"
+    },
+    {
+      "path": "site/lesson-26_zh.html",
+      "bytes": 7044,
+      "sha256": "f9483a61653172902311cf5dbc2e28113c466dd0fa58b191fea802812c960113"
+    },
+    {
+      "path": "site/lesson-27_en.html",
+      "bytes": 7775,
+      "sha256": "9fb1549dbe77c57a6e2cdbac9066d6bced4b77eb1012b07ac7f709c4bf3281e5"
+    },
+    {
+      "path": "site/lesson-27_zh.html",
+      "bytes": 6897,
+      "sha256": "a09cc39bbdab08a8fa269a4aa531358441f56e3573be2c2d88ca54cee314311d"
+    },
+    {
+      "path": "site/lesson-28_en.html",
+      "bytes": 7669,
+      "sha256": "3973ada373e430ed0c6fc542bc5eb0774352071581545b9a6bf3de63720036c2"
+    },
+    {
+      "path": "site/lesson-28_zh.html",
+      "bytes": 6833,
+      "sha256": "912133a774c01808c90523efc56ddabc0619c77fd7ec9dbb6fe71f8b2fc8af5a"
+    },
+    {
+      "path": "site/lesson-29_en.html",
+      "bytes": 8375,
+      "sha256": "50cf21a9dccd4ddd38e30d118b9a50b74b991b41348aac14ef80bd527bea4385"
+    },
+    {
+      "path": "site/lesson-29_zh.html",
+      "bytes": 7520,
+      "sha256": "627bec692ac6c6dc6cc3b0a78c9ea5e5e251cf6d31ab0f85adfb04598d1648e8"
+    },
+    {
+      "path": "site/lesson-2_en.html",
+      "bytes": 8191,
+      "sha256": "3642fe8c12d5965845632cde2e6a6861f08e702887e1e740125e9d69a30e5ba9"
+    },
+    {
+      "path": "site/lesson-2_zh.html",
+      "bytes": 7314,
+      "sha256": "e450c81ca932b79071bde1fce2a849abaec83f5cc74c5878f1298b0b69197d5c"
+    },
+    {
+      "path": "site/lesson-30_en.html",
+      "bytes": 8106,
+      "sha256": "2dfd49fedc14ca97a3ddf3c05ff8bca09084f4d96d834174ee1b9e4a085abe27"
+    },
+    {
+      "path": "site/lesson-30_zh.html",
+      "bytes": 7230,
+      "sha256": "219707e3f9d95eb8c509609820fe2c1f86423f006f10dcd2c78c41e6df2ab1c7"
+    },
+    {
+      "path": "site/lesson-31_en.html",
+      "bytes": 8347,
+      "sha256": "7a7e42732acc3b17a8d3bb91941638da925a6ccde23d1913be757ca2d3f77838"
+    },
+    {
+      "path": "site/lesson-31_zh.html",
+      "bytes": 7493,
+      "sha256": "54fca4342b57697d0cfe3cceefe40cebb26fd55ffb5d96bdfbad2fc53cda8b8b"
+    },
+    {
+      "path": "site/lesson-32_en.html",
+      "bytes": 8217,
+      "sha256": "d2dacb0428f902237bc1b507b6d6f02b00dea10a606f8b97e8084aeb256af101"
+    },
+    {
+      "path": "site/lesson-32_zh.html",
+      "bytes": 7355,
+      "sha256": "b6869782ce6d6c87de33eb5d102cc482fd61d6fc3858ed434d31b93a4765144f"
+    },
+    {
+      "path": "site/lesson-33_en.html",
+      "bytes": 7697,
+      "sha256": "89051b768be1dfb758adf7417d6f854ee9fe1a7f49d4ac98d2b6dc57e54891ab"
+    },
+    {
+      "path": "site/lesson-33_zh.html",
+      "bytes": 6847,
+      "sha256": "ab96d018ff5f6d5d0f086743583886a2e5e7697dd00cf33d7454be083f396c0a"
+    },
+    {
+      "path": "site/lesson-34_en.html",
+      "bytes": 8222,
+      "sha256": "04a0eb94079ef930df3c8033f6d1fb1a0e388ad0f1acbd89d36da4c06bba0eba"
+    },
+    {
+      "path": "site/lesson-34_zh.html",
+      "bytes": 7397,
+      "sha256": "0b64d7a3b8b945164a93202e2358a231164d928fec045140f84568680d1f97c8"
+    },
+    {
+      "path": "site/lesson-35_en.html",
+      "bytes": 8125,
+      "sha256": "2c4e6779a5ffb6ed5d6b81ec28156cf4eeea11a1f3153e399937dfa79e1e2e75"
+    },
+    {
+      "path": "site/lesson-35_zh.html",
+      "bytes": 7304,
+      "sha256": "87cb4ec59ea0539be6ac536fe3e1f9ba063143aeb1a67c51f58f9323625ac873"
+    },
+    {
+      "path": "site/lesson-36_en.html",
+      "bytes": 8448,
+      "sha256": "ba242fc509bd0257e85c7235ef729ee46efefe2dedf48e0f5d97b467fdf35864"
+    },
+    {
+      "path": "site/lesson-36_zh.html",
+      "bytes": 7578,
+      "sha256": "041899c4829beb53bde997ffd6a4029e270b02a2f518f2452cf02e7531b5aa2a"
+    },
+    {
+      "path": "site/lesson-37_en.html",
+      "bytes": 7984,
+      "sha256": "484fab0ca40c562fbe48b015be6004f42c5af493cded09b76e892c7973842832"
+    },
+    {
+      "path": "site/lesson-37_zh.html",
+      "bytes": 7169,
+      "sha256": "40505173f4f6cc72c2d62e4b44246bd32c3dfae4b07debe7e44184f85142d453"
+    },
+    {
+      "path": "site/lesson-38_en.html",
+      "bytes": 8756,
+      "sha256": "b425b7c32072af8969735043954f216667c8950b0e884700d3fa509d45ab4469"
+    },
+    {
+      "path": "site/lesson-38_zh.html",
+      "bytes": 7907,
+      "sha256": "4c68daf849cfc5a72f893a32bfd7a0296f94f8a6be899c316d422bd6aa020a6c"
+    },
+    {
+      "path": "site/lesson-39_en.html",
+      "bytes": 7848,
+      "sha256": "77f30213aab03d9bf9fab6dc5e7d805621e5b69d44b1436d600ae5ad94f1adda"
+    },
+    {
+      "path": "site/lesson-39_zh.html",
+      "bytes": 7020,
+      "sha256": "39bfebb73e731cedb773a6cbede4317ca55d7e01e6043fed039f10dc101ebdfb"
+    },
+    {
+      "path": "site/lesson-40_en.html",
+      "bytes": 8568,
+      "sha256": "d5c3995a7455af1b21136e037872ab10033d37c4593d150ca1477fa6ef1a1573"
+    },
+    {
+      "path": "site/lesson-40_zh.html",
+      "bytes": 7670,
+      "sha256": "82a1b0eee414b33d4d208839b8eb24b5ba9536be42727f4631410fc1e8491d2a"
+    },
+    {
+      "path": "site/lesson-41_en.html",
+      "bytes": 8998,
+      "sha256": "d2cc1c247db07c499b2ee276da63dc4bec35e53590ec8ccff11f9bd6a4c177a9"
+    },
+    {
+      "path": "site/lesson-41_zh.html",
+      "bytes": 8044,
+      "sha256": "b78331ecf1e10bf35b8557edf37ec6231a149b7dde0fdcf634569e038b94a897"
+    },
+    {
+      "path": "site/lesson-4_en.html",
+      "bytes": 7730,
+      "sha256": "32844a81bfd2e0a0057b6055d05297463cdeabb4801090a3d63c6e1677d96131"
+    },
+    {
+      "path": "site/lesson-4_zh.html",
+      "bytes": 6895,
+      "sha256": "cff83a000cab0fcbf79c6f52123e4fa40a8a1b28b050b4fa0d3e2b257211aa07"
+    },
+    {
+      "path": "site/lesson-5_en.html",
+      "bytes": 7959,
+      "sha256": "ab96c31de2d6139c0ebe013416764f645a873c0308be4c757793dd64c80a4a07"
+    },
+    {
+      "path": "site/lesson-5_zh.html",
+      "bytes": 7095,
+      "sha256": "81d8af6cd4ea489ed9acc564878122b5acf60bdb394374c62d1924bd760cfd7d"
+    },
+    {
+      "path": "site/lesson-6_en.html",
+      "bytes": 8225,
+      "sha256": "3e7b9219f7f5f9160f45621e1f81a700cb2e6ee82425e004e4332f2da4edadef"
+    },
+    {
+      "path": "site/lesson-6_zh.html",
+      "bytes": 7372,
+      "sha256": "785d5b2a52297d371d115eb1823f0104ca9775d74ca8b990c232f465fd00c3bb"
+    },
+    {
+      "path": "site/lesson-7_en.html",
+      "bytes": 8102,
+      "sha256": "d127cbdc85a53525190c55e051c21a1ad20cc42b7d09a4b43bd29525df629ad1"
+    },
+    {
+      "path": "site/lesson-7_zh.html",
+      "bytes": 7260,
+      "sha256": "bea87b8526cd4613e109ac42395943c90f67a4c9830ea6a52767d0fc3c702606"
+    },
+    {
+      "path": "site/lesson-8_en.html",
+      "bytes": 8168,
+      "sha256": "ef25b6cd1a960bcb4960dda471e6779556ac5232e99857a64459c2f10a7cbaf8"
+    },
+    {
+      "path": "site/lesson-8_zh.html",
+      "bytes": 7274,
+      "sha256": "b1d73fcf1dd637a602d9bb86068547843b5b6d5f8ba91cf3b60d67304faf2a30"
+    },
+    {
+      "path": "site/lesson-9-1_en.html",
+      "bytes": 7773,
+      "sha256": "0a5d18337858df157cc62ce46dd4ce656c7a09d7bb5bb650c95b977e7be9c7d0"
+    },
+    {
+      "path": "site/lesson-9-1_zh.html",
+      "bytes": 6910,
+      "sha256": "249f5b94c7e170c7fbaf831a57328ef04e358943cc03dd95e821ded5342e88c3"
+    },
+    {
+      "path": "site/lesson-9-2_en.html",
+      "bytes": 8251,
+      "sha256": "d774a64f9c215d97d7b41a95648ec2a0a0454e333235289b3ab24b37e311f60f"
+    },
+    {
+      "path": "site/lesson-9-2_zh.html",
+      "bytes": 7363,
+      "sha256": "88ef781a4ae74a473d0bba0aaa5dda3f53320274c8f5383023b193ae873c72cb"
+    },
+    {
+      "path": "site/lessons_en.html",
+      "bytes": 14233,
+      "sha256": "6710ff04466525851e912d38acd41696d23e8b190603463ff24c599d0ee9e5b8"
+    },
+    {
+      "path": "site/lessons_zh.html",
+      "bytes": 13942,
+      "sha256": "8657b886a622d9b2dbf0603ada0407be1303102cefd4a88b247c46cd24e51083"
+    },
+    {
+      "path": "site/pv_en.html",
+      "bytes": 4663,
+      "sha256": "419ffc9939b95ba2dc81e5a9525372489da289f6b9d6beddea81dfe768d74762"
+    },
+    {
+      "path": "site/pv_zh.html",
+      "bytes": 4604,
+      "sha256": "0e3f0f5412b4955ee7ef04718a2cda8c17685e11ce8095cbc4cf5613eb469b3f"
+    },
+    {
+      "path": "site/troubleshooting_en.html",
+      "bytes": 2340,
+      "sha256": "fb8dae4ad5fe2f9c00923ff6b412c242cf5a8e581b2a7fe6673a6f4f5ad11b12"
+    },
+    {
+      "path": "site/troubleshooting_zh.html",
+      "bytes": 2169,
+      "sha256": "bbf5deae2ec36a334cfa7defea2885f761a37fbeb2af928eaf24faa4ad2cc2c4"
+    }
+  ],
+  "export_commands": [],
+  "rendered_page_review": "not established by generator; see separate visual QA record",
+  "hardware_acceptance": "unverified",
+  "fresh_user_acceptance": "unmeasured",
+  "beginner_update": "Short entry/combined L001 rebuilt; inherited .1 long export bytes retained as reference editions."
+}

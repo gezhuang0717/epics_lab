@@ -1,0 +1,16 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/bo_bit_with_HIGH.template" {
+  pattern {P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, HIGH}
+    {RFQ:, BendToTrapRelaySet, Cooler_platform_DO, 0, Straight/Laser, Trap, NO_ALARM, NO_ALARM, 0}
+    {RFQ:, BendToLaserRelaySet, Cooler_platform_DO, 1, Straight/Trap, Laser, NO_ALARM, NO_ALARM, 0}
+                                                                               
+    {RFQ:, RF:PowerSocketOnOffSet, Cooler_DO, 0, On, Off, NO_ALARM, NO_ALARM, 1}
+	{RFQ:, Platform:Discharger,    Cooler_DO, 1, "off", "on", NO_ALARM, NO_ALARM, 0}
+                                                                   
+	{RAPTOR:, Discharger,    Cooler_DO, 2, "off", "Discharging", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, RF:Trigger:Source,    Cooler_DO, 3, "continuous", "TTL", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, DO:4,    Cooler_DO, 4, "off", "on", NO_ALARM, NO_ALARM, 0}
+	{RFQ:, DO:5,    Cooler_DO, 5, "off", "on", NO_ALARM, NO_ALARM, 0}
+    
+              
+    {Cooler:, PlatformISEG:Power,    Cooler_platform_DO, 0, "on", "off", NO_ALARM, MAJOR, 0}
+}

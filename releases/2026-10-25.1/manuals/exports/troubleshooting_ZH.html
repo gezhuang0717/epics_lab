@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>故障排查与恢复</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="troubleshooting_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">故障排查与恢复</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#每次排查一个问题" id="toc-每次排查一个问题">每次排查一个问题</a></li>
+<li><a href="#来源新鲜度所有权与重启" id="toc-来源新鲜度所有权与重启">来源新鲜度、所有权与重启</a></li>
+<li><a href="#保存与导出失败" id="toc-保存与导出失败">保存与导出失败</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<h1 id="每次排查一个问题">每次排查一个问题</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>下一步与恢复观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>没有窗口</td>
+<td>使用前述准确解释器命令，保留终端错误，检查当前目录及导入</td>
+</tr>
+<tr class="even">
+<td>地址已占用</td>
+<td>关闭你自己启动的实验室实例；6074/6075
+只允许一个拥有者，不终止未确认的进程</td>
+</tr>
+<tr class="odd">
+<td>断连或来源陈旧</td>
+<td>保留失败信息，全部停止，检查连接并重启自己的模拟，再明确使能</td>
+</tr>
+<tr class="even">
+<td>拒绝运行</td>
+<td>阅读初始条件、输出许可、运行档和质量；温控项目要求新模拟的环境温度起点</td>
+</tr>
+<tr class="odd">
+<td>请求不同于读回</td>
+<td>检查 ACK、单位、限流、斜率和阶段经过时间；CC
+电源读回低于电压请求可能完全正确</td>
+</tr>
+<tr class="even">
+<td>阶段超时</td>
+<td>保存失败或部分记录，检查命令确认与来源样本，停止后按记录的初始条件重试</td>
+</tr>
+<tr class="odd">
+<td>保存失败</td>
+<td>检查 PSSD 挂载、目录可写和空间，保留错误并重试到新目录</td>
+</tr>
+<tr class="even">
+<td>报告无法打开</td>
+<td>在访达进入显示的保存目录并打开
+<code>project-report.html</code>，原始标量报告为
+<code>report.html</code>，不能假定缺失的报告已经保存</td>
+</tr>
+<tr class="odd">
+<td>导出缺中文字形</td>
+<td>使用项目字体配置与捆绑渲染器，保留失败渲染，审查新文件的最终页面</td>
+</tr>
+</tbody>
+</table>
+<p>不要清除注入故障后就期待旧请求自动重放。恢复路径保持输出禁用，直到明确使能。后续独立运行成功，也不能把早期失败改成没有条件的
+PASS。</p>
+<h1 id="来源新鲜度所有权与重启">来源新鲜度、所有权与重启</h1>
+<p>同时检查模式、连接、质量、来源时间戳与输出使能。传输连接正常仍可能保留旧样本。STOP、重启、故障或切换设备族后必须明确重新使能，不应自动重放输出。恢复前保存准确错误和部分运行。案例
+38 会按设计停止采集，最后样本变为 STALE，应按专用手册明确重启采集。案例
+9-1
+的短脉冲可能在调度繁忙时无法直接看到，专用手册说明不改变默认步骤的三秒手动变体。把保留值判为失败前，先核对本案例规定的质量与超时。IOC
+意外暂停采样超过 3 s 时，会锁存 STOP 与陈旧/失联状态：先 Reset
+或停止再启动本实例模拟，再明确使能输出后重试。</p>
+<h1 id="保存与导出失败">保存与导出失败</h1>
+<p>保存失败不能当作完整运行包。不要修改已有结果目录，不能用派生 CSV
+替代原始采集格式。核对空间、权限和显示路径，再保存到新目录。PDF 或 Word
+若缺字、表格断裂或命令被裁切，保留可编辑
+Markdown/TeX，使用配置好的字体重建；生成成功不代表视觉验收通过。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>troubleshooting</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

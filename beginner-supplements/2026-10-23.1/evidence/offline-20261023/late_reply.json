@@ -1,0 +1,17 @@
+[
+  {
+    "generation": 1,
+    "sequence": 1,
+    "accepted": false
+  },
+  {
+    "generation": 1,
+    "sequence": 2,
+    "accepted": true
+  },
+  {
+    "generation": 0,
+    "sequence": 2,
+    "accepted": false
+  }
+]

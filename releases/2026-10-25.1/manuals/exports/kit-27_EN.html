@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Kit case 27  DHT11 temperature/humidity</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="kit-27_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Kit case 27 DHT11 temperature/humidity</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#do-one-complete-experiment" id="toc-do-one-complete-experiment">Do one complete experiment</a></li>
+<li><a href="#exact-examples-and-observations" id="toc-exact-examples-and-observations">Exact examples and
+observations</a>
+<ul>
+<li><a href="#change-temperature-while-humidity-follows-time" id="toc-change-temperature-while-humidity-follows-time">Change
+temperature while humidity follows time</a></li>
+</ul></li>
+<li><a href="#named-controls-for-your-next-attempt" id="toc-named-controls-for-your-next-attempt">Named controls for your
+next attempt</a></li>
+<li><a href="#what-the-numbers-mean" id="toc-what-the-numbers-mean">What
+the numbers mean</a></li>
+<li><a href="#if-the-expected-result-does-not-appear" id="toc-if-the-expected-result-does-not-appear">If the expected result
+does not appear</a></li>
+<li><a href="#learning-goal" id="toc-learning-goal">Learning
+goal</a></li>
+<li><a href="#principle-and-worked-example" id="toc-principle-and-worked-example">Principle and worked
+example</a></li>
+<li><a href="#prerequisites-and-equipment" id="toc-prerequisites-and-equipment">Prerequisites and
+equipment</a></li>
+<li><a href="#source-and-inspection" id="toc-source-and-inspection">Source and inspection</a></li>
+<li><a href="#connections-and-resource-allocation" id="toc-connections-and-resource-allocation">Connections and resource
+allocation</a></li>
+<li><a href="#pv-reference" id="toc-pv-reference">PV reference</a></li>
+<li><a href="#guided-simulation" id="toc-guided-simulation">Guided
+simulation</a></li>
+<li><a href="#fault-exercises-and-cleanup" id="toc-fault-exercises-and-cleanup">Fault exercises and
+cleanup</a></li>
+<li><a href="#acceptance-records" id="toc-acceptance-records">Acceptance
+records</a></li>
+<li><a href="#editable-physical-connection-record-draft" id="toc-editable-physical-connection-record-draft">Editable physical
+connection record — draft</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<p>Change temperature while humidity follows time</p>
+<h1 id="do-one-complete-experiment">Do one complete experiment</h1>
+<ol type="1">
+<li>Open <strong>Start_Kit_Examples.command</strong> in this release.
+Select <strong>case 27</strong> in the lesson selector and click
+<strong>Start simulation</strong>. Wait for connected, fresh
+<strong>SIM</strong> data.</li>
+<li>Choose a named example in the example selector. Click <strong>Load
+example</strong>: this fills the named controls and sends no device
+request.</li>
+<li>If this page says the example requires output enable, click
+<strong>Enable outputs</strong>. Loading an example never enables
+outputs.</li>
+<li>Click <strong>Apply example</strong> once. It sends the listed
+bounded sequence, waits for its observations and displays
+<strong>PASS</strong> or <strong>FAIL</strong> against model criteria.
+Watch the values while it runs; the panel may round them, while the
+automatic checks use the precise tolerances below. If the sequence lists
+STOP, it sends STOP automatically before finishing. Alternatively, edit
+one named field and click its adjacent <strong>Apply</strong>; those
+individual changes are your own experiment.</li>
+<li>Click <strong>Save selected lesson</strong>, then <strong>Open saved
+result</strong>. The desktop displays the exact folder path under
+<code>outputs/example-27-YYYYMMDD-HHMMSS-microseconds/</code>. In
+<code>report.html</code>, find this case, its saved readbacks and
+quality. Cards show the final value and <strong>Recorded range</strong>;
+after a sequence ends with STOP, a final output ACK can be zero. Use the
+<strong>Scalar CSV</strong> link (<code>scalars.csv</code>) to locate
+the earlier step values, and <code>commands.jsonl</code> in the saved
+folder for requests. Record the folder path with your notes. A failed
+save is not a saved result.</li>
+<li>Click <strong>STOP</strong> and wait for disabled outputs/stop
+acknowledgement where present; then click <strong>Stop
+simulation</strong>. Open the saved result again. Opening the HTML
+report sends no device requests.</li>
+</ol>
+<p>The website is a reading guide. Its links do not start the desktop or
+send controls. Only the localhost simulator is used; no board or wire is
+required.</p>
+<h1 id="exact-examples-and-observations">Exact examples and
+observations</h1>
+<p><strong>Output enable: not required by this example.</strong></p>
+<h2 id="change-temperature-while-humidity-follows-time">Change
+temperature while humidity follows time</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Requests sent by Apply example</th>
+<th>Expected software observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Synthetic temperature (<code>SIM:INPUT</code>) →
+<code>18</code></td>
+<td>After approximately 0.5 s: Synthetic temperature (<code>TEMP</code>)
+= <code>18</code>; Synthetic relative humidity (<code>HUMIDITY</code>) ≥
+<code>40</code>; Synthetic relative humidity (<code>HUMIDITY</code>) ≤
+<code>60</code>. Apply 18 C; humidity remains in its independent
+40..60%RH time function.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Synthetic temperature (<code>SIM:INPUT</code>) →
+<code>32</code></td>
+<td>After approximately 0.5 s: Synthetic temperature (<code>TEMP</code>)
+= <code>32</code>; Read failures (not accumulated)
+(<code>READ:FAILURES</code>) = <code>0</code>. Apply 32 C; no humidity
+or failure-count relationship is synthesized.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Synthetic temperature (<code>SIM:INPUT</code>) →
+<code>25</code></td>
+<td>After approximately 0.5 s: Synthetic temperature (<code>TEMP</code>)
+= <code>25</code>. Return to 25 C.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="named-controls-for-your-next-attempt">Named controls for your
+next attempt</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Accepted range/options</th>
+<th>Unit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Synthetic temperature (<code>SIM:INPUT</code>)</td>
+<td>-40 … 80</td>
+<td>degC</td>
+<td>Directly sets TEMP. Other channels keep their own deterministic time
+functions; it does not set humidity, pressure, acceleration or
+independent joystick axes.</td>
+</tr>
+<tr class="even">
+<td>Sample interval (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>The examples assume 0.2 s sampling; a sample occurs no more often
+than this interval.</td>
+</tr>
+<tr class="odd">
+<td>Acquisition request (<code>ACQ:ENABLE</code>)</td>
+<td>Pause (<code>0</code>); Acquire (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Synthetic sample fault (<code>SIM:FAULT</code>)</td>
+<td>Normal (<code>normal</code>); Freeze (<code>freeze</code>);
+Malformed (<code>malformed</code>); Disconnect
+(<code>disconnect</code>)</td>
+<td></td>
+<td>Freeze holds samples and eventually ages STALE; malformed
+invalidates; disconnect also stops outputs. Restoring normal does not
+re-enable outputs.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="what-the-numbers-mean">What the numbers mean</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Readback</th>
+<th>Unit</th>
+<th>Model/equation</th>
+<th>Interpretation</th>
+<th>Evidence kind</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Synthetic temperature (<code>TEMP</code>)</td>
+<td>degC</td>
+<td>Direct fixture in degC; case 17 uses beta divider equation; without
+fixture 25+5 sin(t/10)</td>
+<td>Synthetic sample or model-derived thermistor temperature, not a
+calibrated probe reading.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>Synthetic relative humidity (<code>HUMIDITY</code>)</td>
+<td>%RH</td>
+<td>50+10sin(t/5)</td>
+<td>Time-based fixture independent of temperature input; not a
+psychrometric model.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>Read failures (not accumulated) (<code>READ:FAILURES</code>)</td>
+<td>count</td>
+<td>Remains initial 0</td>
+<td>Fault status is shown by QUALITY; this model does not increment this
+placeholder.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>Sample quality (<code>QUALITY</code>)</td>
+<td></td>
+<td>normal → GOOD; freeze with age &gt; stale limit → STALE; malformed →
+INVALID; disconnect → DISCONNECTED</td>
+<td>Synthetic freshness and fault status; does not certify
+hardware.</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="if-the-expected-result-does-not-appear">If the expected result
+does not appear</h1>
+<p>Check connected/fresh data first. Confirm <strong>Load
+example</strong> was followed by <strong>Apply example</strong>, and
+enable outputs only when required. Read the displayed failure; a
+requested value is different from an ACK. After STOP or restart, output
+enable must be requested again. Save any failure evidence before
+changing the experiment. Do not reuse a PASS from another case or
+run.</p>
+<p>The checks above are expected behavior of authored synthetic models.
+An ACK is a simulated driver acknowledgement; it is not independent
+physical measurement. This page supplies no verified physical wiring,
+pin allocation, module identity or WAGO register map. Those require
+separate verification before connecting actual equipment.</p>
+<p><a href="../../site/more-examples_en.html">Return to the learning
+route</a> · <a href="../../site/lesson-27_en.html">Earlier full case
+reference</a> · <a href="../../docs/content/MORE_EXAMPLES_EN.md">Editable route
+source</a></p>
+<p>B5 · GPIO DHT timing</p>
+<h1 id="learning-goal">Learning goal</h1>
+<p>Explain minimum sample interval, retry counts and sample
+validity.</p>
+<h1 id="principle-and-worked-example">Principle and worked example</h1>
+<p>DHT11 provides a timed digital temperature and humidity frame.
+Respect the model-specific minimum reading interval, validate the frame
+and retain failure counts. A last valid value must be labelled stale
+when it ages; an old value must not look like a new successful
+measurement.</p>
+<h1 id="prerequisites-and-equipment">Prerequisites and equipment</h1>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified DHT11 temperature/humidity module, a suitable
+controller/interface, verified power and any required driver/level
+translation. Exact part numbers and ratings remain unverified.</p>
+<h1 id="source-and-inspection">Source and inspection</h1>
+<p>Source reference: <code>27.湿度传感器检测实验.ipynb</code>. Original
+source SHA256:</p>
+<p><code>aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672</code></p>
+<p>adafruit_dht.DHT11(board.D17), interval2s; RuntimeError retried.</p>
+<ul>
+<li>Exception handler references undefined dhtDevice instead of
+makerobo_dhtDevice; shutdown cleanup missing.</li>
+</ul>
+<h1 id="connections-and-resource-allocation">Connections and resource
+allocation</h1>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+</tbody>
+</table>
+<p>Verify DHT11 identity, supply/logic, pull-up and library timing
+support on exact Pi/OS.</p>
+<h1 id="pv-reference">PV reference</h1>
+<p>SIM: <code>TRAIN:SIM:KIT:27:</code> HW:
+<code>TRAIN:HW:KIT:27:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TEMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HUMIDITY</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%RH</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>READ:FAILURES</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="guided-simulation">Guided simulation</h1>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 27. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h1 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h1>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>Valid temperature/humidity samples and transient-retry
+recovery.</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Checksum/timing error, impossible humidity and sample-too-fast
+requests retain invalid quality.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Reject invalid acquisition settings; no actuator limit test for this
+input-only lesson.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>Not an actuator lesson; pausing acquisition marks quality PAUSED and
+preserves the last sample timestamp.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="acceptance-records">Acceptance records</h1>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. Compare with reference
+under stable conditions using datasheet-based tolerances and observe
+disconnect recovery.</p>
+<h1 id="editable-physical-connection-record-draft">Editable physical
+connection record — draft</h1>
+<p>The rows below transcribe source observations only. No wire is
+approved by this table. Complete the destination terminal, physical-pin
+number, direction, voltage domain, supply/ground, driver stage, bus
+ownership, reference drawing and reviewer before physical use. Power and
+ground are deliberately not inferred.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observed source</th>
+<th>Exact destination</th>
+<th>Numbering</th>
+<th>Direction / voltage</th>
+<th>Verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM 17</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>BCM; physical pin unverified</td>
+<td>UNVERIFIED — record exact equipment</td>
+<td>UNVERIFIED — record exact equipment</td>
+</tr>
+</tbody>
+</table>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>kit-27</code>. Source hashes are recorded with this
+ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/principles.json</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/model.py</code></li>
+<li><code>epics_lab/recipes.py</code></li>
+<li><code>tools/build_docs.py</code></li>
+<li><code>tools/build_more_examples.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

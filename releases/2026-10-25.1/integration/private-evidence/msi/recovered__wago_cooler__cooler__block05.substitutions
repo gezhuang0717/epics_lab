@@ -1,0 +1,4 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_cooler/templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+                                                                                     
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "request": "ID?\n",
+    "reply": "OFFLINE_TRAINER,1.0"
+  },
+  {
+    "request": "LED 1\n",
+    "reply": "OK"
+  },
+  {
+    "request": "LED?\n",
+    "reply": "1"
+  },
+  {
+    "request": "BUTTON?\n",
+    "reply": "0"
+  },
+  {
+    "request": "COUNT?\n",
+    "reply": "0"
+  },
+  {
+    "request": "COUNT RESET\n",
+    "reply": "OK"
+  },
+  {
+    "request": "LED 2\n",
+    "reply": "ERR UNKNOWN_COMMAND"
+  },
+  {
+    "request": "BOGUS\n",
+    "reply": "ERR UNKNOWN_COMMAND"
+  },
+  {
+    "request": "LED 0",
+    "reply": "ERR FRAME"
+  },
+  {
+    "request": "LED 0\nLED 1\n",
+    "reply": "ERR FRAME"
+  },
+  {
+    "request": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+    "reply": "ERR LENGTH"
+  },
+  {
+    "request": "灯\n",
+    "reply": "ERR ENCODING"
+  }
+]

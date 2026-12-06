@@ -1,0 +1,34 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+{Vacuum, VT20:ILK, Vacuum_DO, 8,  "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VT40:ILK, Vacuum_DO, 9,  "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VN10:ILK, Vacuum_DO, 10, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VY10:ILK, Vacuum_DO, 11, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+                                                                                             
+{Vacuum, VS80:ILK, Vacuum_DO, 12, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VQ50:ILK, Vacuum_DO, 13, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VQ90:ILK, Vacuum_DO, 14, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VL20:ILK, Vacuum_DO, 15, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+ 
+{Vacuum, VS40:ILK, Vacuum_DO, 20, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VS11:ILK, Vacuum_DO, 21, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VS21:ILK, Vacuum_DO, 22, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VS31:ILK, Vacuum_DO, 23, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VE30:ILK, Vacuum_DO, 24, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VE40:ILK, Vacuum_DO, 25, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+{Vacuum, VS70:ILK, Vacuum_DO, 27, "interlocked", "ok", "MAJOR", "NO_ALARM"}
+                                          
+                                                                            
+                                                                            
+                                                                                            
+ 
+                                               
+                                               
+                                               
+                                               
+                                               
+                                               
+                                               
+                                               
+                                               
+}

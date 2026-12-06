@@ -1,0 +1,400 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Installation and environment setup},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Installation and environment setup}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{The quickest start on the prepared
+Mac}\label{the-quickest-start-on-the-prepared-mac}
+
+Double-click \textbf{\seqsplit{Start\_Lab\_Studio.command}}. It now
+selects this release's checked \texttt{.venv} first. Choose
+\textbf{Voltage current sweep → Quick preview → Start simulation →
+Enable outputs → Run experiment}. Wait for \textbf{COMPLETED}, then
+scroll the central panel down to \textbf{Open report}, \textbf{Save
+experiment} and \textbf{Reopen}. Keep the whole timestamped result
+folder. The pinned control dependencies do not include the document
+toolchain or legacy device drivers. For physical systems continue with
+\href{system-build_EN.pdf}{system build} and
+\href{future-installation_EN.pdf}{native EPICS installation}.
+
+\section{Files and software you need}\label{files-and-software-you-need}
+
+Keep a complete release folder together. Do not launch a single copied
+Python file. Preserve the earlier .1 and .2 releases, original
+notebooks, and existing result folders.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4123}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5877}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{Start\_Lab\_Studio.command}} & Opens the new Studio using the
+chosen Python runtime \\
+\texttt{\seqsplit{epics\_lab/studio.py}} & Studio interface over the existing
+laboratory window and CA client \\
+\texttt{\seqsplit{epics\_lab/projects.py}} & Three project definitions, phases,
+profiles, runner, and project result logic \\
+\texttt{\seqsplit{epics\_lab/lab\_models.py}} & Bounded vacuum, supply, and thermal
+models, PV metadata and equations \\
+\texttt{\seqsplit{epics\_lab/lab\_ioc.py}} and \texttt{lab\_client.py} & Local CA
+service and client \\
+\texttt{\seqsplit{examples/lab\_sim.json}} & Localhost-only laboratory simulator
+configuration \\
+\texttt{requirements.lock} & Pinned runtime package versions \\
+\texttt{outputs/} & New experiment folders and reports; use the
+displayed exact path \\
+\texttt{manuals/exports/\textless{}ID\textgreater{}\_EN.*} & English
+per-topic and complete MD, HTML, TeX, PDF and Word editions \\
+\texttt{\seqsplit{evidence/manual-library/editions/}} & Document build logs, hashes
+and rendered-page review material \\
+\end{longtable}
+
+The runtime lock contains caproto 1.2.0, NumPy 2.2.6, PySide6 Essentials
+6.8.3 and shiboken6 6.8.3. It does not install a physical driver, WAGO
+register map, compiler, or \seqsplit{document-rendering} suite.
+
+\section{Use the installed Mac
+environment}\label{use-the-installed-mac-environment}
+
+The existing owner runtime is inside this project. Start from the
+release directory:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd} \StringTok{\textquotesingle{}/Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1\textquotesingle{}}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}{-}version}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab.studio}
+\end{Highlighting}
+\end{Shaded}
+
+Look for Python 3.12 and the Studio window. The doctor command checks
+the installed software environment; the subsequent actual experiment
+establishes its own IOC/client and GUI evidence. Keep at least 4 GiB
+free on PSSD before dependencies, tests, copying or rendering:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{df} \AttributeTok{{-}h}\NormalTok{ /Volumes/PSSD}
+\end{Highlighting}
+\end{Shaded}
+
+The program deliberately starts with outputs disabled. After STOP, a
+fault, a family change or a fresh simulation, explicitly enable again
+when the program permits it. Do not start another laboratory IOC while
+Studio owns its ports.
+
+\section{Set up a clean Python
+environment}\label{set-up-a-clean-python-environment}
+
+A new isolated environment was created and the four locked wheel
+packages installed on this \seqsplit{macOS15.3.2/arm64} host with
+Python3.12.14; all124 software tests, imports and pip dependency checks
+passed. See \href{../../evidence/CLEAN_INSTALLATION.json}{the
+installation receipt}. This verifies environment creation using an
+existing Python, not installation of macOS/Python from an empty computer
+or fresh-user timings. Use a complete release copy in a writable folder
+with space above the 4 GiB reserve. Use Python 3.12 of the correct
+architecture for your computer. If \texttt{python3.12} is absent, obtain
+Python through the official Python distribution or your approved local
+installation procedure before continuing.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Open Terminal in the chosen release folder. Confirm its contents
+  before installing:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{pwd}
+\FunctionTok{ls}\NormalTok{ requirements.lock epics\_lab/studio.py examples/lab\_sim.json}
+\ExtensionTok{python3.12} \AttributeTok{{-}{-}version}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If \texttt{.venv} already exists, inspect it before reusing it; keep
+  another project's environment separate. Create this release's
+  environment and install its lock file:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3.12} \AttributeTok{{-}m}\NormalTok{ venv .venv}
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ .runtime/pip{-}cache .runtime/install{-}tmp}
+\VariableTok{PIP\_CACHE\_DIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/pip{-}cache"} \VariableTok{TMPDIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/install{-}tmp"} \ExtensionTok{.venv/bin/python} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}{-}only{-}binary}\OperatorTok{=}\NormalTok{:all: }\AttributeTok{{-}r}\NormalTok{ requirements.lock}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}m}\NormalTok{ pip check}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Check imports, then open the program with that exact interpreter:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}c} \StringTok{\textquotesingle{}import caproto, numpy, PySide6; print("Runtime imports OK")\textquotesingle{}}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{.venv/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab.studio}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  To use the shell launcher with the same environment, from the release
+  folder run:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{EPICS\_LAB\_PYTHON}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.venv/bin/python"} \ExtensionTok{./Start\_Lab\_Studio.command}
+\end{Highlighting}
+\end{Shaded}
+
+Do not copy a virtual environment from another computer. Recreate it
+from the lock file at its new location. The command patterns follow the
+\href{https://docs.python.org/3.12/library/venv.html}{Python 3.12 venv
+documentation} and
+\href{https://pip.pypa.io/en/stable/reference/requirements-file-format/}{pip
+requirements documentation}.
+
+This new environment is checked on this Mac. Windows, Linux, Raspberry
+Pi and fresh-user acceptance still need their own recorded runs.
+Document exports use an additional authoring toolchain described later;
+they are not prerequisites for running Studio.
+
+\section{2 Installation and environment
+troubleshooting}\label{installation-and-environment-troubleshooting}
+
+Keep the new Python 3.12 environment separate from existing PyQt
+applications. The release dependency lock is the authority for tested
+versions. A general setup on a computer that already has Python 3.12 is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3.12} \AttributeTok{{-}m}\NormalTok{ venv .venv}
+\BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\VariableTok{PIP\_CACHE\_DIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/pip{-}cache"} \VariableTok{TMPDIR}\OperatorTok{=}\StringTok{"}\VariableTok{$PWD}\StringTok{/.runtime/install{-}tmp"} \ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}r}\NormalTok{ requirements.lock}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\end{Highlighting}
+\end{Shaded}
+
+Installing dependencies may need network access. A copied virtual
+environment is not a portable installer. Use the package files and
+dependency record to create an environment on the receiving computer. A
+project-local launch helper may choose an already installed compatible
+environment, but that convenience does not make the owner's environment
+part of the portable distribution.
+
+If Python cannot import caproto, run the import using the same
+executable that starts the program. If the desktop dependency is
+unavailable, the terminal IOC and recorder remain separately testable.
+If no PV is discovered, confirm that an IOC is running, mode is SIM, the
+loopback address and ports match and automatic external discovery is
+disabled. A running process is not proof of successful PV communication;
+read a known PV.
+
+If a stale or disconnected state appears, inspect \texttt{QUALITY},
+\texttt{CONNECTED}, \texttt{AGE}, \texttt{TIMESTAMP},
+\texttt{ERROR:CODE} and \texttt{ERROR:TEXT}. Check the simulator fault
+selection before inspecting network settings. If the application cannot
+record, select an existing writable project folder, check free space and
+preserve the error message. Do not silently discard a failed recording.
+
+macOS is the first validation target. Read the current validation record
+for the actual tested OS and runtime. Linux, Pi and Windows need their
+own installation and workflow records before being advertised as tested.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{installation}. Source hashes are recorded with this
+ID in \href{../CATALOGUE.json}{the catalogue}. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/installation\_EN.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/installation\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\item
+  \texttt{\seqsplit{tools/merge\_manual\_catalogues.py}}
+\end{itemize}
+
+\end{document}

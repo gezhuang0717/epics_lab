@@ -1,0 +1,313 @@
+{
+  "status": "PASS",
+  "scope": "41 inherited native kit scenarios; production source equality and saved raw bundles rechecked, no native rerun",
+  "cases": 41,
+  "parent_release": "../2026-10-23.3",
+  "parent_receipt": "evidence/KIT_CURRENT_RECEIPT.json",
+  "parent_receipt_sha256": "c500ccd23bcc190e54cc009db0463c8896a2c033d4303f932a174b5b6ffdde9a",
+  "source_hashes": {
+    "epics_lab/workbench.py": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "epics_lab/ui.py": "461d1c08e3c8b3ed4857f6c959e7206adf8849a4b7ac7181cd2c7399f906863d",
+    "epics_lab/client.py": "e6637e63d5804381750ddd5c672bd7556c8b0cc3a17eb8a582ecce6936e7f4c2",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "tools/validate_kit_workbench.py": "052872a02161101c9fe6b1b87c089152647c2f678c667cc7709ea19e50539d09"
+  },
+  "bundles": {
+    "1": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-1-20261023-054314-922493",
+      "manifest_sha256": "60560475a7959e8d1e55477ac2a4e3c2477e9177972dd79cbeb4b424308145d8",
+      "samples": 15,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "2": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-2-20261023-054320-314173",
+      "manifest_sha256": "095dd006d93497426ca89d78e3e12155d7014832b7eedf0184e08a58281e23ce",
+      "samples": 13,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "4": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-4-20261023-054324-023730",
+      "manifest_sha256": "5e82f825338b4f97e84f6d9850328d70d85c1198ce703c7f22f3008b332ce0a8",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "5": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-5-20261023-054329-520068",
+      "manifest_sha256": "e0bf4a6d15ef539484f9f57a8f1f6855892486630d675263474c648fb93021c3",
+      "samples": 17,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "6": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-6-20261023-054338-328581",
+      "manifest_sha256": "948fda56505d3e7f07dd6396f468d48a11e759155d24d0c49b4e4531234c74b7",
+      "samples": 14,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "7": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-7-20261023-054350-924458",
+      "manifest_sha256": "041c368e7b23b5fb4ccf73cd7d0cf8b9c8a07526f359d28835b6ef8e9173b369",
+      "samples": 11,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "8": {
+      "parent_receipt": "evidence/kit-workbench-20261023-024253/receipt.json",
+      "bundle": "outputs/example-8-20261023-054357-371012",
+      "manifest_sha256": "fa26e0d8145770316e23a7a1b06ff86eacf7749b863b50ce2bef621607c64bd0",
+      "samples": 13,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "9-1": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025826/receipt.json",
+      "bundle": "outputs/example-9-1-20261023-055842-675960",
+      "manifest_sha256": "fdb5ec99d7a06e59217395b225b19270ba31821b44eaad0878b7e517fff36590",
+      "samples": 16,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "9-2": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-9-2-20261023-055039-372167",
+      "manifest_sha256": "fbcc01ba498217b2cb42dc1fd2880f4afa51d51064ce661bc0aa96f37438169e",
+      "samples": 14,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "10": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-10-20261023-055043-805650",
+      "manifest_sha256": "6ee5511429ddd66a2c08c62b71c1aabf176f474081658da52d96bf2451b5be24",
+      "samples": 13,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "11": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-11-20261023-055047-882742",
+      "manifest_sha256": "0619d351cc89e495cfc44febe2d0868ad332d86865dcdbdc26c893086ee6d956",
+      "samples": 13,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "12": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-12-20261023-055054-090255",
+      "manifest_sha256": "8ed937e9f69c6fc39cd32a0726b3329e8e5f9e1f7faef8df564f96cdd7666a97",
+      "samples": 15,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "13": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-13-20261023-055058-221708",
+      "manifest_sha256": "3e19acb0d225737eaadebbf27028e3c11cc81b68499249ebd725e90d6891fff7",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "14": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025010/receipt.json",
+      "bundle": "outputs/example-14-20261023-055102-783735",
+      "manifest_sha256": "971d208eb7db68f21db60dd5d96e2def428b8abdc6159c9eae03d265d79371b9",
+      "samples": 11,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "15": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-15-20261023-055156-513031",
+      "manifest_sha256": "5c2aed48d4277f6e01ee96e97f0c5639f3e3cbd18a910cde2bff8b135a5ee50c",
+      "samples": 38,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "16": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-16-20261023-055206-590641",
+      "manifest_sha256": "5fca196dd54f168b92bc53eb95c8bb7c5ea3367b678a5414e45c2ddb8ece0435",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "17": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-17-20261023-055209-675714",
+      "manifest_sha256": "718bad60816ab873c26e877a1917804163f4c66405d91ff6f6d22e519e6da87e",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "18": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-18-20261023-055213-600362",
+      "manifest_sha256": "51ecf819f5af148d5fa8e0b491fdf42991f6ff9fc949cdb508c8f28a7858b8ab",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "19": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-19-20261023-055217-497533",
+      "manifest_sha256": "ce1f5f9c706e011ac702305b83ab788e64e9ea8d8b0e907e875a8b85926d7909",
+      "samples": 8,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "20": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-20-20261023-055221-802182",
+      "manifest_sha256": "d313b4ef40dff95050a4ab4f2b00a1a0f2d420a99f5b924da48f912260799df6",
+      "samples": 8,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "21": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025132/receipt.json",
+      "bundle": "outputs/example-21-20261023-055227-583393",
+      "manifest_sha256": "2b3d2486b747126512c1d498620a88831d5bddda423d175911f92d11625dee23",
+      "samples": 15,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "22": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-22-20261023-055314-197034",
+      "manifest_sha256": "14340532adbd6b1f1017e93ded4d871e9e80f13b7b88d7df25de486d1c39f9f5",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "23": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-23-20261023-055320-958278",
+      "manifest_sha256": "30c5dc6c6a82938f1fab915f1b33a73423bf1e881172c54f8545bdad6521a083",
+      "samples": 20,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "24": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-24-20261023-055326-016233",
+      "manifest_sha256": "9e840cab319e5ad09f2121a600047da293d8a24bec69f0de691efb2a7c95bff7",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "25": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-25-20261023-055330-515856",
+      "manifest_sha256": "d0400f4f46332fe7cd9800e5c8d99c051a05ee833abfa05d678e4e1e0dcf1ce3",
+      "samples": 11,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "26": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-26-20261023-055334-667664",
+      "manifest_sha256": "1d8f4d3ff7c71119b9b09df18e6dd8557981c135e3b84d4fe5452fdb0aeca8e5",
+      "samples": 11,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "27": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-27-20261023-055340-178547",
+      "manifest_sha256": "ec3c8a14b7843944afea946eea0cecb21355d8697e03596a43a580153eda1b19",
+      "samples": 8,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "28": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025255/receipt.json",
+      "bundle": "outputs/example-28-20261023-055342-602319",
+      "manifest_sha256": "0dc8b9f5db4d67c57d33260bfd6e7cf3c4e8bb24cf53d4507cff380962d6590c",
+      "samples": 8,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "29": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-29-20261023-055428-104829",
+      "manifest_sha256": "a236c582c8dd1c5e96c36fc89e054a15769cafe2b73e66dcc96db9dc8db79839",
+      "samples": 13,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "30": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-30-20261023-055433-226137",
+      "manifest_sha256": "7c95fda4c5274d72423dfc56975eab449bbdc71a12d0637e9ba2f717f133b0be",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "31": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-31-20261023-055436-875401",
+      "manifest_sha256": "bcd6373015e5b704a44b33cd5b46ac9df8895d4ee69168c2ac58e39a96e72b3c",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "32": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-32-20261023-055441-237830",
+      "manifest_sha256": "215dba0b18ef08741bd6096005be047a4ac2449a39a7b09ef15316ec95900d5b",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "33": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-33-20261023-055444-395819",
+      "manifest_sha256": "9ab75b8eb3ac166156cad34fdc59c08cdd78ab04fd9feb2accd4eb1b862cf7b4",
+      "samples": 8,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "34": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-34-20261023-055448-677083",
+      "manifest_sha256": "ccf5fca62dea4dc299d2769934cf10810a2800e03f939d264ac793f1339e623a",
+      "samples": 10,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "35": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025410/receipt.json",
+      "bundle": "outputs/example-35-20261023-055457-750842",
+      "manifest_sha256": "2fdd026df332de1a88fe6a338d7500357c8bd1a93004ca9aef8fdaf95b56826a",
+      "samples": 28,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "36": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025549/receipt.json",
+      "bundle": "outputs/example-36-20261023-055607-324000",
+      "manifest_sha256": "f571cd4f98ad1231f4a37052682c59bc347011b38873d3fcdef1a4088d866661",
+      "samples": 22,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "37": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025549/receipt.json",
+      "bundle": "outputs/example-37-20261023-055613-487969",
+      "manifest_sha256": "00e8098638f3a421ea4f6e46078a0ae8274cbffad3b0080bced7fa9914114cd2",
+      "samples": 12,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "38": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025549/receipt.json",
+      "bundle": "outputs/example-38-20261023-055622-975617",
+      "manifest_sha256": "6476f466593cb9bcfdd8ff8269db7106b573cf12effac572bb9a12265db416ad",
+      "samples": 19,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "40": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025549/receipt.json",
+      "bundle": "outputs/example-40-20261023-055637-907564",
+      "manifest_sha256": "b9778625a617b09cdaf657673c0a459122b589fdbe100ecb1336287e5826644b",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "41": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025549/receipt.json",
+      "bundle": "outputs/example-41-20261023-055655-499741",
+      "manifest_sha256": "216441190d854c616576d6781a3b9b76c7bedb3ce2c0f1b2f11c3e77bdb516f0",
+      "samples": 19,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    },
+    "39": {
+      "parent_receipt": "evidence/kit-workbench-20261023-025826/receipt.json",
+      "bundle": "outputs/example-39-20261023-055845-329690",
+      "manifest_sha256": "85ad257288143f9eb57ac18b58d98e4131919b609c2d36c4835327fd7a2c270b",
+      "samples": 9,
+      "scope": "one named synthetic scenario, inherited native localCA/UI evidence"
+    }
+  },
+  "caption_amendment_sha256": "d3d36e7a4da5963a4926c8a7604b99707e6682040991298542384f50b551a9b5",
+  "generator_sha256": "91849a51cfa230a8c44cf7e097bdc7287fb42271f8a19991d8404d361b41a9ed",
+  "physical_hardware": "not_used",
+  "fresh_user": "not_measured"
+}

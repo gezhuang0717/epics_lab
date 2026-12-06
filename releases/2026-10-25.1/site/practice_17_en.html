@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 · Analog temperature / thermistor | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="practice_17_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="case-17-analog-temperature-thermistor">Case 17 · Analog
+temperature / thermistor</h1>
+<p>Calculate temperature and reject an endpoint</p>
+<h2 id="do-one-complete-experiment">Do one complete experiment</h2>
+<ol type="1">
+<li>Open <strong>Start_Kit_Examples.command</strong> in this release.
+Select <strong>case 17</strong> in the lesson selector and click
+<strong>Start simulation</strong>. Wait for connected, fresh
+<strong>SIM</strong> data.</li>
+<li>Choose a named example in the example selector. Click <strong>Load
+example</strong>: this fills the named controls and sends no device
+request.</li>
+<li>If this page says the example requires output enable, click
+<strong>Enable outputs</strong>. Loading an example never enables
+outputs.</li>
+<li>Click <strong>Apply example</strong> once. It sends the listed
+bounded sequence, waits for its observations and displays
+<strong>PASS</strong> or <strong>FAIL</strong> against model criteria.
+Watch the values while it runs; the panel may round them, while the
+automatic checks use the precise tolerances below. If the sequence lists
+STOP, it sends STOP automatically before finishing. Alternatively, edit
+one named field and click its adjacent <strong>Apply</strong>; those
+individual changes are your own experiment.</li>
+<li>Click <strong>Save selected lesson</strong>, then <strong>Open saved
+result</strong>. The desktop displays the exact folder path under
+<code>outputs/example-17-YYYYMMDD-HHMMSS-microseconds/</code>. In
+<code>report.html</code>, find this case, its saved readbacks and
+quality. Cards show the final value and <strong>Recorded range</strong>;
+after a sequence ends with STOP, a final output ACK can be zero. Use the
+<strong>Scalar CSV</strong> link (<code>scalars.csv</code>) to locate
+the earlier step values, and <code>commands.jsonl</code> in the saved
+folder for requests. Record the folder path with your notes. A failed
+save is not a saved result.</li>
+<li>Click <strong>STOP</strong> and wait for disabled outputs/stop
+acknowledgement where present; then click <strong>Stop
+simulation</strong>. Open the saved result again. Opening the HTML
+report sends no device requests.</li>
+</ol>
+<p>The website is a reading guide. Its links do not start the desktop or
+send controls. Only the localhost simulator is used; no board or wire is
+required.</p>
+<h2 id="exact-examples-and-observations">Exact examples and
+observations</h2>
+<p><strong>Output enable: not required by this example.</strong></p>
+<h3 id="calculate-temperature-and-reject-an-endpoint">Calculate
+temperature and reject an endpoint</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Requests sent by Apply example</th>
+<th>Expected software observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Thermistor beta (<code>THERMISTOR:BETA</code>) → <code>3950</code>;
+Thermistor reference temperature (<code>THERMISTOR:T0</code>) →
+<code>25</code>; Thermistor divider code (<code>SIM:INPUT</code>) →
+<code>128</code></td>
+<td>After approximately 0.5 s: Synthetic temperature (<code>TEMP</code>)
+≈ <code>25</code> ± 0.2; Sample quality (<code>QUALITY</code>) =
+<code>GOOD</code>. Apply midpoint 128 with beta 3950 K and reference 25
+C; the result is near 25 C.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Thermistor divider code (<code>SIM:INPUT</code>) →
+<code>0</code></td>
+<td>After approximately 0.5 s: Sample quality (<code>QUALITY</code>) =
+<code>INVALID</code>. Apply endpoint 0; temperature conversion is
+invalid.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Thermistor divider code (<code>SIM:INPUT</code>) →
+<code>128</code></td>
+<td>After approximately 0.5 s: Sample quality (<code>QUALITY</code>) =
+<code>GOOD</code>. Restore 128 to recover a valid derived
+temperature.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="named-controls-for-your-next-attempt">Named controls for your
+next attempt</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Accepted range/options</th>
+<th>Unit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thermistor divider code (<code>SIM:INPUT</code>)</td>
+<td>0 … 255</td>
+<td>8-bit code</td>
+<td>Synthetic 0..255 converter code, not volts or a calibrated physical
+quantity. Raw is rounded/clipped; forced digital companion is 1 for any
+positive fixture, not an analog threshold. Codes 0 and 255 are invalid
+thermistor endpoints; use 1..254 for temperature.</td>
+</tr>
+<tr class="even">
+<td>ADC reference voltage (<code>ADC:VREF</code>)</td>
+<td>0.1 … 5</td>
+<td>V</td>
+<td>Calculated voltage = ADC:NORM × VREF; no voltage PV is published and
+RAW/NORM do not change with VREF.</td>
+</tr>
+<tr class="odd">
+<td>Thermistor beta (<code>THERMISTOR:BETA</code>)</td>
+<td>100 … 10000</td>
+<td>K</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Nominal thermistor resistance (<code>THERMISTOR:R0</code>)</td>
+<td>1 … 1000000</td>
+<td>ohm</td>
+<td>Accepted reference setting; it cancels from the model’s
+divider-ratio formula.</td>
+</tr>
+<tr class="odd">
+<td>Thermistor reference temperature (<code>THERMISTOR:T0</code>)</td>
+<td>-100 … 200</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Sample interval (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>The examples assume 0.2 s sampling; a sample occurs no more often
+than this interval.</td>
+</tr>
+<tr class="odd">
+<td>Acquisition request (<code>ACQ:ENABLE</code>)</td>
+<td>Pause (<code>0</code>); Acquire (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Synthetic sample fault (<code>SIM:FAULT</code>)</td>
+<td>Normal (<code>normal</code>); Freeze (<code>freeze</code>);
+Malformed (<code>malformed</code>); Disconnect
+(<code>disconnect</code>)</td>
+<td></td>
+<td>Freeze holds samples and eventually ages STALE; malformed
+invalidates; disconnect also stops outputs. Restoring normal does not
+re-enable outputs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-numbers-mean">What the numbers mean</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Readback</th>
+<th>Unit</th>
+<th>Model/equation</th>
+<th>Interpretation</th>
+<th>Evidence kind</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADC conversion code (<code>ADC:RAW</code>)</td>
+<td>count</td>
+<td>round(clamp(SIM:INPUT,0,255))</td>
+<td>Synthetic 8-bit code, not an ADC hardware measurement.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>Normalized conversion (<code>ADC:NORM</code>)</td>
+<td>1</td>
+<td>ADC:RAW/255; optional calculated volts=ADC:NORM×ADC:VREF</td>
+<td>Derived dimensionless sample; volts are a calculation, not another
+PV.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>Synthetic temperature (<code>TEMP</code>)</td>
+<td>degC</td>
+<td>n=RAW/255; TEMP=1/[1/(T0+273.15)+ln(n/(1-n))/BETA]-273.15; RAW0/255
+invalid</td>
+<td>Synthetic sample or model-derived thermistor temperature, not a
+calibrated probe reading.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>Thermistor digital companion (<code>THERMISTOR:DIGITAL</code>)</td>
+<td></td>
+<td>Forced fixture&gt;0→1; fixture=0→0; debounce where available; PIR
+suppressed during warmup</td>
+<td>Synthetic level with teaching polarity, not independently observed
+sensor feedback.</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>Sample quality (<code>QUALITY</code>)</td>
+<td></td>
+<td>normal → GOOD; freeze with age &gt; stale limit → STALE; malformed →
+INVALID; disconnect → DISCONNECTED</td>
+<td>Synthetic freshness and fault status; does not certify
+hardware.</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="if-the-expected-result-does-not-appear">If the expected result
+does not appear</h2>
+<p>Check connected/fresh data first. Confirm <strong>Load
+example</strong> was followed by <strong>Apply example</strong>, and
+enable outputs only when required. Read the displayed failure; a
+requested value is different from an ACK. After STOP or restart, output
+enable must be requested again. Save any failure evidence before
+changing the experiment. Do not reuse a PASS from another case or
+run.</p>
+<p>The checks above are expected behavior of authored synthetic models.
+An ACK is a simulated driver acknowledgement; it is not independent
+physical measurement. This page supplies no verified physical wiring,
+pin allocation, module identity or WAGO register map. Those require
+separate verification before connecting actual equipment.</p>
+<p><a href="more-examples_en.html">Return to the learning route</a> · <a
+href="lesson-17_en.html">Earlier full case reference</a> · <a
+href="../docs/content/MORE_EXAMPLES_EN.md">Editable route source</a></p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

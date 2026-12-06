@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38 · MAX30102 光电脉搏教学传感器 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-25.1 · 模拟器文档</small></a>
+<a id="language-switch" href="practice_38_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="manuals_zh.html">全部手册</a><a class="" href="studio-setup_zh.html">工作台搭建</a><a class="" href="more-examples_zh.html">更多实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="案例-38-max30102-光电脉搏教学传感器">案例 38 · MAX30102
+光电脉搏教学传感器</h1>
+<p>采集光学演示数据并查看无效生理标志</p>
+<h2 id="做完一个完整实验">做完一个完整实验</h2>
+<ol type="1">
+<li>在本版本目录打开
+<strong>Start_Kit_Examples.command</strong>。在课程选择框选 <strong>案例
+38</strong>，点击 <strong>Start simulation</strong>，等待
+<strong>SIM</strong> 已连接、<strong>合成样本故障 =
+正常</strong>。新鲜的 <strong>GOOD</strong>
+数据可以开始；已连接、故障正常、采集暂停的 <strong>ACQ:ENABLE=0 /
+QUALITY=STALE</strong> 状态也可执行本案例的明确重启示例。</li>
+<li>在示例选择框选一个有名称的示例。点击 <strong>Load
+example</strong>：只填入有名称的控件，不发送设备请求。</li>
+<li>如果本页说明示例需要使能输出，点击 <strong>Enable
+outputs</strong>。载入示例不会自动使能。</li>
+<li>点击一次 <strong>Apply
+example</strong>。程序发送下面列出的有界步骤，等待预期观察，并按模型判据显示
+<strong>PASS</strong> 或
+<strong>FAIL</strong>。运行时观察数值；界面显示可能四舍五入，自动检查则使用下表的精确容差。如果步骤列出
+STOP，程序会在结束前自动发送
+STOP。也可改一个有名称的输入框，再点击相邻的
+<strong>Apply</strong>，完成你自己的单项实验。</li>
+<li>点击 <strong>Save selected lesson</strong>，再点击 <strong>Open
+saved result</strong>。桌面在
+<code>outputs/example-38-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示真实的完整结果目录。在 <code>report.html</code>
+找到本案例、读回值与质量。卡片显示最后值和 <strong>Recorded
+range（记录范围）</strong>；步骤以 STOP 结束时，最后的输出 ACK
+可能为零。通过 <strong>Scalar CSV</strong>
+链接（<code>scalars.csv</code>）查找先前各步数值，通过目录中的
+<code>commands.jsonl</code>
+查看请求，并记下完整目录。保存报错不代表已有结果。</li>
+<li>点击
+<strong>STOP</strong>，有相应状态时等到输出已禁用、停止已确认；再点击
+<strong>Stop simulation</strong>。重新打开已保存结果。打开 HTML
+报告不会发送设备请求。</li>
+</ol>
+<p>网页用于阅读，链接不会启动桌面或发送控制。这里仅使用本机模拟器，无需板卡或接线。</p>
+<h2 id="精确示例与观察结果">精确示例与观察结果</h2>
+<p><strong>案例 38：预期的 STALE 与重试。</strong>
+光学运行结束会暂停采集，因此最后样本随后老化为
+<strong>STALE</strong>。连接正常、故障为
+<strong>normal</strong>、采集已暂停时，再点 <strong>Load example → Apply
+example</strong>：第一步会明确暂停、准备时长并重启采集，无需输出使能。下表最后的
+<strong>STALE</strong>
+是预期观察，可作为历史记录保存；它不是新鲜测量，也不代表模型判据失败。真正断连或注入故障时，须先恢复再重试。</p>
+<p><strong>输出使能：本示例无需使能。</strong></p>
+<h3
+id="采集光学演示数据并查看无效生理标志">采集光学演示数据并查看无效生理标志</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>Apply example 发出的请求</th>
+<th>预期软件观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>采集请求 (<code>ACQ:ENABLE</code>) → <code>0</code>;
+光学演示采集时长 (<code>RUN:DURATION</code>) → <code>2</code>; 采集请求
+(<code>ACQ:ENABLE</code>) → <code>1</code></td>
+<td>约 0.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>1</code>; 无效演示心率常数 (<code>HEART_RATE:DEMO</code>) =
+<code>72</code>; 无效演示血氧常数 (<code>SPO2:DEMO</code>) =
+<code>98</code>; 心率有效性 (<code>HR:VALID</code>) = <code>0</code>;
+血氧有效性 (<code>SPO2:VALID</code>) = <code>0</code>.
+暂停、准备两秒运行，再明确重启。生成数组出现；心率／血氧有效性仍为0。</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>不发送新请求，只观察</td>
+<td>约 3.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>0</code>; 采样质量 (<code>QUALITY</code>) = <code>STALE</code>.
+等待超过两秒运行及一秒新鲜度时限；采集停止，最后样本老化为STALE。</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>停止光学采集 (<code>ACQ:STOP</code>) → <code>1</code></td>
+<td>约 0.5 s 后：采集请求状态 (<code>ACQ:ENABLE</code>) =
+<code>0</code>; 采样质量 (<code>QUALITY</code>) = <code>STALE</code>.
+保存前保持采集停止；保留样本属于历史记录。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="下次可自行修改的控件">下次可自行修改的控件</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>控件</th>
+<th>允许范围/选项</th>
+<th>单位</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>未使用的测试量（当前模型） (<code>SIM:INPUT</code>)</td>
+<td>0 … 255</td>
+<td>unused</td>
+<td>此案例不使用
+SIM:INPUT。请使用下方命名命令或随时间变化的通道；修改此数值不产生案例特有效果。</td>
+</tr>
+<tr class="even">
+<td>光学演示采集时长 (<code>RUN:DURATION</code>)</td>
+<td>0.1 … 60</td>
+<td>s</td>
+<td>从初始采集或最近一次由禁用到使能计时。心率／血氧始终为无效的演示常数。</td>
+</tr>
+<tr class="odd">
+<td>停止光学采集 (<code>ACQ:STOP</code>)</td>
+<td>0 … 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>采样间隔 (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>示例假定0.2秒采样；有效采样不快于此间隔。</td>
+</tr>
+<tr class="odd">
+<td>采集请求 (<code>ACQ:ENABLE</code>)</td>
+<td>暂停 (<code>0</code>); 采集 (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>合成样本故障 (<code>SIM:FAULT</code>)</td>
+<td>正常 (<code>normal</code>); 冻结 (<code>freeze</code>); 畸形
+(<code>malformed</code>); 断连 (<code>disconnect</code>)</td>
+<td></td>
+<td>冻结保持样本并最终老化为STALE；畸形使无效；断连还停止输出。恢复正常不会重新使能输出。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="这些数值表示什么">这些数值表示什么</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>读回值</th>
+<th>单位</th>
+<th>模型/公式</th>
+<th>解释</th>
+<th>证据类别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>合成红光PPG样本 (<code>PPG:RED</code>)</td>
+<td>count</td>
+<td>32样本：int(50000+1000sin(t+i/8))</td>
+<td>生成的光学教学波形；无人体验证。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>合成红外PPG样本 (<code>PPG:IR</code>)</td>
+<td>count</td>
+<td>32样本：int(60000+1500sin(t+i/8))</td>
+<td>生成波形；并非光学实物原始数据。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>无效演示心率常数 (<code>HEART_RATE:DEMO</code>)</td>
+<td>beat/min</td>
+<td>72；HR:VALID=0</td>
+<td>仅为演示值；不能作生理推断。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>无效演示血氧常数 (<code>SPO2:DEMO</code>)</td>
+<td>%</td>
+<td>98；SPO2:VALID=0</td>
+<td>仅为演示值；非医疗数据。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>心率有效性 (<code>HR:VALID</code>)</td>
+<td></td>
+<td>此教学模型中恒为0</td>
+<td>明确无效的演示输出。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>血氧有效性 (<code>SPO2:VALID</code>)</td>
+<td></td>
+<td>此教学模型中恒为0</td>
+<td>明确无效的演示输出。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>采集请求状态 (<code>ACQ:ENABLE</code>)</td>
+<td></td>
+<td>0暂停；1采样；光学运行达到RUN:DURATION后结束</td>
+<td>配置的采集状态，并非输出许可；暂停后模型最终老化为STALE。</td>
+<td>accepted_configuration</td>
+</tr>
+<tr class="even">
+<td>采样质量 (<code>QUALITY</code>)</td>
+<td></td>
+<td>正常→GOOD；冻结并超过时限→STALE；畸形→INVALID；断连→DISCONNECTED</td>
+<td>合成新鲜度与故障状态；不能认证硬件。</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h2 id="看不到预期结果时">看不到预期结果时</h2>
+<p>先检查连接与故障模式。上面所述预期的暂停 STALE
+状态可执行本案例的明确采集重启；不要一直等待已停止的采集自行刷新。确认
+<strong>Load example</strong> 之后又点了 <strong>Apply
+example</strong>，需要时已使能输出。阅读界面失败信息；请求值与 ACK
+是两个概念。STOP
+或重启后必须重新明确使能。改变实验前先保存失败证据，不要把其他案例或运行的
+PASS 当成本次结果。</p>
+<p>以上判据是自主编写的合成模型预期行为。ACK
+是模拟驱动确认，不是独立实物测量。本页不提供已核实的实物接线、引脚分配、模块身份或
+WAGO 寄存器表；连接真实设备前必须另行核实。</p>
+<p><a href="more-examples_zh.html">返回学习路线</a> · <a
+href="lesson-38_zh.html">早期完整案例参考</a> · <a
+href="../docs/content/MORE_EXAMPLES_ZH.md">可编辑路线源码</a></p>
+</main></div><footer>2026-10-25.1 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

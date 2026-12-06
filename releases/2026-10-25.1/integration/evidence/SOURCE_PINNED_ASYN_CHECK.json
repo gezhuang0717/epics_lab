@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "macro expansion only with recovered global templates and pinned official asynRecord candidate",
+  "no_ioc_started": true,
+  "no_legacy_imports": true,
+  "files": [
+    {
+      "source": "spigrf/rf.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "34236966d2dee6e1819ec6c44650945a307bfc8511ef93db42d973876df8a3ee",
+      "resolved_substitution_sha256": "34236966d2dee6e1819ec6c44650945a307bfc8511ef93db42d973876df8a3ee",
+      "external_path_replacements": 0,
+      "result_sha256": "dbbfdaa1f03e8852e705f93fc0e1fbc16e176e47f90b25e3fefc4698479d6cf9",
+      "record_definitions": 22,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "traprf/bak/rf.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "85a8bb932fbc4f53524e31cefbd1b77d43554d92fe897a95051bd6501bf3ca35",
+      "resolved_substitution_sha256": "85a8bb932fbc4f53524e31cefbd1b77d43554d92fe897a95051bd6501bf3ca35",
+      "external_path_replacements": 0,
+      "result_sha256": "179f2642aa110b5c670898c940704294cd71a17164bddd86333c1f3eb92c2eac",
+      "record_definitions": 153,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "traprf/rf.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "efa1c5cf610a89b69cef8255b855b4e4e61d8bf040cca54ad2cfab9f15049923",
+      "resolved_substitution_sha256": "efa1c5cf610a89b69cef8255b855b4e4e61d8bf040cca54ad2cfab9f15049923",
+      "external_path_replacements": 0,
+      "result_sha256": "4453d12e9e396b3d3c94b8b9fca7359bbb9eeadedae0e33e85ae94c7681e90eb",
+      "record_definitions": 176,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_collinear/laser.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "cac208f5c610f76ed610476e0fafcd1aad3e7e17ebab2771cd0f555e1ed56dbf",
+      "resolved_substitution_sha256": "cac208f5c610f76ed610476e0fafcd1aad3e7e17ebab2771cd0f555e1ed56dbf",
+      "external_path_replacements": 0,
+      "result_sha256": "9a7c93901acda655288c8ddb45be7ce09a170d54f2fe7ba98acec22836e74bb1",
+      "record_definitions": 76,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_collinear_hammer/collinear_hammer.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "07bff26453fdb06216cddf9d0890ce88841d406a5944f825af624db21437bdca",
+      "resolved_substitution_sha256": "07bff26453fdb06216cddf9d0890ce88841d406a5944f825af624db21437bdca",
+      "external_path_replacements": 0,
+      "result_sha256": "3c3e366f7c93d6d088387aa6b3d5005fc385dd88569c3e25cd0b5cd1a02ddd51",
+      "record_definitions": 21,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_cooler/cooler.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "bd3ca27fe813ad804f9a95bb40b0b32e36c5655f2e396680356e45c227b68851",
+      "resolved_substitution_sha256": "bd3ca27fe813ad804f9a95bb40b0b32e36c5655f2e396680356e45c227b68851",
+      "external_path_replacements": 0,
+      "result_sha256": "8f6bcdff67ac5b639cc14f98a22a08f8ec9ec49179913da4dd5d928428e0231c",
+      "record_definitions": 556,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_cooler/cooler_25_06_25.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "d2f46e10cdf0ec89177c1894ce2f2380a0c7578bed55056238c83213156b0a89",
+      "resolved_substitution_sha256": "d2f46e10cdf0ec89177c1894ce2f2380a0c7578bed55056238c83213156b0a89",
+      "external_path_replacements": 0,
+      "result_sha256": "8c6ffeb5c6af4e8e37f1b7422e85c1bd9b1751064d432d16dfb1a5281c60d419",
+      "record_definitions": 552,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/cave.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "a1f63be8479c850f95797057835da0454b09785da463a1393a3fa04b9a95a525",
+      "resolved_substitution_sha256": "a1f63be8479c850f95797057835da0454b09785da463a1393a3fa04b9a95a525",
+      "external_path_replacements": 0,
+      "result_sha256": "c6d6833d75796e4386f042e1608c918b678145abbc7beefc9b65e9ada5ed7aad",
+      "record_definitions": 196,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/dump-valve-ilck.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resolved_substitution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "external_path_replacements": 0,
+      "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "record_definitions": 0,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/hv-analog-read-ilck.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "f1204dffc5ac9426f5209007d19f51455f186cf27471ea57ede3a6d4ff113f51",
+      "resolved_substitution_sha256": "cfc56d7312798d90c6d918556c28cf77e8ee34b9476232f1b81e0684d915434f",
+      "external_path_replacements": 1,
+      "result_sha256": "addd4def6f11e4afefec62cb5201405c9d650bde5e32c805ee87a177357da47f",
+      "record_definitions": 10,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/pressure.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "7b2d8851b531e75d25ed70c54b06f7f502f9b3767142acb1deffe320b7ae34a3",
+      "resolved_substitution_sha256": "7b2d8851b531e75d25ed70c54b06f7f502f9b3767142acb1deffe320b7ae34a3",
+      "external_path_replacements": 0,
+      "result_sha256": "1c7f969c5f402ddee81e315fbcb302e37516e368492034c895d14635f10f182a",
+      "record_definitions": 29,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/safety.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "eb295033ac776bdd340e899fa8f16c4654161b1371ed6ef24f10b6bd5281e2ea",
+      "resolved_substitution_sha256": "eb295033ac776bdd340e899fa8f16c4654161b1371ed6ef24f10b6bd5281e2ea",
+      "external_path_replacements": 0,
+      "result_sha256": "9e962716f50f98fe7cca1707210f505df67d2294cb1c0c493db55d8f47f27995",
+      "record_definitions": 1,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/spig.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "5178a8663868edd094af202c50e2505b202218b64c8fb1a317ae342095a497bc",
+      "resolved_substitution_sha256": "5178a8663868edd094af202c50e2505b202218b64c8fb1a317ae342095a497bc",
+      "external_path_replacements": 0,
+      "result_sha256": "e1423e0110dc26aa24c9c1327c3793866c685c2c87ce00ae7f006657823312c6",
+      "record_definitions": 141,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/swyard.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "c60b0dc025d2c13a154ef3ef8689e08899e1bda303d798266676f8bb9a90bd62",
+      "resolved_substitution_sha256": "c60b0dc025d2c13a154ef3ef8689e08899e1bda303d798266676f8bb9a90bd62",
+      "external_path_replacements": 0,
+      "result_sha256": "051465ec1b4320d987584a0e22c3f01e3644c6ac5ddf4330fb6ef35b4771ba93",
+      "record_definitions": 142,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/swyard2.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "db250951d7901818be09e11db9c2b463b566d3f124d42840377573bfa39f9862",
+      "resolved_substitution_sha256": "df3ef1ba9b59878c66e15f261bc7318b61822abc5b07a32f46597bf209aa63d5",
+      "external_path_replacements": 1,
+      "result_sha256": "35ae2ecaa749498a2f624a0e903bf03288cca2bd0f9331e3fa8b21bb64e3a64e",
+      "record_definitions": 7,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/vacuum.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "71eaeff1c9f36671984ce32948d7f4d53259844bc56ae9a23e14884dd8c43cc3",
+      "resolved_substitution_sha256": "874e4893cb11a6773b5b5585a5f1e741856cb3908a46d9d80d6c90e3ad667fb3",
+      "external_path_replacements": 1,
+      "result_sha256": "127399a4ac16f1bde279f6e2f411e81b3a0840ac0ec44fd5206f1862ea6f3078",
+      "record_definitions": 57,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/valve_interlocks.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "b0ad30b580730a1f7883429bd0478027c5ab93764d8e058ded31ee7e943e1c94",
+      "resolved_substitution_sha256": "b0ad30b580730a1f7883429bd0478027c5ab93764d8e058ded31ee7e943e1c94",
+      "external_path_replacements": 0,
+      "result_sha256": "a998aa84de98213c75100deea5019259042cdbd3728de881b996f05a51154d0c",
+      "record_definitions": 77,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_frontend/valves_actuators_etc.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "904c85a728cab9e4a6403ce27781e2ff7c854016cf59b9fa920ff79958b64fea",
+      "resolved_substitution_sha256": "904c85a728cab9e4a6403ce27781e2ff7c854016cf59b9fa920ff79958b64fea",
+      "external_path_replacements": 0,
+      "result_sha256": "657ee6ed9eca9a997f82371552db85f38c9c0526da07b752456999f6c1f20e9d",
+      "record_definitions": 19,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_igisol_gas_recycling/igisol_gas_recycling.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "f0341e4d6b783cb89f72d5ee2eeefee91ec2372dd28d247c408252c32731e118",
+      "resolved_substitution_sha256": "f0341e4d6b783cb89f72d5ee2eeefee91ec2372dd28d247c408252c32731e118",
+      "external_path_replacements": 0,
+      "result_sha256": "0dea070d13cef69b5eeaed55155708e6464f65573d77671247790391f50426af",
+      "record_definitions": 6,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_mrtof/mrtof.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "b4663d0f5a24b9ddd1983828e49d77b214d6d9f2b752587562a8fcd441714691",
+      "resolved_substitution_sha256": "b4663d0f5a24b9ddd1983828e49d77b214d6d9f2b752587562a8fcd441714691",
+      "external_path_replacements": 0,
+      "result_sha256": "2919cb3d4d2e109ce61e16197db18d028acb52a96542b590fcf6eb563966fc1d",
+      "record_definitions": 42,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_trap/trap.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "a1852818e905dfe5b3bba4e2a4db8b5d292ad11f57f42f91dff3010e3d5121ff",
+      "resolved_substitution_sha256": "a1852818e905dfe5b3bba4e2a4db8b5d292ad11f57f42f91dff3010e3d5121ff",
+      "external_path_replacements": 0,
+      "result_sha256": "4016f78b2cea06d8034f5ece133281e7ac162a81dafa203f59a71586c3c265d9",
+      "record_definitions": 198,
+      "returncode": 0,
+      "diagnostics": ""
+    },
+    {
+      "source": "wago_vertical/upstairs_offline.substitutions",
+      "status": "PASS",
+      "source_substitution_sha256": "ba26ed3ec0a4afeda56b6952150b0557ac6dda087a55e0ebb732e75b0a79b383",
+      "resolved_substitution_sha256": "ba26ed3ec0a4afeda56b6952150b0557ac6dda087a55e0ebb732e75b0a79b383",
+      "external_path_replacements": 0,
+      "result_sha256": "25f23c68dc89400e16da1ae4be56686d70fd535502dd7bca32a55462019e44e2",
+      "record_definitions": 307,
+      "returncode": 0,
+      "diagnostics": ""
+    }
+  ],
+  "summary": {
+    "files": 22,
+    "expanded": 22,
+    "record_definitions": 2788
+  },
+  "inputs": {
+    "integration/tools/check_with_asyn_template.py": "0cb4b23555492d143095fc1ab620c4ec7f74effb4a69b54346c7272e2846ce61",
+    "integration/vendor/ASYN_PROVENANCE.json": "514e65d810df27e38a852e897a11843ac22158b7d2b1773a6135ae73d19b900e",
+    "integration/evidence/SOURCE_MACRO_RECOVERY_CHECK.json": "a900a2145830495afec758a97e93af2d73bbccb80338361f0141eacccbeb4e53"
+  },
+  "limits": "New asyn template is a candidate, not proof of historical installed dependency. No database semantics/driver build/hardware acceptance. Private expanded databases excluded from publication."
+}

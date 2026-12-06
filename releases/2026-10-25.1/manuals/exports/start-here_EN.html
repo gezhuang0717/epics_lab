@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Start Here  first saved experiment</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="start-here_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Start Here first saved experiment</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#make-your-first-saved-experiment" id="toc-make-your-first-saved-experiment">Make your first saved
+experiment</a></li>
+<li><a href="#led-and-button-foundation" id="toc-led-and-button-foundation">LED and button foundation</a>
+<ul>
+<li><a href="#start-here" id="toc-start-here">Start here</a></li>
+<li><a href="#only-now-what-did-you-learn" id="toc-only-now-what-did-you-learn">Only now: what did you
+learn?</a></li>
+<li><a href="#if-the-launcher-does-not-open" id="toc-if-the-launcher-does-not-open">If the launcher does not
+open</a></li>
+<li><a href="#what-to-try-next" id="toc-what-to-try-next">What to try
+next</a></li>
+<li><a href="#three-checks-for-yourself" id="toc-three-checks-for-yourself">Three checks for yourself</a></li>
+</ul></li>
+<li><a href="#choose-the-next-manual" id="toc-choose-the-next-manual">Choose the next manual</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="make-your-first-saved-experiment">Make your first saved
+experiment</h1>
+<ol type="1">
+<li><p>On this Mac, keep PSSD connected. In Finder press Command Shift G
+and open the following directory. Double-click
+<strong>Start_Lab_Studio.command</strong> and keep its Terminal window
+open.</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-25.1</code></pre></li>
+<li><p>In the Studio sidebar select the vacuum project. Choose
+<strong>Quick preview</strong> for the first run. Read its purpose and
+initial-state note. Quick preview shortens observation time; it uses the
+same plant equations and gains as Full experiment.</p></li>
+<li><p>Click <strong>Start simulation</strong>. Wait for
+<strong>SIM</strong>, connected data, and fresh source values. Opening
+the program alone does not start the IOC.</p></li>
+<li><p>Click <strong>Enable outputs</strong>, then <strong>Run
+experiment</strong>. Follow the current phase and plot: pump down, leak,
+leak recovery, admitted gas, gas recovery. Do not edit Manual controls
+during a guided run.</p></li>
+<li><p>Wait for the experiment to reach its terminal state. Read any
+failed phase or stop acknowledgement before calling the run complete.
+The nominal holds exclude connection, acknowledgement, and settling
+time.</p></li>
+<li><p>Click <strong>Save experiment</strong>, then <strong>Open
+report</strong>. Record the exact saved directory displayed by the
+program. In the report find project ID, profile, phase observations,
+plots, measured simulator samples, and final state. A save error is not
+a saved result.</p></li>
+<li><p>Click <strong>STOP all</strong>, wait for disabled outputs and
+stop acknowledgement, then stop the simulation from the program. Open
+the saved report again. The report is a read-only record and sends no
+commands.</p></li>
+</ol>
+<p>If data is already stale, a second instance owns the ports, or a
+phase reports a failure, use Troubleshooting below. Preserve the failure
+record. Try Full experiment only after you can find and reopen your
+first result.</p>
+<h1 id="led-and-button-foundation">LED and button foundation</h1>
+<p>Aim for 5–10 minutes on this Mac. This is an estimated learning time,
+not a measured first-user result. You will set two virtual LEDs, count
+one button press, save a report and stop the experiment. You do not need
+to read the full handbook, understand Python or connect any electronics
+first.</p>
+<h2 id="start-here">Start here</h2>
+<p>The website is your reading guide. The separate desktop window runs
+the virtual experiment. Clicking a lesson link in the website does not
+start a simulation. This Mac already has the project dependencies
+installed. Keep the PSSD drive connected. Use this release,
+<code>2026-10-25.1</code>; keep the earlier release as it is.</p>
+<h3 id="open-the-desktop-about-one-minute">1. Open the desktop — about
+one minute</h3>
+<p><strong>Do:</strong> In Finder, press
+<strong>Command–Shift–G</strong>, paste the following folder and press
+Return:</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-25.1</code></pre>
+<p>Double-click <strong>Start_First_Lesson.command</strong>. A Terminal
+window may also appear; leave it open for now. <strong>Look
+for:</strong> The EPICS Lab desktop and the lesson
+<strong>L001</strong>, combining cases <strong>1</strong> and
+<strong>6</strong>. <strong>If it does not appear:</strong> Confirm the
+PSSD drive is mounted and the folder name matches. Use the Terminal
+fallback below if double-clicking fails.</p>
+<h3 id="start-the-virtual-experiment-about-one-minute">2. Start the
+virtual experiment — about one minute</h3>
+<p><strong>Do:</strong> Keep <strong>L001</strong> selected and click
+<strong>Start simulation</strong> once. Allow a few seconds for
+connection. <strong>Look for:</strong> <strong>SIM</strong> mode,
+connected/current data, two coloured LED circles and a large button
+count. The count starts at <strong>0</strong> in a fresh simulation. The
+LEDs start inactive. <strong>If data is disconnected or stale:</strong>
+Wait for a connection before continuing. Close a second training
+simulator if one is open; only one can use the training ports.</p>
+<h3 id="allow-the-virtual-outputs-a-few-seconds">3. Allow the virtual
+outputs — a few seconds</h3>
+<p><strong>Do:</strong> Click <strong>Enable outputs</strong>.
+<strong>Look for:</strong> The output state changes to enabled. The LED
+values remain zero until you request a setting. <strong>If it stays
+disabled:</strong> Check that the simulation is connected. After a stop
+or restart, you must enable outputs again explicitly.</p>
+<h3 id="set-the-two-leds-about-one-minute">4. Set the two LEDs — about
+one minute</h3>
+<p><strong>Do:</strong> Click <strong>Red 25%</strong>, wait for its
+acknowledgement, then click <strong>Green 75%</strong>. <strong>Look
+for:</strong> The red circle shows <strong>25%</strong> and the green
+circle <strong>75%</strong> in their <strong>ACK</strong> values. The
+circles give a visual hint; use the numbers to compare the settings.
+<strong>If the ACK does not change:</strong> Check enabled/connected
+status. A requested value alone does not show that the simulator
+accepted it. If data becomes stale or disconnected, click
+<strong>STOP</strong>, stop/start the simulation, enable outputs and
+repeat this step.</p>
+<h3 id="count-one-press-about-one-minute">5. Count one press — about one
+minute</h3>
+<p><strong>Do:</strong> Note the current large count. Click
+<strong>Press + release once</strong> once, then wait for the next
+update. <strong>Look for:</strong> The count increases by
+<strong>one</strong>: normally <strong>0 → 1</strong>, or your noted
+count <strong>N → N + 1</strong>. You do not need to hold down a key or
+connect a physical button. <strong>If the count does not
+increase:</strong> Check that fresh connected data is arriving. Wait for
+the update before clicking again, so extra clicks do not confuse the
+result. The on-screen checklist helps you see which first-lesson actions
+have been completed.</p>
+<h3 id="save-and-see-your-result-about-two-minutes">6. Save and see your
+result — about two minutes</h3>
+<p><strong>Do:</strong> While the LED acknowledgements still show
+<strong>25% / 75%</strong>, click <strong>Save my first run</strong>
+once. <strong>Look for:</strong> A displayed full result-folder path.
+Now click <strong>Open my result</strong> to open the HTML report in
+your browser. There is no folder-selection dialog. A new folder is
+created inside this release’s <code>outputs</code> folder:</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-25.1/outputs/first-lesson-YYYYMMDD-HHMMSS-microseconds/</code></pre>
+<p>The date/time part is replaced by your actual save time. Use the
+exact path displayed in the desktop. In the report, find the saved LED
+acknowledgements and button count. This is a saved record of simulation
+data. <strong>If the browser does not open:</strong> Click <strong>Open
+my result</strong>, or use Finder’s <strong>Command–Shift–G</strong>
+with the displayed folder path and double-click
+<code>report.html</code>. <strong>If saving reports an error:</strong>
+Keep the desktop open, check that PSSD is available and has free space,
+then retry. Do not treat an error message as a saved result.</p>
+<h3 id="stop-cleanly-then-open-the-saved-result-about-one-minute">7.
+Stop cleanly, then open the saved result — about one minute</h3>
+<p><strong>Do:</strong> Click <strong>STOP</strong>. Wait for both LED
+acknowledgements to return to <strong>0%</strong> and outputs to become
+disabled. Then click <strong>Stop simulation</strong>. <strong>Look
+for:</strong> The virtual experiment stops; the result-folder path
+remains available. Click <strong>Open my result</strong> to read the
+saved report again. Its recorded values remain the values saved in step
+6. <strong>If an LED acknowledgement does not return to zero:</strong>
+Check the connection/status message before claiming STOP was
+acknowledged. Stop the simulation and retain any error text. Opening the
+report sends no device commands. The advanced <strong>Reopen</strong>
+action can load a saved folder for inspection later.</p>
+<h2 id="only-now-what-did-you-learn">Only now: what did you learn?</h2>
+<p><strong>EPICS</strong> is a toolkit that lets control panels and
+experiment equipment exchange named values and commands. A
+<strong>PV</strong> (process variable) is one named value, such as LED
+duty or button count. You can leave the <strong>Advanced PV
+table</strong> hidden for this lesson. An <strong>IOC</strong> is the
+program serving those values and handling requests; here it serves
+virtual devices on this Mac. <strong>Duty</strong> is the percentage of
+each repeating on/off cycle spent on. Here <strong>25% / 75%</strong>
+are simulated settings. <strong>ACK</strong> means the simulated driver
+acknowledged the setting. It is not an independently measured physical
+brightness. Your saved report demonstrates a local software experiment;
+no physical device was tested.</p>
+<h2 id="if-the-launcher-does-not-open">If the launcher does not
+open</h2>
+<p>Open Terminal, paste these two lines together and press Return:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-25.1&#39;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab run <span class="at">--config</span> examples/first_lesson.json <span class="at">--desktop</span></span></code></pre></div>
+<p>Keep that Terminal window open while using the desktop. If it shows
+an error, retain the exact message. “Address already in use” usually
+means another training instance owns the ports; close that instance
+before retrying. If <code>epics_lab</code> cannot be found, check the
+<code>cd</code> path. If the Python file is absent, the project runtime
+is unavailable; a documentation page alone cannot run the
+experiment.</p>
+<h2 id="what-to-try-next">What to try next</h2>
+<p>After L001, try <strong>case 15: Potentiometer</strong>, then
+<strong>case 25: DS18B20 temperature</strong>, then <strong>case 12: ADC
+conversion module</strong>. Follow one case’s guide at a time; the L001
+percentage buttons belong to this first lesson. These teach changing
+input, temperature with units/quality, then conversion of analogue input
+to numbers. Move to hardware only after the exact board/module identity,
+supply, signal levels, wiring and bus allocation have been verified for
+that device.</p>
+<h2 id="three-checks-for-yourself">Three checks for yourself</h2>
+<ol type="1">
+<li>Which two ACK numbers showed that your LED requests were
+accepted?</li>
+<li>What was the count before and after one <strong>Press + release
+once</strong>?</li>
+<li>Can you find your saved <code>report.html</code> and open it after
+stopping the simulation?</li>
+</ol>
+<p>If you can answer these, you have completed your first virtual
+lesson. Keep the displayed result path with your notes.</p>
+<h1 id="choose-the-next-manual">Choose the next manual</h1>
+<p>After saving one result, read Installation for another computer,
+Fundamentals for concepts, and the selected kit, laboratory or project
+manual for the next experiment. The complete compilation contains every
+topic, but it is a reference book rather than a prerequisite for your
+first run.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>start-here</code>. Source hashes are recorded with
+this ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the
+listed maintained sources or code metadata and rebuild; generated
+manuals are not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/content/FIRST_STEPS_EN.md</code></li>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

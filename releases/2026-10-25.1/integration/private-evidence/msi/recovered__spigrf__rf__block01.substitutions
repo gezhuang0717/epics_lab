@@ -1,0 +1,4 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/spigrf/hprf.template" { pattern
+{P, R, PORT, ADDR, MINFREQ, MAXFREQ, MINAMPL, MAXAMPL, TIMEOUT }
+{SPIG:, RF:, SPIG_RF, 0, 0.5e+6, 10.0e+6, 0.050, 10.0, 0}
+}

@@ -1,0 +1,5 @@
+file "../global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+{SWYard2, FC:LLimit, SWYard2_DI, 10, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{SWYard2, FC:RLimit, SWYard2_DI, 11, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+}

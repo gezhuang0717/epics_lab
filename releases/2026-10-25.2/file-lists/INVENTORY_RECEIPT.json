@@ -1,0 +1,56 @@
+{
+  "scope": "metadata-only complete project files/symlinks; no symlink following; directories not listed",
+  "project_root": "/Volumes/PSSD/codex/epics",
+  "excluded_subtree": "releases/2026-10-25.2/file-lists",
+  "includes": [
+    "hidden files",
+    "AppleDouble",
+    "runtime dependencies",
+    "historical releases",
+    "results",
+    "evidence"
+  ],
+  "scan_started_utc": "2026-10-25T15:26:41.110363+00:00",
+  "scan_finished_utc": "2026-10-25T15:26:45.347568+00:00",
+  "atomic_snapshot": false,
+  "entries": 11649,
+  "kinds": {
+    "file": 11646,
+    "symlink": 3
+  },
+  "groups": {
+    "project-root": 8,
+    "00_START_HERE.app": 2,
+    "beginner-supplements": 101,
+    "planning": 30,
+    "releases": 6353,
+    "runtime": 5155
+  },
+  "total_entry_bytes": 1170374614,
+  "scan_errors": [],
+  "checks": {
+    "inventory_fixture": "PASS",
+    "case_rows": 41,
+    "pv_count": 923
+  },
+  "case_count": 41,
+  "pv_count": 923,
+  "case_evidence": "Inherited .23.3 native KIT scenarios; bound code hashes rechecked; no cases or hardware rerun",
+  "source_hashes": {
+    "releases/2026-10-25.2/tools/build_file_lists.py": "f4ea9caac4ba8c12053de99507525d99a6c89afb53295f00e96791885866130d",
+    "releases/2026-10-23.3/epics_lab/data/cases.json": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c",
+    "releases/2026-10-23.3/evidence/KIT_CURRENT_RECEIPT.json": "c500ccd23bcc190e54cc009db0463c8896a2c033d4303f932a174b5b6ffdde9a",
+    "planning/2026-10-21.1/SOURCE_MANIFEST.json": "60ec4f859aef28d54de4e7a6cd15136591fa3e0a7c2b569a63b04f1d9a244953"
+  },
+  "output_hashes": {
+    "ALL_PROJECT_FILES.csv": "649d56b45637c950ccad87ecbc0bc287fdefc7d7267c68f6261a1c54d22bb5b5",
+    "ALL_PROJECT_FILES.txt": "0c622caf6f681f9f4a1d2d18d90a9de9a534f8474b48aac798b57499f94abb0f",
+    "CASE_SOURCE_DEVICE_PV_TEST_MANUAL.csv": "6409364af3f7cdbd24baf0a3dd0c2ff0f7524354971097b81e9b5491fe4b9c8c",
+    "README_EN.md": "a7ba92929178f4d7b4e6957c8f110a0b8d5802fc07c9b0ccab3bcce10fc32647",
+    "README_ZH.md": "fdb558b24ade6b0598650126dd8bcc9877f7b65fec0ef7036201afff11bec835"
+  },
+  "free_bytes_before": 80340320256,
+  "free_bytes_after": 80332980224,
+  "required_reserve_bytes": 4294967296,
+  "status": "PASS"
+}

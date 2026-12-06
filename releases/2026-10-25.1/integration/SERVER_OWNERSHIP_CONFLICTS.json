@@ -1,0 +1,254 @@
+[
+  {
+    "endpoint_hash_label": "<HOST:1adc7b73a0>",
+    "families": [
+      "spigrf",
+      "traprf"
+    ],
+    "declarations": [
+      {
+        "source": "spigrf/st.cmd",
+        "family": "spigrf",
+        "line": 14,
+        "kind": "vxi11",
+        "port_name": "SPIGRF",
+        "endpoint": "<HOST:1adc7b73a0>",
+        "resource": "inst0"
+      },
+      {
+        "source": "traprf/bak/st.cmd",
+        "family": "traprf",
+        "line": 14,
+        "kind": "vxi11",
+        "port_name": "SPIGRF",
+        "endpoint": "<HOST:1adc7b73a0>",
+        "resource": "inst0"
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:2b916a7c78>:502",
+    "families": [
+      "wago_collinear",
+      "wago_cooler"
+    ],
+    "declarations": [
+      {
+        "source": "wago_collinear/st_collinear.cmd",
+        "family": "wago_collinear",
+        "line": 12,
+        "kind": "asyn_tcp",
+        "port_name": "Laser",
+        "endpoint": "<HOST:2b916a7c78>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_cooler/st_cooler.cmd",
+        "family": "wago_cooler",
+        "line": 13,
+        "kind": "asyn_tcp",
+        "port_name": "Laser",
+        "endpoint": "<HOST:2b916a7c78>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:07ca09b593>:502",
+    "families": [
+      "wago_cooler",
+      "wago_frontend",
+      "wago_igisol_gas_recycling"
+    ],
+    "declarations": [
+      {
+        "source": "wago_cooler/st_cooler.cmd",
+        "family": "wago_cooler",
+        "line": 9,
+        "kind": "asyn_tcp",
+        "port_name": "wagostack_valves_fcs_etc1",
+        "endpoint": "<HOST:07ca09b593>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 24,
+        "kind": "asyn_tcp",
+        "port_name": "wagostack_valves_fcs_etc1",
+        "endpoint": "<HOST:07ca09b593>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_igisol_gas_recycling/st_igisol_gas_recycling.cmd",
+        "family": "wago_igisol_gas_recycling",
+        "line": 10,
+        "kind": "asyn_tcp",
+        "port_name": "Valves_fcs_etc1",
+        "endpoint": "<HOST:07ca09b593>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:cfcaa38686>:502",
+    "families": [
+      "wago_cooler",
+      "wago_frontend"
+    ],
+    "declarations": [
+      {
+        "source": "wago_cooler/st_cooler.cmd",
+        "family": "wago_cooler",
+        "line": 10,
+        "kind": "asyn_tcp",
+        "port_name": "Vacuum",
+        "endpoint": "<HOST:cfcaa38686>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 20,
+        "kind": "asyn_tcp",
+        "port_name": "Vacuum",
+        "endpoint": "<HOST:cfcaa38686>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:65972af02a>:502",
+    "families": [
+      "wago_cooler",
+      "wago_frontend"
+    ],
+    "declarations": [
+      {
+        "source": "wago_cooler/st_cooler.cmd",
+        "family": "wago_cooler",
+        "line": 11,
+        "kind": "asyn_tcp",
+        "port_name": "SWYard",
+        "endpoint": "<HOST:65972af02a>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 14,
+        "kind": "asyn_tcp",
+        "port_name": "SWYard",
+        "endpoint": "<HOST:65972af02a>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:3bc4113237>:502",
+    "families": [
+      "wago_cooler",
+      "wago_frontend"
+    ],
+    "declarations": [
+      {
+        "source": "wago_cooler/st_cooler.cmd",
+        "family": "wago_cooler",
+        "line": 12,
+        "kind": "asyn_tcp",
+        "port_name": "Prog3",
+        "endpoint": "<HOST:3bc4113237>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 18,
+        "kind": "asyn_tcp",
+        "port_name": "Prog3",
+        "endpoint": "<HOST:3bc4113237>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:b68d9582b4>:502",
+    "families": [
+      "wago_frontend",
+      "wago_trap"
+    ],
+    "declarations": [
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 16,
+        "kind": "asyn_tcp",
+        "port_name": "Trap",
+        "endpoint": "<HOST:b68d9582b4>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_trap/st.cmd",
+        "family": "wago_trap",
+        "line": 8,
+        "kind": "asyn_tcp",
+        "port_name": "Trap",
+        "endpoint": "<HOST:b68d9582b4>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_trap/st_bk.cmd",
+        "family": "wago_trap",
+        "line": 8,
+        "kind": "asyn_tcp",
+        "port_name": "Trap",
+        "endpoint": "<HOST:b68d9582b4>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  },
+  {
+    "endpoint_hash_label": "<HOST:45d2b4c439>:502",
+    "families": [
+      "wago_frontend",
+      "wago_trap"
+    ],
+    "declarations": [
+      {
+        "source": "wago_frontend/st_frontend.cmd",
+        "family": "wago_frontend",
+        "line": 17,
+        "kind": "asyn_tcp",
+        "port_name": "TrapExt",
+        "endpoint": "<HOST:45d2b4c439>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_trap/st.cmd",
+        "family": "wago_trap",
+        "line": 10,
+        "kind": "asyn_tcp",
+        "port_name": "TrapExt",
+        "endpoint": "<HOST:45d2b4c439>:502",
+        "tcp_port": 502
+      },
+      {
+        "source": "wago_trap/st_bk.cmd",
+        "family": "wago_trap",
+        "line": 10,
+        "kind": "asyn_tcp",
+        "port_name": "TrapExt",
+        "endpoint": "<HOST:45d2b4c439>:502",
+        "tcp_port": 502
+      }
+    ],
+    "status": "consolidate physical connection ownership; includes historical declarations"
+  }
+]

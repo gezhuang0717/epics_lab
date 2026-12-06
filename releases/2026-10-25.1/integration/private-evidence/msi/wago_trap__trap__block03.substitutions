@@ -1,0 +1,4 @@
+file "../global_wago_templates/bo_bit_with_HIGH.template"{ pattern
+{P,    R,                    PORT, OFFSET,                ZNAM,             ONAM,        ZSV,      OSV, HIGH}
+{Trap, SwitchPower:Reset, Trap_DO,      2,       "AC power on",   "AC power off",   NO_ALARM,    MINOR,    5}                     
+}

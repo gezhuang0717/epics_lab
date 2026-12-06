@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>实验室设备、连接及供应商指南</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="purchasing_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">实验室设备、连接及供应商指南</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#为明确实验采购" id="toc-为明确实验采购">为明确实验采购</a></li>
+<li><a href="#按此顺序选择" id="toc-按此顺序选择">按此顺序选择</a></li>
+<li><a href="#芬兰和中国询价表" id="toc-芬兰和中国询价表">芬兰和中国询价表</a></li>
+<li><a href="#正式公司和商品链接" id="toc-正式公司和商品链接">正式公司和商品链接</a></li>
+<li><a href="#wago-750-362" id="toc-wago-750-362">WAGO ·
+750-362</a></li>
+<li><a href="#wago-750-430" id="toc-wago-750-430">WAGO ·
+750-430</a></li>
+<li><a href="#wago-750-530" id="toc-wago-750-530">WAGO ·
+750-530</a></li>
+<li><a href="#wago-750-468" id="toc-wago-750-468">WAGO ·
+750-468</a></li>
+<li><a href="#wago-750-559" id="toc-wago-750-559">WAGO ·
+750-559</a></li>
+<li><a href="#wago-750-461" id="toc-wago-750-461">WAGO ·
+750-461</a></li>
+<li><a href="#wago-750-517" id="toc-wago-750-517">WAGO ·
+750-517</a></li>
+<li><a href="#wago-750-600" id="toc-wago-750-600">WAGO ·
+750-600</a></li>
+<li><a href="#wago-787-722" id="toc-wago-787-722">WAGO ·
+787-722</a></li>
+<li><a href="#moxa-nport5150" id="toc-moxa-nport5150">Moxa ·
+NPort5150</a></li>
+<li><a href="#rbd-instruments-9103-variants" id="toc-rbd-instruments-9103-variants">RBD Instruments · 9103
+variants</a></li>
+<li><a href="#iseg-ehs-family" id="toc-iseg-ehs-family">iseg · EHS
+family</a></li>
+<li><a href="#spellman-mps-family" id="toc-spellman-mps-family">Spellman
+· MPS family</a></li>
+<li><a href="#wiener-mpod-system" id="toc-wiener-mpod-system">WIENER ·
+MPOD system</a></li>
+<li><a href="#wago整包要求" id="toc-wago整包要求">WAGO整包要求</a></li>
+<li><a href="#按设备族附条件采购" id="toc-按设备族附条件采购">按设备族附条件采购</a></li>
+<li><a href="#可编辑清点bom及连接记录" id="toc-可编辑清点bom及连接记录">可编辑清点、BOM及连接记录</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1.
+本版为源审查后的未来集成指南。实际隔离测试、导出页面审查和实物调试属于不同证据类别。</p>
+<h1 id="为明确实验采购">为明确实验采购</h1>
+<p>收货地区为芬兰和中国。现有准确设备型号、预算及首个实物子系统仍未知。订货前清点已购套件和设备。最小学习台为一个已确认输入、一个低能输出、限流电源及独立电表，优先复用兼容已有设备。未来完整实验室需另行批准BOM。</p>
+<h1 id="按此顺序选择">按此顺序选择</h1>
+<ol type="1">
+<li><p>填写身份/照片清单：厂商、完整订货号/后缀、版本、序列号、固件、电缆、手册和当前归属。资料文件名或历史Ready状态不证明已拥有。</p></li>
+<li><p>选择首个学习结果：WAGO电压/开关夹具、已确认串口规管、台式电源或其他有限设备族。明确类型/量程、通道数、更新率、质量及停止状态。</p></li>
+<li><p>向厂商或确认的区域代理询价完整兼容包，含控制器、端子、现场电源馈入、终端、服务电缆/软件、连接器、外壳和测试负载。</p></li>
+<li><p>把报价转成订单前解决下列条件项。本指南没有采购、发送联系消息或比较价格。</p></li>
+</ol>
+<h1 id="芬兰和中国询价表">芬兰和中国询价表</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>问题</th>
+<th>每个目的地分别记录</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>交付</td>
+<td>芬兰或中国、收货地址、所需日期及本地支持联系人</td>
+</tr>
+<tr class="even">
+<td>准确配置</td>
+<td>完整型号/后缀/版本、模块顺序、信号范围、通道及附件</td>
+</tr>
+<tr class="odd">
+<td>电气兼容</td>
+<td>厂商批准输入电源/插头、系统/现场24V预算、隔离及外壳，不假定市电额定值</td>
+</tr>
+<tr class="even">
+<td>商务条款</td>
+<td>币种、税费/运输/进口处理、报价有效期、保修及本地维修，由销售方确认</td>
+</tr>
+<tr class="odd">
+<td>软件和协议</td>
+<td>所需许可、固件、诊断电缆、SDK/运行时及正式协议文档</td>
+</tr>
+<tr class="even">
+<td>验收</td>
+<td>出厂证据、所选本地低能调试计划及退回/维修流程</td>
+</tr>
+</tbody>
+</table>
+<h1 id="正式公司和商品链接">正式公司和商品链接</h1>
+<p>以下链接按列明身份/规格范围于2026-10-25检查。商品页面不等于库存、价格、特定负载适用性或区域代理资格证明。使用官方国家选择器，或请厂商确认当前芬兰/中国销售渠道。</p>
+<h1 id="wago-750-362">WAGO · 750-362</h1>
+<p>未来过程I/O头站候选</p>
+<p>已检查规格：第4代Modbus TCP现场总线耦合器</p>
+<p>选择条件：先确认已有头站；并非已批准的旧750-352直接替代。核实固件、端子支持及过程映像。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/fieldbus-coupler-modbus-tcp/p/750-362">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-430">WAGO · 750-430</h1>
+<p>开关/限位教学输入</p>
+<p>已检查规格：8路24VDC数字输入，3ms</p>
+<p>选择条件：24V输入须用合适传感器/触点接线；不能直连Pi3.3V GPIO。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/8-channel-digital-input/p/750-430">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-530">WAGO · 750-530</h1>
+<p>低能指示灯/驱动请求</p>
+<p>已检查规格：8路24VDC数字输出，0.5A</p>
+<p>选择条件：核实单路/总负载、保护、抑制及独立供电；不能当安全继电器。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-468">WAGO · 750-468</h1>
+<p>电压监测教学输入</p>
+<p>已检查规格：4路0..10V单端模拟输入</p>
+<p>选择条件：这不是RTD端子。核实公共参考及原始编码。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/us/controllers-bus-couplers-i-o/4-channel-analog-input/p/750-468">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-559">WAGO · 750-559</h1>
+<p>向电表/模拟输入输出教学设定</p>
+<p>已检查规格：4路0..10V模拟输出</p>
+<p>选择条件：验证量程/比例和电表读回；首课不接高压电源。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/4-channel-analog-output/p/750-559">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-461">WAGO · 750-461</h1>
+<p>可选温度传感器输入</p>
+<p>已检查规格：2路Pt100/RTD输入</p>
+<p>选择条件：完整后缀重要：Pt100/Pt1000及状态编码不同。匹配探头和2/3/4线支持。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/2-channel-analog-input/p/750-461">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-517">WAGO · 750-517</h1>
+<p>可选隔离低能触点</p>
+<p>已检查规格：2路转换继电器输出，AC250V、1A</p>
+<p>选择条件：额定1A而非16A。按准确负载类别及独立隔离/保护选用。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/i-o-systems/2-channel-relay-output/p/750-517">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-750-600">WAGO · 750-600</h1>
+<p>节点端站</p>
+<p>已检查规格：I/O端站模块</p>
+<p>选择条件：包括正确端站及完整有序端子表。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/us/controllers-bus-couplers-i-o/end-module/p/750-600">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago-787-722">WAGO · 787-722</h1>
+<p>可选工程柜供电</p>
+<p>已检查规格：Eco电源，24VDC、5A输出</p>
+<p>选择条件：市电安装需合适外壳、保护和合格安装。初学台架优先批准的封闭限流24V电源。750-602只是无源现场馈电，并非AC/DC电源。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.wago.com/">官方公司</a> · <a href="https://www.wago.com/global/power-supply-modules/power-supply/p/787-722">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="moxa-nport5150">Moxa · NPort5150</h1>
+<p>可选以太网串口桥</p>
+<p>已检查规格：RS232/422/485串口设备服务器</p>
+<p>选择条件：选择透明TCP服务器模式、准确串口设置和电缆；先核实已有桥。真正RS232不是TTL
+UART。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.moxa.com/">官方公司</a> · <a href="https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100-series/nport-5150">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="rbd-instruments-9103-variants">RBD Instruments · 9103
+variants</h1>
+<p>可选电流测量</p>
+<p>已检查规格：USB控制微微安计系列；偏置/高压版本不同</p>
+<p>选择条件：报价前确认准确型号、浮地/偏置能力、屏蔽电缆及校准。teslameter文件名不能证明磁传感器。</p>
+<p>数量依据：One only if required by verified bench design</p>
+<p><a href="https://www.rbdinstruments.com/">官方公司</a> · <a href="https://www.rbdinstruments.com/products/picoammeter.html">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="iseg-ehs-family">iseg · EHS family</h1>
+<p>后续工程高压分支</p>
+<p>已检查规格：多路高压模块系列</p>
+<p>选择条件：指定电压/极性/电流/路数、兼容机箱/控制器、连接器及独立联锁后再报价。</p>
+<p>数量依据：No beginner purchase; per approved experiment design</p>
+<p><a href="https://iseg-hv.com/">官方公司</a> · <a href="https://iseg-hv.com/en/products/detail/EHS">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="spellman-mps-family">Spellman · MPS family</h1>
+<p>后续模拟编程高压分支</p>
+<p>已检查规格：10W高压模块系列；型号/选件决定接口</p>
+<p>选择条件：准确极性/额定/选件改变接线；旧映像不能作为采购批准。需要独立禁止输出。</p>
+<p>数量依据：No beginner purchase; per approved experiment design</p>
+<p><a href="https://www.spellmanhv.com/">官方公司</a> · <a href="https://www.spellmanhv.com/-/media/en/Products/MPS.pdf">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wiener-mpod-system">WIENER · MPOD system</h1>
+<p>可选原生EPICS/SNMP机箱分支</p>
+<p>已检查规格：带不同控制器选项的模块式低/高压机箱系列</p>
+<p>选择条件：匹配机箱/背板/模块/控制器/连接器；购买前确认实际原生IOC或SNMP选项。</p>
+<p>数量依据：No beginner purchase; per approved experiment design</p>
+<p><a href="https://www.wiener-d.com/">官方公司</a> · <a href="https://www.wiener-d.com/power-supplies/mpod-lv-hv/">官方商品</a></p>
+<p>核实范围：Official product page checked 2026-10-25; no price,
+availability or installed-device compatibility verified</p>
+<h1 id="wago整包要求">WAGO整包要求</h1>
+<p>区分以太网耦合器和可编程控制器，其支持软件不同。给出完整后缀及可选状态/控制字节的端子顺序。分别计算头站/系统电流与现场/线圈负载，包含电源馈入、熔断、触点连续性、公共端/屏蔽及隔离。750-602候选配送外部24V现场电源，并非AC/DC转换器。</p>
+<p>750-468是电压输入而非RTD；750-461后缀须匹配Pt100/Pt1000及二/三线。750-517不是旧手册所称16A继电器；按准确手册选择负载类别和浪涌。本指南不批准市电开关电路。确认诊断授权及服务电缆，不假定软件免费。</p>
+<h1 id="按设备族附条件采购">按设备族附条件采购</h1>
+<p>RF：准确发生器/通道、VXI-11/GPIB支持、幅值定义、阻抗、触发电平和额定模拟端接。</p>
+<p>真空：分别确认泵与控制器、兼容规管/探头、法兰、前级、压力量程、气体依赖、电缆及真实串口/模拟协议。后继型号不能继承旧仪器配置。</p>
+<p>电流测量：输入下限/量程、保护、合规限、偏压及真实RS232/GPIB/以太网接口；teslameter目录中的微微安计文件不能确定磁场探头。</p>
+<p>高压：机箱、控制器和模块需成兼容整套，指定通道数、极性、电压/电流/功率、纹波/斜率、接头/电缆及硬互锁；SNMP/CAN/iCS/SCPI能力取决于具体型号/控制器。</p>
+<p>运动/气体/接地锤：执行器力/行程、传感器、故障状态、供电及独立保护另行指定，软件设备族表不是完整机械或安全规格。</p>
+<h1 id="可编辑清点bom及连接记录">可编辑清点、BOM及连接记录</h1>
+<p>订货或连接前使用这些项目记录：</p>
+<ul>
+<li><a href="../../integration/reference/BOM_REQUIREMENTS.csv">BOM_REQUIREMENTS.csv</a></li>
+<li><a href="../../integration/reference/CONNECTION_WORKSHEET.csv">CONNECTION_WORKSHEET.csv</a></li>
+<li><a href="../../integration/OFFICIAL_PRODUCTS.json">OFFICIAL_PRODUCTS.json</a></li>
+</ul>
+<p>除选定最小学习夹具外，数量均附条件；现有硬件在记录身份及附件清单前保持未核实，实物验收仍未进行。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>Manual ID: <code>purchasing</code>.
+完整输入和SHA-256见集成手册目录；源码、依赖或证据变化后重新生成。</p>
+<p><a href="../../integration/MANUAL_CATALOGUE.json">Integration
+catalogue</a> · <a href="../../integration/SERVER_SOURCE_INVENTORY.json">Source
+audit</a></p>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WAGO 从供电端子到实测I/O</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="device-wago_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">WAGO 从供电端子到实测I/O</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#什么是wago节点" id="toc-什么是wago节点">什么是WAGO节点</a></li>
+<li><a href="#第一个可运行练习准确控件" id="toc-第一个可运行练习准确控件">第一个可运行练习：准确控件</a></li>
+<li><a href="#识别并选择端子" id="toc-识别并选择端子">识别并选择端子</a></li>
+<li><a href="#电源域电缆及负载预算" id="toc-电源域电缆及负载预算">电源域、电缆及负载预算</a></li>
+<li><a href="#ip地址及通信层" id="toc-ip地址及通信层">IP地址及通信层</a></li>
+<li><a href="#建立真实过程映像" id="toc-建立真实过程映像">建立真实过程映像</a></li>
+<li><a href="#安装软件并核实边界" id="toc-安装软件并核实边界">安装软件并核实边界</a></li>
+<li><a href="#按didoaiao顺序调试" id="toc-按didoaiao顺序调试">按DI、DO、AI、AO顺序调试</a></li>
+<li><a href="#可编辑电缆及针脚工作表" id="toc-可编辑电缆及针脚工作表">可编辑电缆及针脚工作表</a></li>
+<li><a href="#诊断错误或缺失数值" id="toc-诊断错误或缺失数值">诊断错误或缺失数值</a></li>
+<li><a href="#测量验收及回退" id="toc-测量验收及回退">测量验收及回退</a></li>
+<li><a href="#整体系统概念图" id="toc-整体系统概念图">整体系统概念图</a></li>
+<li><a href="#保存重开及交接" id="toc-保存重开及交接">保存、重开及交接</a></li>
+<li><a href="#来源及更新记录" id="toc-来源及更新记录">来源及更新记录</a></li>
+</ul>
+</nav>
+<p>手册版2026-10-25.1。先完成可用模拟练习，已有准确设备及实物验收仍未核实。</p>
+<h1 id="什么是wago节点">什么是WAGO节点</h1>
+<p>节点由头站、按顺序I/O端子、所需电源馈入和端站组成，头站把网络数据连接本地I/O总线。耦合器提供过程I/O，可编程PLC还可能运行自己的逻辑；允许IOC和PLC写同一通道前先确定输出所有权。</p>
+<h1 id="第一个可运行练习准确控件">第一个可运行练习：准确控件</h1>
+<p>这是已可用、通过本机Channel
+Access运行的软件练习，不是实物WAGO/iseg/阀/规管/MFC驱动。先学习请求→ACK→趋势→保存流程，再开始接线。</p>
+<ol type="1">
+<li><p>打开版本目录的<code>Start_Lab_Controls.command</code>，打开窗口不会启动IOC。</p></li>
+<li><p>选择 <strong>直流电源与限流</strong> 及 <strong>S2 ·
+限流</strong>。</p></li>
+<li><p>点击 <strong>Start simulation /
+开始模拟</strong>，等待连接且来源新鲜GOOD，再点 <strong>Enable outputs /
+启用输出</strong>。</p></li>
+<li><p>点击 <strong>Apply preset /
+应用预设</strong>，设置为：请求12V、限流0.2A、负载10ohm、斜率5V/s。</p></li>
+<li><p>约2秒后模型达2V、0.2A、0.4W及CC，请求电压仍为12V。</p></li>
+<li><p>点击 <strong>Save my run / 保存本次</strong>，再点 <strong>Open
+my result /
+打开结果</strong>，把真实显示的结果路径记入实验记录。</p></li>
+<li><p>完成后点 <strong>STOP outputs / 停止输出 → Stop simulation /
+结束模拟</strong>，用 <strong>Reopen saved run / 重开记录</strong>
+只读查看，不重放请求。</p></li>
+</ol>
+<p>故障练习：选择 <strong>Freeze sample / 冻结采样 → Apply fault /
+应用故障</strong>，观察STALE；选择 <strong>Normal / 正常 → Apply
+fault</strong>，等待新数据后再次显式使能。重连从不自动使能。故障运行单独保存，比较质量和时间戳，不能仅比较数值。</p>
+<h1 id="识别并选择端子">识别并选择端子</h1>
+<p>旧源提到750-352，当前官方清单的750-362只是候选，不是批准替代，须匹配真实头站和固件。入门候选含750-430DI、750-530DO、750-468电压AI、750-559AO，以及适合馈电/端站；订货前确认后缀、电流预算及模块支持。</p>
+<p>750-468是单端电压输入，不是RTD。RTD/热电偶/电流端子须匹配传感器和准确变型。仅用选定型号支持的服务工具/网页，不沿用混合耦合器与其他PLC编程环境的旧说明。</p>
+<h1 id="电源域电缆及负载预算">电源域、电缆及负载预算</h1>
+<p>系统电源和现场电源分开画。有些端子不传递全部现场电源触点，数据总线连通不能证明下游线圈供电正确。按真实顺序和允许电流在需要处增加馈电。</p>
+<p>预算计算例，不是选型规格：核实头站/系统0.20A，两路现场负载各0.10A，则连续总量0.40A，尚不含其他负载、损耗及启动/浪涌。电源还须满足厂商规则、瞬态和熔断配合；标5A电源不会让每个端子都可5A。</p>
+<p>线径、剥线、端头、熔断、屏蔽与接地按准确图纸，DC公共端与保护地职责不同；随意短接公共端可能破坏所需隔离。</p>
+<h1 id="ip地址及通信层">IP地址及通信层</h1>
+<p>下列地址是虚构隔离教学台，并非用户网络。练习使用独立以太网适配器/交换机，断开办公/实验控制LAN。不能把这些地址直接应用于已有实验室；核实设备身份及空闲本地子网后才分配真实地址。</p>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>仅示例</th>
+<th>掩码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host / 主机</td>
+<td>192.168.50.10</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>WAGO example / 示例</td>
+<td>192.168.50.20</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>iseg controller example / 示例</td>
+<td>192.168.50.30</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="even">
+<td>Gauge bridge example / 规管桥示例</td>
+<td>192.168.50.40</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>Ethernet MFC option / 选装MFC</td>
+<td>192.168.50.50</td>
+<td>255.255.255.0</td>
+</tr>
+</tbody>
+</table>
+<p>隔离示例中网关/DNS留空；纯串口设备没有IP。计算机带以太网也不会让USB或CAN自动拥有IP。识别设备后使用其支持的地址工具/网页配置，记录MAC、型号、固件、IP、掩码和所有者。链路灯或ping回复不能证明仪器协议和通道正确。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>协议/服务</th>
+<th>端口</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modbus TCP</td>
+<td>502/TCP</td>
+<td>IOC至核实WAGO/过程设备</td>
+</tr>
+<tr class="even">
+<td>Channel Access default</td>
+<td>5064 TCP/UDP;5065 beacons/repeater</td>
+<td>客户端至IOC，不是直接Modbus</td>
+</tr>
+<tr class="odd">
+<td>Kit simulator</td>
+<td>6064/6065 loopback</td>
+<td>当前入门配置</td>
+</tr>
+<tr class="even">
+<td>LAB/Studio simulator</td>
+<td>6074/6075 loopback</td>
+<td>当前lab_sim.json</td>
+</tr>
+<tr class="odd">
+<td>NativeZERO1</td>
+<td>6264/6265 loopback</td>
+<td>有限新编写检查，关闭所属进程</td>
+</tr>
+<tr class="even">
+<td>SNMP default</td>
+<td>161/UDP</td>
+<td>仅选定控制器支持SNMP时</td>
+</tr>
+<tr class="odd">
+<td>SerialbridgeTCP</td>
+<td>按配置，无通用值</td>
+<td>旧源码4001不是新默认</td>
+</tr>
+</tbody>
+</table>
+<p>在macOS系统设置→网络或Linux网络设置查看选定适配器。仅配置隔离适配器，不改Wi-Fi或共享控制接口。macOS用<code>networksetup -listallhardwareports</code>列出适配器，Linux用<code>ip -br addr</code>查看地址。这些是诊断命令，不要求改生产网络。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Only after assigning this example to an isolated bench:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ping</span> <span class="at">-c</span> 2 192.168.50.20</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nc</span> <span class="at">-vz</span> <span class="at">-w</span> 2 192.168.50.20 502</span></code></pre></div>
+<p>预期：核实台架节点可能回复ping并接受TCP502，部分设备禁用ping。超时只说明网络/服务诊断，不能据此随机试寄存器、复位固件或使能输出。本指南未执行任何实物网络命令。</p>
+<h1 id="建立真实过程映像">建立真实过程映像</h1>
+<p>不能只按面板通道数推导地址。逐模块记录输入/输出字或位、可选状态/控制字节、对齐及特殊寄存器，逐块记录Modbus功能码、PDU起始地址、长度、数据类型、状态掩码和比例。有些文档显示40001，不等于驱动起始40001。</p>
+<p>旧源有81条跨历史设备族映射声明，是旧配置证据，不是本节点批准地址。数值类型0需按所选驱动版本解释，输出映像读回只是回显，不是电压或阀位实测。</p>
+<table>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>真实模块/后缀</th>
+<th>输入/输出宽度</th>
+<th>功能码/起始/长度</th>
+<th>状态/比例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<h1 id="安装软件并核实边界">安装软件并核实边界</h1>
+<p>下列命令只运行新编写的软件检查和源处理，不执行导入服务器启动脚本，也不接触实物。当前版本目录运行，保留早期凭据。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/validate_zero1.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>预期证据：原生ZERO1PASS覆盖禁用启动、显式使能、计算回显、原生ao限值、STOP、重启不重放、CSV重开及所属进程清理。12配置预检通过断连契约并明确拒绝实物I/O。22/22锁定asyn结果仅为数据库宏展开，均非实物设备通过。</p>
+<p><a href="../../integration/evidence/ZERO1_IOC_CHECK.json">ZERO1
+receipt</a> · <a href="../../integration/evidence/SERVER_PREFLIGHT.json">12 profile
+receipt</a> · <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">Macro
+receipt</a></p>
+<p><a href="future-installation_ZH.html">传统EPICS安装、锁定源码构建及首个IOC</a></p>
+<h1 id="按didoaiao顺序调试">按DI、DO、AI、AO顺序调试</h1>
+<p>DI：输出断开时仅接额定开关/触点回路，记录两态，逐路切换证明原始位对应真实端子。</p>
+<p>DO：先额定指示器或模拟驱动，用电表/指示器验证启动OFF、显式使能、ON、OFF及STOP，感性负载检查单路/总电流和抑制。</p>
+<p>AI：在批准输入类型内注入已知参考，零/中/高参考点记录原始/状态/工程值，单端通道须按要求公共参考及共模范围。</p>
+<p>AO：断开真实电源，用独立DMM测批准低输出和中量程，停止/重启确认零/非活动。不能认为12位分辨率即原始字0..4095，模块可能另有数据/状态对齐。</p>
+<p>之后才通过核实模拟接口连接外部仪器，含使能、监测及互锁语义；信号线不得破坏隔离或接入意外电源轨。</p>
+<h1 id="可编辑电缆及针脚工作表">可编辑电缆及针脚工作表</h1>
+<p>按准确连接器配合面图填写，不能仅按线色接线。线侧视图可能与设备正面镜像。上电前记录两端及连续性；以下UNVERIFIED为有意保留，未识别实物不能继承某设备族针脚。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>起点连接器/针脚</th>
+<th>终点连接器/针脚</th>
+<th>信号/供电</th>
+<th>证据/核实人</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System24V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>System0V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Field24V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Field0V</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Protective bonding</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>DI channel</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>DO channel</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>AI signal/common</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>AO signal/common</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="even">
+<td>Shield</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+<tr class="odd">
+<td>Ethernet</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+<td>UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../integration/worksheets/device-wago.csv">下载可编辑CSV</a>.</p>
+<h1 id="诊断错误或缺失数值">诊断错误或缺失数值</h1>
+<p>无链路：查所选适配器、电缆、电源和空闲IP。TCP502拒绝：查准确头站/服务，不是CA设置。协议超时：查单元号、功能码、块长及支持地址，不随机扫描。貌似合理但错误：先查原始字、状态位、符号、字序和比例再改校准。输出错：STOP并在过程负载断开下核实物理通道。</p>
+<p>软件冻结、真实拔线、头站重启和IOC重启是不同测试，分别保存来源时间戳及质量。未知、无效、过期数据禁止依赖新请求，重连不得重新使能或恢复旧设定。</p>
+<h1 id="测量验收及回退">测量验收及回退</h1>
+<p>下表是WAGO的实物验收表。运行前按准确设备定义数值容差及最长停止期限，软件ACK或寄存器回显不能填写独立测量列。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>案例</th>
+<th>所需证据</th>
+<th>当前实物状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身份</td>
+<td>型号/后缀、序列号、固件、照片、手册版及批准范围</td>
+<td>未核实</td>
+</tr>
+<tr class="even">
+<td>接线</td>
+<td>两端连接器视图、针脚、极性、连续性、供电、隔离、驱动/负载</td>
+<td>未核实</td>
+</tr>
+<tr class="odd">
+<td>初态</td>
+<td>输出非活动，显式使能前检查真实反馈</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>只读</td>
+<td>身份/状态及已知参考，检查单位和质量</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>正常请求</td>
+<td>仅一个已批准低能请求，比较独立反馈</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>故障</td>
+<td>无效/过期/断连/部分回复/旧确认，禁止新的依赖请求</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>STOP</td>
+<td>有限取消/停止经独立确认，明确报告未确认停止</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>重启</td>
+<td>不自动使能或重放输出，文件只读重开</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>证据</td>
+<td>原始数据、命令、质量/时间戳、源/配置哈希、操作人、日期和容差</td>
+<td>未运行</td>
+</tr>
+</tbody>
+</table>
+<p>不能删除失败尝试，也不能把模型测试改称实测。保留旧正常配置，仅修正相关工作副本，重测受影响案例并增加新的日期凭据。</p>
+<h1 id="整体系统概念图">整体系统概念图</h1>
+<p>以下可编辑概念图表示接口角色，不批准针脚、供电、压力或安全，实物接线以准确设备工作表为准。</p>
+<figure>
+<svg alt="仅概念，实物连接未核实" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#276879"></path></marker></defs>
+<rect width="1200" height="700" fill="white"></rect>
+<style>text{font-family:Arial,"Songti SC",sans-serif;fill:#193541} .title{font-size:29px;font-weight:bold} .main{font-size:22px;font-weight:bold} .sub{font-size:18px} .note{font-size:19px}</style>
+<text x="35" y="45" class="title">First WAGO bench: dummy loads and meter check / 首次低能台架</text>
+<text x="35" y="78" class="note">CONCEPT / 概念图 · exact model, pinout and physical commissioning unverified / 实物未验</text>
+<path d="M310,197 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="319.9" y="164.0" width="135.20000000000002" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="185.0" text-anchor="middle" class="sub">Ethernet / 502</text>
+<path d="M735,197 L880,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="731.1" y="164.0" width="152.8" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="185.0" text-anchor="middle" class="sub">Internal I/O bus</text>
+<path d="M310,452 L465,197" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="289.1" y="291.5" width="196.8" height="27" rx="3" fill="white"></rect>
+<text x="387.5" y="312.5" text-anchor="middle" class="sub">Verify supply domains</text>
+<path d="M880,197 L735,452" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="700.3" y="291.5" width="214.4" height="27" rx="3" fill="white"></rect>
+<text x="807.5" y="312.5" text-anchor="middle" class="sub">0..10V only, if matched</text>
+<path d="M1015,244 L1015,405" stroke="#276879" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+<rect x="951.8" y="291.5" width="126.4" height="27" rx="3" fill="white"></rect>
+<text x="1015.0" y="312.5" text-anchor="middle" class="sub">Ordered stack</text>
+<rect x="40" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="186" text-anchor="middle" class="main">PC / local IOC</text>
+<text x="175" y="218" text-anchor="middle" class="sub">电脑与本机IOC</text>
+<rect x="465" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="186" text-anchor="middle" class="main">750-362 candidate</text>
+<text x="600" y="218" text-anchor="middle" class="sub">候选耦合器</text>
+<rect x="880" y="150" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="186" text-anchor="middle" class="main">DI / DO / AI / AO</text>
+<text x="1015" y="218" text-anchor="middle" class="sub">完整有序端子表</text>
+<rect x="40" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="175" y="441" text-anchor="middle" class="main">Enclosed 24V supply</text>
+<text x="175" y="473" text-anchor="middle" class="sub">封闭限流电源</text>
+<rect x="465" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="600" y="441" text-anchor="middle" class="main">Meter + dummy input</text>
+<text x="600" y="473" text-anchor="middle" class="sub">电表与模拟输入</text>
+<rect x="880" y="405" width="270" height="94" rx="12" fill="#eef6f8" stroke="#93b3bc" stroke-width="2"></rect>
+<text x="1015" y="441" text-anchor="middle" class="main">750-600 end module</text>
+<text x="1015" y="473" text-anchor="middle" class="sub">端站模块</text>
+<text x="35" y="610" class="note">Candidate terminals:750-430 DI,750-530 DO,750-468 voltage AI,750-559 AO; verify every suffix.</text>
+<text x="35" y="638" class="note">Do not infer register offsets or terminal numbers from this diagram / 不由此图推断地址或针脚。</text>
+<text x="35" y="666" class="note">24V field I/O is not Pi3.3V GPIO; independent meter reading is not an AO register echo.</text>
+</svg>
+<figcaption aria-hidden="true">仅概念，实物连接未核实</figcaption>
+</figure>
+<h1 id="保存重开及交接">保存、重开及交接</h1>
+<p>记录真实结果目录、源/配置版本、请求、确认、实测反馈、单位、质量及来源UTC。Studio的Save/Open/Reopen可能位于图下，必要时滚动主内容。重开旧运行只读，不得写实物或重放输出，原始及失败凭据与新日期验收表一起保留。</p>
+<h1 id="来源及更新记录">来源及更新记录</h1>
+<p>Manual ID: <code>device-wago</code>. <a href="../../integration/SYSTEM_MANUAL_CATALOGUE.json">System
+catalogue</a> · <a href="../../integration/SYSTEM_PRODUCTS.json">Product
+verification</a></p>
+<p>源哈希绑定当前模型/UI/配置、检查凭据及图。概念图、源审查、模拟、原生软IOC及实测分开记录，原14本集成指南保持不变。</p>
+</body>
+</html>

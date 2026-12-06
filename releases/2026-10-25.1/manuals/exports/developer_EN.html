@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Developer  reproduction and release guide</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="developer_ZH.html">中文</a> · <a href="../../site/manuals_en.html">Manual library</a></nav>
+<header id="title-block-header">
+<h1 class="title">Developer reproduction and release guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#change-one-behavior-and-keep-the-evidence" id="toc-change-one-behavior-and-keep-the-evidence">Change one behavior
+and keep the evidence</a></li>
+<li><a href="#reproduce-the-software-checks" id="toc-reproduce-the-software-checks">Reproduce the software
+checks</a></li>
+<li><a href="#rebuild-the-complete-manual-library" id="toc-rebuild-the-complete-manual-library">Rebuild the complete manual
+library</a></li>
+<li><a href="#release-and-future-driver-gates" id="toc-release-and-future-driver-gates">Release and future driver
+gates</a></li>
+<li><a href="#source-and-update-record" id="toc-source-and-update-record">Source and update record</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1. This is a simulator learning and
+reference manual. Actual IOC/client checks, document rendering and
+physical commissioning have separate evidence; consult the current
+handoff and validation records. Synthetic model observations and ACK
+values are not independent physical measurements.</p>
+<h1 id="change-one-behavior-and-keep-the-evidence">Change one behavior
+and keep the evidence</h1>
+<p>Work in a named release inside this project. Preserve Downloads,
+earlier releases, failed receipts and original instrument formats. Read
+the release README and handoff before editing. Never import a legacy
+device module or run its startup file merely to inspect it.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Intended change</th>
+<th>Maintained source</th>
+<th>Required check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kit controls and expected observations</td>
+<td><code>epics_lab/recipes.py</code>, <code>model.py</code>,
+<code>catalogue.py</code></td>
+<td>Relevant model tests and named case on the real localhost IOC</td>
+</tr>
+<tr class="even">
+<td>Vacuum, supply or thermal equations</td>
+<td><code>epics_lab/lab_models.py</code></td>
+<td>Units, limits, dynamics and affected LAB/Studio native workflow</td>
+</tr>
+<tr class="odd">
+<td>Guided experiment phases</td>
+<td><code>epics_lab/projects.py</code></td>
+<td>Command/ACK ordering, fresh source hold, finite STOP and saved-run
+verification</td>
+</tr>
+<tr class="even">
+<td>Desktop controls or monitoring</td>
+<td><code>lab_ui.py</code>, <code>lab_client.py</code>,
+<code>studio.py</code></td>
+<td>Responsive UI, disconnect/reconnect, bounded reads, save/reopen and
+native view</td>
+</tr>
+<tr class="odd">
+<td>Future server mapping or repair</td>
+<td><code>integration/</code> audit, profiles and repair register</td>
+<td>Source hash, explicit model/protocol, offline fixture, native driver
+test, then physical acceptance</td>
+</tr>
+<tr class="even">
+<td>Manual wording or tables</td>
+<td>Maintained generators and <code>manuals/overrides/</code></td>
+<td>EN/ZH parity, actual Pandoc table structure, all rendered PDF/Word
+pages</td>
+</tr>
+</tbody>
+</table>
+<p>The LAB client subscribes once to each PV instead of issuing 62 reads
+every display poll. It rejects a stopped heartbeat, while intentional
+STALE/INVALID fault values remain inspectable. Plant time uses measured
+elapsed time. A long scheduler pause latches a disabled stale state.
+Guided phases require both wall time and observed source-time coverage.
+These prevent a fast-looking plot or cached value from completing an
+experiment incorrectly.</p>
+<h1 id="reproduce-the-software-checks">Reproduce the software
+checks</h1>
+<p>Stop the training simulation before native tests. Use the existing
+owner runtime below, or the installed <code>.venv/bin/python</code> from
+the Installation manual.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_lab_controls.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_studio.py <span class="at">--project</span> supply_sweep</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_studio.py <span class="at">--project</span> vacuum_cycle</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_studio.py <span class="at">--project</span> thermal_response</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/validate_zero1.py</span></code></pre></div>
+<p>Native validators use real loopback Channel Access and the desktop.
+Their saved CSV/JSON, manifests, screenshots and receipts establish
+their named synthetic scope. The server preflight tests disconnected
+contracts; the zero-to-one example tests native EPICS Base soft records.
+Neither starts an imported legacy IOC or proves a connected instrument.
+Reuse the hash-bound inherited 41-case kit receipt when its production
+sources have not changed; do not repeat unrelated long tests just to
+increase counts.</p>
+<h1 id="rebuild-the-complete-manual-library">Rebuild the complete manual
+library</h1>
+<p>Run from this release folder with the configured authoring tools.
+Keep at least 4 GiB free. These commands generate the 75 topic manuals
+and one complete book in separate EN/ZH Markdown, HTML, TeX, PDF and
+Word editions. The authoring runtime, Pandoc, XeLaTeX, fonts and bundled
+LibreOffice are separate from the four locked control dependencies.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/manual_content.py</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/build_server_manuals.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/build_system_manuals.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/merge_manual_catalogues.py</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">EPICS_DOCS_PENDING_EXPORTS</span><span class="op">=</span>1 <span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_docs.py <span class="at">--formats</span> md,html</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_manual_library.py <span class="at">--ids</span> <span class="st">&#39;*&#39;</span> <span class="at">--languages</span> en,zh <span class="at">--formats</span> md,html,tex,pdf,docx <span class="at">--render</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_docs.py <span class="at">--formats</span> md,html</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_manual_library.py</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/validate_docs.py</span></code></pre></div>
+<p>The intermediate website build prepares stable dependencies; it is
+not a release acceptance. A render remains pending until every latest
+PDF and Word page is reviewed. Record that review with the exact export
+and page hashes in
+<code>evidence/manual-library/editions/&lt;ID&gt;_&lt;LANG&gt;/VISUAL_REVIEW.json</code>.
+Identical rendered page hashes can carry an explicitly recorded prior
+inspection; changed pages need inspection. The validator rejects stale
+inputs, missing formats, broken links, incomplete page reviews and wrong
+language switches.</p>
+<p>Use
+<code>tools/build_manual_library.py --ids kit-29 --languages en,zh --formats md,html,tex,pdf,docx --render</code>
+for a bounded repair after regenerating the affected source/catalogue.
+This fixes a manual, not the physical device. The preserved older
+Studio-only exporter and earlier book editions retain their historical
+scope.</p>
+<h1 id="release-and-future-driver-gates">Release and future driver
+gates</h1>
+<p>Keep one physical transport owner. Replace inherited endpoints and
+production PV names; do not reuse initialization writes, interlock
+bypasses, or output states from snapshots. Distinguish demand, accepted
+command, register echo and independent measurement. Record source, exact
+model/firmware, interface, cable, supply, terminal order, transfer
+equation, uncertainty and acceptance procedure before connecting a
+device.</p>
+<p>Consult <a href="../../integration/SOURCE_REPAIRS.json">the server
+repair register</a>, <a href="../../integration/SERVER_TEST_COVERAGE.csv">test coverage</a>, <a href="commissioning_EN.html">commissioning manual</a> and <a href="system-build_EN.html">system build guide</a>. Update README,
+handoff and output index with what passed, what failed and what remains
+untested. Fresh-user timings, clean installation, other operating
+systems and connected hardware need their own records. A source scan,
+build, simulation, or document render cannot establish them.</p>
+<h1 id="source-and-update-record">Source and update record</h1>
+<p>Manual ID: <code>developer</code>. Source hashes are recorded with
+this ID in <a href="../CATALOGUE.json">the catalogue</a>. Edit the
+listed maintained sources or code metadata and rebuild; generated
+manuals are not the authority for changing device behavior.</p>
+<ul>
+<li><code>docs/REPRODUCTION_EN.md</code></li>
+<li><code>docs/REPRODUCTION_ZH.md</code></li>
+<li><code>docs/UPDATE_EN.md</code></li>
+<li><code>docs/UPDATE_ZH.md</code></li>
+<li><code>docs/content/HANDBOOK_EN.md</code></li>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_EN.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>manuals/overrides/developer_EN.md</code></li>
+<li><code>manuals/overrides/developer_ZH.md</code></li>
+<li><code>tools/manual_content.py</code></li>
+<li><code>tools/merge_manual_catalogues.py</code></li>
+</ul>
+</body>
+</html>

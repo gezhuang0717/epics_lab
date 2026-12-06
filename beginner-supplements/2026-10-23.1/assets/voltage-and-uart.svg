@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
+<title id="title">Supply voltage logic voltage and UART / 供电、电平与UART</title><desc id="desc">Conceptual same-level low-voltage UART crosses TX and RX and uses a verified reference. A five-volt supply label does not approve five volts on a three-point-three-volt input.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#185c68"/></marker></defs>
+<rect width="1080" height="500" fill="#fff"/>
+<g font-family="Arial, 'Songti SC', sans-serif" fill="#173641">
+<text x="35" y="42" font-size="24" font-weight="bold">Two specifications / 两种不同规格</text>
+<rect x="35" y="70" width="1010" height="80" rx="8" fill="#fff2dc" stroke="#a26816" stroke-width="2"/>
+<text x="55" y="103" font-size="21">Power supply: allowed voltage and current / 电源：允许电压及电流预算</text>
+<text x="55" y="132" font-size="19">Signals: input limits and output levels / 信号：输入限值与输出电平</text>
+<g fill="#eaf4f3" stroke="#185c68" stroke-width="2"><rect x="80" y="190" width="300" height="205" rx="10"/><rect x="700" y="190" width="300" height="205" rx="10"/></g>
+<g font-size="21"><text x="100" y="224">Endpoint A / 端点A</text><text x="720" y="224">Endpoint B / 端点B</text><text x="275" y="270">TX</text><text x="720" y="270">TX</text><text x="275" y="315">RX</text><text x="720" y="315">RX</text><text x="265" y="365">GND</text><text x="720" y="365">GND</text></g>
+<g stroke="#185c68" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M330 263L690 309"/><path d="M700 263L340 309"/></g>
+<path d="M330 359H700" stroke="#333" stroke-width="3"/>
+<text x="412" y="245" font-size="16">Compatible logic / 兼容电平</text><text x="403" y="388" font-size="16">Verified reference / 已核实参考</text>
+<text x="35" y="438" font-size="19">A 5 V power pin does not make a Pi GPIO input 5 V tolerant.</text><text x="35" y="468" font-size="18">5 V供电针脚不代表Pi GPIO可输入5 V。此图不指定实物针脚；隔离设备不能随意共地。</text>
+</g></svg>

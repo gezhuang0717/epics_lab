@@ -1,0 +1,485 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={VACOM ATMIGRAF 100 pressure readout through Ethernet-RS232 bridge},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{VACOM ATMIGRAF 100 pressure readout through Ethernet-RS232
+bridge}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This edition is a source-audited
+\seqsplit{future-integration} guide. Actual isolated tests,
+exported-page review and physical commissioning are independent evidence
+classes.
+
+\section{What this integration does}\label{what-this-integration-does}
+
+Read pressure from the VACOM ATMIGRAF 100 through a serial server; no
+\seqsplit{pressure-control} output is implemented.
+
+The target namespace is \texttt{\seqsplit{TRAIN:SIM:LEGACY:MRTOF\_PRESSURE:}}. This
+replacement namespace identifies future fixtures; it does not mean an
+IOC for this family is already implemented.
+
+\section{Get one useful result first}\label{get-one-useful-result-first}
+
+Open the release simulator with \texttt{\seqsplit{Start\_Lab\_Studio.command}}, run
+the relevant \seqsplit{supply/vacuum/thermal} project and open the saved
+report. Then run the static/macro checks below. This provides a
+repeatable learning result while the physical adapter remains gated.
+
+\href{future-installation_EN.pdf}{Zero-to-one EPICS installation} ·
+\href{purchasing_EN.pdf}{Equipment and supplier guide}
+
+\section{Source entry files and
+dependencies}\label{source-entry-files-and-dependencies}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4714}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5286}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed source value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Files & 4 \\
+Direct record definitions & 1 \\
+Substitution rows including historical variants & 0 \\
+Interface & TCP serial server -\textgreater{} RS232 VACOM binary
+frame/ASCII payload \\
+Required dependencies & EPICS Base; asyn; StreamDevice \\
+Current hardware evidence & NOT PERFORMED \\
+\end{longtable}
+
+Inspect these entry files as text; do not execute them:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{mrtof\_pressure/moxa-mrtof-pressure\_start.cmd}}
+\end{itemize}
+
+\section{Complete local source list}\label{complete-local-source-list}
+
+Paths are relative to the nominated \seqsplit{epics-servers-main}
+source. Full hashes are in the inventory; the prefixes below are
+convenient cross-checks. Source licences are unestablished, so this
+guide does not redistribute raw legacy source.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6237}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3763}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SHA-256 prefix
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\seqsplit{mrtof\_pressure/manual\_atmigraf100\_en.pdf} &
+\seqsplit{1e8425225aa5083b} \\
+\seqsplit{mrtof\_pressure/moxa-mrtof-pressure.db} &
+\seqsplit{d89458a412ed47bb} \\
+\seqsplit{mrtof\_pressure/moxa-mrtof-pressure.proto} &
+\seqsplit{2b3182f5bc8db6fa} \\
+\seqsplit{mrtof\_pressure/moxa-mrtof-pressure\_start.cmd} &
+\seqsplit{889442033889c851} \\
+\end{longtable}
+
+\section{Device-specific interpretation and
+repairs}\label{device-specific-interpretation-and-repairs}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The source protocol sends a 24 byte binary request and matches a fixed
+  reply header followed by \texttt{\%f}. Check complete framing, payload
+  length, \seqsplit{checksum/status} and units against the exact
+  controller manual before accepting a number.
+\item
+  The \texttt{.db} selects a 2 second scan and mbar. The \texttt{.proto}
+  sets \seqsplit{ReplyTimeout=300} ms and \seqsplit{ReadTimeout=100} ms.
+  These are observed settings, not measured latency limits.
+\item
+  Keep binary data binary. Do not append text terminators, convert
+  control bytes to printable escape strings or apply a generic Pfeiffer
+  PR1 protocol.
+\item
+  Local fixture cases: valid pressure, truncated header, wrong
+  \seqsplit{command/channel,} invalid status, partial frame, delayed old
+  response and disconnect. Every \seqsplit{malformed/status-error} frame
+  must invalidate freshness rather than retaining GOOD.
+\end{enumerate}
+
+\section{What is ready, missing or
+recovered}\label{what-is-ready-missing-or-recovered}
+
+Original source: No \seqsplit{substitution-file} expansion applies.
+
+Read-only \seqsplit{recovered-template} candidate: No
+\seqsplit{substitution-file} expansion applies.
+
+Disconnected profile: \texttt{\seqsplit{integration/profiles/mrtof\_pressure.json}}
+--- \texttt{PASS}, 1 future contract names; read/write operations
+explicitly reject I/O while disconnected. Native driver: BLOCKED;
+physical device: UNVERIFIED.
+
+Inventory found 1 unresolved load declarations (1 unique targets) and 0
+parser findings in this family. External Base/module paths are
+prerequisites; absent local templates and startup files need recovery or
+an independently authored replacement.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Unresolved original target
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\seqsplit{<LEGACY\_PATH>/streamApp.dbd} \\
+\end{longtable}
+
+Recovery review found 19 \seqsplit{global-template} candidates and 5
+HPRF source/patch candidates. All 19 selected global templates matched
+the compared sibling tree; this is a bounded file comparison, not
+full-tree identity or an \seqsplit{installed-version} guarantee.
+
+Recheck the linked receipts after repairs; do not replace a blocked
+result with a generic pass. Restored template files may differ from the
+historically installed revision.
+
+\href{../../integration/evidence/SOURCE_MACRO_CHECK.json}{\seqsplit{SOURCE\_MACRO\_CHECK}}
+·
+\href{../../integration/evidence/SOURCE_MACRO_RECOVERY_CHECK.json}{\seqsplit{SOURCE\_MACRO\_RECOVERY\_CHECK}}
+·
+\href{../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json}{\seqsplit{PINNED\_ASYN\_CHECK}}
+·
+\href{../../integration/evidence/SERVER_PREFLIGHT.json}{\seqsplit{SERVER\_PREFLIGHT}}
+
+\section{Equipment identity and connection
+drawing}\label{equipment-identity-and-connection-drawing}
+
+Exact ATMIGRAF 100 controller revision, compatible gauge/head, original
+serial cable/pinout, isolated Ethernet-RS232 server and approved supply.
+The inherited serial-server name does not identify its model.
+
+The drawing below is a logical interface path, not approved physical
+wiring. Fill exact \seqsplit{model/revision,} supply, terminals,
+common/shield, direction and reviewer before connection.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{CA client {-}\textgreater{} read{-}only IOC {-}\textgreater{} StreamDevice {-}\textgreater{} local serial emulator}
+\NormalTok{                                          {-}\textgreater{} approved Ethernet/RS232 bridge {-}\textgreater{} ATMIGRAF 100}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2058}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4285}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Interface
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Connection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ethernet & IOC to isolated \seqsplit{serial-server/emulator} port &
+Record actual port; source port 4001 is not a universal instrument
+port \\
+RS232 & Approved controller \seqsplit{TX/RX/reference} via exact cable &
+Confirm DTE/DCE, connector pinout, \seqsplit{baud/parity/flow}
+control \\
+Pressure head & Compatible head to controller & Record gauge model,
+pressure range, gas dependence and calibration \\
+Power & Controller and bridge supplies & Verify ratings and isolation
+separately \\
+\end{longtable}
+
+Editable record:
+\href{../../integration/reference/CONNECTION_WORKSHEET.csv}{\seqsplit{CONNECTION\_WORKSHEET.csv}}.
+No terminal numbers or voltage rails are inferred from names.
+
+\section{Protocol and addressing
+contract}\label{protocol-and-addressing-contract}
+
+No Modbus map is present for this family. Use the model-specific byte,
+VISA or RF contract described above. Where a required process map is
+absent, establish it from the actual node. Record request, expected
+complete reply, timeout, \seqsplit{framing/status,} unit conversion and
+channel ownership.
+
+\section{Zero-to-one build and offline
+check}\label{zero-to-one-build-and-offline-check}
+
+Run from the release folder. The command below uses the installed
+official EPICS \texttt{msi} macro expander; it does not start an IOC or
+execute a startup file. Raw expansions remain private and generated
+summaries are redacted.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/check\_sources.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/check\_with\_asyn\_template.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/preflight\_servers.py}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: the first check preserves \seqsplit{original/recovered}
+expanded and blocked counts. The pinned-asyn candidate passes 22/22
+macro files. Preflight passes 12 disconnected contracts; it must reject
+reads/writes. None of these outcomes means all devices PASS. Read this
+family's rows; another family's pass is not transferable. Original
+sources are unchanged.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Read the \seqsplit{future-installation} guide; confirm the exact
+  \seqsplit{Base/asyn/modbus/StreamDevice} or Python dependency chain
+  and architecture.
+\item
+  Create a new disabled profile under this project. Substitute the
+  training namespace, local fixture endpoint and explicit finite
+  timeouts; omit production paths, startup values and automatic output
+  restore.
+\item
+  Resolve original missing templates using the recovery receipt. Review
+  source hash, macro names, field counts and effective expanded
+  database; repair only in the new working copy.
+\item
+  Build a minimal IOC using only the necessary drivers; list registered
+  commands and load a read-only database. Unknown
+  \seqsplit{commands/fields} or unresolved macros are failures.
+\item
+  Attach a local \seqsplit{family-specific} fake transport and exercise
+  the normal and failure fixtures above. Record CA value, source
+  timestamp, quality, request ID, \seqsplit{acknowledgement} ID and
+  independently known fixture value.
+\item
+  Only after those checks, create a model-specific physical
+  commissioning profile. Keep physical outputs disabled until its
+  worksheet and measured acceptance are complete.
+\end{enumerate}
+
+\section{Physical commissioning
+acceptance}\label{physical-commissioning-acceptance}
+
+Use these as acceptance requirements, not completed results. Set
+numerical tolerances and safe-state deadlines from the actual device
+specification before the run.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2539}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5410}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2050}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required observation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Physical status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Identity and wiring & \seqsplit{Model/revision/serial,} ordered
+terminals, firmware, \seqsplit{supply/polarity,} cable drawing, range,
+isolation, reviewer & UNVERIFIED \\
+Read-only known input & Compare at least 3 known fixture points with
+\seqsplit{raw+engineering} values and approved tolerance & NOT RUN \\
+\seqsplit{Invalid/stale/disconnect} & Quality invalid; dependent new
+output requests inhibited; no cached GOOD permit & NOT RUN \\
+Explicit low energy output & Only after operator enable; measure actual
+output independently, including clamp/limit & NOT RUN \\
+\seqsplit{STOP/cancel/timeout} & Bounded stop, command queue cleared,
+inactive state measured; failed confirmation clearly reported & NOT
+RUN \\
+\seqsplit{Reconnect/restart/reopen} & No reenable, motion, pulse or
+energizing replay; result reopen read only & NOT RUN \\
+\seqsplit{Record/rollback} & \seqsplit{Configuration/source} hash,
+timestamps, sample/command log, independent reference, tolerance,
+operator/date, previous working profile & NOT RUN \\
+\end{longtable}
+
+\section{Troubleshooting and completion
+boundary}\label{troubleshooting-and-completion-boundary}
+
+Unknown IOC command: inspect the executable
+\seqsplit{DBD/registrar/library} versions; a template cannot create a
+missing driver. Missing template: use the \seqsplit{source/dependency}
+inventory and recovered candidate receipt. Wrong value: compare raw
+\seqsplit{bytes/registers,} status, scaling and independent reference
+before changing calibration. Repeated timeout: stop writes, inspect
+physical transport settings and stale state; do not repeat the last
+output automatically.
+
+Completion of this guide means the family has a traceable integration
+specification and check path. It does not mean physical support is
+finished. Retain failed runs, previous working releases and the exact
+configuration.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{\seqsplit{server-mrtof\_pressure}}. Full inputs and SHA-256 are
+recorded in the integration manual catalogue. Rebuild after any source,
+dependency or evidence change.
+
+\href{../../integration/MANUAL_CATALOGUE.json}{Integration catalogue} ·
+\href{../../integration/SERVER_SOURCE_INVENTORY.json}{Source audit}
+
+\end{document}

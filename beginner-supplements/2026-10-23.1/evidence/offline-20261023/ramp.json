@@ -1,0 +1,86 @@
+[
+  {
+    "tick": 0,
+    "setpoint": 5.0,
+    "model_value": 0.5,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 1,
+    "setpoint": 5.0,
+    "model_value": 1.0,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 2,
+    "setpoint": 5.0,
+    "model_value": 1.5,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 3,
+    "setpoint": 5.0,
+    "model_value": 2.0,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 4,
+    "setpoint": 5.0,
+    "model_value": 2.5,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 5,
+    "setpoint": 5.0,
+    "model_value": 3.0,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 6,
+    "setpoint": 5.0,
+    "model_value": 3.5,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 7,
+    "setpoint": 5.0,
+    "model_value": 4.0,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 8,
+    "setpoint": 5.0,
+    "model_value": 4.5,
+    "state": "RAMPING"
+  },
+  {
+    "tick": 9,
+    "setpoint": 5.0,
+    "model_value": 5.0,
+    "state": "ON"
+  },
+  {
+    "tick": 10,
+    "setpoint": 5.0,
+    "model_value": 5.0,
+    "state": "ON"
+  },
+  {
+    "tick": 11,
+    "setpoint": 5.0,
+    "model_value": 5.0,
+    "state": "FAULT"
+  },
+  {
+    "tick": 12,
+    "setpoint": 5.0,
+    "model_value": 5.0,
+    "state": "FAULT"
+  },
+  {
+    "tick": 13,
+    "setpoint": 5.0,
+    "model_value": 5.0,
+    "state": "FAULT"
+  }
+]

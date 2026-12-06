@@ -1,0 +1,22 @@
+[
+  {
+    "resistor_ohm": 330,
+    "estimated_current_mA": 3.9393939393939386,
+    "resistor_power_mW": 5.121212121212119
+  },
+  {
+    "resistor_ohm": 470,
+    "estimated_current_mA": 2.7659574468085104,
+    "resistor_power_mW": 3.595744680851063
+  },
+  {
+    "resistor_ohm": 680,
+    "estimated_current_mA": 1.9117647058823526,
+    "resistor_power_mW": 2.485294117647058
+  },
+  {
+    "resistor_ohm": 1000,
+    "estimated_current_mA": 1.2999999999999998,
+    "resistor_power_mW": 1.6899999999999993
+  }
+]

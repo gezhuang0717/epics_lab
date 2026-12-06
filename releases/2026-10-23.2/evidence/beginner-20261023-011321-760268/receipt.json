@@ -1,0 +1,31 @@
+{
+  "evidence_class": "NATIVE_QT_PROGRAMMATIC_FIRST_LESSON",
+  "fresh_user_timing": "not_measured",
+  "physical_hardware": "unverified_not_used",
+  "browser_rendering": "not_tested_by_this_script",
+  "url_dispatch": "QDesktopServices captured at UI module boundary; no browser launched",
+  "config": "examples/first_lesson.json",
+  "config_sha256": "7161dc10c4d448dc6470c967422b6e96b206bbce7d0bfaa15003dff888bfb8a6",
+  "source_sha256": {
+    "epics_lab/ui.py": "b8c3cf9edee22e8dc6285d25092d384e9afd8259a4d2f963acba1690b4fa4eb0",
+    "epics_lab/model.py": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d",
+    "epics_lab/recording.py": "a6cc68a45ba1ec34274ebccdcc64d204bb5a2b1cb0acd887c0d2ec1cd7687982",
+    "tools/validate_beginner.py": "3180a7013c54026b3cbc1016980054285552aadcf2a1f6f39e00bedc10084a96"
+  },
+  "checks": {},
+  "screenshots": {
+    "failure": {
+      "path": "evidence/beginner-20261023-011321-760268/failure.png",
+      "sha256": "ca1f44f17bc29e0b36dfaf2d94900fc5f6da248b496b96c6bb8b68c4de30c4fe",
+      "window_logical_size": [
+        1120,
+        799
+      ]
+    }
+  },
+  "status": "failed",
+  "error": "OSError: [Errno 48] Address already in use",
+  "traceback": "Traceback (most recent call last):\n  File \"/Volumes/PSSD/codex/epics/releases/2026-10-23.2/tools/validate_beginner.py\", line 120, in main\n    receipt[\"ports_before\"] = ports_available(config)\n                              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/PSSD/codex/epics/releases/2026-10-23.2/tools/validate_beginner.py\", line 35, in ports_available\n    probe.bind((\"127.0.0.1\", port))\nOSError: [Errno 48] Address already in use\n",
+  "cleanup_port_error": "[Errno 48] Address already in use",
+  "finished_utc": "2026-10-23T01:13:30.051554+00:00"
+}

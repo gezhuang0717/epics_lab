@@ -1,0 +1,4 @@
+file "../global_wago_templates/ai_slope.template" { pattern
+{             P,                          R,               PORT,           OFFSET,       ESLO,        EOFF,     PREC, HIGH, LOW,          SCAN,       MDEL, UNIT}
+{        Cooler,        Gas:Bottle:Pressure,           Laser_AI,               14,  0.0164606,     -108.21,        3,  220,  20,    "1 second",          0, "bar" } 
+}

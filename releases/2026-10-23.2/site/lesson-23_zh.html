@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>触摸开关 | EPICS 实验室学习</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a>
+<header><a href="home_zh.html"><strong>EPICS 实验室学习</strong><small>2026-10-23.2 · 模拟器文档</small></a>
+<a id="language-switch" href="lesson-23_en.html" lang="en">English</a></header>
+<div class="layout"><nav aria-label="主导航"><a class="" href="home_zh.html">从这里开始</a><a class="" href="first-steps_zh.html">第一个实验</a><a class="" href="lessons_zh.html">全部课程</a><a class="" href="devices_zh.html">设备与协议</a><a class="" href="pv_zh.html">PV 搜索</a><a class="" href="connections_zh.html">连接接线</a><a class="" href="adapters_zh.html">实验室适配器</a><a class="" href="troubleshooting_zh.html">故障排查</a><a class="" href="developer_zh.html">开发更新</a><a class="" href="downloads_zh.html">下载</a><a class="" href="evidence_zh.html">证据状态</a></nav>
+<main id="main"><h1 id="案例-23-触摸开关">案例 23 触摸开关</h1>
+<p>B2 · GPIO digital input + indicator outputs</p>
+<h2 id="学习目标">学习目标</h2>
+<p>展示原始/激活/消抖状态与计数，区分暂停采集和关闭指示灯。</p>
+<h2 id="原理与计算示例">原理与计算示例</h2>
+<p>电容触摸板通过阈值判断感应电极变化。练习稳定触摸、释放与抖动。二值状态取决于模块模式、接地与环境，不能当作校准电容或压力测量。</p>
+<h2 id="前提与器材">前提与器材</h2>
+<p>模拟只需要本版本和兼容 Python
+环境，无需板卡或源笔记本。后续实物器材暂定为已识别的触摸开关模块、合适控制器或接口、已核实供电，以及所需驱动或电平转换。准确元件型号与额定值尚未核实。</p>
+<h2 id="来源与静态阅读">来源与静态阅读</h2>
+<p>来源引用: <code>23.触摸开关传感器实验.ipynb</code>. 原始来源
+SHA256:</p>
+<p><code>9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833</code></p>
+<p>输入 GPIO17，红灯 GPIO18、绿灯 GPIO27；源设置 pull_up=False。</p>
+<ul>
+<li>源清理未明确关闭输入对象，仅清理指示灯，需修订。</li>
+</ul>
+<h2 id="连接与资源分配">连接与资源分配</h2>
+<p>实物接线草案 准确设备尚未核实.
+这些值来自提供的源码，不是批准线表。必须按准确板卡核对 BCM
+与物理针脚编号。在分配共享管脚、地址、功率和接口所有权之前，不能同时连接多个课程。</p>
+<table>
+<thead>
+<tr class="header">
+<th>接口</th>
+<th>来源引用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源码中的 BCM GPIO</td>
+<td>17, 18, 27</td>
+</tr>
+<tr class="even">
+<td>源码明确的 I²C 地址</td>
+<td>未明确记录</td>
+</tr>
+<tr class="odd">
+<td>源码中的 ADC 通道</td>
+<td>未明确记录</td>
+</tr>
+</tbody>
+</table>
+<p>确认模块电平极性、上下拉、供电及指示灯电阻；独占三个管脚。</p>
+<h2 id="pv-reference">PV 参考</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:23:</code> HW:
+<code>TRAIN:HW:KIT:23:</code></p>
+<p>公共设备、输出元数据和模拟控制见手册与 PV
+搜索。下表为本案例目录中的通道。硬件命名空间为后续已核实后端预留。</p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TOUCH:STATE</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>EVENT:COUNT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>DEBOUNCE</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0 .. 2</td>
+</tr>
+<tr class="even">
+<td><code>IND:RED:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>IND:GREEN:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td>driver ack</td>
+</tr>
+</tbody>
+</table>
+<h2 id="模拟操作">模拟操作</h2>
+<ol type="1">
+<li>运行 <code>doctor</code>，校验
+<code>examples/sim.json</code>，再执行
+<code>python -m epics_lab run --desktop</code>。</li>
+<li>选择案例 23，确认 SIM 模式、连接、质量及最后有效样本的年龄。</li>
+<li>观察基线。输入课程使用合成输入或按键控制；输出课程先明确使能，再修改允许范围内请求并比较确认。类型与限值见表。</li>
+<li>按下表练习正常场景。通过 <code>record</code> 或桌面操作保存，使用
+<code>report</code> 重新打开，检查配置、质量、样本与输出位置。</li>
+<li>恢复 normal 故障状态，输出课程请求
+STOP，停止记录并关闭本实例拥有的模拟器。</li>
+</ol>
+<h2 id="故障练习与结束清理">故障练习与结束清理</h2>
+<p>使用 <code>SIM:FAULT</code> 选择
+<code>freeze</code>、<code>disconnect</code>、<code>malformed</code>，之后恢复
+<code>normal</code>。冻结保留最后成功时间戳，超过配置阈值后陈旧；失联必须显示失联质量。无效值应被拒绝，不能把旧确认当作新接受。<code>SIM:DELAY</code>
+用于有界延迟。输出在重连后需要明确重新使能。这里的场景是待执行程序，不是已有通过证书。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>回放触摸/释放及启动状态，统计消抖事件并更新指示灯。</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>注入抖动、窄脉冲及无效电平，说明事件与轮询能力边界。</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>冻结成功采样；超过配置时限后 QUALITY 为 STALE，时间戳不再推进。</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>注入适配器失联；标记
+DISCONNECTED，不再发布新的有效采样，再验证有限重试及重连。</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>按拟定 PV
+边界校验输入；启用实物后端前，依据准确模块型号批准电气及工作限值。</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>STOP
+请求本课的非激活状态；模拟验证确认时限，实物阶段观察输出。重连或重启后必须明确重新使能。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="验收记录">验收记录</h2>
+<p>分别记录模拟输入、预期值和观察值，IOC
+读写监视与时间戳，界面任务、保存和重开，双语内容和每种格式渲染。链接实际验证文件，未执行项目标为未测试。</p>
+<p>实物记录仍未完成。填写准确设备和固件、已批准线表、供电、操作者和日期、参考仪器、容差、实测结果与证据路径。多次操作实物输入，记录实际极性、事件计数与指示灯关系。</p>
+</main></div><footer>2026-10-23.2 · 来源阅读、软件证据与实物验收分别记录。</footer></body></html>

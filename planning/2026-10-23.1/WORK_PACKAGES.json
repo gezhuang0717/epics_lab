@@ -1,0 +1,504 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-10-23T00:04:31.146936+00:00",
+  "phase_rule": "B0-B9 supersedes historical P phases and earlier B2-B5 grouping.",
+  "packages": [
+    {
+      "id": "B0",
+      "title": {
+        "en": "Planning foundation and source contracts",
+        "zh": "规划基础与来源契约"
+      },
+      "depends_on": [],
+      "case_ids": [],
+      "status": "foundation_records_prepared_root_refresh_separate",
+      "outputs": [
+        "master EN/ZH",
+        "catalogue",
+        "reuse EN/ZH",
+        "repair register",
+        "work packages",
+        "acceptance matrix",
+        "foundation validation",
+        "root README/index/handoff refresh"
+      ],
+      "completion_gate": "Records parse, case allocation agrees, source hashes/paths and historical limitations are explicit; root navigation points to actual artifacts."
+    },
+    {
+      "id": "B1",
+      "title": {
+        "en": "Dual-colour LED, button and counter",
+        "zh": "双色 LED、按键与计数"
+      },
+      "case_ids": [
+        "1",
+        "6"
+      ],
+      "lesson_id": "L001",
+      "depends_on": [
+        "B0"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B2",
+      "title": {
+        "en": "RGB and digital inputs",
+        "zh": "RGB 与数字输入"
+      },
+      "case_ids": [
+        "2",
+        "7",
+        "8",
+        "10",
+        "11",
+        "23"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B1"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B3",
+      "title": {
+        "en": "ADC and analog inputs",
+        "zh": "ADC 与模拟输入"
+      },
+      "case_ids": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B2"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B4",
+      "title": {
+        "en": "Sound, light, teaching flame/smoke, obstacle and tracking",
+        "zh": "声音、光、教学火焰/烟雾、避障和循迹"
+      },
+      "case_ids": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "28",
+        "33"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B3"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B5",
+      "title": {
+        "en": "Environment, displays, inertial sensor and RTC",
+        "zh": "环境、显示、惯性与 RTC"
+      },
+      "case_ids": [
+        "25",
+        "27",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B4"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B6",
+      "title": {
+        "en": "Decoded and distance inputs",
+        "zh": "解码与距离输入"
+      },
+      "case_ids": [
+        "22",
+        "24",
+        "26",
+        "34",
+        "37",
+        "39"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B5"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B7",
+      "title": {
+        "en": "Controlled outputs and motion",
+        "zh": "受控输出与运动"
+      },
+      "case_ids": [
+        "4",
+        "5",
+        "9-1",
+        "9-2",
+        "35",
+        "36"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B6"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B8",
+      "title": {
+        "en": "Optical, matrix and integrated temperature",
+        "zh": "光学、矩阵与综合温度"
+      },
+      "case_ids": [
+        "38",
+        "40",
+        "41"
+      ],
+      "lesson_id": null,
+      "depends_on": [
+        "B7"
+      ],
+      "status": "planned_at_foundation_snapshot",
+      "outputs": [
+        "source/device/PV/test/manual coverage",
+        "deterministic device models and fault fixtures",
+        "actual localhost IOC/client test",
+        "desktop workflow",
+        "record/save/reopen",
+        "equivalent EN/ZH content and five export formats",
+        "declared-scope evidence and limitations"
+      ],
+      "acceptance": "All applicable acceptance scenarios and independent evidence columns; physical/fresh-user pending remains explicit.",
+      "evidence": {
+        "implementation": "planned",
+        "model_behavior": "planned",
+        "ioc_client": "planned",
+        "ui_workflow": "planned",
+        "content_en": "planned",
+        "content_zh": "planned",
+        "export_md": "planned",
+        "export_tex": "planned",
+        "export_pdf": "planned",
+        "export_docx": "planned",
+        "export_html": "planned",
+        "physical_acceptance": "planned",
+        "fresh_user": "planned"
+      }
+    },
+    {
+      "id": "B9",
+      "title": {
+        "en": "Broader laboratory adapters",
+        "zh": "扩展实验室适配"
+      },
+      "depends_on": [
+        "B1"
+      ],
+      "scheduling": "After kit foundation, one independently reviewable family at a time; do not delay B1 for full kit/adapter completion.",
+      "status": "planned",
+      "families": [
+        {
+          "id": "B9.1",
+          "scope": "WAGO process I/O and vacuum/gas simulation",
+          "source_ids": [
+            "SRC-WAGO",
+            "SRC-HEISOL",
+            "SRC-GAS-WEB"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.2",
+          "scope": "Serial/TCP SCPI and magnet supplies",
+          "source_ids": [
+            "SRC-IGISOL"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.3",
+          "scope": "Native EPICS crate clients, then CAN/SNMP",
+          "source_ids": [
+            "SRC-CRATE",
+            "SRC-IGISOL",
+            "SRC-LABCTL",
+            "SRC-WAGO"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.4",
+          "scope": "Timing and acquisition services",
+          "source_ids": [
+            "SRC-PULSEBLASTER",
+            "SRC-MCS6",
+            "SRC-GSI",
+            "SRC-IGISOL"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.5",
+          "scope": "Cameras, optics and motion",
+          "source_ids": [
+            "SRC-IGISOL",
+            "SRC-WAGO"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.6",
+          "scope": "Existing scanner and analysis run bundles",
+          "source_ids": [
+            "SRC-SCANNER",
+            "SRC-MULBERRY",
+            "SRC-TRAPLAB",
+            "SRC-GSI",
+            "SRC-CLOUDBERRY"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        },
+        {
+          "id": "B9.7",
+          "scope": "Optional bounded numerical jobs",
+          "source_ids": [
+            "SRC-MRTOF-MODEL",
+            "SRC-PENNING-MODEL",
+            "SRC-RFQ-MODEL",
+            "SRC-PYLCP",
+            "SRC-EBIT-MODEL",
+            "SRC-QUBITS-MODEL"
+          ],
+          "status": "planned",
+          "gate": "Exact model contract, mock tests, isolated IOC integration, adapter/run-bundle docs; physical acceptance separate."
+        }
+      ]
+    },
+    {
+      "id": "HW",
+      "title": {
+        "en": "Independent physical commissioning",
+        "zh": "独立实物调试"
+      },
+      "depends_on": [
+        "verified model/electrical/wiring/supply/profile and operator procedure for selected device"
+      ],
+      "status": "unverified_hardware",
+      "first_scope": "One verified board, one input and one low-energy output.",
+      "gate": "Operator-observed device identity, exact wiring/configuration, measured values/tolerances, stop/disconnect/restart and evidence record."
+    }
+  ],
+  "counts": {
+    "canonical_cases": 41,
+    "assignments": 41,
+    "duplicates": []
+  },
+  "manual_families": [
+    "Start Here",
+    "Installation/troubleshooting",
+    "Electronics/interfaces/EPICS fundamentals",
+    "Per-experiment operation/connections/principles",
+    "Device/protocol/PV reference",
+    "Scans/recording/analysis",
+    "Developer update/release",
+    "Physical commissioning/maintenance"
+  ]
+}

@@ -1,0 +1,358 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Vacuum and gas},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Vacuum and gas}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+Open \textbf{\seqsplit{Start\_Lab\_Controls.command}} from the same
+release. This is a separate desktop with three synthetic laboratory
+processes. Click \textbf{Start simulation}, select a family, and wait
+for fresh \textbf{SIM} data. The family selector stops all outputs when
+changed, so click \textbf{Enable outputs} again before sending that
+family's settings.
+
+Choose the example ID in the preset selector, click \textbf{Enable
+outputs}, then \textbf{Apply preset}. \textbf{Apply preset sends the
+preset settings immediately}; it does not only fill fields. To try your
+own values, edit named controls and click \textbf{Apply controls}.
+Observe for the listed interval, then click \textbf{Save my run → Open
+my result}. Each save creates
+\texttt{\seqsplit{outputs/lab-YYYYmmdd-HHMMSS-ffffff/report.html}} and companion
+recording files. Save one result per goal and write its path beside your
+observation.
+
+\section{Do these goals in order}\label{do-these-goals-in-order}
+
+\protect\hypertarget{v1}{}{}
+
+\section{V1 · Pump down}\label{v1-pump-down}
+
+\textbf{Before applying:} Use a fresh simulation for the quoted 5 s
+value.
+
+\textbf{Do:} Select \textbf{V1} in the preset selector. With outputs
+enabled, click \textbf{Apply preset}. It sends these named settings:
+
+Pump (\texttt{PUMP:CMD}) → \texttt{1} ; Gas valve (\texttt{VALVE:CMD}) →
+\texttt{0} ; Gas flow (\texttt{FLOW:CMD}) → \texttt{0} sccm; Leak
+disturbance (\texttt{LEAK:CMD}) → \texttt{0} mbar
+
+\textbf{Observe for 5 s:} Pressure falls from about 0.001 to 7.73e-6
+mbar after 5 s from a fresh model.
+
+\textbf{Save:} Click \textbf{Save my run → Open my result}. Find this
+family's readbacks and request log, note your values and the displayed
+directory. Save before changing the next preset.
+
+\protect\hypertarget{v2}{}{}
+
+\section{V2 · Find a leak}\label{v2-find-a-leak}
+
+\textbf{Before applying:} Continue from V1 with the same family.
+
+\textbf{Do:} Select \textbf{V2} in the preset selector. With outputs
+enabled, click \textbf{Apply preset}. It sends these named settings:
+
+Pump (\texttt{PUMP:CMD}) → \texttt{1} ; Gas valve (\texttt{VALVE:CMD}) →
+\texttt{0} ; Gas flow (\texttt{FLOW:CMD}) → \texttt{0} sccm; Leak
+disturbance (\texttt{LEAK:CMD}) → \texttt{0.003} mbar
+
+\textbf{Observe for 5 s:} Pumping remains on; added leak raises the
+equilibrium toward 0.003001 mbar.
+
+\textbf{Save:} Click \textbf{Save my run → Open my result}. Find this
+family's readbacks and request log, note your values and the displayed
+directory. Save before changing the next preset.
+
+\protect\hypertarget{v3}{}{}
+
+\section{V3 · Admit gas}\label{v3-admit-gas}
+
+\textbf{Before applying:} Continue from V2; this preset also removes the
+leak disturbance.
+
+\textbf{Do:} Select \textbf{V3} in the preset selector. With outputs
+enabled, click \textbf{Apply preset}. It sends these named settings:
+
+Pump (\texttt{PUMP:CMD}) → \texttt{1} ; Gas valve (\texttt{VALVE:CMD}) →
+\texttt{1} ; Gas flow (\texttt{FLOW:CMD}) → \texttt{2} sccm; Leak
+disturbance (\texttt{LEAK:CMD}) → \texttt{0} mbar
+
+\textbf{Observe for 5 s:} At 2 sccm with valve and pump on, pressure
+approaches 0.002001 mbar; close the valve to recover.
+
+\textbf{Save:} Click \textbf{Save my run → Open my result}. Find this
+family's readbacks and request log, note your values and the displayed
+directory. Save before changing the next preset.
+
+\section{Why this model behaves this
+way}\label{why-this-model-behaves-this-way}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Pbase(n+1)=Ptarget+(Pbase(n){-}Ptarget)*exp({-}dt/1 s); Ptarget=(1e{-}6 if pump else 0.001)+0.001*flow*valve mbar; Pleak(n+1)=leak+(Pleak(n){-}leak)*exp({-}dt/1 s); P=Pbase+Pleak.}
+\end{Highlighting}
+\end{Shaded}
+
+Synthetic 1 s time constant; flow 0..10 sccm; leak 0..0.01 mbar is an
+added \seqsplit{equilibrium-pressure} disturbance. No chamber volume,
+real pumping speed or WAGO register map is inferred.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4672}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3297}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2031}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Named control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Allowed range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pump (\texttt{PUMP:CMD}) & 0 \ldots{} 1 & \\
+Gas valve (\texttt{VALVE:CMD}) & 0 \ldots{} 1 & \\
+Gas flow (\texttt{FLOW:CMD}) & 0 \ldots{} 10 & sccm \\
+Leak disturbance (\texttt{LEAK:CMD}) & 0 \ldots{} 0.01 & mbar \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4752}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2403}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2845}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Readback/status} PV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{MODE} & & string \\
+\texttt{CONNECTED} & & int \\
+\texttt{OUTPUT:ENABLED} & & int \\
+\texttt{STOP:ACK} & & int \\
+\texttt{QUALITY} & & string \\
+\texttt{DATA:AGE} & s & float \\
+\texttt{TIMESTAMP} & s & float \\
+\texttt{HEARTBEAT} & & int \\
+\texttt{ERROR:TEXT} & & string \\
+\texttt{PUMP:ACK} & & int \\
+\texttt{VALVE:ACK} & & int \\
+\texttt{FLOW:ACK} & sccm & float \\
+\texttt{PRESSURE:RB} & mbar & float \\
+\end{longtable}
+
+\section{Finish and check the result}\label{finish-and-check-the-result}
+
+Complete/save the next goal first when it explicitly requires retained
+state (T1→T2, or the T1→T3 comparison). Otherwise, after saving, click
+\textbf{STOP outputs}. Wait for \texttt{OUTPUT:ENABLED=0} and a new
+\texttt{STOP:ACK}. Supply \seqsplit{voltage/current} and heater output
+go to zero. Vacuum \seqsplit{pump/valve/flow}
+\seqsplit{acknowledgements} go to zero; pressure relaxes according to
+the model. Thermal temperature is retained and passively cools; STOP is
+not an instant reset to ambient. Click \textbf{Stop simulation}.
+Reopening \texttt{report.html} does not start an IOC or replay commands.
+\textbf{Reopen saved run} opens a read-only recorded view.
+
+For a fresh initial state, stop the simulation and start it again.
+Merely changing a preset does not reset the plant. Same-family changes
+retain model state; changing family sends STOP to all families. After
+any \seqsplit{STOP/fault/restart,} enable explicitly before applying
+settings.
+
+\section{If the trend differs}\label{if-the-trend-differs}
+
+Check \textbf{SIM}, \seqsplit{connected/fresh} quality and elapsed
+observation time. Confirm \textbf{Enable outputs} preceded \textbf{Apply
+preset}. A request/ACK is different from a calculated plant readback.
+Check the initial-state instruction above; e.g.~a ramp from an existing
+voltage differs from a ramp from zero. Retain failure text and save
+evidence, then stop. The fault selector offers
+\seqsplit{normal/freeze/disconnect} exercises; clearing a fault leaves
+outputs disabled and does not replay old requests.
+
+These are authored, bounded software models exposed by actual localhost
+CA. Their equations and numerical expectations do not validate a real
+chamber, supply, heater, sensor, protocol driver, wiring or interlock.
+The vacuum model uses virtual process addresses only; it supplies no
+physical WAGO register mapping.
+
+\href{../../site/more-examples_en.html}{Return to all experiments} ·
+\href{../../site/lab-practice_vacuum_zh.html}{Other language}
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{lab-vacuum}. Source hashes are recorded with this ID
+in \href{../CATALOGUE.json}{the catalogue}. Edit the listed maintained
+sources or code metadata and rebuild; generated manuals are not the
+authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_ioc.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_ui.py}}
+\item
+  \texttt{\seqsplit{examples/lab\_sim.json}}
+\item
+  \texttt{\seqsplit{tools/build\_more\_examples.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

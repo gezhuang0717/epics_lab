@@ -1,0 +1,4 @@
+file "$(EPICS_BASE)/db/asynRecord.db" { pattern
+{P, R, PORT, ADDR, IMAX, OMAX}
+{SWYard2: OctetAsyn, SWYard2, 0,	80, 80}
+}

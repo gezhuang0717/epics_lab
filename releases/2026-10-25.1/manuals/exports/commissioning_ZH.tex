@@ -1,0 +1,197 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={实物调试与维护},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{实物调试与维护}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+\section{准备独立核实的实物实验}\label{ux51c6ux5907ux72ecux7acbux6838ux5b9eux7684ux5b9eux7269ux5b9eux9a8c}
+
+Studio
+当前提供合成过程模型。增加实物后端前，完成具体设备调试记录并确认实测限制。实物模式与
+PV 前缀同模拟分开，保留单一连接拥有者，先验证一组低能量输入与输出。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4106}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5894}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+必须明确的事实或测试
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+当前状态与所需证据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+厂商 型号 修订 序列号 & UNVERIFIED 未核实；记录铭牌照片与准确手册 \\
+供电 逻辑电平 保护限值 & UNVERIFIED 未核实；连接前核实规格并测量 \\
+接头 引脚 信号方向 & UNVERIFIED
+未核实；绘制准确型号图纸与线表，本手册不推断引脚 \\
+驱动级 接地 隔离 联锁 & UNVERIFIED 未核实；审查实际电路与失效安全行为 \\
+WAGO 控制器 顺序端子 过程映像 & UNVERIFIED
+未核实；为该堆栈确定寄存器编号、符号、比例及位字顺序 \\
+I2C SPI UART 地址与冲突 & UNVERIFIED
+未核实；清点所有连接设备并分配资源 \\
+读回含义与校准 & UNVERIFIED 未核实；区分设备回显与独立测量反馈 \\
+STOP 超时 断连 重启行为 & UNVERIFIED
+未核实；由操作者观察实际安全状态并保留测量 \\
+\end{longtable}
+
+前述软件连接图不能授权接线，也不能证明安全、医疗或高压能力。实物验收记录与模拟运行分开保存。后续虚拟学习可使用
+\href{../../site/more-examples_zh.html}{41
+个套件练习指南}；引用原始案例前先核实准确实物身份。
+
+\section{8
+实物调试与维护}\label{ux5b9eux7269ux8c03ux8bd5ux4e0eux7ef4ux62a4}
+
+实物调试是后续独立轨道。准确板卡、一个输入和低能输出的接线与电气配置核实后，再开始首个实物测试。模块未识别不阻塞模拟器开发。启用实物后端前记录准确型号或版本、固件和库、接线、供电、电平、驱动级、总线分配与批准限值。
+
+每次测试记录操作者和日期、配置和来源哈希、独立参考仪器、预期结果、容差、观察与证据文件。按有限流程测试未激活启动、明确使能、请求和读回关系、STOP、失联及重启。用批准标准比较实测结果，软件确认不能完成实物验收。
+
+维护接线版本与校准记录。替换模块、更换电源或重接总线后，重新检查受影响配置和测试。保留初始竣工记录及后续变更，不覆盖历史。网站不得发布凭据、私有端点或受许可限制的原始资料。
+
+\section{实物调试记录表}\label{ux5b9eux7269ux8c03ux8bd5ux8bb0ux5f55ux8868}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+字段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+待填写记录
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+设备型号、版本、序号与固件 & UNVERIFIED / 未核实 \\
+准确电路/线表版本与审核人 & UNVERIFIED / 未核实 \\
+供电、逻辑电平和实测参考 & UNVERIFIED / 未核实 \\
+总线/控制器所有权、地址与冲突 & UNVERIFIED / 未核实 \\
+禁用启动与明确使能观察 & UNVERIFIED / 未核实 \\
+请求、回显与独立实测反馈 & UNVERIFIED / 未核实 \\
+STOP 期限与实测禁用状态 & UNVERIFIED / 未核实 \\
+断连/重连、重启不重放 & UNVERIFIED / 未核实 \\
+校准、不确定度、容差与判据 & UNVERIFIED / 未核实 \\
+操作者、日期、证据文件与修改记录 & UNVERIFIED / 未核实 \\
+\end{longtable}
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{commissioning}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,32 @@
+[
+  {
+    "point": 0,
+    "setpoint": 0.0,
+    "synthetic_signal": 0.10539922456186443
+  },
+  {
+    "point": 1,
+    "setpoint": 0.1,
+    "synthetic_signal": 0.3678794411714424
+  },
+  {
+    "point": 2,
+    "setpoint": 0.2,
+    "synthetic_signal": 0.778800783071405
+  },
+  {
+    "point": 3,
+    "setpoint": 0.3,
+    "synthetic_signal": 1.0
+  },
+  {
+    "point": 4,
+    "setpoint": 0.4,
+    "synthetic_signal": 0.7788007830714048
+  },
+  {
+    "point": 5,
+    "setpoint": 0.5,
+    "synthetic_signal": 0.36787944117144233
+  }
+]

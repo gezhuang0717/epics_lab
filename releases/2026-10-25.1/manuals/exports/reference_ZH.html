@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>设备、协议与 PV 参考</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="reference_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">设备、协议与 PV 参考</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#设备协议与-pv-参考" id="toc-设备协议与-pv-参考">5
+设备协议与 PV 参考</a></li>
+<li><a href="#套件公共-pv-契约" id="toc-套件公共-pv-契约">套件公共 PV
+契约</a></li>
+<li><a href="#device-common" id="toc-device-common">DEVICE
+COMMON</a></li>
+<li><a href="#output-common" id="toc-output-common">OUTPUT
+COMMON</a></li>
+<li><a href="#simulator-controls" id="toc-simulator-controls">SIMULATOR
+CONTROLS</a></li>
+<li><a href="#真空与气体" id="toc-真空与气体">真空与气体</a></li>
+<li><a href="#直流电源与限流" id="toc-直流电源与限流">直流电源与限流</a></li>
+<li><a href="#温度控制器" id="toc-温度控制器">温度控制器</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<h1 id="设备协议与-pv-参考">5 设备协议与 PV 参考</h1>
+<p>可移植权威目录为
+<code>epics_lab/data/cases.json</code>，课程和网站表格均由其生成。教学配置不得包含生产实验室
+PV 名称和端点。命名空间形式为
+<code>TRAIN:SIM:KIT:&lt;case&gt;:</code>，未来预留
+<code>TRAIN:HW:KIT:&lt;case&gt;:</code>。本版拒绝尚未支持的硬件配置。</p>
+<p>后缀统一大写，数值附带单位和配置限值。不能假设每个仪器型号都有输出使能命令，能力差异应在适配器型号配置中明确。WAGO
+实物集成需要准确控制器、端子顺序、寄存器映射与过程映像，通用 Modbus
+示例不是已调试映射。</p>
+<p>IOC
+管理有界请求流，迟到应答不能确认较新的命令。重启和重连不能回放输出使能或运动命令。每个实物连接将由一个所有者管理，串行执行有超时操作。当前模拟行为与未来实物保证应分别验证。</p>
+<h1 id="套件公共-pv-契约">套件公共 PV 契约</h1>
+<h1 id="device-common">DEVICE COMMON</h1>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>string</td>
+<td>ro</td>
+<td>UTC</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>HEARTBEAT</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ERROR:CODE</code></td>
+<td>integer</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>SAMPLE:PERIOD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.05 .. 10</td>
+</tr>
+<tr class="even">
+<td><code>STALE:AFTER</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>configured parameter 0.1 .. 60</td>
+</tr>
+<tr class="odd">
+<td><code>ACQ:ENABLE</code></td>
+<td>enum</td>
+<td>rw</td>
+<td></td>
+<td>configured parameter 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="output-common">OUTPUT COMMON</h1>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ENABLE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+<tr class="odd">
+<td><code>ENABLED</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>READBACK:KIND</code></td>
+<td>string</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="simulator-controls">SIMULATOR CONTROLS</h1>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SIM:INPUT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>fixture</td>
+<td>-1000000 .. 1000000</td>
+</tr>
+<tr class="even">
+<td><code>SIM:FAULT</code></td>
+<td>string</td>
+<td>rw</td>
+<td></td>
+<td>ASCII ≤39 chars</td>
+</tr>
+<tr class="odd">
+<td><code>SIM:DELAY</code></td>
+<td>float</td>
+<td>rw</td>
+<td>s</td>
+<td>0 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>SIM:PRESS</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="真空与气体">真空与气体</h1>
+<p><code>TRAIN:SIM:LAB:VACUUM:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>PUMP:CMD</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>VALVE:CMD</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="odd">
+<td><code>FLOW:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>sccm</td>
+<td>0 … 10</td>
+</tr>
+<tr class="even">
+<td><code>LEAK:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>mbar</td>
+<td>0 … 0.01</td>
+</tr>
+<tr class="odd">
+<td><code>PUMP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VALVE:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FLOW:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>sccm</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>PRESSURE:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>mbar</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="直流电源与限流">直流电源与限流</h1>
+<p><code>TRAIN:SIM:LAB:SUPPLY:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>VOLTAGE:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V</td>
+<td>0 … 30</td>
+</tr>
+<tr class="even">
+<td><code>CURRENT:LIMIT</code></td>
+<td>float</td>
+<td>rw</td>
+<td>A</td>
+<td>0.01 … 3</td>
+</tr>
+<tr class="odd">
+<td><code>LOAD:OHM</code></td>
+<td>float</td>
+<td>rw</td>
+<td>ohm</td>
+<td>1 … 1000</td>
+</tr>
+<tr class="even">
+<td><code>RAMP:RATE</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V/s</td>
+<td>0.05 … 30</td>
+</tr>
+<tr class="odd">
+<td><code>VOLTAGE:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>VOLTAGE:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>V</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>CURRENT:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>A</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>POWER:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>W</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>REGULATION</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="温度控制器">温度控制器</h1>
+<p><code>TRAIN:SIM:LAB:THERMAL:</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MODE</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>CONNECTED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUT:ENABLE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUT:ENABLED</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>STOP</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 1</td>
+</tr>
+<tr class="even">
+<td><code>STOP:ACK</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>FAULT:MODE</code></td>
+<td>int</td>
+<td>rw</td>
+<td>1</td>
+<td>0 … 2</td>
+</tr>
+<tr class="even">
+<td><code>QUALITY</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>DATA:AGE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>s</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEARTBEAT</code></td>
+<td>int</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:TEXT</code></td>
+<td>string</td>
+<td>ro</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>SETPOINT:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC</td>
+<td>22 … 65</td>
+</tr>
+<tr class="even">
+<td><code>DISTURBANCE:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC/s</td>
+<td>-0.5 … 0.5</td>
+</tr>
+<tr class="odd">
+<td><code>KP:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>%/degC</td>
+<td>1 … 30</td>
+</tr>
+<tr class="even">
+<td><code>KI:CMD</code></td>
+<td>float</td>
+<td>rw</td>
+<td>%/(degC*s); CA %/C/s (scale 1)</td>
+<td>0 … 5</td>
+</tr>
+<tr class="odd">
+<td><code>SETPOINT:ACK</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>TEMP:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>HEATER:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ERROR:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>INTEGRAL:RB</code></td>
+<td>float</td>
+<td>ro</td>
+<td>%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>各套件手册包含每个案例的专用 PV
+表、有名称的请求、范围、公式和源码观察。三个实验室设备族手册包含全部九个预设，三个
+Studio 项目手册包含完整阶段定义。硬件前缀仍为预留。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>reference</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/content/HANDBOOK_ZH.md</code></li>
+<li><code>docs/content/STUDIO_SETUP_ZH.md</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/lab_models.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

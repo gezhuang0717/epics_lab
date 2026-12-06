@@ -1,0 +1,7 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template"{pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Offline, SwitchBox:LSB, Offline_DO, 0, "off", "on",0,0}
+{Offline, SwitchBox:MSB, Offline_DO, 1, "off", "on",0,0}
+{Offline, Spark:Channel1, Offline_DO, 4, "grounded", "HV on",0,0}
+{Offline, Spark:Channel2, Offline_DO, 5, "grounded", "HV on",0,0}
+}

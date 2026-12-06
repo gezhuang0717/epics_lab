@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "topics": 75,
+  "records": 76,
+  "language_editions": 152,
+  "formats": [
+    "md",
+    "html",
+    "tex",
+    "pdf",
+    "docx"
+  ],
+  "sources_only": true,
+  "catalogue_sha256": "2b7b2d5a35496119f59a4772fac61e6e5e9d0b07f135aacba7a8b3fb6993b23a"
+}

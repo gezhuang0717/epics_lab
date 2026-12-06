@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "release": "2026-10-23.2",
+  "scope": "Changed first-use/L001 path; inherited full-case and export evidence retains .1 scope",
+  "created_utc": "2026-10-23T01:27:50.249501+00:00",
+  "workflow_receipt": "evidence/beginner-20261023-012321-641028/receipt.json",
+  "source_hashes_current": {
+    "epics_lab/ui.py": "3178952b10adb1f3a9d653d531d61fe8a710e516b80ce690266169a83c0caf34",
+    "epics_lab/model.py": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d",
+    "epics_lab/recording.py": "1e45b2b0f7ee741dfdb0fab3ef0478023ac6fee9b3afa522074b545a4e8a48f8",
+    "tools/validate_beginner.py": "51ba269848550eba1bcc78296f57a3ffdad052b87b7276f1f93970e35375cb62"
+  },
+  "base_files_preserved": true,
+  "document_manifest_verified": true,
+  "static_site_pass": true,
+  "browser_receipt": "evidence/BROWSER_FIRST_USE.json",
+  "training_ports_available_before_user_start": true,
+  "free_gib": 8.72,
+  "limits": [
+    "Programmatic native software workflow, not fresh-user acceptance",
+    "Long PDF/DOCX/TeX reference editions unchanged",
+    "No physical device or new clean-install/platform acceptance"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "records": 6,
+  "language_editions": 12,
+  "local_links_checked": 108,
+  "bash_blocks_syntax_checked_only": 18,
+  "paired_section_checks": [
+    {
+      "id": "system-build",
+      "editions": 2,
+      "paired_sections": 14,
+      "status": "PASS"
+    },
+    {
+      "id": "device-wago",
+      "editions": 2,
+      "paired_sections": 14,
+      "status": "PASS"
+    },
+    {
+      "id": "device-iseg",
+      "editions": 2,
+      "paired_sections": 14,
+      "status": "PASS"
+    },
+    {
+      "id": "device-valves",
+      "editions": 2,
+      "paired_sections": 15,
+      "status": "PASS"
+    },
+    {
+      "id": "device-gauges",
+      "editions": 2,
+      "paired_sections": 15,
+      "status": "PASS"
+    },
+    {
+      "id": "device-mass-flow",
+      "editions": 2,
+      "paired_sections": 16,
+      "status": "PASS"
+    }
+  ],
+  "source_hashes_current": true,
+  "mathematical_fixtures_checked": true,
+  "other_14_manual_source_hashes_at_validation": {
+    "server-mrtof_pressure": {
+      "en": "7a197e95506fcf4743dd5d06f5f09c31cc40e4133898bea056ad6e8f5a4da562",
+      "zh": "225ff22365c5b381ace5e1fef1f644a535939657f1c5aa329a0b97993ab593f5"
+    },
+    "server-spigrf": {
+      "en": "ec844a2a2cd4dfc449b123e8587fe003f55c3e4f176735783a89eeacc32215c0",
+      "zh": "b2ce3d8c8e72cb366c3e1cd23e54b231b6103a7d39b276149c80ceb2136c85d3"
+    },
+    "server-teslameter": {
+      "en": "ae0cc8a7a193f5ba86e469206965966ce94c38201f0577fdc60da0d8c8b6ac77",
+      "zh": "a800c911ccb20ea136b6ca258a16224b72cbb0b77ae4c66ab5cedbae1d1312c2"
+    },
+    "server-traprf": {
+      "en": "c9f6d3beae2370b319a4814b286efa09cef2a03c1896e8d573a51b8c89835d1d",
+      "zh": "a32cba50225a869e24b9acdacea013f4ce31fb7c8ca2650e552e82621308da22"
+    },
+    "server-wago_collinear": {
+      "en": "e0f1e2f3f69501e8a37d0c0b4c34ffbab55402cb18f42116da313ab7883e89d7",
+      "zh": "366737a1cebbc6617d6d68c9a6398b0de9e547f0bdf63861b58bd3f47cdcc228"
+    },
+    "server-wago_collinear_hammer": {
+      "en": "0dcd81de54e0b155c77f79b737e6bd37c884a19c16dc8d4e5e0ee7fd97107bb0",
+      "zh": "b63defc8e8df237fa5930d34a5b6d8808d7e3a375dbf1d7f6d779d17d1e30bd5"
+    },
+    "server-wago_cooler": {
+      "en": "d3346887803568851617f7d31da72f68cd8cce50e93f2337112231cffa585795",
+      "zh": "a716e3c7a29e3600ba4091b12be5a41fccdb4a8a56d3553c06472ad3acdbb292"
+    },
+    "server-wago_frontend": {
+      "en": "a208f366a12665ccc7a11d4d5e26e1e30e10e26b4d45af530824fff8bdcb5992",
+      "zh": "7ab7d7ac7c2dc809d7a915cec58d444e8ebc302f8faff76c039ab29649a230b9"
+    },
+    "server-wago_igisol_gas_recycling": {
+      "en": "907de8b070274e829d2c7c88b0b606bd1c77a3842027e13836819e00bcd286d2",
+      "zh": "32e4b70b27c94afa9d182df64528677b1d61c3235e948da7e5f20abdf92a736f"
+    },
+    "server-wago_mrtof": {
+      "en": "a84dcd73b1138ec13eccc3d0ecf54cdadcbdf98a72163ba74d0a0e42a48b2631",
+      "zh": "91a274f619c3890380ce6dbdacbd0a951d009ec227a0fabc294529fdee971171"
+    },
+    "server-wago_trap": {
+      "en": "06d25d221d2dc55479a9a7c2a7851585e55eefcd652bc31c77f3cee5c66a48a9",
+      "zh": "786d727ae93073914b36e4d5d9f60c60de0219aca7ceab1cd137389e607939c1"
+    },
+    "server-wago_vertical": {
+      "en": "857d3e18c70757366422d27446884a786ea17f8c188e6bd63be65c9d5373ca33",
+      "zh": "42b6e97e1cf58db1127d2d6d5722809f3c84346686a446229c660a733cdd57c6"
+    },
+    "future-installation": {
+      "en": "0d2a15ad4a43fa61738e760d5e37cc7f0111782960d42f11efe296d75b6cf1e6",
+      "zh": "552793a93cc67a3f71797becdd8b60ac9b660350d06d23489483f4dbe9499552"
+    },
+    "purchasing": {
+      "en": "43fffb89f79dd4809c3831140df1bb1e87879f6ff9139938d6dc798ed73e9e38",
+      "zh": "76c9aee983691b0ee86afe04337282361790da131cb9992e7729013b6da48579"
+    }
+  },
+  "evidence_class": "authored sources, local links, input hashes and shell syntax only",
+  "legacy_startup_executed": false,
+  "physical_commands_executed": false,
+  "physical_tested": false,
+  "catalogue_sha256": "5379f4f58dca1dfa6a52646d409f1fcca8e4ceea61704f7de11eb847b70a4b7f",
+  "validator_sha256": "23d8993bd0e249914783a90d4f7d93de6b1272bfc5026851b6c0beb9e9acca05"
+}

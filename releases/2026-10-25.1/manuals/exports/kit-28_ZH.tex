@@ -1,0 +1,480 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={套件案例 28 红外避障开关},
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{套件案例 28 红外避障开关}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。
+
+引入再移除虚拟障碍
+
+\section{做完一个完整实验}\label{ux505aux5b8cux4e00ux4e2aux5b8cux6574ux5b9eux9a8c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  在本版本目录打开
+  \textbf{\seqsplit{Start\_Kit\_Examples.command}}。在课程选择框选
+  \textbf{案例 28}，点击 \textbf{Start simulation}，等到 \textbf{SIM}
+  数据已连接且新鲜。
+\item
+  在示例选择框选一个有名称的示例。点击 \textbf{Load
+  example}：只填入有名称的控件，不发送设备请求。
+\item
+  如果本页说明示例需要使能输出，点击 \textbf{Enable
+  outputs}。载入示例不会自动使能。
+\item
+  点击一次 \textbf{Apply
+  example}。程序发送下面列出的有界步骤，等待预期观察，并按模型判据显示
+  \textbf{PASS} 或
+  \textbf{FAIL}。运行时观察数值；界面显示可能四舍五入，自动检查则使用下表的精确容差。如果步骤列出
+  STOP，程序会在结束前自动发送
+  STOP。也可改一个有名称的输入框，再点击相邻的
+  \textbf{Apply}，完成你自己的单项实验。
+\item
+  点击 \textbf{Save selected lesson}，再点击 \textbf{Open saved
+  result}。桌面在
+  \texttt{\seqsplit{outputs/example-28-YYYYMMDD-HHMMSS-microseconds/}}
+  下显示真实的完整结果目录。在 \texttt{report.html}
+  找到本案例、读回值与质量。卡片显示最后值和 \textbf{Recorded
+  range（记录范围）}；步骤以 STOP 结束时，最后的输出 ACK 可能为零。通过
+  \textbf{Scalar CSV}
+  链接（\texttt{scalars.csv}）查找先前各步数值，通过目录中的
+  \texttt{commands.jsonl}
+  查看请求，并记下完整目录。保存报错不代表已有结果。
+\item
+  点击 \textbf{STOP}，有相应状态时等到输出已禁用、停止已确认；再点击
+  \textbf{Stop simulation}。重新打开已保存结果。打开 HTML
+  报告不会发送设备请求。
+\end{enumerate}
+
+网页用于阅读，链接不会启动桌面或发送控制。这里仅使用本机模拟器，无需板卡或接线。
+
+\section{精确示例与观察结果}\label{ux7cbeux786eux793aux4f8bux4e0eux89c2ux5bdfux7ed3ux679c}
+
+\textbf{输出使能：本示例无需使能。}
+
+\subsection{引入再移除虚拟障碍}\label{ux5f15ux5165ux518dux79fbux9664ux865aux62dfux969cux788d}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1411}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3375}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5214}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+步骤
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Apply example 发出的请求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+预期软件观察
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 避障开关电平 (\texttt{SIM:INPUT}) → \texttt{0} & 约 0.5 s
+后：避障激活 (\texttt{OBSTACLE}) = \texttt{0}.
+输入未激活0，等待采到释放。 \\
+2 & 避障开关电平 (\texttt{SIM:INPUT}) → \texttt{1} & 约 0.5 s
+后：避障激活 (\texttt{OBSTACLE}) = \texttt{1}.
+输入激活1，保持到可见已采样激活状态。 \\
+3 & 避障开关电平 (\texttt{SIM:INPUT}) → \texttt{0} & 约 0.5 s
+后：避障激活 (\texttt{OBSTACLE}) = \texttt{0}.
+释放为0；保存完整的未激活→激活→未激活轨迹。 \\
+\end{longtable}
+
+\section{下次可自行修改的控件}\label{ux4e0bux6b21ux53efux81eaux884cux4feeux6539ux7684ux63a7ux4ef6}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2231}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3482}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1159}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3128}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+控件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+允许范围/选项
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+避障开关电平 (\texttt{SIM:INPUT}) & 关闭／未激活 (\texttt{0});
+开启／激活 (\texttt{1}) & & 强制合成电平：0 未激活、1
+激活。极性是教学约定，并非已核实接线。 \\
+最短有效边沿间隔 (\texttt{DEBOUNCE}) & 0 \ldots{} 2 & s &
+模型忽略间隔更短的状态变化；不合成触点波形。 \\
+采样间隔 (\texttt{SAMPLE:PERIOD}) & 0.05 \ldots{} 10 & s &
+示例假定0.2秒采样；有效采样不快于此间隔。 \\
+采集请求 (\texttt{ACQ:ENABLE}) & 暂停 (\texttt{0}); 采集 (\texttt{1}) &
+& \\
+合成样本故障 (\texttt{SIM:FAULT}) & 正常 (\texttt{normal}); 冻结
+(\texttt{freeze}); 畸形 (\texttt{malformed}); 断连 (\texttt{disconnect})
+& &
+冻结保持样本并最终老化为STALE；畸形使无效；断连还停止输出。恢复正常不会重新使能输出。 \\
+\end{longtable}
+
+\section{这些数值表示什么}\label{ux8fd9ux4e9bux6570ux503cux8868ux793aux4ec0ux4e48}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1970}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1295}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2721}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2220}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1794}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+读回值
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+模型/公式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+解释
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+证据类别
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+避障激活 (\texttt{OBSTACLE}) & &
+强制输入\textgreater0→1；输入=0→0；可用时应用边沿间隔；PIR预热期间抑制 &
+具有教学极性约定的合成电平，并非独立观察的传感器反馈。 &
+\seqsplit{synthetic\_sample} \\
+已接受事件计数 (\texttt{EVENT:COUNT}) & count & 有效未激活→激活边沿
++1；声音案例在 RAW\textgreater THRESHOLD 且间隔\textgreater0.5 s 时增加
+& 合成事件，并非独立观察的物理脉冲；STOP 不清零此计数。 &
+\seqsplit{synthetic\_sample} \\
+采样质量 (\texttt{QUALITY}) & &
+正常→GOOD；冻结并超过时限→STALE；畸形→INVALID；断连→DISCONNECTED &
+合成新鲜度与故障状态；不能认证硬件。 & \seqsplit{synthetic\_sample} \\
+有效采样次数 (\texttt{HEARTBEAT}) & count & 每次有效采样 +1 &
+仅在采集使能且故障正常时增加。 & \seqsplit{synthetic\_sample} \\
+\end{longtable}
+
+\section{看不到预期结果时}\label{ux770bux4e0dux5230ux9884ux671fux7ed3ux679cux65f6}
+
+先检查已连接、数据新鲜。确认 \textbf{Load example} 之后又点了
+\textbf{Apply example}，需要时已使能输出。阅读界面失败信息；请求值与 ACK
+是两个概念。STOP
+或重启后必须重新明确使能。改变实验前先保存失败证据，不要把其他案例或运行的
+PASS 当成本次结果。
+
+以上判据是自主编写的合成模型预期行为。ACK
+是模拟驱动确认，不是独立实物测量。本页不提供已核实的实物接线、引脚分配、模块身份或
+WAGO 寄存器表；连接真实设备前必须另行核实。
+
+\href{../../site/more-examples_zh.html}{返回学习路线} ·
+\href{../../site/lesson-28_zh.html}{早期完整案例参考} ·
+\href{../../docs/content/MORE_EXAMPLES_ZH.md}{可编辑路线源码}
+
+B4 · GPIO digital input
+
+\section{学习目标}\label{ux5b66ux4e60ux76eeux6807}
+
+说明比较器调整及其与测距传感器的区别。
+
+\section{原理与计算示例}\label{ux539fux7406ux4e0eux8ba1ux7b97ux793aux4f8b}
+
+红外避障板通过反射光阈值判断物体。二值避障指示受反射率、环境光与几何影响，不能直接测量绝对距离；应分别学习有效极性与事件过滤。
+
+\section{前提与器材}\label{ux524dux63d0ux4e0eux5668ux6750}
+
+模拟只需要本版本和兼容 Python
+环境，无需板卡或源笔记本。后续实物器材暂定为已识别的红外避障开关模块、合适控制器或接口、已核实供电，以及所需驱动或电平转换。准确元件型号与额定值尚未核实。
+
+\section{来源与静态阅读}\label{ux6765ux6e90ux4e0eux9759ux6001ux9605ux8bfb}
+
+来源引用: \texttt{\seqsplit{28.红外避障传感器实验.ipynb}}. 原始来源 SHA256:
+
+\texttt{\seqsplit{2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f}}
+
+Button17，pull\_up=True；源仅激活时休眠1s。
+
+\begin{itemize}
+\tightlist
+\item
+  非激活时无休眠，源可能忙循环，未明确清理输入。
+\end{itemize}
+
+\section{连接与资源分配}\label{ux8fdeux63a5ux4e0eux8d44ux6e90ux5206ux914d}
+
+实物接线草案 准确设备尚未核实.
+这些值来自提供的源码，不是批准线表。必须按准确板卡核对 BCM
+与物理针脚编号。在分配共享管脚、地址、功率和接口所有权之前，不能同时连接多个课程。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6172}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3828}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+接口
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源引用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+源码中的 BCM GPIO & 17 \\
+源码明确的 I²C 地址 & 未明确记录 \\
+源码中的 ADC 通道 & 未明确记录 \\
+\end{longtable}
+
+确认光阈值、信号极性、供电及目标反射率影响。
+
+\section{PV 参考}\label{pv-ux53c2ux8003}
+
+SIM: \texttt{TRAIN:SIM:KIT:28:} HW: \texttt{TRAIN:HW:KIT:28:}
+
+公共设备、输出元数据和模拟控制见手册与 PV
+搜索。下表为本案例目录中的通道。硬件命名空间为后续已核实后端预留。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2146}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1826}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1284}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1638}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3106}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+后缀
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+访问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+单位
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义与限值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{OBSTACLE} & enum & ro & & sample \\
+\texttt{EVENT:COUNT} & integer & ro & count & sample \\
+\texttt{DEBOUNCE} & float & rw & s & configured parameter 0 .. 2 \\
+\end{longtable}
+
+\section{模拟操作}\label{ux6a21ux62dfux64cdux4f5c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  运行 \texttt{doctor}，校验 \texttt{examples/sim.json}，再执行
+  \texttt{\seqsplit{python\ -m\ epics\_lab\ run\ -\/-desktop}}。
+\item
+  选择案例 28，确认 SIM 模式、连接、质量及最后有效样本的年龄。
+\item
+  观察基线。输入课程使用合成输入或按键控制；输出课程先明确使能，再修改允许范围内请求并比较确认。类型与限值见表。
+\item
+  按下表练习正常场景。通过 \texttt{record} 或桌面操作保存，使用
+  \texttt{report} 重新打开，检查配置、质量、样本与输出位置。
+\item
+  恢复 normal 故障状态，输出课程请求
+  STOP，停止记录并关闭本实例拥有的模拟器。
+\end{enumerate}
+
+\section{故障练习与结束清理}\label{ux6545ux969cux7ec3ux4e60ux4e0eux7ed3ux675fux6e05ux7406}
+
+使用 \texttt{SIM:FAULT} 选择
+\texttt{freeze}、\texttt{disconnect}、\texttt{malformed}，之后恢复
+\texttt{normal}。冻结保留最后成功时间戳，超过配置阈值后陈旧；失联必须显示失联质量。无效值应被拒绝，不能把旧确认当作新接受。\texttt{SIM:DELAY}
+用于有界延迟。输出在重连后需要明确重新使能。这里的场景是待执行程序，不是已有通过证书。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3201}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6799}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+场景
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+步骤
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+normal & 以受限采样频率回放有/无障碍转换。 \\
+invalid & 持续无遮挡不得忙循环；注入抖动及饱和。 \\
+stale & 冻结成功采样；超过配置时限后 QUALITY 为
+STALE，时间戳不再推进。 \\
+disconnect & 注入适配器失联；标记
+DISCONNECTED，不再发布新的有效采样，再验证有限重试及重连。 \\
+limits & 拒绝无效采样参数；本案例仅采集，无执行器限值测试。 \\
+stop & 本课无执行器；暂停采集须标记
+PAUSED，并保留最后有效采样时间戳。 \\
+\end{longtable}
+
+\section{验收记录}\label{ux9a8cux6536ux8bb0ux5f55}
+
+分别记录模拟输入、预期值和观察值，IOC
+读写监视与时间戳，界面任务、保存和重开，双语内容和每种格式渲染。链接实际验证文件，未执行项目标为未测试。
+
+实物记录仍未完成。填写准确设备和固件、已批准线表、供电、操作者和日期、参考仪器、容差、实测结果与证据路径。观察若干表面及距离，记录比较状态，不声称校准测距。
+
+\section{可编辑实物接线记录------草案}\label{ux53efux7f16ux8f91ux5b9eux7269ux63a5ux7ebfux8bb0ux5f55ux8349ux6848}
+
+下表仅转录源码观察，不能批准任何接线。实物使用前逐项填写目标端子、物理针脚、方向、电压域、供电/地、驱动级、总线所有权、参考图与核实人员。这里不推断电源与接地。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1688}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2078}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2078}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2078}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2078}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+源码观察
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+准确目标端子
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+编号体系
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+方向/电平
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+核实证据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BCM 17 & 未核实------填写准确设备 & BCM；物理针脚未核实 &
+未核实------填写准确设备 & 未核实------填写准确设备 \\
+\end{longtable}
+
+\section{来源与更新记录}\label{ux6765ux6e90ux4e0eux66f4ux65b0ux8bb0ux5f55}
+
+手册 ID：\texttt{kit-28}。来源哈希随本 ID
+保存在\href{../CATALOGUE.json}{目录}。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/principles.json}}
+\item
+  \texttt{\seqsplit{epics\_lab/catalogue.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/data/cases.json}}
+\item
+  \texttt{\seqsplit{epics\_lab/model.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/recipes.py}}
+\item
+  \texttt{\seqsplit{tools/build\_docs.py}}
+\item
+  \texttt{\seqsplit{tools/build\_more\_examples.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

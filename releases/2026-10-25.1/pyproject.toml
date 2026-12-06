@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epics-lab-learning"
+version = "2026.10.23.3"
+requires-python = ">=3.12,<3.13"
+dependencies = ["caproto==1.2.0", "numpy==2.2.6", "PySide6-Essentials==6.8.3"]
+
+[project.scripts]
+epics-lab = "epics_lab.cli:main"
+
+[tool.setuptools.package-data]
+epics_lab = ["data/*.json"]
+
+[tool.setuptools.packages.find]
+include = ["epics_lab*"]

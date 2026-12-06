@@ -1,0 +1,28 @@
+{
+  "id": "mrtof_pressure",
+  "title_en": "VACOM ATMIGRAF 100 pressure readout through Ethernet-RS232 bridge",
+  "title_zh": "通过以太网-RS232 桥读取 VACOM ATMIGRAF 100 压力",
+  "connection_state": "DISCONNECTED",
+  "runtime_available": false,
+  "auto_start": false,
+  "restore_outputs": false,
+  "interface": "TCP serial server -> RS232 VACOM binary frame/ASCII payload",
+  "dependencies": [
+    "EPICS Base",
+    "asyn",
+    "StreamDevice"
+  ],
+  "record_definition_refs": [
+    "mrtof_pressure/moxa-mrtof-pressure.db#record1"
+  ],
+  "future_pv_names": [
+    "TRAIN:SIM:LEGACY:MRTOF_PRESSURE:R0001"
+  ],
+  "observed_modbus_maps": [],
+  "manual_en": "manuals/exports/server-mrtof_pressure_EN.html",
+  "manual_zh": "manuals/exports/server-mrtof_pressure_ZH.html",
+  "static_contract_test": "PASS",
+  "native_driver_test": "BLOCKED: dependency build and replacement transport required",
+  "physical_test": "UNVERIFIED: exact device, connection and commissioning required",
+  "limit": "Names identify source definitions, not expanded installed hardware channels; no legacy startup or transport is imported."
+}

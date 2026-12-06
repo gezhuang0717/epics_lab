@@ -1,0 +1,444 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Voltage and current sweep with measured plateaus},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Voltage and current sweep with measured plateaus}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{Set up and start this
+project}\label{set-up-and-start-this-project}
+
+Open \textbf{\seqsplit{Start\_Lab\_Studio.command}} in the release
+folder. Select this project's sidebar card and QUICK or FULL profile.
+Click \textbf{Start simulation}, wait for connected fresh SIM data, then
+\textbf{Enable outputs → Run experiment}. Do not change Manual controls
+during a guided sequence. Use the Installation manual if the environment
+is missing. The program never automatically selects hardware.
+
+\section{Voltage and current sweep with measured
+plateaus}\label{voltage-and-current-sweep-with-measured-plateaus}
+
+Sweep a 10 ohm load through CV and CC regulation, average actual
+readbacks at each stable plateau, then compare a higher current limit.
+
+Select project \textbf{Voltage and current sweep with measured plateaus}
+and the required profile. Project ID is \texttt{supply\_sweep}; family
+is \texttt{SUPPLY}. Nominal holds total \textbf{QUICK 9 s / FULL 27 s},
+plus \seqsplit{acknowledgements,} settling and final STOP confirmation.
+
+\textbf{Initial state.} The first phase commands zero volts. The
+simulated ramp stays 10 V/s; no model time acceleration is used.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Start the simulation and select this \seqsplit{project/profile.}
+  Confirm connected, fresh SIM data and its initial condition.
+\item
+  Click \textbf{Enable outputs → Run experiment}. The project never
+  enables outputs on your behalf. It sends each phase's settings, waits
+  for \seqsplit{acknowledgement} and records unique source samples.
+\item
+  Observe the phases below without changing manual controls. Compare the
+  curve, units, phase state and numerical observations.
+\item
+  A terminal \textbf{COMPLETED} state requires disabled outputs and a
+  new STOP \seqsplit{acknowledgement.} A fault/cancel enters
+  \textbf{STOPPING}, then \textbf{FAILED} or \textbf{CANCELLED} after
+  confirmation. Save the actual terminal or partial state.
+\item
+  Click \textbf{Save experiment → Open report} and find this project's
+  phase table, CSV, SVG and integrity manifest.
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2956}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4520}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2525}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Named PV suffix and request
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold QUICK FULL in s
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 Zero-volt baseline & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=0 V & 1 / 3 \\
+2 Request 2 V at 0.4 A limit & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=2 V & 1 / 3 \\
+3 Request 4 V at 0.4 A limit & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=4 V & 1 / 3 \\
+4 Request 6 V at 0.4 A limit & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=6 V & 1 / 3 \\
+5 Request 8 V at 0.4 A limit & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=8 V & 1 / 3 \\
+6 Request 10 V at 0.4 A limit & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.4 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=10 V & 1 / 3 \\
+7 Raise limit to 0.8 A & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.8 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=10 V & 1 / 3 \\
+8 Return to 6 V in CV & \texttt{LOAD:OHM}=10 ohm;
+\texttt{CURRENT:LIMIT}=0.8 A; \texttt{RAMP:RATE}=10 V/s;
+\texttt{VOLTAGE:CMD}=6 V & 1 / 3 \\
+9 Return to zero & \texttt{LOAD:OHM}=10 ohm; \texttt{CURRENT:LIMIT}=0.8
+A; \texttt{RAMP:RATE}=10 V/s; \texttt{VOLTAGE:CMD}=0 V & 1 / 3 \\
+\end{longtable}
+
+At 0.4 A limit and 10 ohm, 2 V gives 0.2 A; requests above 4 V plateau
+at about 4 V/0.4 A. Raising the limit to 0.8 A permits about 8 V/0.8 A
+for a 10 V request. Accepted request and calculated readback remain
+separate.
+
+PV prefix is \texttt{\seqsplit{TRAIN:SIM:LAB:SUPPLY:}}. The following suffixes are
+the recorded observables.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4663}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3219}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2118}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Observation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PV suffix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Accepted voltage request & \texttt{VOLTAGE:ACK} & V \\
+Voltage readback & \texttt{VOLTAGE:RB} & V \\
+Current readback & \texttt{CURRENT:RB} & A \\
+Power readback & \texttt{POWER:RB} & W \\
+Regulation & \texttt{REGULATION} & 1 \\
+\end{longtable}
+
+Supply plateaus use actual samples after the ramp settles within 0.03 V
+and 0.003 A of the calculated target for 0.4 s. Then the phase holds for
+QUICK 1 s or FULL 3 s and collects at least three unique source samples.
+Thus nine one-second QUICK holds do not imply a nine-second total run.
+
+\[V_{\mathrm{target}}=\min(V_{\mathrm{set}},I_{\mathrm{limit}}R),\qquad I=V/R,\qquad P=VI,\qquad |\Delta V|\le r\Delta t.\]
+
+For 10 ohm at 0.4 A, the clamp is 4 V and 1.6 W. At 0.8 A it becomes 8 V
+and 6.4 W. These are calculated model expectations; the report's plateau
+means are obtained from samples. CV/CC indicate model regulation, not
+verification of a physical supply.
+
+Ideal resistive load 1..1000 ohm, 0..30 V, 0.01..3 A; slew 0.05..30 V/s.
+Lower current limits clamp immediately. CV/CC are calculated model
+states. No high voltage, inductance, SCPI model or hardware readback is
+represented.
+
+Synthetic readbacks from Studio's localhost CA worker; no physical
+device validation. The controller itself receives snapshots and does not
+create a transport.
+
+A phase must satisfy both its wall-clock hold and the elapsed timestamps
+of observed source samples. Cached data cannot complete the source hold.
+In \texttt{\seqsplit{project-points.csv}}, \texttt{hold\_s} records wall time and
+\texttt{source\_hold\_s} records source exposure; the corresponding JSON
+field is \texttt{\seqsplit{source\_hold\_duration\_s}}. Nominal holds are minimum
+observation windows; \seqsplit{acknowledgements,} settling and
+communication add to the actual run duration.
+
+\section{Save and interpret the complete
+result}\label{save-and-interpret-the-complete-result}
+
+Save before changing the project or restarting the simulation. Always
+use the exact directory displayed by Studio under
+\texttt{outputs/studio-\textless{}project-id\textgreater{}-YYYYMMDD-HHMMSS-microseconds/}.
+Keep the whole folder together so its configuration, recorded samples,
+command/event records, phase summary, plots and integrity hashes remain
+associated.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3834}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6166}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Saved file
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\seqsplit{project-report.html}} & Main Studio report opened by Open
+report \\
+\texttt{\seqsplit{project-results.json}} & Project state, profile, phase
+observations and stop confirmation \\
+\texttt{\seqsplit{project-points.csv}} & Phase or plateau sample means and actual
+final values \\
+\texttt{project-trace.csv} & Full unique source samples with time,
+quality and units \\
+\texttt{project-trend.svg} & Editable plots derived from recorded
+samples \\
+\texttt{\seqsplit{project-events.jsonl}} & Project transition and failure events \\
+\texttt{\seqsplit{project-manifest.json}} & Derived file hashes bound to the raw
+bundle manifest and project definition \\
+\texttt{manifest.json} and \texttt{report.html} & Raw bundle integrity
+manifest and general scalar report \\
+\end{longtable}
+
+CSV supports numerical inspection and SVG supports editable plots.
+Retain the raw JSONL files and their manifest alongside these derived
+project files.
+
+Record project ID, QUICK or FULL profile, actual initial values,
+completed phases, duration, quality and final status. Reported plateau
+means must come from recorded simulator samples after the phase's
+settling/hold conditions; nominal setpoints are not measured plateaus. A
+cancelled, failed or stopped partial run must retain that state in its
+report.
+
+A completed sequence may stop outputs before saving. Its final voltage,
+heater, pump or valve \seqsplit{acknowledgement} can therefore be zero.
+Compare the earlier phase samples, recorded ranges and phase results,
+not only the final card. Stopped thermal models retain temperature and
+cool passively; STOP does not instantly reset them to 22 degC.
+
+Use \textbf{Reopen} to inspect a previous result. Reopening must not
+enable outputs, run a sequence, or replay commands. Read-only records
+cannot be saved as if they were new live experiments. Start a new
+simulation for a new experiment. Keep the original result unchanged.
+
+\section{Troubleshoot one failure at a
+time}\label{troubleshoot-one-failure-at-a-time}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3261}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symptom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Next action and expected recovery
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No window & Run the exact interpreter command above and retain Terminal
+error text; confirm current folder and imports \\
+Address already in use & Close the laboratory instance you started; one
+owner is allowed on 6074/6075. Do not kill an unidentified process \\
+Disconnected or stale source & Preserve the failure text, STOP all,
+check the connection and restart the owned simulation; re-enable
+explicitly \\
+Run refuses to start & Read the initial-state condition, output
+permission, profile and quality; thermal projects need a fresh ambient
+start \\
+Request differs from readback & Check ACK, units, current limit, ramp
+rate and elapsed phase time; a supply in CC can correctly read below the
+voltage request \\
+A phase times out & Save the failed/partial record, inspect its command
+\seqsplit{acknowledgement} and source samples, then stop and retry from
+documented initial conditions \\
+Save fails & Check mounted PSSD, writable directory and free space;
+retain the error and retry to a new directory \\
+Report does not open & Use the displayed saved directory in Finder and
+open \texttt{\seqsplit{project-report.html}}; the raw scalar report is
+\texttt{report.html}. Do not assume a missing report was saved \\
+Chinese glyphs missing in an export & Use the project's font
+configuration and bundled renderer; preserve the failed render and
+review the new file's final pages \\
+\end{longtable}
+
+Do not clear an injected fault and assume that old requests should
+replay. The recovery path leaves outputs disabled until explicit enable.
+Do not replace a failure with an unqualified PASS because a later
+independent run succeeded.
+
+\section{Prepare a separately verified physical
+experiment}\label{prepare-a-separately-verified-physical-experiment}
+
+Studio currently supplies synthetic process models. Before adding a
+physical backend, complete a \seqsplit{device-specific} commissioning
+record and approve its measured limits. Keep physical mode and PV
+prefixes separate from simulation, preserve one connection owner, and
+begin with a verified low-energy input/output pair.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4152}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5848}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Required fact or test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current status and required evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Device manufacturer model revision serial & UNVERIFIED; record label
+photographs and exact manuals \\
+Supply and logic levels protective limits & UNVERIFIED; verify
+specifications and measure before connection \\
+Connector pin and signal direction & UNVERIFIED; create an exact-model
+drawing and wire table; no pins are inferred here \\
+Driver stages grounds isolation interlocks & UNVERIFIED; review actual
+circuit and fail-safe behavior \\
+WAGO controller ordered terminals process image & UNVERIFIED; establish
+register numbering, signedness, scale and bit/word order for that
+stack \\
+I2C SPI UART bus addresses and conflicts & UNVERIFIED; inventory every
+connected device and allocate resources \\
+Readback meaning and calibration & UNVERIFIED; distinguish device echo
+from independent measured feedback \\
+STOP timeout disconnect restart behavior & UNVERIFIED; observe actual
+safe states with the operator and retain measurements \\
+\end{longtable}
+
+The software connection diagrams above cannot authorize wiring or
+establish a safety, medical or high-voltage capability. Archive the
+physical acceptance record separately from simulator runs. The
+\href{../../site/more-examples_en.html}{41 kit practice guides} remain
+available for further virtual lessons; use their source-case references
+only after checking exact physical identities.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{\seqsplit{project-supply\_sweep}}. Source hashes are recorded
+with this ID in \href{../CATALOGUE.json}{the catalogue}. Edit the listed
+maintained sources or code metadata and rebuild; generated manuals are
+not the authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{Start\_Lab\_Studio.command}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/projects.py}}
+\item
+  \texttt{\seqsplit{epics\_lab/studio.py}}
+\item
+  \texttt{\seqsplit{tools/build\_studio\_manuals.py}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\end{itemize}
+
+\end{document}

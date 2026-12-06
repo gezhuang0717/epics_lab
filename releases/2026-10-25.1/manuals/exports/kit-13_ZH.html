@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>套件案例 13 雨滴探测</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="kit-13_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">套件案例 13 雨滴探测</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#做完一个完整实验" id="toc-做完一个完整实验">做完一个完整实验</a></li>
+<li><a href="#精确示例与观察结果" id="toc-精确示例与观察结果">精确示例与观察结果</a>
+<ul>
+<li><a href="#比较合成湿润度码" id="toc-比较合成湿润度码">比较合成湿润度码</a></li>
+</ul></li>
+<li><a href="#下次可自行修改的控件" id="toc-下次可自行修改的控件">下次可自行修改的控件</a></li>
+<li><a href="#这些数值表示什么" id="toc-这些数值表示什么">这些数值表示什么</a></li>
+<li><a href="#看不到预期结果时" id="toc-看不到预期结果时">看不到预期结果时</a></li>
+<li><a href="#学习目标" id="toc-学习目标">学习目标</a></li>
+<li><a href="#原理与计算示例" id="toc-原理与计算示例">原理与计算示例</a></li>
+<li><a href="#前提与器材" id="toc-前提与器材">前提与器材</a></li>
+<li><a href="#来源与静态阅读" id="toc-来源与静态阅读">来源与静态阅读</a></li>
+<li><a href="#连接与资源分配" id="toc-连接与资源分配">连接与资源分配</a></li>
+<li><a href="#pv-参考" id="toc-pv-参考">PV 参考</a></li>
+<li><a href="#模拟操作" id="toc-模拟操作">模拟操作</a></li>
+<li><a href="#故障练习与结束清理" id="toc-故障练习与结束清理">故障练习与结束清理</a></li>
+<li><a href="#验收记录" id="toc-验收记录">验收记录</a></li>
+<li><a href="#可编辑实物接线记录草案" id="toc-可编辑实物接线记录草案">可编辑实物接线记录——草案</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>手册版本 2026-10-25.1。本手册用于模拟学习与参考。实际
+IOC/客户端检查、文档页面检查与实物调试各自保留独立证据，请查阅当前交接和验证记录。合成模型观察与
+ACK 不是独立实物测量。</p>
+<p>比较合成湿润度码</p>
+<h1 id="做完一个完整实验">做完一个完整实验</h1>
+<ol type="1">
+<li>在本版本目录打开
+<strong>Start_Kit_Examples.command</strong>。在课程选择框选 <strong>案例
+13</strong>，点击 <strong>Start simulation</strong>，等到
+<strong>SIM</strong> 数据已连接且新鲜。</li>
+<li>在示例选择框选一个有名称的示例。点击 <strong>Load
+example</strong>：只填入有名称的控件，不发送设备请求。</li>
+<li>如果本页说明示例需要使能输出，点击 <strong>Enable
+outputs</strong>。载入示例不会自动使能。</li>
+<li>点击一次 <strong>Apply
+example</strong>。程序发送下面列出的有界步骤，等待预期观察，并按模型判据显示
+<strong>PASS</strong> 或
+<strong>FAIL</strong>。运行时观察数值；界面显示可能四舍五入，自动检查则使用下表的精确容差。如果步骤列出
+STOP，程序会在结束前自动发送
+STOP。也可改一个有名称的输入框，再点击相邻的
+<strong>Apply</strong>，完成你自己的单项实验。</li>
+<li>点击 <strong>Save selected lesson</strong>，再点击 <strong>Open
+saved result</strong>。桌面在
+<code>outputs/example-13-YYYYMMDD-HHMMSS-microseconds/</code>
+下显示真实的完整结果目录。在 <code>report.html</code>
+找到本案例、读回值与质量。卡片显示最后值和 <strong>Recorded
+range（记录范围）</strong>；步骤以 STOP 结束时，最后的输出 ACK
+可能为零。通过 <strong>Scalar CSV</strong>
+链接（<code>scalars.csv</code>）查找先前各步数值，通过目录中的
+<code>commands.jsonl</code>
+查看请求，并记下完整目录。保存报错不代表已有结果。</li>
+<li>点击
+<strong>STOP</strong>，有相应状态时等到输出已禁用、停止已确认；再点击
+<strong>Stop simulation</strong>。重新打开已保存结果。打开 HTML
+报告不会发送设备请求。</li>
+</ol>
+<p>网页用于阅读，链接不会启动桌面或发送控制。这里仅使用本机模拟器，无需板卡或接线。</p>
+<h1 id="精确示例与观察结果">精确示例与观察结果</h1>
+<p><strong>输出使能：本示例无需使能。</strong></p>
+<h2 id="比较合成湿润度码">比较合成湿润度码</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>Apply example 发出的请求</th>
+<th>预期软件观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>雨滴模拟码 (<code>SIM:INPUT</code>) → <code>64</code></td>
+<td>约 0.5 s 后：ADC 转换码 (<code>ADC:RAW</code>) = <code>64</code>;
+归一化转换值 (<code>ADC:NORM</code>) ≈ <code>0.25098039215686274</code>
+± 1e-09. 应用码64；比较原始码、归一化值及可用时的LED值。</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>雨滴模拟码 (<code>SIM:INPUT</code>) → <code>192</code></td>
+<td>约 0.5 s 后：ADC 转换码 (<code>ADC:RAW</code>) = <code>192</code>;
+归一化转换值 (<code>ADC:NORM</code>) ≈ <code>0.7529411764705882</code> ±
+1e-09. 应用码192；归一化值为192/255。</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>雨滴模拟码 (<code>SIM:INPUT</code>) → <code>128</code></td>
+<td>约 0.5 s 后：ADC 转换码 (<code>ADC:RAW</code>) = <code>128</code>.
+把测试输入恢复为128，保存两个平台。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="下次可自行修改的控件">下次可自行修改的控件</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>控件</th>
+<th>允许范围/选项</th>
+<th>单位</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>雨滴模拟码 (<code>SIM:INPUT</code>)</td>
+<td>0 … 255</td>
+<td>8-bit code</td>
+<td>合成 0..255 转换码，不是电压或经标定的物理量。 RAW
+四舍五入并裁剪；有数字伴随通道时，任何正输入都令其为
+1，并非模拟阈值判断。</td>
+</tr>
+<tr class="even">
+<td>ADC 参考电压 (<code>ADC:VREF</code>)</td>
+<td>0.1 … 5</td>
+<td>V</td>
+<td>计算电压 = ADC:NORM × VREF；未发布电压 PV，VREF 不改变
+RAW/NORM。</td>
+</tr>
+<tr class="odd">
+<td>采样间隔 (<code>SAMPLE:PERIOD</code>)</td>
+<td>0.05 … 10</td>
+<td>s</td>
+<td>示例假定0.2秒采样；有效采样不快于此间隔。</td>
+</tr>
+<tr class="even">
+<td>采集请求 (<code>ACQ:ENABLE</code>)</td>
+<td>暂停 (<code>0</code>); 采集 (<code>1</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>合成样本故障 (<code>SIM:FAULT</code>)</td>
+<td>正常 (<code>normal</code>); 冻结 (<code>freeze</code>); 畸形
+(<code>malformed</code>); 断连 (<code>disconnect</code>)</td>
+<td></td>
+<td>冻结保持样本并最终老化为STALE；畸形使无效；断连还停止输出。恢复正常不会重新使能输出。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="这些数值表示什么">这些数值表示什么</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>读回值</th>
+<th>单位</th>
+<th>模型/公式</th>
+<th>解释</th>
+<th>证据类别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADC 转换码 (<code>ADC:RAW</code>)</td>
+<td>count</td>
+<td>round(clamp(SIM:INPUT,0,255))</td>
+<td>合成 8 位码，并非 ADC 实物测量。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>归一化转换值 (<code>ADC:NORM</code>)</td>
+<td>1</td>
+<td>ADC:RAW/255；可另算电压=ADC:NORM×ADC:VREF</td>
+<td>派生无量纲样本；电压是计算值，不是另一 PV。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="odd">
+<td>雨滴数字伴随值 (<code>RAIN:DIGITAL</code>)</td>
+<td></td>
+<td>强制输入&gt;0→1；输入=0→0；可用时应用边沿间隔；PIR预热期间抑制</td>
+<td>具有教学极性约定的合成电平，并非独立观察的传感器反馈。</td>
+<td>synthetic_sample</td>
+</tr>
+<tr class="even">
+<td>采样质量 (<code>QUALITY</code>)</td>
+<td></td>
+<td>正常→GOOD；冻结并超过时限→STALE；畸形→INVALID；断连→DISCONNECTED</td>
+<td>合成新鲜度与故障状态；不能认证硬件。</td>
+<td>synthetic_sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="看不到预期结果时">看不到预期结果时</h1>
+<p>先检查已连接、数据新鲜。确认 <strong>Load example</strong> 之后又点了
+<strong>Apply
+example</strong>，需要时已使能输出。阅读界面失败信息；请求值与 ACK
+是两个概念。STOP
+或重启后必须重新明确使能。改变实验前先保存失败证据，不要把其他案例或运行的
+PASS 当成本次结果。</p>
+<p>以上判据是自主编写的合成模型预期行为。ACK
+是模拟驱动确认，不是独立实物测量。本页不提供已核实的实物接线、引脚分配、模块身份或
+WAGO 寄存器表；连接真实设备前必须另行核实。</p>
+<p><a href="../../site/more-examples_zh.html">返回学习路线</a> · <a href="../../site/lesson-13_zh.html">早期完整案例参考</a> · <a href="../../docs/content/MORE_EXAMPLES_ZH.md">可编辑路线源码</a></p>
+<p>B3 · SPI MCP3008 + GPIO</p>
+<h1 id="学习目标">学习目标</h1>
+<p>包含电极腐蚀/清洁、原始缩放及比较器调整。</p>
+<h1 id="原理与计算示例">原理与计算示例</h1>
+<p>雨滴板常提供模拟响应与比较器数字输出。比较 ADC
+原始值与数字阈值。水分、污染和电极腐蚀会改变响应，未经校准的码值不代表降雨量或可靠漏水报警。</p>
+<h1 id="前提与器材">前提与器材</h1>
+<p>模拟只需要本版本和兼容 Python
+环境，无需板卡或源笔记本。后续实物器材暂定为已识别的雨滴探测模块、合适控制器或接口、已核实供电，以及所需驱动或电平转换。准确元件型号与额定值尚未核实。</p>
+<h1 id="来源与静态阅读">来源与静态阅读</h1>
+<p>来源引用: <code>13.雨滴探测传感器实验.ipynb</code>. 原始来源
+SHA256:</p>
+<p><code>d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3</code></p>
+<p>数字量 GPIO17，MCP3008 通道 0 映射 0..100，0.2 s 采样。</p>
+<ul>
+<li>本次静态阅读未确认其他缺陷；不代表代码正确性认证。</li>
+</ul>
+<h1 id="连接与资源分配">连接与资源分配</h1>
+<p>实物接线草案 准确设备尚未核实.
+这些值来自提供的源码，不是批准线表。必须按准确板卡核对 BCM
+与物理针脚编号。在分配共享管脚、地址、功率和接口所有权之前，不能同时连接多个课程。</p>
+<table>
+<thead>
+<tr class="header">
+<th>接口</th>
+<th>来源引用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源码中的 BCM GPIO</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>源码明确的 I²C 地址</td>
+<td>未明确记录</td>
+</tr>
+<tr class="odd">
+<td>源码中的 ADC 通道</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>确认模拟模块型号、供电/输出范围、ADC 参考及共享
+SPI/片选；组合练习须分配通道，不能同时重复占用通道0。</p>
+<h1 id="pv-参考">PV 参考</h1>
+<p>SIM: <code>TRAIN:SIM:KIT:13:</code> HW:
+<code>TRAIN:HW:KIT:13:</code></p>
+<p>公共设备、输出元数据和模拟控制见手册与 PV
+搜索。下表为本案例目录中的通道。硬件命名空间为后续已核实后端预留。</p>
+<table>
+<thead>
+<tr class="header">
+<th>后缀</th>
+<th>类型</th>
+<th>访问</th>
+<th>单位</th>
+<th>含义与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ADC:RAW</code></td>
+<td>integer</td>
+<td>ro</td>
+<td>count</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>ADC:NORM</code></td>
+<td>float</td>
+<td>ro</td>
+<td>1</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ADC:VREF</code></td>
+<td>float</td>
+<td>rw</td>
+<td>V</td>
+<td>configured parameter 0.1 .. 5</td>
+</tr>
+<tr class="even">
+<td><code>RAIN:DIGITAL</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+</tbody>
+</table>
+<h1 id="模拟操作">模拟操作</h1>
+<ol type="1">
+<li>运行 <code>doctor</code>，校验
+<code>examples/sim.json</code>，再执行
+<code>python -m epics_lab run --desktop</code>。</li>
+<li>选择案例 13，确认 SIM 模式、连接、质量及最后有效样本的年龄。</li>
+<li>观察基线。输入课程使用合成输入或按键控制；输出课程先明确使能，再修改允许范围内请求并比较确认。类型与限值见表。</li>
+<li>按下表练习正常场景。通过 <code>record</code> 或桌面操作保存，使用
+<code>report</code> 重新打开，检查配置、质量、样本与输出位置。</li>
+<li>恢复 normal 故障状态，输出课程请求
+STOP，停止记录并关闭本实例拥有的模拟器。</li>
+</ol>
+<h1 id="故障练习与结束清理">故障练习与结束清理</h1>
+<p>使用 <code>SIM:FAULT</code> 选择
+<code>freeze</code>、<code>disconnect</code>、<code>malformed</code>，之后恢复
+<code>normal</code>。冻结保留最后成功时间戳，超过配置阈值后陈旧；失联必须显示失联质量。无效值应被拒绝，不能把旧确认当作新接受。<code>SIM:DELAY</code>
+用于有界延迟。输出在重连后需要明确重新使能。这里的场景是待执行程序，不是已有通过证书。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>干湿趋势及数字阈值</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>拒绝 NaN，并标记模拟/数字不一致。</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>冻结成功采样；超过配置时限后 QUALITY 为 STALE，时间戳不再推进。</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>注入适配器失联；标记
+DISCONNECTED，不再发布新的有效采样，再验证有限重试及重连。</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>拒绝无效采样参数；本案例仅采集，无执行器限值测试。</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>本课无执行器；暂停采集须标记 PAUSED，并保留最后有效采样时间戳。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="验收记录">验收记录</h1>
+<p>分别记录模拟输入、预期值和观察值，IOC
+读写监视与时间戳，界面任务、保存和重开，双语内容和每种格式渲染。链接实际验证文件，未执行项目标为未测试。</p>
+<p>实物记录仍未完成。填写准确设备和固件、已批准线表、供电、操作者和日期、参考仪器、容差、实测结果与证据路径。观察可重复干湿变化及比较器设定，不将百分比标为校准降雨量。</p>
+<h1 id="可编辑实物接线记录草案">可编辑实物接线记录——草案</h1>
+<p>下表仅转录源码观察，不能批准任何接线。实物使用前逐项填写目标端子、物理针脚、方向、电压域、供电/地、驱动级、总线所有权、参考图与核实人员。这里不推断电源与接地。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>源码观察</th>
+<th>准确目标端子</th>
+<th>编号体系</th>
+<th>方向/电平</th>
+<th>核实证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM 17</td>
+<td>未核实——填写准确设备</td>
+<td>BCM；物理针脚未核实</td>
+<td>未核实——填写准确设备</td>
+<td>未核实——填写准确设备</td>
+</tr>
+<tr class="even">
+<td>ADC channel 0</td>
+<td>未核实——填写准确设备</td>
+<td>仅源码通道</td>
+<td>未核实——填写准确设备</td>
+<td>未核实——填写准确设备</td>
+</tr>
+</tbody>
+</table>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>手册 ID：<code>kit-13</code>。来源哈希随本 ID 保存在<a href="../CATALOGUE.json">目录</a>。修改下列已维护来源或代码元数据后重建；不能通过修改生成手册来改变设备行为。</p>
+<ul>
+<li><code>docs/principles.json</code></li>
+<li><code>epics_lab/catalogue.py</code></li>
+<li><code>epics_lab/data/cases.json</code></li>
+<li><code>epics_lab/model.py</code></li>
+<li><code>epics_lab/recipes.py</code></li>
+<li><code>tools/build_docs.py</code></li>
+<li><code>tools/build_more_examples.py</code></li>
+<li><code>tools/manual_content.py</code></li>
+</ul>
+</body>
+</html>

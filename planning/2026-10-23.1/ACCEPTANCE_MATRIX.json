@@ -1,0 +1,4660 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-10-23T00:04:31.146936+00:00",
+  "independent_evidence_fields": [
+    "implementation",
+    "model_behavior",
+    "ioc_client",
+    "ui_workflow",
+    "content_en",
+    "content_zh",
+    "export_md",
+    "export_tex",
+    "export_pdf",
+    "export_docx",
+    "export_html",
+    "physical_acceptance",
+    "fresh_user"
+  ],
+  "statuses": [
+    "planned",
+    "implemented_unverified",
+    "pass",
+    "fail",
+    "skipped_with_reason",
+    "not_applicable_with_reason",
+    "not_observed"
+  ],
+  "scenarios": [
+    {
+      "id": "A01",
+      "name": "normal",
+      "required_result": "Expected units/ranges and request-to-backend acknowledgement; measured feedback labelled independently."
+    },
+    {
+      "id": "A02",
+      "name": "invalid_values",
+      "required_result": "Reject out-of-range, malformed and nonfinite inputs with explicit error and no unintended command."
+    },
+    {
+      "id": "A03",
+      "name": "stale",
+      "required_result": "Last-good time stays fixed, age increases and quality becomes stale under the defined threshold."
+    },
+    {
+      "id": "A04",
+      "name": "disconnect_reconnect",
+      "required_result": "Disconnected status visible; reconnect restores sampling without replaying enable/motion."
+    },
+    {
+      "id": "A05",
+      "name": "delayed_reply",
+      "required_result": "Expired command response cannot acknowledge a newer command or revive stopped output."
+    },
+    {
+      "id": "A06",
+      "name": "resource_conflict",
+      "required_result": "Duplicate ports/owner, GPIO or bus/address conflict fails with actionable message."
+    },
+    {
+      "id": "A07",
+      "name": "limits",
+      "required_result": "Output/request limits enforced at boundary; capability absence explicit."
+    },
+    {
+      "id": "A08",
+      "name": "stop",
+      "required_result": "Stop invalidates pending operations and acknowledges defined stopped backend state."
+    },
+    {
+      "id": "A09",
+      "name": "restart",
+      "required_result": "Restart/config reopen does not replay output, motion or energizing commands."
+    },
+    {
+      "id": "A10",
+      "name": "record_failure",
+      "required_result": "Unwritable/full destination or interrupted write visible; prior complete runs preserved."
+    },
+    {
+      "id": "A11",
+      "name": "save_reopen",
+      "required_result": "Saved schema/config/source/time/quality/events and integer IDs reopen without implicit device writes."
+    },
+    {
+      "id": "A12",
+      "name": "localhost_ioc",
+      "required_result": "Actual separate IOC/client get/put/monitor, explicit CA discovery and duplicate-instance failure."
+    },
+    {
+      "id": "A13",
+      "name": "desktop",
+      "required_result": "Visible mode/state/quality/output path; exercised start, observe, fault, recover, save, stop and reopen."
+    },
+    {
+      "id": "A14",
+      "name": "manual_agreement",
+      "required_result": "EN/ZH case/PV/type/units/limits/commands/diagram evidence agrees with released code/config."
+    },
+    {
+      "id": "A15",
+      "name": "exports",
+      "required_result": "Each EN/ZH MD/TeX/PDF/DOCX/HTML generated; every PDF/DOCX rendered page inspected separately."
+    },
+    {
+      "id": "A16",
+      "name": "offline_site",
+      "required_result": "Navigation, PV/lesson search, downloads and same-lesson language switching work offline."
+    },
+    {
+      "id": "A17",
+      "name": "fresh_user",
+      "required_result": "After dependencies: result <=15 min, mode <=5 s, result location <=1 min, guided recovery <=3 min."
+    },
+    {
+      "id": "A18",
+      "name": "physical",
+      "required_result": "Exact device/wiring/electrical verification and operator measurements meet declared tolerances."
+    },
+    {
+      "id": "A19",
+      "name": "portable",
+      "required_result": "Simulator opens without owner Downloads paths, private endpoints or attached hardware."
+    },
+    {
+      "id": "A20",
+      "name": "data_format",
+      "required_result": "Original acquisition contracts and UInt64 IDs/timestamps survive file/run-bundle round-trip."
+    }
+  ],
+  "format_dimensions": [
+    "language EN/ZH",
+    "MD/TeX/PDF/DOCX/HTML",
+    "generated",
+    "rendered",
+    "visually_reviewed"
+  ],
+  "platform_dimensions": {
+    "macOS": "first_target_requires_release_evidence",
+    "Pi/Linux": "unverified",
+    "Windows": "unverified"
+  },
+  "run_bundle_required": [
+    "schema_version",
+    "configuration_and_source_versions_hashes",
+    "UTC timestamps",
+    "commands_and_command_ids",
+    "quality",
+    "scalar_data",
+    "event_logs",
+    "raw_file_references",
+    "evidence_class"
+  ],
+  "rows": [
+    {
+      "case_id": "1",
+      "batch": "B1",
+      "source": {
+        "case_id": "1",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验.ipynb",
+        "sha256": "844f481caa857ae5865b31cd0279bcf9c08735aeca7c0f4de0f78505ece0aea5",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/1.双色LED实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 36,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "1",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:1:",
+        "hardware_prefix": "TRAIN:HW:KIT:1:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_1_EN",
+        "zh": "lesson_1_ZH"
+      }
+    },
+    {
+      "case_id": "2",
+      "batch": "B2",
+      "source": {
+        "case_id": "2",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验.ipynb",
+        "sha256": "68c82912a7e2cdbb1686773766b8903b74a9216acac850d436ace523486d939f",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/2.RGB-LED灯实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 21,
+        "imports_static": [
+          "colorzero",
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "2",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:2:",
+        "hardware_prefix": "TRAIN:HW:KIT:2:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_2_EN",
+        "zh": "lesson_2_ZH"
+      }
+    },
+    {
+      "case_id": "4",
+      "batch": "B7",
+      "source": {
+        "case_id": "4",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验.ipynb",
+        "sha256": "a27bd612affa8d31b9b1a4a9632e5120da78d5ec84378c2cb1b5661fcbee83a0",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/4.继电器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 26,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "4",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:4:",
+        "hardware_prefix": "TRAIN:HW:KIT:4:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_4_EN",
+        "zh": "lesson_4_ZH"
+      }
+    },
+    {
+      "case_id": "5",
+      "batch": "B7",
+      "source": {
+        "case_id": "5",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验.ipynb",
+        "sha256": "b859ce97226e97e42eea2f3d1a44b31d5a07b40f3fd6384db20ce60f5b67b5cf",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/5.激光传感器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 26,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "5",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:5:",
+        "hardware_prefix": "TRAIN:HW:KIT:5:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_5_EN",
+        "zh": "lesson_5_ZH"
+      }
+    },
+    {
+      "case_id": "6",
+      "batch": "B1",
+      "source": {
+        "case_id": "6",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验.ipynb",
+        "sha256": "2a5d720bd417b49206671777ac7fd9d01904379a94e36ca2748d2931a43e18b6",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/6.轻触按键实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 36,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "6",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:6:",
+        "hardware_prefix": "TRAIN:HW:KIT:6:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_6_EN",
+        "zh": "lesson_6_ZH"
+      }
+    },
+    {
+      "case_id": "7",
+      "batch": "B2",
+      "source": {
+        "case_id": "7",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验.ipynb",
+        "sha256": "3843fac73e8fa73d03aa742010aeedabcedbb66f8f3e2ccdc17b94ae39aa0128",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/7.倾斜开关实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 35,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "7",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:7:",
+        "hardware_prefix": "TRAIN:HW:KIT:7:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_7_EN",
+        "zh": "lesson_7_ZH"
+      }
+    },
+    {
+      "case_id": "8",
+      "batch": "B2",
+      "source": {
+        "case_id": "8",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验.ipynb",
+        "sha256": "dcbd3739b2856ce52dd6b7995d1941bc5070db7f542a228f0da3bd86bd371b2b",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/8.振动传感器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 38,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "8",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:8:",
+        "hardware_prefix": "TRAIN:HW:KIT:8:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_8_EN",
+        "zh": "lesson_8_ZH"
+      }
+    },
+    {
+      "case_id": "9-1",
+      "batch": "B7",
+      "source": {
+        "case_id": "9-1",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验.ipynb",
+        "sha256": "d4d1c08bbc01b7aab55574eb2448407293a6022bce8fc211ccd191b903d15f05",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-1.有源蜂鸣器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 39,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "9-1",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:9-1:",
+        "hardware_prefix": "TRAIN:HW:KIT:9-1:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_9-1_EN",
+        "zh": "lesson_9-1_ZH"
+      }
+    },
+    {
+      "case_id": "9-2",
+      "batch": "B7",
+      "source": {
+        "case_id": "9-2",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验.ipynb",
+        "sha256": "cbff434240a59e60ed0c6fc23c40d56702f11ca6f5d0678ffaf8f2d93fec85cd",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/9-2.无源蜂鸣器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 7,
+        "code_line_count": 61,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tones",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "9-2",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:9-2:",
+        "hardware_prefix": "TRAIN:HW:KIT:9-2:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_9-2_EN",
+        "zh": "lesson_9-2_ZH"
+      }
+    },
+    {
+      "case_id": "10",
+      "batch": "B2",
+      "source": {
+        "case_id": "10",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验.ipynb",
+        "sha256": "9945f7e05b834efd92a983746e534894277865e64e254a10d6de2e9d0421d7fc",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/10.干簧管传感器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 35,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "10",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:10:",
+        "hardware_prefix": "TRAIN:HW:KIT:10:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_10_EN",
+        "zh": "lesson_10_ZH"
+      }
+    },
+    {
+      "case_id": "11",
+      "batch": "B2",
+      "source": {
+        "case_id": "11",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验.ipynb",
+        "sha256": "fe3c71e88aa0ffa03519ac70b4e9580bad65fa0274a3b4e6076a79c5ddf8cbef",
+        "duplicate_paths": [
+          "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/11.U 型光电传感器实验(1).ipynb"
+        ],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 35,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "11",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:11:",
+        "hardware_prefix": "TRAIN:HW:KIT:11:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_11_EN",
+        "zh": "lesson_11_ZH"
+      }
+    },
+    {
+      "case_id": "12",
+      "batch": "B3",
+      "source": {
+        "case_id": "12",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/12.ADC模数转换模块实验.ipynb",
+        "sha256": "831dc560f28c511f91a8042a02e35d4c0cad3c8c1efecbb4cfbb6e37ad70223f",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 3,
+        "code_line_count": 12,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "12",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:12:",
+        "hardware_prefix": "TRAIN:HW:KIT:12:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_12_EN",
+        "zh": "lesson_12_ZH"
+      }
+    },
+    {
+      "case_id": "13",
+      "batch": "B3",
+      "source": {
+        "case_id": "13",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/13.雨滴探测传感器实验.ipynb",
+        "sha256": "d00861f71120faf2b01e1f14fdfa60acd1d4675204c2a385ecb9ef6fea5dffe3",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 38,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "13",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:13:",
+        "hardware_prefix": "TRAIN:HW:KIT:13:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_13_EN",
+        "zh": "lesson_13_ZH"
+      }
+    },
+    {
+      "case_id": "14",
+      "batch": "B3",
+      "source": {
+        "case_id": "14",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/14.PS2操纵杆实验.ipynb",
+        "sha256": "5708b1c26e51a5f607c543e5f84813718a233937cf449b6354eea4866dea5be7",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 56,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "14",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:14:",
+        "hardware_prefix": "TRAIN:HW:KIT:14:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_14_EN",
+        "zh": "lesson_14_ZH"
+      }
+    },
+    {
+      "case_id": "15",
+      "batch": "B3",
+      "source": {
+        "case_id": "15",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/15.电位器传感器实验.ipynb",
+        "sha256": "f1c3b3e3209c4ebca46ddffcbb22ba3ad4b2904aade8406ba4ad54164dbe6b01",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 26,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "15",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:15:",
+        "hardware_prefix": "TRAIN:HW:KIT:15:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_15_EN",
+        "zh": "lesson_15_ZH"
+      }
+    },
+    {
+      "case_id": "16",
+      "batch": "B3",
+      "source": {
+        "case_id": "16",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/16.模拟霍尔传感器实验.ipynb",
+        "sha256": "e6075d2aa755c5054864b1ca34bf26dc53dd8046c2b7dbcd92ef2c3c862cdf31",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 50,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "16",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:16:",
+        "hardware_prefix": "TRAIN:HW:KIT:16:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_16_EN",
+        "zh": "lesson_16_ZH"
+      }
+    },
+    {
+      "case_id": "17",
+      "batch": "B3",
+      "source": {
+        "case_id": "17",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/17.模拟温度传感器实验.ipynb",
+        "sha256": "32980aca4ac0e8014260a337f2eae5ba3b0f5ca4f73e4acdc06c0a9b543e05a9",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 47,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "math",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "17",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:17:",
+        "hardware_prefix": "TRAIN:HW:KIT:17:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_17_EN",
+        "zh": "lesson_17_ZH"
+      }
+    },
+    {
+      "case_id": "18",
+      "batch": "B4",
+      "source": {
+        "case_id": "18",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/18.声音传感器模块实验.ipynb",
+        "sha256": "5f73e49e3591c53be1428411de4fdb2e177cea738af81ec900dea5684d2cfd44",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 25,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "18",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:18:",
+        "hardware_prefix": "TRAIN:HW:KIT:18:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_18_EN",
+        "zh": "lesson_18_ZH"
+      }
+    },
+    {
+      "case_id": "19",
+      "batch": "B4",
+      "source": {
+        "case_id": "19",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/19.光敏传感器实验.ipynb",
+        "sha256": "e6ecb553063fcab35b3073db08233ac0980b2556bf42af483f52a076b6bbda8a",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 21,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "19",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:19:",
+        "hardware_prefix": "TRAIN:HW:KIT:19:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_19_EN",
+        "zh": "lesson_19_ZH"
+      }
+    },
+    {
+      "case_id": "20",
+      "batch": "B4",
+      "source": {
+        "case_id": "20",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/20.火焰报警实验.ipynb",
+        "sha256": "137043e8544bbfeb7381da0f020ef9ace3c7c881ab36390443f7734bd4eba34c",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 45,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "20",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:20:",
+        "hardware_prefix": "TRAIN:HW:KIT:20:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_20_EN",
+        "zh": "lesson_20_ZH"
+      }
+    },
+    {
+      "case_id": "21",
+      "batch": "B4",
+      "source": {
+        "case_id": "21",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/21.烟雾传感器检测.ipynb",
+        "sha256": "e37d2c6ed16a6446f9c889e660b3f8334a1670526eb0c4f2ed22db1fea5a7623",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 59,
+        "imports_static": [
+          "gpiozero",
+          "gpiozero.tools",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "21",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:21:",
+        "hardware_prefix": "TRAIN:HW:KIT:21:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_21_EN",
+        "zh": "lesson_21_ZH"
+      }
+    },
+    {
+      "case_id": "22",
+      "batch": "B6",
+      "source": {
+        "case_id": "22",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/22.红外遥控器控制.ipynb",
+        "sha256": "cfe2eed4bd9a9a8cb7258c447abfe9848dcc64e002dac1c06f8da4428a30f4e9",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 9,
+        "code_line_count": 83,
+        "imports_static": [
+          "gpiozero",
+          "pylirc",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "22",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:22:",
+        "hardware_prefix": "TRAIN:HW:KIT:22:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_22_EN",
+        "zh": "lesson_22_ZH"
+      }
+    },
+    {
+      "case_id": "23",
+      "batch": "B2",
+      "source": {
+        "case_id": "23",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/23.触摸开关传感器实验.ipynb",
+        "sha256": "9fefcd30ceae2cbb938b43807bdf0b4c879826cf4cadb96853daab6c6521f833",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 37,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "23",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:23:",
+        "hardware_prefix": "TRAIN:HW:KIT:23:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_23_EN",
+        "zh": "lesson_23_ZH"
+      }
+    },
+    {
+      "case_id": "24",
+      "batch": "B6",
+      "source": {
+        "case_id": "24",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/24.超声波传感器距离检测.ipynb",
+        "sha256": "69b4ab680c845bc18a644e6beeceb80931c0257d7af7c53ad6d486073c85e064",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 3,
+        "code_line_count": 13,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "24",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:24:",
+        "hardware_prefix": "TRAIN:HW:KIT:24:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_24_EN",
+        "zh": "lesson_24_ZH"
+      }
+    },
+    {
+      "case_id": "25",
+      "batch": "B5",
+      "source": {
+        "case_id": "25",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/25.DS18B20温度传感器实验.ipynb",
+        "sha256": "68da5b5ade0ad91207c29849b029e3b30f696b6ca6e20d0a6fc02fa1a7cc4248",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 42,
+        "imports_static": [
+          "os"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "25",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:25:",
+        "hardware_prefix": "TRAIN:HW:KIT:25:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_25_EN",
+        "zh": "lesson_25_ZH"
+      }
+    },
+    {
+      "case_id": "26",
+      "batch": "B6",
+      "source": {
+        "case_id": "26",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/26.旋转编码器实验.ipynb",
+        "sha256": "348eb13965cf9d423cdc2e3320ea811852ee8f4cd6eb08eca96df9388785951e",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 32,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "26",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:26:",
+        "hardware_prefix": "TRAIN:HW:KIT:26:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_26_EN",
+        "zh": "lesson_26_ZH"
+      }
+    },
+    {
+      "case_id": "27",
+      "batch": "B5",
+      "source": {
+        "case_id": "27",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/27.湿度传感器检测实验.ipynb",
+        "sha256": "aef3bab5dd1fc25394c06f0a5c797e2ffb8bbcb55581dd92871c279abb37b672",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 28,
+        "imports_static": [
+          "adafruit_dht",
+          "board",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "27",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:27:",
+        "hardware_prefix": "TRAIN:HW:KIT:27:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_27_EN",
+        "zh": "lesson_27_ZH"
+      }
+    },
+    {
+      "case_id": "28",
+      "batch": "B4",
+      "source": {
+        "case_id": "28",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/28.红外避障传感器实验.ipynb",
+        "sha256": "2560ce2e44212144379d4c7d687f5fdea476ea126453fe219c08cd81c243b48f",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 3,
+        "code_line_count": 20,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "28",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:28:",
+        "hardware_prefix": "TRAIN:HW:KIT:28:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_28_EN",
+        "zh": "lesson_28_ZH"
+      }
+    },
+    {
+      "case_id": "29",
+      "batch": "B5",
+      "source": {
+        "case_id": "29",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/29.I2C LCD1602液晶显示实验.ipynb",
+        "sha256": "953d14dda6118bcccc32b329918301a1dae40e0d8cbc3342a9f85223066eba02",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 32,
+        "imports_static": [
+          "LCD1602",
+          "time"
+        ],
+        "helper_names": [
+          "LCD1602.py"
+        ]
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "29",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:29:",
+        "hardware_prefix": "TRAIN:HW:KIT:29:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_29_EN",
+        "zh": "lesson_29_ZH"
+      }
+    },
+    {
+      "case_id": "30",
+      "batch": "B5",
+      "source": {
+        "case_id": "30",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/30.BMP280气压传感器实验.ipynb",
+        "sha256": "445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 25,
+        "imports_static": [
+          "adafruit_bmp280",
+          "board",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "30",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:30:",
+        "hardware_prefix": "TRAIN:HW:KIT:30:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_30_EN",
+        "zh": "lesson_30_ZH"
+      }
+    },
+    {
+      "case_id": "31",
+      "batch": "B5",
+      "source": {
+        "case_id": "31",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/31.MPU6050陀螺仪加速度传感器实验.ipynb",
+        "sha256": "8637c6e982312f561b4762a90c43a1bc8ab525561ebb7eaa99cca5cbdc9eea55",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 40,
+        "imports_static": [
+          "mpu6050",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "31",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:31:",
+        "hardware_prefix": "TRAIN:HW:KIT:31:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_31_EN",
+        "zh": "lesson_31_ZH"
+      }
+    },
+    {
+      "case_id": "32",
+      "batch": "B5",
+      "source": {
+        "case_id": "32",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/32.DS1307实时时钟模块实验.ipynb",
+        "sha256": "91d4d9d15f2145ff45eaf89b2a74e5c5a89a320febae4adc52a3416c82ce56de",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 32,
+        "imports_static": [
+          "SDL_DS1307",
+          "datetime",
+          "sys",
+          "time"
+        ],
+        "helper_names": [
+          "SDL_DS1307.py"
+        ]
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "32",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:32:",
+        "hardware_prefix": "TRAIN:HW:KIT:32:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_32_EN",
+        "zh": "lesson_32_ZH"
+      }
+    },
+    {
+      "case_id": "33",
+      "batch": "B4",
+      "source": {
+        "case_id": "33",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/33.循迹传感器实验.ipynb",
+        "sha256": "4801a189a1999ba925fb3fa8ef301475073dc1b5948d8c9c745dca16a9a6a0b9",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 3,
+        "code_line_count": 23,
+        "imports_static": [
+          "gpiozero",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "33",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:33:",
+        "hardware_prefix": "TRAIN:HW:KIT:33:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_33_EN",
+        "zh": "lesson_33_ZH"
+      }
+    },
+    {
+      "case_id": "34",
+      "batch": "B6",
+      "source": {
+        "case_id": "34",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/34.RFID 射频卡模块实验.ipynb",
+        "sha256": "10c7e6167bf9c7562f1b0561beb6a4ed22bf3ee4a59fb0e0547a4ed9e8d4768e",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 53,
+        "imports_static": [
+          "gpiozero",
+          "serial"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "34",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:34:",
+        "hardware_prefix": "TRAIN:HW:KIT:34:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_34_EN",
+        "zh": "lesson_34_ZH"
+      }
+    },
+    {
+      "case_id": "35",
+      "batch": "B7",
+      "source": {
+        "case_id": "35",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/35.直流电机风扇模块实验.ipynb",
+        "sha256": "6bcdb927ff698a45f8435856886a69e1a15c218ff4421ef080e4e40201497dd7",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 24,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "35",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:35:",
+        "hardware_prefix": "TRAIN:HW:KIT:35:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_35_EN",
+        "zh": "lesson_35_ZH"
+      }
+    },
+    {
+      "case_id": "36",
+      "batch": "B7",
+      "source": {
+        "case_id": "36",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/36.步进电机驱动模块实验.ipynb",
+        "sha256": "fa371c96b34aaef80aba6d70a16d2b4def9e61e362efac107baf4b0f3c8d8ec3",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 7,
+        "code_line_count": 40,
+        "imports_static": [
+          "gpiostepper",
+          "time"
+        ],
+        "helper_names": [
+          "gpiostepper.py"
+        ]
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "36",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:36:",
+        "hardware_prefix": "TRAIN:HW:KIT:36:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_36_EN",
+        "zh": "lesson_36_ZH"
+      }
+    },
+    {
+      "case_id": "37",
+      "batch": "B6",
+      "source": {
+        "case_id": "37",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/37.PIR人热释电感应模块实验.ipynb",
+        "sha256": "2ceb6200e8dba4cfe1f903dd90fc3202a874325d22e00a3501bf6c6b852175d8",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 22,
+        "imports_static": [
+          "gpiozero",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "37",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:37:",
+        "hardware_prefix": "TRAIN:HW:KIT:37:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_37_EN",
+        "zh": "lesson_37_ZH"
+      }
+    },
+    {
+      "case_id": "38",
+      "batch": "B8",
+      "source": {
+        "case_id": "38",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/38.MAX30120脉搏血氧及心率传感器实验.ipynb",
+        "sha256": "3aec8647580c706d83720672a6e0c12e8b24375ee2d801490fa758a57d62b4c1",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 24,
+        "imports_static": [
+          "heartrate_monitor",
+          "time"
+        ],
+        "helper_names": [
+          "max30102.py",
+          "heartrate_monitor.py",
+          "hrcalc.py"
+        ]
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "38",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:38:",
+        "hardware_prefix": "TRAIN:HW:KIT:38:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_38_EN",
+        "zh": "lesson_38_ZH"
+      }
+    },
+    {
+      "case_id": "39",
+      "batch": "B6",
+      "source": {
+        "case_id": "39",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/39.VL53L0X ToF激光雷达距离传感器实验.ipynb",
+        "sha256": "52df51020c182e800edd6f2ee59a5dc8d9da7b2091c67e7ef5ad91ec8ebd8b56",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 4,
+        "code_line_count": 15,
+        "imports_static": [
+          "adafruit_vl53l0x",
+          "board",
+          "busio",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "39",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:39:",
+        "hardware_prefix": "TRAIN:HW:KIT:39:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_39_EN",
+        "zh": "lesson_39_ZH"
+      }
+    },
+    {
+      "case_id": "40",
+      "batch": "B8",
+      "source": {
+        "case_id": "40",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/40.16X16点阵模块显示实验.ipynb",
+        "sha256": "e0eb7678497158cb3acad503cfc30a18125d15f2fe444e865c8d9ff443052285",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 5,
+        "code_line_count": 87,
+        "imports_static": [
+          "PIL",
+          "adafruit_ht16k33",
+          "board",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "40",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:40:",
+        "hardware_prefix": "TRAIN:HW:KIT:40:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_40_EN",
+        "zh": "lesson_40_ZH"
+      }
+    },
+    {
+      "case_id": "41",
+      "batch": "B8",
+      "source": {
+        "case_id": "41",
+        "canonical_path": "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/3.程序案例/makerobo_code/41.综合案例-智能温度测量系统.ipynb",
+        "sha256": "c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459",
+        "duplicate_paths": [],
+        "sha256_verified": true,
+        "inspection": "all notebook code cells read as JSON text, never executed",
+        "code_cell_count": 6,
+        "code_line_count": 141,
+        "imports_static": [
+          "colorzero",
+          "gpiozero",
+          "gpiozero.tools",
+          "os",
+          "signal",
+          "time"
+        ],
+        "helper_names": []
+      },
+      "pv_contract": {
+        "reference": "../2026-10-21.2/CASE_REQUIREMENTS.json",
+        "case_id": "41",
+        "suffix_rule": "uppercase",
+        "sim_prefix": "TRAIN:SIM:KIT:41:",
+        "hardware_prefix": "TRAIN:HW:KIT:41:"
+      },
+      "scenarios": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "applicability_rule": "Mark a scenario not_applicable only with explicit per-case rationale; do not fabricate command, physical feedback or acquisition features.",
+      "evidence": {
+        "implementation": {
+          "status": "planned",
+          "paths": []
+        },
+        "model_behavior": {
+          "status": "planned",
+          "paths": []
+        },
+        "ioc_client": {
+          "status": "planned",
+          "paths": []
+        },
+        "ui_workflow": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_en": {
+          "status": "planned",
+          "paths": []
+        },
+        "content_zh": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_md": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_tex": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_pdf": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_docx": {
+          "status": "planned",
+          "paths": []
+        },
+        "export_html": {
+          "status": "planned",
+          "paths": []
+        },
+        "physical_acceptance": {
+          "status": "planned",
+          "paths": []
+        },
+        "fresh_user": {
+          "status": "planned",
+          "paths": []
+        }
+      },
+      "source_inspection": "canonical_notebook_code_cells_previously_read_static_only",
+      "manual": {
+        "en": "lesson_41_EN",
+        "zh": "lesson_41_ZH"
+      }
+    }
+  ],
+  "limitation": "Foundation snapshot only; release test results cannot be inferred from planned acceptance rows."
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "verified_date": "2026-10-25",
+  "scope": "Official representative product/interface references for beginner system guides; conditional specification examples, not purchase orders or owned-device identification",
+  "regions": ["Finland", "China"],
+  "unknown": ["owned model and suffix", "first physical subsystem", "budget", "required quantity", "actual cable and pinout", "current regional stock and price"],
+  "products": [
+    {
+      "id": "iseg-mms-controller",
+      "company": "iseg",
+      "model": "MMS CC24/CC23 controller family",
+      "company_url": "https://iseg-hv.com/",
+      "product_url": "https://iseg-hv.com/en/products/detail/MMS-Controller",
+      "manual_url": "https://iseg-hv.com/download/ACCESSORIES/iCSmini2/archive/iseg_manual_iCSmini2_en_2.6.pdf",
+      "verified_scope_en": "CC24 master/CC23 slave architecture and preconfigured iCS services including EPICS and SNMP; controller CAN extension is distinct from an Ethernet client interface.",
+      "verified_scope_zh": "CC24主/CC23从结构及含EPICS、SNMP的iCS服务；控制器CAN扩展与以太网客户端接口不同。",
+      "condition_en": "Confirm exact crate/controller/module/firmware combination, enabled services, generated PV list, CAN wiring and separate hardware interlock. No unit ownership is established.",
+      "condition_zh": "确认准确机箱/控制器/模块/固件组合、使能服务、生成PV表、CAN接线及独立硬互锁；不能证明已拥有该设备。",
+      "evidence": "Official product text and bounded iCSmini2 manual EPICS section read; no controller contacted or service enabled"
+    },
+    {
+      "id": "wiener-mpod-controller",
+      "company": "WIENER",
+      "model": "MPOD full size system; controller option matters",
+      "company_url": "https://www.wiener-d.com/",
+      "product_url": "https://www.wiener-d.com/product/mpod-full-size-crate/",
+      "manual_url": "https://iseg-hv.com/download/SYSTEMS/MMS/MPOD/WIENER_MPOD_Manual_3.2.pdf",
+      "verified_scope_en": "Modular crate/controller; standard Ethernet SNMP and optional iseg CC24/iCS controller with EPICS are different choices. MPOD3.2 manual describes read commands and MIB channel indexing.",
+      "verified_scope_zh": "模块化机箱/控制器；标准以太网SNMP与可选iseg CC24/iCS的EPICS是不同配置。MPOD3.2手册描述读取命令及MIB通道索引。",
+      "condition_en": "Identify installed controller and channel map before choosing native EPICS, SNMP bridge or CAN. Never assume slot/channel index or a hardware output state from a setpoint echo.",
+      "condition_zh": "选原生EPICS、SNMP桥或CAN前确认已装控制器和通道图；不假定槽/通道索引，不把设定回显当输出状态。",
+      "evidence": "Official product page plus manual3.2 sections7.3 and7.10 text read; no SNMP command sent"
+    },
+    {
+      "id": "burkert-valve",
+      "company": "Bürkert",
+      "model": "Type6011 representative article134111",
+      "company_url": "https://www.burkert.com/",
+      "product_url": "https://www.burkert-usa.com/en/products/134111",
+      "manual_url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma6011-standard-eu-ml.pdf",
+      "verified_scope_en": "Representative normally closed2/2 direct solenoid,24VDC4W, G1/8 stainless/FKM variant. Connector, media and pressure limits are article-specific.",
+      "verified_scope_zh": "代表型常闭二位二通直动电磁阀，24VDC4W、G1/8不锈钢/FKM配置；接头、介质和压力限制取决于准确货号。",
+      "condition_en": "Not a substitute for a UHV gate valve. Confirm actual article, connector, coil suppression/polarity, leak specification, media and loss-of-power state.",
+      "condition_zh": "不能替代UHV闸阀。确认货号、连接器、线圈抑制/极性、泄漏规格、介质及失电状态。",
+      "evidence": "Official product134111 and bounded Type6011 installation/electrical sections read; no valve connected"
+    },
+    {
+      "id": "vat-gate",
+      "company": "VAT",
+      "model": "Series01.0 Mini UHV Gate Valve",
+      "company_url": "https://www.vatgroup.com/",
+      "product_url": "https://www.vatgroup.com/series/mini-uhv-gate-valve",
+      "manual_url": "https://www.vatgroup.com/series/mini-uhv-gate-valve/01032-UE42",
+      "verified_scope_en": "Manual and pneumatic versions; actuator may close on spring, open on spring or be double acting. Position-indicator/solenoid/flange options differ.",
+      "verified_scope_zh": "有手动和气动版本，执行器可弹簧关闭、弹簧开启或双作用；限位/电磁阀/法兰选件不同。",
+      "condition_en": "Choose full article, flange, actuator, pressure-difference and feedback requirements. Do not infer normally closed from the series name or a24V coil.",
+      "condition_zh": "指定完整货号、法兰、执行器、压差及反馈要求；不能凭系列名或24V线圈推断常闭。",
+      "evidence": "Official series and representative01032-UE42 page read; no mechanical or pneumatic assembly tested"
+    },
+    {
+      "id": "inficon-gauge-controller",
+      "company": "INFICON",
+      "model": "TPG361/TPG362 controller family",
+      "company_url": "https://www.inficon.com/",
+      "product_url": "https://www.inficon.com/en/products/vacuum-gauge-and-controller/tpg36x",
+      "manual_url": "https://www.inficon.com/media/10089/download/Operating-Manual-TPG36x.pdf?inline=true&language=en&v=1",
+      "verified_scope_en": "Gauge-dependent readout with serial/USB/Ethernet interfaces and analog outputs; connector and protocol details are revision-specific. Official manualIG3500BEN2016-07 provides the reference.",
+      "verified_scope_zh": "读数取决于规管，有串口/USB/以太网及模拟输出；连接器和协议取决于版本，参考正式手册IG3500BEN2016-07。",
+      "condition_en": "Confirm exact controller, supported sensor, firmware, connector drawing, selected unit and pressure transfer function. Not proof of interchangeability with any owned Pfeiffer/Balzers controller.",
+      "condition_zh": "确认准确控制器、支持传感器、固件、连接器图、单位及压力传递函数；不证明与已有Pfeiffer/Balzers设备通用。",
+      "evidence": "Official product page and bounded manual connection/protocol contents read; no physical gauge tested"
+    },
+    {
+      "id": "alicat-mfc",
+      "company": "Alicat Scientific",
+      "model": "MC series laminar differential-pressure mass flow controller",
+      "company_url": "https://www.alicat.com/",
+      "product_url": "https://www.alicat.com/products/gas-flow/mass-flow-controller/laminar-dp-mass-flow-controllers/",
+      "manual_url": "https://documents.alicat.com/manuals/DOC-MANUAL-MC.pdf",
+      "verified_scope_en": "Measures mass/volumetric flow, pressure and temperature. Exact range, valve, connector and communication options must be chosen. ManualRev0 dated2020-02-05 describes analog/serial ownership and representative8pinMiniDIN.",
+      "verified_scope_zh": "测量质量/体积流量、压力及温度；须选择准确量程、阀、连接器及通信。2020-02-05Rev0手册描述模拟/串口所有权和代表8针MiniDIN。",
+      "condition_en": "Confirm gas calibration, standard reference temperature/absolute pressure, full scale, inlet/outlet headroom, valve shutoff behavior, selected setpoint source and exact cable; this is not a guaranteed leak-tight isolation valve.",
+      "condition_zh": "确认气体校准、标准参考温度/绝对压力、满量程、进出压力余量、关闭行为、设定源及准确电缆；不保证等同气密隔离阀。",
+      "evidence": "Official product/manual plus mass-flow explanation and9VMC serial/Modbus section read; no gas or flow-control hardware connected"
+    }
+  ],
+  "technical_references": [
+    {"id":"flow-reference", "url":"https://www.alicat.com/support/what-is-mass-flow/", "scope":"Standardized versus actual volumetric flow; reference conditions are configurable"},
+    {"id":"flow-ideal-model", "url":"https://store.alicat.com/pages/alicats-technology", "scope":"Pressure/temperature density corrections; device calibration may use nonideal gas tables"},
+    {"id":"flow-serial-options", "url":"https://documents.alicat.com/manuals/DOC-MANUAL-9V-MC.pdf", "scope":"Serial IDs versus Modbus IDs; configurable idle-timeout action, not a universal safe default"},
+    {"id":"flow-pinout-library", "url":"https://documents.alicat.com/", "scope":"Multiple connector options and revision-specific pinout documents"},
+    {"id":"epics-iseg-support", "url":"https://epics.anl.gov/modules/contact.php", "scope":"Vendor iCS2/CAN families and controller IOC support; no installed-system compatibility test"}
+  ],
+  "failed_or_limited_checks": [
+    {"url":"https://www.pfeiffer-vacuum.com/api/empolis/resource/environment/project1_p/documents/pfeifferSharepointProd/152-bg5500ben_d.pdf", "status":"Search text found; direct fetch failed on manufacturer-domain redirect; not used as wiring approval"},
+    {"url":"https://www.alicat.com/pinout/", "status":"Direct fetch unavailable; official document library used instead"},
+    {"url":"https://www.alicat.com.cn/wp-content/uploads/2018/01/DOC-PINOUTS.pdf", "status":"Search indexed text found, direct404; do not use stale pinout as approved wiring"}
+  ],
+  "physical_tested": false,
+  "stock_price_and_seller_authorization_verified": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "checked_local_date": "2026-10-25",
+  "checks": [
+    "34 current source hashes",
+    "21 anchored findings and bilingual corrections",
+    "20 BOM rows",
+    "10 connection rows and unverified worksheet",
+    "both199line manuals include allfinding IDs",
+    "no numeric or inherited private endpoint in paired guides",
+    "humidity4mA0percent12mA50percent20mA100percent"
+  ],
+  "hardware_tested": false,
+  "outputs": {
+    "build_reference_audit.py": "88a5b636d5107c4b00e1a07423991cbb31c7880db76cbd117f8e708890c45984",
+    "IGISOL_REFERENCE_AUDIT.json": "5c4630a043aa5600c7621ac2533ccb335b450160ed5e55c65e90c556062d2b0f",
+    "SOURCE_REGISTER.csv": "e8a9eb4b96c869902f2b1e1a6407d28fcd0866f33c245845c8952d7fb8899dc2",
+    "BOM_REQUIREMENTS.json": "8a060ef71f4ea6373f9420815c840a30d11bf81e892b457ad5eb1e9464cbcf6d",
+    "BOM_REQUIREMENTS.csv": "68cdcfdace7f39d792d6eadd9d49e4ef5ee638362056590bef3f92339b5cfdc4",
+    "CONNECTION_REQUIREMENTS.json": "1770a1a3687694261a4848eeaff697d5d112bb2aeddb23d0a898c27c5fdd696f",
+    "CONNECTION_WORKSHEET.csv": "a56cb258ef0b1c4345240b0303eed33164abef24f8dc79e1b165474494b6a9db",
+    "INSTALLATION_CONNECTION_REQUIREMENTS_EN.md": "03cb5f6548e3ac099100e2dfb8d672c0eb75f7627a72deb7c82114daf46e712f",
+    "INSTALLATION_CONNECTION_REQUIREMENTS_ZH.md": "9317e48f5b4c0bbe3c7ef8b5d730f2bbd3771938a8090c08fec6712b800a820c",
+    "BUILD_LOG.json": "b9824deccf6d79f87e7009ddeb8d8167024e261cdafe5a9bdaedcd4f0249eb63",
+    "validate_reference_audit.py": "79208f581e1921d995566006f8413b653e2e30ac62ec683022a6fa1512eb8ed6",
+    "README.md": "3d445f0f031cc5da08823d0d37e66896af028308c35f7996ce4207e313608ed6"
+  }
+}

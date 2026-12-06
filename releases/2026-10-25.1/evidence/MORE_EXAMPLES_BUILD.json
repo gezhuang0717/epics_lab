@@ -1,0 +1,869 @@
+{
+  "release": "2026-10-25.1",
+  "built_utc": "2026-10-25T16:26:53.712652+00:00",
+  "scope": "new EN/ZH MD/HTML learning route, 41 kit practice pages per language, laboratory process pages and pointers in inherited .3 lesson pages",
+  "generator": "tools/build_more_examples.py",
+  "kit_profiles": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9-1",
+    "9-2",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41"
+  ],
+  "recommended_route": [
+    "15",
+    "12",
+    "14",
+    "25",
+    "27",
+    "2",
+    "29",
+    "24",
+    "34",
+    "26",
+    "36",
+    "40"
+  ],
+  "simulation_only": true,
+  "behavioral_validation": "Not performed by this documentation build",
+  "local_links_checked": 3336,
+  "static_link_validation": "PASS",
+  "updated_reference_pages": [
+    "site/lessons_en.html",
+    "site/lesson-1_en.html",
+    "site/lesson-2_en.html",
+    "site/lesson-4_en.html",
+    "site/lesson-5_en.html",
+    "site/lesson-6_en.html",
+    "site/lesson-7_en.html",
+    "site/lesson-8_en.html",
+    "site/lesson-9-1_en.html",
+    "site/lesson-9-2_en.html",
+    "site/lesson-10_en.html",
+    "site/lesson-11_en.html",
+    "site/lesson-12_en.html",
+    "site/lesson-13_en.html",
+    "site/lesson-14_en.html",
+    "site/lesson-15_en.html",
+    "site/lesson-16_en.html",
+    "site/lesson-17_en.html",
+    "site/lesson-18_en.html",
+    "site/lesson-19_en.html",
+    "site/lesson-20_en.html",
+    "site/lesson-21_en.html",
+    "site/lesson-22_en.html",
+    "site/lesson-23_en.html",
+    "site/lesson-24_en.html",
+    "site/lesson-25_en.html",
+    "site/lesson-26_en.html",
+    "site/lesson-27_en.html",
+    "site/lesson-28_en.html",
+    "site/lesson-29_en.html",
+    "site/lesson-30_en.html",
+    "site/lesson-31_en.html",
+    "site/lesson-32_en.html",
+    "site/lesson-33_en.html",
+    "site/lesson-34_en.html",
+    "site/lesson-35_en.html",
+    "site/lesson-36_en.html",
+    "site/lesson-37_en.html",
+    "site/lesson-38_en.html",
+    "site/lesson-39_en.html",
+    "site/lesson-40_en.html",
+    "site/lesson-41_en.html",
+    "site/lessons_zh.html",
+    "site/lesson-1_zh.html",
+    "site/lesson-2_zh.html",
+    "site/lesson-4_zh.html",
+    "site/lesson-5_zh.html",
+    "site/lesson-6_zh.html",
+    "site/lesson-7_zh.html",
+    "site/lesson-8_zh.html",
+    "site/lesson-9-1_zh.html",
+    "site/lesson-9-2_zh.html",
+    "site/lesson-10_zh.html",
+    "site/lesson-11_zh.html",
+    "site/lesson-12_zh.html",
+    "site/lesson-13_zh.html",
+    "site/lesson-14_zh.html",
+    "site/lesson-15_zh.html",
+    "site/lesson-16_zh.html",
+    "site/lesson-17_zh.html",
+    "site/lesson-18_zh.html",
+    "site/lesson-19_zh.html",
+    "site/lesson-20_zh.html",
+    "site/lesson-21_zh.html",
+    "site/lesson-22_zh.html",
+    "site/lesson-23_zh.html",
+    "site/lesson-24_zh.html",
+    "site/lesson-25_zh.html",
+    "site/lesson-26_zh.html",
+    "site/lesson-27_zh.html",
+    "site/lesson-28_zh.html",
+    "site/lesson-29_zh.html",
+    "site/lesson-30_zh.html",
+    "site/lesson-31_zh.html",
+    "site/lesson-32_zh.html",
+    "site/lesson-33_zh.html",
+    "site/lesson-34_zh.html",
+    "site/lesson-35_zh.html",
+    "site/lesson-36_zh.html",
+    "site/lesson-37_zh.html",
+    "site/lesson-38_zh.html",
+    "site/lesson-39_zh.html",
+    "site/lesson-40_zh.html",
+    "site/lesson-41_zh.html"
+  ],
+  "inherited_exports": "Preserved .1 PDF/DOCX/TeX reference editions; not regenerated",
+  "inputs": {
+    "tools/build_more_examples.py": "1b03506c761527baf49cff0260a95bb2901aebc7f591b62e975224c7d04eff32",
+    "tools/build_docs.py": "7be0c3e344b09884d65356f898e0c9340f62cf44dae8b7070e562d6a34438c6c",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/data/cases.json": "b38e0e2c7a19f4695c49379c700b766f943fb33884f746dd2d4b86d9efb2924c",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4"
+  },
+  "outputs": {
+    "docs/content/MORE_EXAMPLES_EN.md": {
+      "sha256": "ad78932bb143d8788101f53f7a6df270781c4d37e1fa1ef0d1f7ebd651eeb0cf",
+      "bytes": 15861
+    },
+    "site/more-examples_en.html": {
+      "sha256": "d6942157f01217967cf54396723301c4b5870fccb190f638af0ae44db0c30cfd",
+      "bytes": 22495
+    },
+    "site/practice_1_en.html": {
+      "sha256": "df5a8eb6bd5d1da03f2588a13648c24264e15423727912e72fc409fd0acf7b0b",
+      "bytes": 9851
+    },
+    "site/practice_2_en.html": {
+      "sha256": "da030642548513ecce08ccc97a7d3683f5d848118c4ec5a769d0c99bd562971f",
+      "bytes": 10339
+    },
+    "site/practice_4_en.html": {
+      "sha256": "4eebc03bab4cf4551df780c453a27bb2afc5d5feb6539362da5470e4908bb777",
+      "bytes": 9337
+    },
+    "site/practice_5_en.html": {
+      "sha256": "30a6a8945e46ace002d2f1f16d527c6d20037566a30217873c66fdec223bb2ac",
+      "bytes": 9645
+    },
+    "site/practice_6_en.html": {
+      "sha256": "b23ba6a58c07d8fb707304f9bab3171db47c22263d421956ab0563701c4151d5",
+      "bytes": 10049
+    },
+    "site/practice_7_en.html": {
+      "sha256": "ca9c0271dbee1b90b61b85f241f15dc8589258f1de612ca17df6744d639d3cad",
+      "bytes": 10081
+    },
+    "site/practice_8_en.html": {
+      "sha256": "06e5a3178eda18007e66c0401188646b364f6fc4eac71657688d9534a3560f80",
+      "bytes": 10186
+    },
+    "site/practice_9-1_en.html": {
+      "sha256": "787cc662c2357117672d2af17aa705e0868bc12ede6f5e6ee04adcc49fc66021",
+      "bytes": 10270
+    },
+    "site/practice_9-2_en.html": {
+      "sha256": "d4dbc7cd8547e25a6ec00a562d6653e37325e6cdcf3adbe5f2edb676633b3538",
+      "bytes": 9824
+    },
+    "site/practice_10_en.html": {
+      "sha256": "cfbb3eab9bde735c2bdf2d7f7ef2ff655e72910d8c9c356b46842b69d805f909",
+      "bytes": 10115
+    },
+    "site/practice_11_en.html": {
+      "sha256": "b0d3607f1407eab65f57844be2c0524e08852313c3cead0aa310a40078c4cda2",
+      "bytes": 10125
+    },
+    "site/practice_12_en.html": {
+      "sha256": "1028b914add0f7bc78fecc24538e3fda27d7f2a178824e57eeb753dd3bbb1cde",
+      "bytes": 10586
+    },
+    "site/practice_13_en.html": {
+      "sha256": "3f2ebe7e7990bf60fa9a8c84e77d5651e7582c955f9939c25c2e91f4b3f262f9",
+      "bytes": 9469
+    },
+    "site/practice_14_en.html": {
+      "sha256": "5e303a58d83d7af19d31a10b4955edef5004bfc36037357cf2f9aa2987c114a2",
+      "bytes": 10111
+    },
+    "site/practice_15_en.html": {
+      "sha256": "de49ee5d42fcbe550d1abd89a5d5a95161c0970454449ae26a0a0a46375efad4",
+      "bytes": 10623
+    },
+    "site/practice_16_en.html": {
+      "sha256": "a90935d68c74e384cbf5c19187fba04485d81654d5e9d2553eadc5396a291a7b",
+      "bytes": 9744
+    },
+    "site/practice_17_en.html": {
+      "sha256": "3a290a310842152c0a0ec9da297bf627e4015c062c5994f8bd94e76b33950b1b",
+      "bytes": 10505
+    },
+    "site/practice_18_en.html": {
+      "sha256": "20f8d65fceceb023670cc4c51b1d1bdec8697a40319ae16e4bc27ecafe4a0cd7",
+      "bytes": 9664
+    },
+    "site/practice_19_en.html": {
+      "sha256": "2b73ccf72e42005be18f1e5556d73b725021dade204a738d61deae2f428a3975",
+      "bytes": 9393
+    },
+    "site/practice_20_en.html": {
+      "sha256": "5c68f7a599f59f38a8250c8a2529a707f6be01afbab0f5961e19ce25882c2efd",
+      "bytes": 9552
+    },
+    "site/practice_21_en.html": {
+      "sha256": "5d34df003dc5e2903930abd81b5a50dfe3ba3817c2299450e2e3b809ed361dc3",
+      "bytes": 11014
+    },
+    "site/practice_22_en.html": {
+      "sha256": "fcf2e15477f18f944ea445b2c0f7a7a6ee4a0ca04d8f3a6a2e135dc5134090e9",
+      "bytes": 10212
+    },
+    "site/practice_23_en.html": {
+      "sha256": "0e95942e967a1981699bfefbc7ca5ee0305cceb76580a9639096bf763d850e94",
+      "bytes": 10078
+    },
+    "site/practice_24_en.html": {
+      "sha256": "5c0046fab5357782cd6a9cf6fa6d3a8dea9fdbd10296130f9f2a45774e3a21ff",
+      "bytes": 9617
+    },
+    "site/practice_25_en.html": {
+      "sha256": "6d777ccb6149f7adb4e6357f6050cfa5351426d11611b7aba84dd24126ba903e",
+      "bytes": 10001
+    },
+    "site/practice_26_en.html": {
+      "sha256": "03e404e4c79cfe6cb14891aa46128ade227c422248da9ac3f5e40fe80c197947",
+      "bytes": 9843
+    },
+    "site/practice_27_en.html": {
+      "sha256": "e0306fe092a58f303c05e3d433c83b650fcf9898d1e4504117049c14621029c8",
+      "bytes": 9349
+    },
+    "site/practice_28_en.html": {
+      "sha256": "6e5d2a2f5cc342a797cd8eb82c2ee00ce1133d693875d8e8460615de365dca0d",
+      "bytes": 9361
+    },
+    "site/practice_29_en.html": {
+      "sha256": "d4171319b78ea68d303563bda054489498109b8c91930614b0ceaadbd6691b22",
+      "bytes": 10503
+    },
+    "site/practice_30_en.html": {
+      "sha256": "4d68797b903b92feb9b75f0fa299faff3b9853c5ed322a8a567d81e285bb9459",
+      "bytes": 9670
+    },
+    "site/practice_31_en.html": {
+      "sha256": "d1bdd8d0a9baca641198781b8133783162a567e4c40d7bc623cc7bc7635cb71c",
+      "bytes": 9758
+    },
+    "site/practice_32_en.html": {
+      "sha256": "e87f0035cf14685740140f20bd747623066d11c3a764769ac93a0b5fd1859e22",
+      "bytes": 9987
+    },
+    "site/practice_33_en.html": {
+      "sha256": "82ad4e1be5a3c3c16f20c5c7bfd2feb19fbd29d9c8f49c9372e1b8e9fc890715",
+      "bytes": 9299
+    },
+    "site/practice_34_en.html": {
+      "sha256": "453f8123e357f32ec3850e37fe486492dc033a30facc883fd5ca567fe9491927",
+      "bytes": 10474
+    },
+    "site/practice_35_en.html": {
+      "sha256": "51e91bd84a14a2113caa57b04db102dcacb9c862239df4e322e922a6c6864f3a",
+      "bytes": 10355
+    },
+    "site/practice_36_en.html": {
+      "sha256": "3d3848eef8a9adb40e9b1e7361a07b94f62e79598c965d3c1fc182c0892a1987",
+      "bytes": 10473
+    },
+    "site/practice_37_en.html": {
+      "sha256": "65bc726cfe7b720033e892afb92b58fde4cb6fa3a033e2102ed5d79e12832e8c",
+      "bytes": 10584
+    },
+    "site/practice_38_en.html": {
+      "sha256": "1e38ac9b230a03c96a398669183886650dcbd37fe9d1bea1bcad0a151d172794",
+      "bytes": 12093
+    },
+    "site/practice_39_en.html": {
+      "sha256": "c2d0be614a4b558294d3f37be47ce5af66952e26a2e29f538d0e0cd1b6116528",
+      "bytes": 9389
+    },
+    "site/practice_40_en.html": {
+      "sha256": "2da8264213bfef8af1046ef1c027446331b125aa2fed9c35310fe5b1d04f1beb",
+      "bytes": 10558
+    },
+    "site/practice_41_en.html": {
+      "sha256": "64ff077455f06c3be550a09a690062e01bb9aceedb9b6a8d06e0455c8d706c81",
+      "bytes": 12464
+    },
+    "site/lab-practice_vacuum_en.html": {
+      "sha256": "24a4076d4d9a06979bfebda3f09a5290ec4b19e6bf563089bc158ca848d62789",
+      "bytes": 9758
+    },
+    "site/lab-practice_supply_en.html": {
+      "sha256": "10a20377d07c3c994e6484dc5914228aad75da124318342376ad393c47dc44ee",
+      "bytes": 10026
+    },
+    "site/lab-practice_thermal_en.html": {
+      "sha256": "c0cb11a4cc2e3fd020515dd2a9b115020603f4d3afd8efd9dd5e8e4267cb8677",
+      "bytes": 10574
+    },
+    "docs/content/MORE_EXAMPLES_ZH.md": {
+      "sha256": "9d465f9b04124f112b94fcc446086d28b39a619078e233a42e08e2dd83c5279d",
+      "bytes": 14495
+    },
+    "site/more-examples_zh.html": {
+      "sha256": "788f6eeadca93efcf71ae44714547f08c61e79ca7e9b735f374806164ae25856",
+      "bytes": 21050
+    },
+    "site/practice_1_zh.html": {
+      "sha256": "f748b6aad34795423c1b4251762914de42fec9851028758899bf6ab4028545b4",
+      "bytes": 9278
+    },
+    "site/practice_2_zh.html": {
+      "sha256": "7bf652c112f5aa126cee652896bb5aa766dfa42df4b093b962e617b27aa1b3be",
+      "bytes": 9816
+    },
+    "site/practice_4_zh.html": {
+      "sha256": "aa4c8ed244af81622e029671eb839fcb0e9cb60774843cbad8d15a0e148ec90d",
+      "bytes": 8740
+    },
+    "site/practice_5_zh.html": {
+      "sha256": "c3117937f9771d7cb1b57d728a74c514f5f1ea777fac475c02a48e5953c9b31c",
+      "bytes": 8989
+    },
+    "site/practice_6_zh.html": {
+      "sha256": "6af099cb34b909e06a79a5ae7179f188da15b29385dc3f6b41f00480f32fee4d",
+      "bytes": 9404
+    },
+    "site/practice_7_zh.html": {
+      "sha256": "d0dc3c1fc7c9e4a19bed5e880cba114dbe54ed14058fb05ef0363d519175dab2",
+      "bytes": 9444
+    },
+    "site/practice_8_zh.html": {
+      "sha256": "aa300a734262868bb7f900c65db6e7540a55fb107c07537f0090b6baeb73dd69",
+      "bytes": 9500
+    },
+    "site/practice_9-1_zh.html": {
+      "sha256": "b11988315c9a6d462b9376e77d3850a492cf6af0b0f7e35002d684301bae460f",
+      "bytes": 9587
+    },
+    "site/practice_9-2_zh.html": {
+      "sha256": "2940d9570a366cce800f2ab166409ccb03716a1ebf71dca6c62d7625b0f9e1f8",
+      "bytes": 9206
+    },
+    "site/practice_10_zh.html": {
+      "sha256": "0788613de0b87eb2c704dff8f6eb5b14f949778a43f4099d9a88cb17cb72a04a",
+      "bytes": 9445
+    },
+    "site/practice_11_zh.html": {
+      "sha256": "6103a20038c39450411968b3aee3c41bcf32892b535c02f19885fa46054dee0b",
+      "bytes": 9445
+    },
+    "site/practice_12_zh.html": {
+      "sha256": "3c89c97945f6d610da78ab8ee94b682972f195d84e6fdfd3cae6391c17cf71bb",
+      "bytes": 9903
+    },
+    "site/practice_13_zh.html": {
+      "sha256": "04289a40979247b6999332dc843fcaf6ea1b93e028c423dddf57dd59bd4019d9",
+      "bytes": 8825
+    },
+    "site/practice_14_zh.html": {
+      "sha256": "5a0dcc32eec482c5ce20248e79a80dcdeedcb6cd0f75417993566d53f9dcc873",
+      "bytes": 9409
+    },
+    "site/practice_15_zh.html": {
+      "sha256": "b43a340870284c37dbea05f01820d70964d7bc9e68e134624e44e8d41151d606",
+      "bytes": 9893
+    },
+    "site/practice_16_zh.html": {
+      "sha256": "0282993fbd2906f1ad01f44f87b8ceb3acb8b1bd5f5ecd5df6cbb867174f5644",
+      "bytes": 9116
+    },
+    "site/practice_17_zh.html": {
+      "sha256": "3eb6ce1cd2ab474da4c925644623a4728809e674c2a0e0af81a39814179ac456",
+      "bytes": 9720
+    },
+    "site/practice_18_zh.html": {
+      "sha256": "c618f4b96cdd5de60c40c13e75bfbb873203dd23cac2b8f1ddc22f7069f65807",
+      "bytes": 8976
+    },
+    "site/practice_19_zh.html": {
+      "sha256": "df74bdb7b44090c0bf7528819ea9a680b174beac2450cde7e73417de0fc00853",
+      "bytes": 8752
+    },
+    "site/practice_20_zh.html": {
+      "sha256": "689392b17871f3ef5be79c9b2a39082190f2a3da84c66cb1f17037b504d58ba6",
+      "bytes": 8877
+    },
+    "site/practice_21_zh.html": {
+      "sha256": "2aa883f0634fa00e4c9f1e38af81a114690af90c1de93e9a52773eeb1e095e5d",
+      "bytes": 10369
+    },
+    "site/practice_22_zh.html": {
+      "sha256": "ca7c9ff3d767c25892c4eb5fb0ce52eabce501d4653de9d26bb4e47f7bcd02b7",
+      "bytes": 9582
+    },
+    "site/practice_23_zh.html": {
+      "sha256": "d20ef2615a1871a38e167546628fa519f82af50add28a9baaa5dce98c875a196",
+      "bytes": 9431
+    },
+    "site/practice_24_zh.html": {
+      "sha256": "b7d558ef2954ed481925ae9a3ded14fe5aa0b3f82c15cabb7365a2b329c7f699",
+      "bytes": 8958
+    },
+    "site/practice_25_zh.html": {
+      "sha256": "4da04f9e0ea03a6b250ae7c0dd5e783add586b305538353ee30f009bccc34a27",
+      "bytes": 9190
+    },
+    "site/practice_26_zh.html": {
+      "sha256": "aa3632cbd67c791f3669dc4d3ca83acfe6d04a810f6d4a468fc5fc01188baa33",
+      "bytes": 9185
+    },
+    "site/practice_27_zh.html": {
+      "sha256": "0471849e4f946d171c2ed6bcd47f14d82bfe53caedbce83f5390ccbba6aad798",
+      "bytes": 8560
+    },
+    "site/practice_28_zh.html": {
+      "sha256": "fb9ca6e5751eb56a14a1ccde49cbdf6443ee66eb45d72cd218f59d1a01f92f45",
+      "bytes": 8693
+    },
+    "site/practice_29_zh.html": {
+      "sha256": "978f00b6d6b9a80d51e8d3e5f5dadb2deccabc74c3786ea10d79be4ba7a8460a",
+      "bytes": 9832
+    },
+    "site/practice_30_zh.html": {
+      "sha256": "f60ad47a1663aec79c8db3bc32e19a51f5ccecbbd9f5fd076fc6d8d5f5b5cf48",
+      "bytes": 8863
+    },
+    "site/practice_31_zh.html": {
+      "sha256": "4aaaaea57c7eaf1d8860c74961117839486a66d05b5cad3bca8a0b137e44cade",
+      "bytes": 8971
+    },
+    "site/practice_32_zh.html": {
+      "sha256": "a9bbb9efb8cebf8a040a4da34238adb0d67b686ef6b8461fb0f335e1cb7adddf",
+      "bytes": 9314
+    },
+    "site/practice_33_zh.html": {
+      "sha256": "fd95bb4192426a74800239ba91af37749bc6602f2f697ed0236a1fca374d930c",
+      "bytes": 8661
+    },
+    "site/practice_34_zh.html": {
+      "sha256": "180ed26e141940dea1d3515d1d30762fe8e94f1fd5d318c94d6c17e4149ccdcb",
+      "bytes": 9789
+    },
+    "site/practice_35_zh.html": {
+      "sha256": "4512e934f70eb516552855109067b0ea336f13c805861d7daf2e70da7c10d110",
+      "bytes": 9700
+    },
+    "site/practice_36_zh.html": {
+      "sha256": "c26e3b0bcb2ae73d377c348a15916e9b767e8ecada3f795890dbdbc30a66c590",
+      "bytes": 9788
+    },
+    "site/practice_37_zh.html": {
+      "sha256": "3f6b6475f13a416885da64d7ba4f9d3929a1ab2f37db9e3f86d3c1289b54ebca",
+      "bytes": 9934
+    },
+    "site/practice_38_zh.html": {
+      "sha256": "29482078b3d2ca14073d14d9dc016e7a269b34bb01f1cc204460ce009694ae8d",
+      "bytes": 11183
+    },
+    "site/practice_39_zh.html": {
+      "sha256": "67ed09187e0412218012fdd1347e731669beb398ae117326705c246e8dd161c4",
+      "bytes": 8738
+    },
+    "site/practice_40_zh.html": {
+      "sha256": "a6563aba5688b9aaa1a1557471c2e3d5a901b66651157062cf3e300578c9885d",
+      "bytes": 9781
+    },
+    "site/practice_41_zh.html": {
+      "sha256": "32030ca5b1989c2ca2284c8b94e397de6d7409455010fbb79f529a223b0c492f",
+      "bytes": 11679
+    },
+    "site/lab-practice_vacuum_zh.html": {
+      "sha256": "28b88509c1eadc15dfea5b6e135b3ab158e2172bea101ca73654b849630aff65",
+      "bytes": 9327
+    },
+    "site/lab-practice_supply_zh.html": {
+      "sha256": "1bad7d29b0108b7348677ef5fed35066cd1a4216773eee04af05f8d29cc6bfac",
+      "bytes": 9545
+    },
+    "site/lab-practice_thermal_zh.html": {
+      "sha256": "428b05af2e99a876a9beccbe5780649dc10bc8170846dbd14e52a073a95bb18f",
+      "bytes": 9971
+    },
+    "site/lessons_en.html": {
+      "sha256": "ac4b74b0d14adf150589f91db31649affe34b336ccd17a265b7f7f97298cebfb",
+      "bytes": 14582
+    },
+    "site/lesson-1_en.html": {
+      "sha256": "fc28c39dd6d222329508b37cc6f4b68ab7ebe65538e44172eac4fbecc2f47823",
+      "bytes": 8632
+    },
+    "site/lesson-2_en.html": {
+      "sha256": "c1a5ec55f2cb83d8a6206d6da1aecdb5caee46f60f3deac68f8f92d4d81fa846",
+      "bytes": 8538
+    },
+    "site/lesson-4_en.html": {
+      "sha256": "c459723f4b0d44901e91fd6f02e321fe97542f20812c1175163bfec6e5f7b7fb",
+      "bytes": 8077
+    },
+    "site/lesson-5_en.html": {
+      "sha256": "89793224fdf9cd0ad9a62a3b51a93dce9ae54f476da828697e0cc763263f9b71",
+      "bytes": 8306
+    },
+    "site/lesson-6_en.html": {
+      "sha256": "994d2a2fd73850fe19f5a448126f83618455ced4d5fe4daf459c7aa1ccc27e8d",
+      "bytes": 8572
+    },
+    "site/lesson-7_en.html": {
+      "sha256": "bfa1d7e865ea0bce7fea044110fa18d3533579b20fcf8592c3f314fb3a672e33",
+      "bytes": 8449
+    },
+    "site/lesson-8_en.html": {
+      "sha256": "f613d7d3fe5588c166bb98c8c489651c8f7d435eb73ca6f4b6686cc9ca2f7678",
+      "bytes": 8515
+    },
+    "site/lesson-9-1_en.html": {
+      "sha256": "96554de9f62863746c234d5d2501a8c63653e5dcd8bf00d3f6f5d5ddf6b6a8e0",
+      "bytes": 8122
+    },
+    "site/lesson-9-2_en.html": {
+      "sha256": "433865147d3e809221fe259ae1607714a1dc26e42270f8bf569011ddd6f69cfd",
+      "bytes": 8600
+    },
+    "site/lesson-10_en.html": {
+      "sha256": "2ac0fb4175aa693290e99fc73c755717bb7efeb972fe0181060b9ac3294f72cb",
+      "bytes": 8505
+    },
+    "site/lesson-11_en.html": {
+      "sha256": "b15fbcba59748f56b4ef8c14ebe60d12c4ec309ce93b2ec37ce314f5f1a5d594",
+      "bytes": 8550
+    },
+    "site/lesson-12_en.html": {
+      "sha256": "b2fba5973a2dfddca0a4cf6990f590491c5ce84363e3bbdd606caa9f248fd5dc",
+      "bytes": 8530
+    },
+    "site/lesson-13_en.html": {
+      "sha256": "e415e96beb5f786be39ad0b09b9057a0d1f928b0587a800a4fbe18300f8e315a",
+      "bytes": 8142
+    },
+    "site/lesson-14_en.html": {
+      "sha256": "a837a6efff8b217aadebd1db556687467c3e3bb386110198fb5352d94319ee29",
+      "bytes": 8362
+    },
+    "site/lesson-15_en.html": {
+      "sha256": "b63059c089f45885f2879c0ee8f0126060f39519bb74d6f0eb43e6a378815763",
+      "bytes": 8253
+    },
+    "site/lesson-16_en.html": {
+      "sha256": "8ce23b4c9770d193c52aa62e20abfffb8a8c16606542740e69aa0b6f117b2e28",
+      "bytes": 8383
+    },
+    "site/lesson-17_en.html": {
+      "sha256": "45f3ea0cbc0ba1580e9fbabfde7e39dd49fb27c16fb098569c8e9201f5ea4e96",
+      "bytes": 9064
+    },
+    "site/lesson-18_en.html": {
+      "sha256": "766b4e34457235492f8f9469dad057cfe645aaf948bec0df5643efca9c57e102",
+      "bytes": 8369
+    },
+    "site/lesson-19_en.html": {
+      "sha256": "2dd62e4b9a547b83e735f6e1012c5e15ce76b54d7774bfdd317f20aacc5e05e6",
+      "bytes": 7983
+    },
+    "site/lesson-20_en.html": {
+      "sha256": "3d860ac921ba12f23900523416149c10b12c31a6bcc0c4d76d399c86712f4975",
+      "bytes": 8167
+    },
+    "site/lesson-21_en.html": {
+      "sha256": "dd0ecd1c36b4d4df7aaf349050844ea4de7f3a6bc619bbec5ac31c4be24b3cec",
+      "bytes": 8690
+    },
+    "site/lesson-22_en.html": {
+      "sha256": "8697aabc1a46793422807ca04618c4fcf3f9f7d6b7446a7c2c4b7ddde9bdb8ec",
+      "bytes": 8337
+    },
+    "site/lesson-23_en.html": {
+      "sha256": "0e6e959fe3dfbe1bb95732233383fe1968983d1131b7e796a47dc789500c0f4b",
+      "bytes": 8458
+    },
+    "site/lesson-24_en.html": {
+      "sha256": "3d42d7842969dbab773f2226cd4b5a49b23b8f5c44154c0f36f2d582bee4994c",
+      "bytes": 8294
+    },
+    "site/lesson-25_en.html": {
+      "sha256": "e0cf93a29f3e80b20078855c09b17f34cd72f938b4d69fcec46705a5bb8b12af",
+      "bytes": 8211
+    },
+    "site/lesson-26_en.html": {
+      "sha256": "5cd39eaa34fdbd38063f4072453e205f8a87277996d2d3d21d4f744a6a662438",
+      "bytes": 8228
+    },
+    "site/lesson-27_en.html": {
+      "sha256": "216ca336c5849b59b2d931d6cf157dc69001e26c1b741bac3cd7b8b624d44cde",
+      "bytes": 8123
+    },
+    "site/lesson-28_en.html": {
+      "sha256": "601380f3a540899135cffb317075d6f7ed8f20becb46cff1fffbe44230e1a31e",
+      "bytes": 8017
+    },
+    "site/lesson-29_en.html": {
+      "sha256": "648856af59133ed744f713867eecfa772ac7c0461cb93ee0512e4a51da85c933",
+      "bytes": 8723
+    },
+    "site/lesson-30_en.html": {
+      "sha256": "705b635402ce2f01dece0071e2dd2d15104bb4144e91627043f4c02b728df906",
+      "bytes": 8454
+    },
+    "site/lesson-31_en.html": {
+      "sha256": "c9b6f36941756b63d43172408fcbab5496c892ab22d69bcf9f700c5186f1d6ae",
+      "bytes": 8695
+    },
+    "site/lesson-32_en.html": {
+      "sha256": "03ff10484f57a4bc17eaf5d008126cb4bd946b244d0327149e3409bc9bf70dd9",
+      "bytes": 8565
+    },
+    "site/lesson-33_en.html": {
+      "sha256": "7163b12b552aa9e9d43b1fd97e1ddc66ede3d9e63904d8ef2f394fad714acdc3",
+      "bytes": 8045
+    },
+    "site/lesson-34_en.html": {
+      "sha256": "1002c41e0aa766583f67d4668cbb363c583f364b69e3664a12869ed4045b3058",
+      "bytes": 8570
+    },
+    "site/lesson-35_en.html": {
+      "sha256": "0d4827eeaaa704f4f950a87c1ed795b58562288f0a9d5af93329f9bb103bb920",
+      "bytes": 8473
+    },
+    "site/lesson-36_en.html": {
+      "sha256": "b7adeca3a199516f8942bde75040a4345fd2e516e65a15b4f30aeeef23ef856b",
+      "bytes": 8796
+    },
+    "site/lesson-37_en.html": {
+      "sha256": "92c92b1cc430b9629ae9535b6a268a4f61b5dc130dd1974b3e8fb88f70edb50d",
+      "bytes": 8332
+    },
+    "site/lesson-38_en.html": {
+      "sha256": "98a2154512ab38194e981c0bc9513ae9d07e4a7a73840a0f55472b7425e0487e",
+      "bytes": 9104
+    },
+    "site/lesson-39_en.html": {
+      "sha256": "d2ccc3c5841aaf1f4ed1d351333e44019f6f33ed713e645894bbdce817d46b9d",
+      "bytes": 8196
+    },
+    "site/lesson-40_en.html": {
+      "sha256": "bce8c08d37f9435946136a2d1f68334197fdb07c7b57331e27b517681ebbc5ec",
+      "bytes": 8916
+    },
+    "site/lesson-41_en.html": {
+      "sha256": "7588a6563c73d1dc9a7272018547ba8278c24e91953f60b2f4edfc9befb7fb24",
+      "bytes": 9346
+    },
+    "site/lessons_zh.html": {
+      "sha256": "2b360cbc774c87146d82f8cfd3d06ca234b6902c3221761983690e3b385cadab",
+      "bytes": 14293
+    },
+    "site/lesson-1_zh.html": {
+      "sha256": "1c5ee02344daa5a7225ce9736048e1c34181103f38c9a579f97fb2f4922e4b85",
+      "bytes": 7795
+    },
+    "site/lesson-2_zh.html": {
+      "sha256": "be4ae0323b90f0a7260c9454728e657332e949c8bce260a8b8cd25ac589995e2",
+      "bytes": 7668
+    },
+    "site/lesson-4_zh.html": {
+      "sha256": "c0abfefa419cc5e7b2d92e76724222c2fa0aa40f0e5e5f8a5a81416ac0d89ede",
+      "bytes": 7249
+    },
+    "site/lesson-5_zh.html": {
+      "sha256": "f3f3ce88438f2788abd69fe1ba0d56930ba0722503fbc511599ea8a219ddfeb8",
+      "bytes": 7449
+    },
+    "site/lesson-6_zh.html": {
+      "sha256": "6c9c127e46beca9892db058dcfed0d49d471892c99f156856b4bf184b836e412",
+      "bytes": 7726
+    },
+    "site/lesson-7_zh.html": {
+      "sha256": "1080bc7f0c6376e9faa5f8b8ef5dda62c6aa17f617b9408d92319643550f90c2",
+      "bytes": 7614
+    },
+    "site/lesson-8_zh.html": {
+      "sha256": "13e38e1c8cb6bd736a7a7f051f757d27ce092b464a155cf8e564a58986d6cb50",
+      "bytes": 7628
+    },
+    "site/lesson-9-1_zh.html": {
+      "sha256": "97ced2a198615a07d53be0099f50ba1d7370d930f40c447610e0ec4119189be9",
+      "bytes": 7266
+    },
+    "site/lesson-9-2_zh.html": {
+      "sha256": "ff4516103bb0a47b655772ba7687aec5a684ffe31857b667cb5aa07683cd4bf1",
+      "bytes": 7719
+    },
+    "site/lesson-10_zh.html": {
+      "sha256": "6625d795e4da0ac8a2b7bb6bcd554ec3a858ac04c4103fc2b1ffc7f9a217b5bc",
+      "bytes": 7689
+    },
+    "site/lesson-11_zh.html": {
+      "sha256": "0a1aae07fb66e4ba48b6899a093c0e8738feb2377b2a4f72cba87aaa8fcf4f97",
+      "bytes": 7698
+    },
+    "site/lesson-12_zh.html": {
+      "sha256": "186cfeb551abfe7c8dc9495d98f73898467a6fabe49e723a44899f76e1654a0c",
+      "bytes": 7717
+    },
+    "site/lesson-13_zh.html": {
+      "sha256": "13f6ca73c0270629c816ec52a4c49316233c53f76b99ec8043ab7e1a62e9d6ce",
+      "bytes": 7363
+    },
+    "site/lesson-14_zh.html": {
+      "sha256": "c41c93a6dde5a6988c21ef9f8623c3fb16845c8bc2c52c5af67237b8a193c6f4",
+      "bytes": 7576
+    },
+    "site/lesson-15_zh.html": {
+      "sha256": "d42fdfcbad8a3062b8f7bb998a70616028bfa8eba41d4c723e9474be5a52489b",
+      "bytes": 7436
+    },
+    "site/lesson-16_zh.html": {
+      "sha256": "7284fd3c1bd089ae08e4f49a220e31eaf3898bc1f63fb72db1acb7e885ebeae9",
+      "bytes": 7621
+    },
+    "site/lesson-17_zh.html": {
+      "sha256": "d0b0fb15cb11ce2e0b3094faec71487b000f5a5516dd9e7838ceb6c38ea13f88",
+      "bytes": 8243
+    },
+    "site/lesson-18_zh.html": {
+      "sha256": "20f04d94eca5719cda834389f369cd00983bf7117203bcb65c6cbcf067d9ac49",
+      "bytes": 7585
+    },
+    "site/lesson-19_zh.html": {
+      "sha256": "13dadd7a8fc65948bcace3a433a0a9afae077ebfafa5e197ffae10636595f307",
+      "bytes": 7195
+    },
+    "site/lesson-20_zh.html": {
+      "sha256": "3e3c96dff64560f90ce858a5b2a391c3994d69616a9aa5fb2c912e3590e054af",
+      "bytes": 7371
+    },
+    "site/lesson-21_zh.html": {
+      "sha256": "132db34bfd9db30605d230300874ca0caf58f3062cdbda0b28857b633d540aed",
+      "bytes": 7865
+    },
+    "site/lesson-22_zh.html": {
+      "sha256": "6958661f1b8adfc1634f4e6d3b0a3b7b9f2f7fe08b8ab74d17279d3e722762d1",
+      "bytes": 7524
+    },
+    "site/lesson-23_zh.html": {
+      "sha256": "df894c71a794cadd8c2db4f5cfab52f199d0130d37dc8d30358d0e5064a60a93",
+      "bytes": 7637
+    },
+    "site/lesson-24_zh.html": {
+      "sha256": "a46e09c006dacffca7e569169be5ff2c9e1b75c585f2138bde4301ea2b73561c",
+      "bytes": 7496
+    },
+    "site/lesson-25_zh.html": {
+      "sha256": "33ff363dee99b25c8dc9327701971d423417d3f0246d2e8f1333d8285d665eb2",
+      "bytes": 7434
+    },
+    "site/lesson-26_zh.html": {
+      "sha256": "e2e332d184cd67c7f1ccf18d629f1430fe891a451f003e0204f7d05396079d62",
+      "bytes": 7399
+    },
+    "site/lesson-27_zh.html": {
+      "sha256": "7a768c0050c974ae55d99db459c4d98c3a9fb554aa0dcaf61937e15b36f0b663",
+      "bytes": 7252
+    },
+    "site/lesson-28_zh.html": {
+      "sha256": "52428bb0d8ec675be9ac54e218d645a7b9676bcb0b63af24d9e7a728bb2510fd",
+      "bytes": 7188
+    },
+    "site/lesson-29_zh.html": {
+      "sha256": "604ad4fc58bf5e600e269de1caa47559def303abaca679a0b1a17bfe6cac7f35",
+      "bytes": 7875
+    },
+    "site/lesson-30_zh.html": {
+      "sha256": "7acfbecb4bfc4d9dff02327fbe312a1e65f017cabbf236107dce3f0caeb84939",
+      "bytes": 7585
+    },
+    "site/lesson-31_zh.html": {
+      "sha256": "d1230f26bc5b438c47f6acdc5c18812b8e053906c4062719adc9b521c65e0e00",
+      "bytes": 7848
+    },
+    "site/lesson-32_zh.html": {
+      "sha256": "c2fde1a49515db31a2611d27cb67a6f85753512db5b362b73e36ea84c8f2f8fd",
+      "bytes": 7710
+    },
+    "site/lesson-33_zh.html": {
+      "sha256": "9a8667c62df28e937f36591622787224086c553068f432253d3999e3aa48eb59",
+      "bytes": 7202
+    },
+    "site/lesson-34_zh.html": {
+      "sha256": "cd2330255e04c8ded1f2aa5b3db749098c48a09e62e475be11a86263a920bbe6",
+      "bytes": 7752
+    },
+    "site/lesson-35_zh.html": {
+      "sha256": "882af89ec50ff5f716ca234c44a7d514f9e6d4f1d376824733203acfa81accc3",
+      "bytes": 7659
+    },
+    "site/lesson-36_zh.html": {
+      "sha256": "996a9acbf53e343f3da35138a9af14f27839ea52436d7e04d2395229616ac68d",
+      "bytes": 7933
+    },
+    "site/lesson-37_zh.html": {
+      "sha256": "7d3f8057663108c1ecb4cb7b667fb440a8de91399f3a142b78f50eafef3dd2ad",
+      "bytes": 7524
+    },
+    "site/lesson-38_zh.html": {
+      "sha256": "eb1f67b5801d19fa7f9eb6a1b18737d835ec18881c45a2f123433d10ddbda756",
+      "bytes": 8262
+    },
+    "site/lesson-39_zh.html": {
+      "sha256": "eb0559c5ffaf0228195bdc14560001c8e51b7d4c77aed09ab574763379c2eb48",
+      "bytes": 7375
+    },
+    "site/lesson-40_zh.html": {
+      "sha256": "0eae6904ec065e1d0e34bf34d6e5089b8bec019aa9a6817202fff704ad9f2498",
+      "bytes": 8025
+    },
+    "site/lesson-41_zh.html": {
+      "sha256": "b14b185cebf0d953c22d0d35b26a05852a2bf7355c7105dea8d9ed4bb1c211d0",
+      "bytes": 8399
+    }
+  }
+}

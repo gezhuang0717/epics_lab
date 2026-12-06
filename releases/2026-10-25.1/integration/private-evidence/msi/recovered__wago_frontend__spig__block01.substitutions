@@ -1,0 +1,13 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, PORT_AI, OFFSET_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                            ILK_PV2,                   ILK_PV3}
+{SPIG  , Repeller_Pos,SPIG_AO,     0, SPIG_AI,         4,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Repeller_Neg,SPIG_AO,     1, SPIG_AI,         6,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , DC1         ,SPIG_AO,     2, SPIG_AI,         8,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , DC2         ,SPIG_AO,     3, SPIG_AI,        10,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , End_Electrode,SPIG_AO,    4, SPIG_AI,        12,       0,       0,    0,  1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Extraction_1,SPIG_AO,     5, SPIG_AI,        14,       0,       0,    0,  5000,      0,  5000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Extraction_2,SPIG_AO,     6, SPIG_AI,        16,       0,       0,10000, 20000,      0, 20000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+                                           
+{SPIG  , Spark_Supply,SPIG_AO,    14, SPIG_AI,        32,       0,       0,    0,  1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Float,SPIG_AO,            7, SPIG_AI,        32,       0,       0,    0,    10,      0,    10, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+}

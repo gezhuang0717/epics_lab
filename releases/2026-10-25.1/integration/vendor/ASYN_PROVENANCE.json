@@ -1,0 +1,15 @@
+{
+  "scope": "two official files only; not an asyn runtime installation",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/epics-modules/asyn/76f6164757d54b0b7dae22a911fe78fd20a95525/asyn/asynRecord/asynRecord.db",
+      "path": "integration/vendor/asyn-R4-46/db/asynRecord.db",
+      "sha256": "f8924886f119d449fe9efbab99bbfb2ae08b739e47a2d706dae14c546636c08d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/epics-modules/asyn/76f6164757d54b0b7dae22a911fe78fd20a95525/LICENSE",
+      "path": "integration/vendor/asyn-R4-46/LICENSE",
+      "sha256": "3a90cdf011c8ac256ad9ee9357567f5162b332239b78687baa3ba6ef750ef4ed"
+    }
+  ]
+}

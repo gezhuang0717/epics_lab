@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mode": "SIM",
+  "platform": "LAB",
+  "interfaces": ["127.0.0.1"],
+  "port": 6074,
+  "repeater_port": 6075,
+  "sample_period": 0.1,
+  "stale_after": 0.5
+}

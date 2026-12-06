@@ -1,0 +1,71 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, PORT_AI, OFFSET_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                            ILK_PV2,                   ILK_PV3}
+{SPIG  , Repeller_Pos,SPIG_AO,     0, SPIG_AI,         4,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Repeller_Neg,SPIG_AO,     1, SPIG_AI,         6,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , DC1         ,SPIG_AO,     2, SPIG_AI,         8,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , DC2         ,SPIG_AO,     3, SPIG_AI,        10,       0,       0,    0,   300,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , End_Electrode,SPIG_AO,    4, SPIG_AI,        12,       0,       0,    0,  1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Extraction_1,SPIG_AO,     5, SPIG_AI,        14,       0,       0,    0,  5000,      0,  5000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Extraction_2,SPIG_AO,     6, SPIG_AI,        16,       0,       0,10000, 20000,      0, 20000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+                                           
+{SPIG  , Spark_Supply,SPIG_AO,    14, SPIG_AI,        32,       0,       0,    0,  1000,      0,  1000, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+{SPIG  , Float,SPIG_AO,            7, SPIG_AI,        32,       0,       0,    0,    10,      0,    10, IGISOL:Cage:Status, IGISOL:MASTER:INTERLOCK, IGISOL:FRONTEND:INTERLOCK}
+}
+
+                                              
+                                                                
+                               
+                                   
+  
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{SPIG, Amplifier:Power,   SPIG_DO, 0, "off", "on", 0, 0}
+{SPIG, Repeller:Polarity, SPIG_DO, 1, "negative", "positive", 0, 0}
+{EA_PSU, Remote_active, SPIG_DO, 4, "Off", "On", 0, 0}
+{EA_PSU, Remote_SB_active, SPIG_DO, 5, "Off", "On", 0, 0}
+{LAMBDA_PSU, Remote_on_off, SPIG_DO, 6, "Off", "On", 0, 0}
+{Frontend, Spark:Channel1, SPIG_DO, 8, "grounded", "HV on",0,0}
+{Frontend, Spark:Channel2, SPIG_DO, 9, "grounded", "HV on",0,0}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+                            
+{EA_PSU, Remote_status, SPIG_DI, 2, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{EA_PSU, Remote_SB_status, SPIG_DI, 3, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{LAMBDA_PSU, Remote_on_off_status, SPIG_DI, 3, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{SPIG, SWR:Reflected:Raw, SPIG_AI, 	0, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, SWR:Forward:Raw, SPIG_AI, 	1, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, Repeller_Pos:IMon, SPIG_AI, 	5, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Repeller_Neg:IMon, SPIG_AI, 	7, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, DC1:IMon, SPIG_AI, 		9, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, DC2:IMon, SPIG_AI, 		11, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, End_Electrode:IMon, SPIG_AI, 	13, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Extraction_1:IMon, SPIG_AI, 	15, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, Extraction_2:IMon, SPIG_AI, 	17, 15, 0.0, 100.0, 0.0, 100.0, 1, ".5 second"}
+{SPIG, RF:Phase1:Mon:Raw, SPIG_AI, 	18, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, RF:Phase2:Mon:Raw, SPIG_AI, 	19, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{SPIG, Amplifier:Temperature, SPIG_AI, 24, -16, -3276.7, 3276.7, -200.0, 850.0, 1, ".5 second"}
+                                           
+{SPIG, Spark_Supply:IMon, SPIG_AI, 	33, 15, 0.0, 10.0, 0.0, 10.0, 1, ".5 second"}
+{EA_PSU, V_mon, SPIG_AI, 26, 15, 0.0, 500.0, 0.0, 500.0, 2, ".5 second"}
+{EA_PSU, I_mon, SPIG_AI, 27, 15, 0.0, 30.0,  0.0, 30.0, 4, ".5 second"}
+{LAMBDA_PSU, V_mon, SPIG_AI, 28, 15, 0.0, 30.0,  0.0, 30.0, 4, ".5 second"}
+{LAMBDA_PSU, I_mon, SPIG_AI, 29, 15, 0.0, 65.0,  0.0, 65.0, 4, ".5 second"}
+{IonGuide, Temperature, SPIG_AI, 30, -16, -3276.7, 3276.7, -200.0, 850.0, 1, ".5 second"}
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ao.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, LOPR, HOPR, PREC, DRVH}
+{EA_PSU, V_set, SPIG_AO, 8, 15, 0.0, 560.0, 0.0, 500.0, 2, 500.0}
+{EA_PSU, I_set, SPIG_AO, 9, 15, 0.0, 33.0, 0.0, 30.0, 4, 30.0}
+                                           
+{SPIG:Spark_Supply, ISet, SPIG_AO, 15, 15, 0.0, 10.0, 0.0, 10.0, 4, 10.0}
+{EA_PSU, P_set, SPIG_AO, 10, 15, 0.0, 5600.0, 0.0, 5000.0, 2, 5000.0}
+{LAMBDA_PSU, I_set, SPIG_AO, 11, 15, 0.0, 65.0, 0.0, 65.0, 2, 65.0}
+}

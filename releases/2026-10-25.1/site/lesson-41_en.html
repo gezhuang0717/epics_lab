@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrated temperature teaching system | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="lesson-41_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><!-- EPICS .3 PRACTICE LINK START --><aside class="card"><a href="practice_41_en.html"><strong>Do a named-control experiment</strong></a><p>Current .3 controls, exact examples, saving and STOP.</p></aside><!-- EPICS .3 PRACTICE LINK END --><h1 id="case-41-integrated-temperature-teaching-system">Case 41
+Integrated temperature teaching system</h1>
+<p>B8 · 1-wire + SPI MCP3008 + GPIO RGB/buzzer</p>
+<h2 id="learning-goal">Learning goal</h2>
+<p>Show state diagram, threshold transaction, faults versus temperature
+band, independent buzzer mute and combined wiring.</p>
+<h2 id="principle-and-worked-example">Principle and worked example</h2>
+<p>The integrated lesson combines temperature, joystick selection,
+colour indication and buzzer state. Define ordered low and high limits
+and a clear band policy, for example low below L, normal from L to H
+inclusive, high above H. Invalid or stale temperature must not be
+classified as a new valid normal reading. Shared pins need a new
+allocated physical profile.</p>
+<h2 id="prerequisites-and-equipment">Prerequisites and equipment</h2>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified Integrated temperature teaching system
+module, a suitable controller/interface, verified power and any required
+driver/level translation. Exact part numbers and ratings remain
+unverified.</p>
+<h2 id="source-and-inspection">Source and inspection</h2>
+<p>Source reference: <code>41.综合案例-智能温度测量系统.ipynb</code>.
+Original source SHA256:</p>
+<p><code>c72c5083937f30a9b13bef45aac8134477f817ffc1c9e933475fc11bc700f459</code></p>
+<p>DS18B20 ID discovery, ADC0/1/2 joystick, RGB17/18/19,buzzer20
+active-low; low29C/high31C;source accepts-20..100C.</p>
+<ul>
+<li>Pressed versus pressed makes exit unreachable; threshold branch
+checks adjust opposite limits inconsistently; invalid1000 sentinel/CRC
+ignored; blocking beeps delay control; buzzer cleanup absent.</li>
+</ul>
+<h2 id="connections-and-resource-allocation">Connections and resource
+allocation</h2>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>17, 18, 19, 20</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>0, 1, 2</td>
+</tr>
+</tbody>
+</table>
+<p>Create dedicated combined pin/bus allocation, explicit sensor ID and
+supply budget; verify ADC chip-select and 1-wire GPIO against
+RGB/buzzer.</p>
+<h2 id="pv-reference">PV reference</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:41:</code> HW:
+<code>TRAIN:HW:KIT:41:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TEMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>TEMP:LOW</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC</td>
+<td>configured parameter -40 .. 80</td>
+</tr>
+<tr class="odd">
+<td><code>TEMP:HIGH</code></td>
+<td>float</td>
+<td>rw</td>
+<td>degC</td>
+<td>configured parameter -40 .. 80</td>
+</tr>
+<tr class="even">
+<td><code>BAND:STATE</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>JOYSTICK:STATE</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>RGB:ACK</code></td>
+<td>float_array</td>
+<td>ro</td>
+<td>%</td>
+<td>driver ack</td>
+</tr>
+<tr class="odd">
+<td><code>BUZZER:ACK</code></td>
+<td>enum</td>
+<td>ro</td>
+<td></td>
+<td>driver ack</td>
+</tr>
+<tr class="even">
+<td><code>BUZZER:MUTE</code></td>
+<td>enum</td>
+<td>wo</td>
+<td></td>
+<td>command 0 .. 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guided-simulation">Guided simulation</h2>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 41. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h2 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h2>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>Temperature below/in/above band; atomic LOW&lt;HIGH edits, joystick
+changes and responsive mute/stop.</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Threshold inversion/equality, invalid/stale temperature, repeated
+joystick hold, missing devices and stop during beep.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Use the explicit proposed PV validation bounds; approve physical
+limits from the exact module before enabling its hardware backend.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>STOP requests the lesson-specific inactive state; verify
+acknowledgement deadline in simulation and later observe the physical
+state. Reconnect/restart requires explicit re-enable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceptance-records">Acceptance records</h2>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. First commission each
+module separately, then combined supply/wiring; observe all bands and
+fault indication with reference temperature.</p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

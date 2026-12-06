@@ -1,0 +1,3267 @@
+{
+  "schema_version": 1,
+  "project_id": "supply_sweep",
+  "family": "SUPPLY",
+  "profile": "QUICK",
+  "state": "COMPLETED",
+  "started_utc": 1792945029.988373,
+  "maximum_duration_s": 199.0,
+  "source_evidence_class": "STUDIO_LOCALHOST_CA_SIM",
+  "initial_values": {
+    "MODE": "SIM",
+    "CONNECTED": 1,
+    "OUTPUT:ENABLE": 1,
+    "OUTPUT:ENABLED": 1,
+    "STOP": 0,
+    "STOP:ACK": 0,
+    "FAULT:MODE": 0,
+    "QUALITY": "GOOD",
+    "DATA:AGE": 0.0,
+    "TIMESTAMP": 1792945029.6363554,
+    "HEARTBEAT": 12,
+    "ERROR:TEXT": "",
+    "VOLTAGE:CMD": 0.0,
+    "CURRENT:LIMIT": 1.0,
+    "LOAD:OHM": 10.0,
+    "RAMP:RATE": 5.0,
+    "VOLTAGE:ACK": 0.0,
+    "VOLTAGE:RB": 0.0,
+    "CURRENT:RB": 0.0,
+    "POWER:RB": 0.0,
+    "REGULATION": "CV"
+  },
+  "points": [
+    {
+      "phase_id": "zero",
+      "title_en": "Zero-volt baseline",
+      "title_zh": "\u96f6\u7535\u538b\u57fa\u7ebf",
+      "elapsed_s": 2.045899249998911,
+      "hold_duration_s": 1.0500605420020293,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945030.65173,
+      "source_hold_duration_s": 1.0135059356689453,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "minima": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "v2",
+      "title_en": "Request 2 V at 0.4 A limit",
+      "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 2 V",
+      "elapsed_s": 4.1474230000021635,
+      "hold_duration_s": 1.0716381670063129,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945032.619076,
+      "source_hold_duration_s": 1.1141853332519531,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4
+      },
+      "minima": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "v4",
+      "title_en": "Request 4 V at 0.4 A limit",
+      "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 4 V",
+      "elapsed_s": 6.114313250000123,
+      "hold_duration_s": 1.0855673749974812,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945034.6454725,
+      "source_hold_duration_s": 1.1157763004302979,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "minima": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "v6",
+      "title_en": "Request 6 V at 0.4 A limit",
+      "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 6 V",
+      "elapsed_s": 8.024737790998188,
+      "hold_duration_s": 1.0354159159978735,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945036.578723,
+      "source_hold_duration_s": 1.0155117511749268,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "minima": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "v8",
+      "title_en": "Request 8 V at 0.4 A limit",
+      "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 8 V",
+      "elapsed_s": 9.842798416000733,
+      "hold_duration_s": 1.0705787500046426,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945038.3026793,
+      "source_hold_duration_s": 1.1158480644226074,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "minima": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "v10",
+      "title_en": "Request 10 V at 0.4 A limit",
+      "title_zh": "0.4 A \u9650\u6d41\u65f6\u8bf7\u6c42 10 V",
+      "elapsed_s": 11.780103500001132,
+      "hold_duration_s": 1.0335057500051335,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945040.3303237,
+      "source_hold_duration_s": 1.1139538288116455,
+      "samples": 7,
+      "means": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "minima": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "higher_limit",
+      "title_en": "Raise limit to 0.8 A",
+      "title_zh": "\u9650\u6d41\u5347\u81f3 0.8 A",
+      "elapsed_s": 14.029846833000192,
+      "hold_duration_s": 1.204512958000123,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945042.4594567,
+      "source_hold_duration_s": 1.2143962383270264,
+      "samples": 8,
+      "means": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4
+      },
+      "minima": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "return6",
+      "title_en": "Return to 6 V in CV",
+      "title_zh": "\u4ee5 CV \u8fd4\u56de 6 V",
+      "elapsed_s": 16.127353249998123,
+      "hold_duration_s": 1.191801458997361,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945044.5856552,
+      "source_hold_duration_s": 1.2159998416900635,
+      "samples": 8,
+      "means": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996
+      },
+      "minima": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    },
+    {
+      "phase_id": "return0",
+      "title_en": "Return to zero",
+      "title_zh": "\u8fd4\u56de\u96f6\u7535\u538b",
+      "elapsed_s": 18.54001316599897,
+      "hold_duration_s": 1.210318791003374,
+      "nominal_hold_s": 1.0,
+      "source_hold_started": 1792945046.9200127,
+      "source_hold_duration_s": 1.0328950881958008,
+      "samples": 8,
+      "means": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "minima": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "maxima": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0
+      },
+      "last_values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      },
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "statistic": "Arithmetic mean of unique source samples during acknowledged hold; supply plateaus require settled readbacks.",
+      "quality": "GOOD"
+    }
+  ],
+  "trace": [
+    {
+      "timestamp": 1792945029.967791,
+      "elapsed_s": 0.08137108299706597,
+      "phase_id": "zero",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 12,
+      "source_timestamp": 1792945029.6363554,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.099168,
+      "elapsed_s": 0.22298933300044155,
+      "phase_id": "zero",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 13,
+      "source_timestamp": 1792945029.7380123,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.347428,
+      "elapsed_s": 0.3838973750025616,
+      "phase_id": "zero",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 16,
+      "source_timestamp": 1792945030.0434325,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.472971,
+      "elapsed_s": 0.5289897499969811,
+      "phase_id": "zero",
+      "stage": "settling",
+      "source_heartbeat": 17,
+      "source_timestamp": 1792945030.1448941,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.597318,
+      "elapsed_s": 0.6926594579999801,
+      "phase_id": "zero",
+      "stage": "settling",
+      "source_heartbeat": 18,
+      "source_timestamp": 1792945030.2463388,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.721109,
+      "elapsed_s": 0.8319672079960583,
+      "phase_id": "zero",
+      "stage": "settling",
+      "source_heartbeat": 19,
+      "source_timestamp": 1792945030.347646,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945030.966487,
+      "elapsed_s": 0.9958387079968816,
+      "phase_id": "zero",
+      "stage": "settling",
+      "source_heartbeat": 22,
+      "source_timestamp": 1792945030.65173,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.0881548,
+      "elapsed_s": 1.1371501659959904,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 23,
+      "source_timestamp": 1792945030.7532392,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.209406,
+      "elapsed_s": 1.2901946659985697,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 24,
+      "source_timestamp": 1792945030.854677,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.332536,
+      "elapsed_s": 1.4322288330004085,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 25,
+      "source_timestamp": 1792945030.9556708,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.456981,
+      "elapsed_s": 1.573099415996694,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 27,
+      "source_timestamp": 1792945031.1590672,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.7074308,
+      "elapsed_s": 1.738804374996107,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 29,
+      "source_timestamp": 1792945031.3617213,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.829973,
+      "elapsed_s": 1.8808439580025151,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 30,
+      "source_timestamp": 1792945031.462528,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945031.952447,
+      "elapsed_s": 2.045899249998911,
+      "phase_id": "zero",
+      "stage": "holding",
+      "source_heartbeat": 32,
+      "source_timestamp": 1792945031.665236,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.082347,
+      "elapsed_s": 2.1739115829986986,
+      "phase_id": "v2",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 33,
+      "source_timestamp": 1792945031.7665582,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.46118,
+      "elapsed_s": 2.488899500000116,
+      "phase_id": "v2",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 36,
+      "source_timestamp": 1792945032.1126604,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.5820858,
+      "elapsed_s": 2.6310308749962132,
+      "phase_id": "v2",
+      "stage": "settling",
+      "source_heartbeat": 37,
+      "source_timestamp": 1792945032.213993,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.704898,
+      "elapsed_s": 2.7961567500024103,
+      "phase_id": "v2",
+      "stage": "settling",
+      "source_heartbeat": 39,
+      "source_timestamp": 1792945032.4152899,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.830137,
+      "elapsed_s": 2.936974249998457,
+      "phase_id": "v2",
+      "stage": "settling",
+      "source_heartbeat": 40,
+      "source_timestamp": 1792945032.5175946,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945032.9553332,
+      "elapsed_s": 3.0757848329958506,
+      "phase_id": "v2",
+      "stage": "settling",
+      "source_heartbeat": 41,
+      "source_timestamp": 1792945032.619076,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.200665,
+      "elapsed_s": 3.239773665998655,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 43,
+      "source_timestamp": 1792945032.8220649,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.325021,
+      "elapsed_s": 3.3910160410014214,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 45,
+      "source_timestamp": 1792945033.025107,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.445407,
+      "elapsed_s": 3.5341344580010627,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 46,
+      "source_timestamp": 1792945033.126607,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.567787,
+      "elapsed_s": 3.6758892079960788,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 47,
+      "source_timestamp": 1792945033.2280066,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.81371,
+      "elapsed_s": 3.8394692079964443,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 49,
+      "source_timestamp": 1792945033.4295979,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945033.937313,
+      "elapsed_s": 3.9809225409990177,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 51,
+      "source_timestamp": 1792945033.6320348,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.062528,
+      "elapsed_s": 4.1474230000021635,
+      "phase_id": "v2",
+      "stage": "holding",
+      "source_heartbeat": 52,
+      "source_timestamp": 1792945033.7332613,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 2.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.189093,
+      "elapsed_s": 4.294262957999308,
+      "phase_id": "v4",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 53,
+      "source_timestamp": 1792945033.8345232,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 2.0,
+        "VOLTAGE:RB": 2.0,
+        "CURRENT:RB": 0.2,
+        "POWER:RB": 0.4,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.315246,
+      "elapsed_s": 4.447722208002233,
+      "phase_id": "v4",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 54,
+      "source_timestamp": 1792945033.9350429,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 3.005197499980568,
+        "CURRENT:RB": 0.3005197499980568,
+        "POWER:RB": 0.9031212013889456,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.565902,
+      "elapsed_s": 4.586360458000854,
+      "phase_id": "v4",
+      "stage": "settling",
+      "source_heartbeat": 57,
+      "source_timestamp": 1792945034.2395523,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.6876822,
+      "elapsed_s": 4.7228979999999865,
+      "phase_id": "v4",
+      "stage": "settling",
+      "source_heartbeat": 58,
+      "source_timestamp": 1792945034.3413424,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.812921,
+      "elapsed_s": 4.889316624998173,
+      "phase_id": "v4",
+      "stage": "settling",
+      "source_heartbeat": 59,
+      "source_timestamp": 1792945034.4428668,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945034.9381099,
+      "elapsed_s": 5.028745875002642,
+      "phase_id": "v4",
+      "stage": "settling",
+      "source_heartbeat": 61,
+      "source_timestamp": 1792945034.6454725,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.183787,
+      "elapsed_s": 5.197166833000665,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 63,
+      "source_timestamp": 1792945034.847331,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.309172,
+      "elapsed_s": 5.341682833000959,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 64,
+      "source_timestamp": 1792945034.9487662,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.4338539,
+      "elapsed_s": 5.492651415996079,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 65,
+      "source_timestamp": 1792945035.0501008,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.5592809,
+      "elapsed_s": 5.64120783299586,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 67,
+      "source_timestamp": 1792945035.252952,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.684567,
+      "elapsed_s": 5.785230041001341,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 68,
+      "source_timestamp": 1792945035.35494,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945035.809782,
+      "elapsed_s": 5.927909999998519,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 69,
+      "source_timestamp": 1792945035.4573183,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945036.0551949,
+      "elapsed_s": 6.114313250000123,
+      "phase_id": "v4",
+      "stage": "holding",
+      "source_heartbeat": 72,
+      "source_timestamp": 1792945035.7612488,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 4.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945036.190207,
+      "elapsed_s": 6.223458458000096,
+      "phase_id": "v6",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 73,
+      "source_timestamp": 1792945035.862829,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 4.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945036.314048,
+      "elapsed_s": 6.396727082996222,
+      "phase_id": "v6",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 74,
+      "source_timestamp": 1792945035.9659085,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945036.43713,
+      "elapsed_s": 6.524887457999284,
+      "phase_id": "v6",
+      "stage": "settling",
+      "source_heartbeat": 75,
+      "source_timestamp": 1792945036.0677812,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945036.682048,
+      "elapsed_s": 6.696884790995682,
+      "phase_id": "v6",
+      "stage": "settling",
+      "source_heartbeat": 78,
+      "source_timestamp": 1792945036.373363,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945036.8073668,
+      "elapsed_s": 6.840478707999864,
+      "phase_id": "v6",
+      "stage": "settling",
+      "source_heartbeat": 79,
+      "source_timestamp": 1792945036.4772248,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945036.932311,
+      "elapsed_s": 6.989321875000314,
+      "phase_id": "v6",
+      "stage": "settling",
+      "source_heartbeat": 80,
+      "source_timestamp": 1792945036.578723,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.0575318,
+      "elapsed_s": 7.1342548329994315,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 81,
+      "source_timestamp": 1792945036.6793265,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.181601,
+      "elapsed_s": 7.27746620799735,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 83,
+      "source_timestamp": 1792945036.8851917,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.428344,
+      "elapsed_s": 7.446292041000561,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 85,
+      "source_timestamp": 1792945037.0881987,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.552599,
+      "elapsed_s": 7.58751908299746,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 86,
+      "source_timestamp": 1792945037.188938,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.673558,
+      "elapsed_s": 7.734668083001452,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 87,
+      "source_timestamp": 1792945037.2903578,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.7988071,
+      "elapsed_s": 7.875041624996811,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 89,
+      "source_timestamp": 1792945037.4929483,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945037.9342,
+      "elapsed_s": 8.024737790998188,
+      "phase_id": "v6",
+      "stage": "holding",
+      "source_heartbeat": 90,
+      "source_timestamp": 1792945037.5942347,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.180618,
+      "elapsed_s": 8.197801333000825,
+      "phase_id": "v8",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 92,
+      "source_timestamp": 1792945037.7960594,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.3044,
+      "elapsed_s": 8.33640225000272,
+      "phase_id": "v8",
+      "stage": "settling",
+      "source_heartbeat": 94,
+      "source_timestamp": 1792945037.9986491,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.4248052,
+      "elapsed_s": 8.480630874997587,
+      "phase_id": "v8",
+      "stage": "settling",
+      "source_heartbeat": 95,
+      "source_timestamp": 1792945038.0999627,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.546958,
+      "elapsed_s": 8.628532041002472,
+      "phase_id": "v8",
+      "stage": "settling",
+      "source_heartbeat": 96,
+      "source_timestamp": 1792945038.2010124,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.6683898,
+      "elapsed_s": 8.77221966599609,
+      "phase_id": "v8",
+      "stage": "settling",
+      "source_heartbeat": 97,
+      "source_timestamp": 1792945038.3026793,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945038.9188979,
+      "elapsed_s": 8.939494207996177,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 100,
+      "source_timestamp": 1792945038.6076643,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.044178,
+      "elapsed_s": 9.091009750001831,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 101,
+      "source_timestamp": 1792945038.7089846,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.169448,
+      "elapsed_s": 9.235278415995708,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 102,
+      "source_timestamp": 1792945038.8102946,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.2947688,
+      "elapsed_s": 9.381830332997197,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 103,
+      "source_timestamp": 1792945038.9116461,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.420043,
+      "elapsed_s": 9.529968707996886,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 105,
+      "source_timestamp": 1792945039.1144989,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.6679811,
+      "elapsed_s": 9.69819520800229,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 107,
+      "source_timestamp": 1792945039.317244,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.789282,
+      "elapsed_s": 9.842798416000733,
+      "phase_id": "v8",
+      "stage": "holding",
+      "source_heartbeat": 108,
+      "source_timestamp": 1792945039.4185274,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 8.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945039.915095,
+      "elapsed_s": 9.990401791001204,
+      "phase_id": "v10",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 110,
+      "source_timestamp": 1792945039.6213057,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 8.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.0403469,
+      "elapsed_s": 10.130377207999118,
+      "phase_id": "v10",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 111,
+      "source_timestamp": 1792945039.7225957,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.165547,
+      "elapsed_s": 10.274631125001179,
+      "phase_id": "v10",
+      "stage": "settling",
+      "source_heartbeat": 112,
+      "source_timestamp": 1792945039.8239443,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.409396,
+      "elapsed_s": 10.437726165997447,
+      "phase_id": "v10",
+      "stage": "settling",
+      "source_heartbeat": 114,
+      "source_timestamp": 1792945040.0264432,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.52969,
+      "elapsed_s": 10.578904166002758,
+      "phase_id": "v10",
+      "stage": "settling",
+      "source_heartbeat": 116,
+      "source_timestamp": 1792945040.2289836,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.650574,
+      "elapsed_s": 10.746597749995999,
+      "phase_id": "v10",
+      "stage": "settling",
+      "source_heartbeat": 117,
+      "source_timestamp": 1792945040.3303237,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.775767,
+      "elapsed_s": 10.887389124996844,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 118,
+      "source_timestamp": 1792945040.4316278,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945040.8971379,
+      "elapsed_s": 11.025450875000388,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 119,
+      "source_timestamp": 1792945040.532934,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.145499,
+      "elapsed_s": 11.200839666002139,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 122,
+      "source_timestamp": 1792945040.836889,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.270777,
+      "elapsed_s": 11.323108165997837,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 123,
+      "source_timestamp": 1792945040.9382782,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.396053,
+      "elapsed_s": 11.495250540996494,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 124,
+      "source_timestamp": 1792945041.038986,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.516444,
+      "elapsed_s": 11.638235582999187,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 125,
+      "source_timestamp": 1792945041.140411,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.759926,
+      "elapsed_s": 11.780103500001132,
+      "phase_id": "v10",
+      "stage": "holding",
+      "source_heartbeat": 128,
+      "source_timestamp": 1792945041.4442775,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.4,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945041.887058,
+      "elapsed_s": 11.923677958002372,
+      "phase_id": "higher_limit",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 129,
+      "source_timestamp": 1792945041.54652,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 4.0,
+        "CURRENT:RB": 0.4,
+        "POWER:RB": 1.6,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.0122392,
+      "elapsed_s": 12.089593958000478,
+      "phase_id": "higher_limit",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 130,
+      "source_timestamp": 1792945041.6478162,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 5.012959999934537,
+        "CURRENT:RB": 0.5012959999934538,
+        "POWER:RB": 2.512976796094368,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.137399,
+      "elapsed_s": 12.233126540995727,
+      "phase_id": "higher_limit",
+      "stage": "settling",
+      "source_heartbeat": 132,
+      "source_timestamp": 1792945041.8504002,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 7.0388016699725995,
+        "CURRENT:RB": 0.70388016699726,
+        "POWER:RB": 4.954472894920905,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.259504,
+      "elapsed_s": 12.377339040998777,
+      "phase_id": "higher_limit",
+      "stage": "settling",
+      "source_heartbeat": 133,
+      "source_timestamp": 1792945041.9509149,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.509685,
+      "elapsed_s": 12.542881875000603,
+      "phase_id": "higher_limit",
+      "stage": "settling",
+      "source_heartbeat": 135,
+      "source_timestamp": 1792945042.153742,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.632776,
+      "elapsed_s": 12.683983041002648,
+      "phase_id": "higher_limit",
+      "stage": "settling",
+      "source_heartbeat": 136,
+      "source_timestamp": 1792945042.2560253,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.754229,
+      "elapsed_s": 12.82533387500007,
+      "phase_id": "higher_limit",
+      "stage": "settling",
+      "source_heartbeat": 138,
+      "source_timestamp": 1792945042.4594567,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945042.879422,
+      "elapsed_s": 12.991844915995898,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 139,
+      "source_timestamp": 1792945042.5607805,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.00463,
+      "elapsed_s": 13.130395915999543,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 140,
+      "source_timestamp": 1792945042.6620662,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.25359,
+      "elapsed_s": 13.301031999995757,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 143,
+      "source_timestamp": 1792945042.9658642,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.37879,
+      "elapsed_s": 13.442641916000866,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 144,
+      "source_timestamp": 1792945043.0671093,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.5039842,
+      "elapsed_s": 13.583621500001755,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 145,
+      "source_timestamp": 1792945043.1683652,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.629174,
+      "elapsed_s": 13.723925790996873,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 146,
+      "source_timestamp": 1792945043.2696304,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945043.754346,
+      "elapsed_s": 13.891121207998367,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 147,
+      "source_timestamp": 1792945043.3709009,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945044.004241,
+      "elapsed_s": 14.029846833000192,
+      "phase_id": "higher_limit",
+      "stage": "holding",
+      "source_heartbeat": 150,
+      "source_timestamp": 1792945043.673853,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 10.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945044.13209,
+      "elapsed_s": 14.177138291001029,
+      "phase_id": "return6",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 151,
+      "source_timestamp": 1792945043.775142,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 10.0,
+        "VOLTAGE:RB": 8.0,
+        "CURRENT:RB": 0.8,
+        "POWER:RB": 6.4,
+        "REGULATION": "CC"
+      }
+    },
+    {
+      "timestamp": 1792945044.252366,
+      "elapsed_s": 14.34370879099879,
+      "phase_id": "return6",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 152,
+      "source_timestamp": 1792945043.876345,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.987971249953262,
+        "CURRENT:RB": 0.6987971249953262,
+        "POWER:RB": 4.883174219017335,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945044.3765461,
+      "elapsed_s": 14.487855250001303,
+      "phase_id": "return6",
+      "stage": "settling",
+      "source_heartbeat": 154,
+      "source_timestamp": 1792945044.0785263,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945044.49805,
+      "elapsed_s": 14.623778790999495,
+      "phase_id": "return6",
+      "stage": "settling",
+      "source_heartbeat": 155,
+      "source_timestamp": 1792945044.180132,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945044.7485151,
+      "elapsed_s": 14.793817375000799,
+      "phase_id": "return6",
+      "stage": "settling",
+      "source_heartbeat": 157,
+      "source_timestamp": 1792945044.382797,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945044.87374,
+      "elapsed_s": 14.935551791000762,
+      "phase_id": "return6",
+      "stage": "settling",
+      "source_heartbeat": 159,
+      "source_timestamp": 1792945044.5856552,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945044.997907,
+      "elapsed_s": 15.075603790995956,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 160,
+      "source_timestamp": 1792945044.686958,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.1230872,
+      "elapsed_s": 15.242137499997625,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 161,
+      "source_timestamp": 1792945044.7882485,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.245928,
+      "elapsed_s": 15.381199249997735,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 162,
+      "source_timestamp": 1792945044.8898382,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.4959621,
+      "elapsed_s": 15.526656458001526,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 165,
+      "source_timestamp": 1792945045.1936212,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.621227,
+      "elapsed_s": 15.674155790999066,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 166,
+      "source_timestamp": 1792945045.2949133,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.745613,
+      "elapsed_s": 15.844444290996762,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 167,
+      "source_timestamp": 1792945045.3962286,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945045.8660119,
+      "elapsed_s": 15.988710874997196,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 168,
+      "source_timestamp": 1792945045.4975808,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.113622,
+      "elapsed_s": 16.127353249998123,
+      "phase_id": "return6",
+      "stage": "holding",
+      "source_heartbeat": 171,
+      "source_timestamp": 1792945045.801655,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 6.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.2394738,
+      "elapsed_s": 16.27222299999994,
+      "phase_id": "return0",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 172,
+      "source_timestamp": 1792945045.9024258,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 6.0,
+        "VOLTAGE:RB": 6.0,
+        "CURRENT:RB": 0.6,
+        "POWER:RB": 3.5999999999999996,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.364683,
+      "elapsed_s": 16.440218750001804,
+      "phase_id": "return0",
+      "stage": "awaiting_ack",
+      "source_heartbeat": 173,
+      "source_timestamp": 1792945046.0077064,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 4.947193749991129,
+        "CURRENT:RB": 0.4947193749991129,
+        "POWER:RB": 2.447472599995129,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.4871309,
+      "elapsed_s": 16.586416749996715,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 174,
+      "source_timestamp": 1792945046.1096387,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 3.9278695799439447,
+        "CURRENT:RB": 0.39278695799439445,
+        "POWER:RB": 1.542815943704902,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.612187,
+      "elapsed_s": 16.731731833002414,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 176,
+      "source_timestamp": 1792945046.3125372,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 1.8988854099879973,
+        "CURRENT:RB": 0.18988854099879973,
+        "POWER:RB": 0.3605765800265285,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.858495,
+      "elapsed_s": 16.898121915997763,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 178,
+      "source_timestamp": 1792945046.5154274,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945046.980341,
+      "elapsed_s": 17.045020915997156,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 179,
+      "source_timestamp": 1792945046.6167178,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.1055338,
+      "elapsed_s": 17.187757207997493,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 181,
+      "source_timestamp": 1792945046.8185205,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.230309,
+      "elapsed_s": 17.329694374995597,
+      "phase_id": "return0",
+      "stage": "settling",
+      "source_heartbeat": 182,
+      "source_timestamp": 1792945046.9200127,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.355569,
+      "elapsed_s": 17.474159083001723,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 183,
+      "source_timestamp": 1792945047.0214348,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.601493,
+      "elapsed_s": 17.6473852909985,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 185,
+      "source_timestamp": 1792945047.2249784,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.723812,
+      "elapsed_s": 17.778997000001254,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 186,
+      "source_timestamp": 1792945047.3265986,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.852382,
+      "elapsed_s": 17.931616916001076,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 187,
+      "source_timestamp": 1792945047.4385428,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945047.9745579,
+      "elapsed_s": 18.075564790997305,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 189,
+      "source_timestamp": 1792945047.6482213,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945048.0985658,
+      "elapsed_s": 18.226461500002188,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 190,
+      "source_timestamp": 1792945047.7496185,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945048.2242072,
+      "elapsed_s": 18.404246999998577,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 191,
+      "source_timestamp": 1792945047.8504918,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    },
+    {
+      "timestamp": 1792945048.4662058,
+      "elapsed_s": 18.54001316599897,
+      "phase_id": "return0",
+      "stage": "holding",
+      "source_heartbeat": 192,
+      "source_timestamp": 1792945047.9529078,
+      "quality": "GOOD",
+      "data_age_s": 0.0,
+      "requested": {
+        "LOAD:OHM": 10.0,
+        "CURRENT:LIMIT": 0.8,
+        "RAMP:RATE": 10.0,
+        "VOLTAGE:CMD": 0.0
+      },
+      "values": {
+        "VOLTAGE:ACK": 0.0,
+        "VOLTAGE:RB": 0.0,
+        "CURRENT:RB": 0.0,
+        "POWER:RB": 0.0,
+        "REGULATION": "CV"
+      }
+    }
+  ],
+  "stop_confirmed": true,
+  "evidence_boundary": "Controller derives observations from supplied snapshots; transport evidence belongs to Studio and the base recording; no hardware validation.",
+  "reason": "All phases recorded",
+  "finished_utc": 1792945048.815294,
+  "duration_s": 18.827102374998503
+}

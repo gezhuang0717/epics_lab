@@ -1,0 +1,7 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Pressure:, TrapExtraction:OffOnSet, TrapExt_DO, 2, Off, On, MAJOR, NO_ALARM}
+{Pressure:, TrapSpectroscopy:OffOnSet, TrapExt_DO, 3, Off, On, MAJOR, NO_ALARM}
+{Pressure:, RFQExtraction:OffOnSet, Trap_DO, 0, Off, On, MAJOR, NO_ALARM}
+{Pressure:, TrapInjection:OffOnSet, Trap_DO, 1, Off, On, MAJOR, NO_ALARM}
+}

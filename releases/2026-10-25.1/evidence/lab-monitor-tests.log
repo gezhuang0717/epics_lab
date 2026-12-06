@@ -1,0 +1,9 @@
+test_cancel_and_disconnect_do_not_return_cached_success (test_lab_monitors.LabMonitorTests.test_cancel_and_disconnect_do_not_return_cached_success) ... ok
+test_close_removes_all_monitor_callbacks (test_lab_monitors.LabMonitorTests.test_close_removes_all_monitor_callbacks) ... ok
+test_repeated_snapshots_use_one_monitor_and_receive_new_values (test_lab_monitors.LabMonitorTests.test_repeated_snapshots_use_one_monitor_and_receive_new_values) ... ok
+test_stopped_heartbeat_rejected_but_intentional_fault_is_inspectable (test_lab_monitors.LabMonitorTests.test_stopped_heartbeat_rejected_but_intentional_fault_is_inspectable) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.576s
+
+OK

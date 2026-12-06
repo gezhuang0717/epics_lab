@@ -1,0 +1,5 @@
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_vertical/local_templates/calcPressure.template"{pattern
+{P,  R,    INPVALUE}
+{Pressure:,     Offline:Lower,   "Pressure:Offline:LowerRaw"}
+{Pressure:,     Offline:Upper,   "Pressure:Offline:UpperRaw"}
+}

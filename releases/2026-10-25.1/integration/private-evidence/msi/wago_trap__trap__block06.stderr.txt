@@ -1,0 +1,2 @@
+msi: Can't open file '../global_wago_templates/WAGO_analog_IO_asym.template'
+input: '' at 

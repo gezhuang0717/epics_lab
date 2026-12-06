@@ -1,0 +1,11 @@
+file "../global_wago_templates/bi_bit.template" { pattern
+{P,                R,                         PORT,                 OFFSET,   ZNAM,           ONAM,       ZSV,        OSV,         SCAN}
+{FCQ9,            Position:Readback,         valves_fcs_etc1_DI,   0,        "FCQ9 out",      "FCQ9 in", NO_ALARM,      MINOR,    "1 second"}
+{MORA:Valve,      VM1:Status,                valves_fcs_etc1_DI,   1,        "MORA valve Closed",       "Mora valve Open",     MAJOR,      NO_ALARM,    "1 second"}
+{FCS1,            Position:Out:Readback,     valves_fcs_etc1_DI,   4,        "-",             "out",     NO_ALARM,      MINOR,    "1 second"}
+{FCS1,            Position:In:Readback,      valves_fcs_etc1_DI,   5,        "-",             "in",      NO_ALARM,      MINOR,    "1 second"}
+{FCT2,            Position:Out:Readback,     valves_fcs_etc1_DI,   6,        "-",             "out",     NO_ALARM,      MINOR,    "1 second"}
+{FCT2,            Position:In:Readback,      valves_fcs_etc1_DI,   7,        "-",             "in",      NO_ALARM,      MINOR,    "1 second"}
+{FCS3,            Position:Out:Readback,     valves_fcs_etc1_DI,   8,        "-",             "out",     NO_ALARM,      MINOR,    "1 second"}
+{FCS3,            Position:In:Readback,      valves_fcs_etc1_DI,   9  ,        "-",             "in",      NO_ALARM,      MINOR,    "1 second"}
+}

@@ -1,0 +1,6 @@
+Detected locale "C" with character encoding "US-ASCII", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+2026-10-23 04:26:39.679 python[63390:269104] +[IMKClient subclass]: chose IMKClient_Modern
+2026-10-23 04:26:39.679 python[63390:269104] +[IMKInputSession subclass]: chose IMKInputSession_Modern

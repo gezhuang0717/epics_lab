@@ -1,0 +1,105 @@
+
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_trap/templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+                                               
+                                                                                   
+                                                                                            
+}
+
+
+                                                     
+file "/Users/zhuang/Downloads/1-Wago-epics_all-2025-2026/epics-servers-main/wago_trap/templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+{Trap:, Switchbox:LSB, Trap_platform_DO, 0, "0", "1", 0, 0}
+{Trap:, Switchbox:MSB, Trap_platform_DO, 1, "0", "1", 0, 0}
+{Trap:, CoolerToTrapBender:PressureGauge, Trap_DO, 0, "off", "on", 0, 0}
+{Trap:, CoolerToTrapBender:PressureGauge:Degas, Trap_DO, 4, "off", "on", 0, 0}
+{Trap:, TrapInj:PressureGauge, Trap_DO, 1, "off", "on", 0, 0}
+{Trap:, Platform:Discharger, Trap_DO, 3, "off", "on", 0, 0}
+ 
+                     
+{TrapExt:, STQ13X:Polarity, TrapExt_DO, 0, "left", "right", 0, 0}
+{TrapExt:, STQ13Y:Polarity, TrapExt_DO, 1, "down", "up", 0, 0}
+      
+{TrapExt:, STQ12X:Polarity, TrapExt_DO, 6, "left", "right", 0, 0}
+{TrapExt:, STQ12Y:Polarity, TrapExt_DO, 7, "down", "up", 0, 0}
+ 
+ 
+{TrapExt:, TrapExt:PressureGauge, TrapExt_DO, 2, "off", "on", 0, 0}
+{TrapExt:, TrapSpec:PressureGauge, TrapExt_DO, 3, "off", "on", 0, 0}
+ 
+                    
+                                                          
+{Laser:Collinear:, Voltmeter:Input, TrapExt_DO, 5, "Cooler", "Beamline", 0, 0}
+{QC:, PulseBlaster:Input:Select, TrapExt_DO, 10, "Trap_PB", "Laser_PB", 0, 0}
+}
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit_with_HIGH.template"{ pattern
+{P,    R,                    PORT, OFFSET,                ZNAM,             ONAM,        ZSV,      OSV, HIGH}
+{Trap, SwitchPower:Reset, Trap_DO,      2,       "AC power on",   "AC power off",   NO_ALARM,    MINOR,    5}                     
+}
+
+                                               
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/ai_average_v2.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN, MDEL, ADEL}
+{Trap, Platform:IMon,      Trap_AI, 8, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+{Trap, Line:IMon, Trap_platform_AI, 3,  15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+                      
+{Trap, Helium:Pressure, Trap_AI, 9,  15, 0.1, 1121, 0.1, 1121,            1, ".5 second", 0, 0.15}
+
+                                                 
+{TrapExt, Temperature, TrapExt_AI, 12, 15, -40 , 290, -40, 290,            1, "5 second", 0, 0.1}
+{TrapExt, Humidity, TrapExt_AI, 13, 15, 0, 200, 0, 200,            1, "5 second", 0, 0.1}
+
+                                                                          
+{Trap, QPS+:IMon, Trap_platform_AI, 6, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+{Trap, QPR-:IMon, Trap_platform_AI, 8, 15, 0.0, 100, 0.0, 100,            1, ".5 second", 0, 0.5}
+
+}
+
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF}
+           
+                                                                                                                             
+{Trap, Blocker,   Trap_AO,         1,      15,     Trap_AI,         1,      15,       3,       0,    0,   150,      0, 1000}
+{Trap, Extr3,     Trap_AO,         2,      15,     Trap_AI,         2,      15,       3,       0,    0,  2500,      0, 3000}
+                                                                                                                             
+                    
+{Trap, Platform,  Trap_AO,         3,      15,     Trap_AI,         3,      15,       3,       0,    0,  2070,      0, 3000}
+{Trap, Inj2b,     Trap_AO,         6,      15,     Trap_AI,         6,      15,       3,       0,    0,  1000,      0, 1000}
+
+
+{Trap, Line,Trap_platform_AO,      0,      15,   Trap_platform_AI,  0,      15,       3,       0,    0,    40,      0, 1000}
+{Trap, QPR+, Trap_platform_AO,      1,      15,   Trap_platform_AI,  1,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, QPS-, Trap_platform_AO,      2,      15,   Trap_platform_AI,  2,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, LaserLens, Trap_platform_AO,3,      15,   Trap_platform_AI,  4,      15,       3,       0,    0,  1000,      0, 1000}
+
+{Trap, QPS+, Trap_platform_AO,      4,      15,   Trap_platform_AI,  5,      15,       3,       0,    0,  5000,      0, 5000}
+{Trap, QPR-, Trap_platform_AO,      5,      15,   Trap_platform_AI,  7,      15,       3,       0,    0,  5000,      0, 5000}
+
+                                                   
+{TrapExt, STQ13_up,    TrapExt_AO, 0,      15,   TrapExt_AI,        4,      15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ13_right, TrapExt_AO, 1,      15,   TrapExt_AI,        5,      15,       3,       0,    0,  2000,      0, 2000}
+{TrapExt, STQ13_left,  TrapExt_AO, 4,      15,   TrapExt_AI,        8,      15,       3,       0,    0,  2000,      0, 2000}
+{TrapExt, STQ13_down,  TrapExt_AO, 6,      15,   TrapExt_AI,       10,      15,       3,       0,    0,  1000,      0, 1000}
+
+{TrapExt, FocQ7,       TrapExt_AO, 5,      15,   TrapExt_AI,        9,      15,       3,       0,    0, 15000,      0, 15000}
+{TrapExt, FocQ8,       TrapExt_AO, 3,      15,   TrapExt_AI,        7,      15,       3,       0,    0, 15000,      0, 15000}
+{TrapExt, FocQ9,       TrapExt_AO, 2,      15,   TrapExt_AI,        6,      15,       3,       0,    0, 15000,      0, 15000}
+
+                     
+    
+{TrapExt, STQ12_up,    TrapExt_AO, 11,     15,   TrapExt_AI,        15,     15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_right, TrapExt_AO, 7,      15,   TrapExt_AI,        0,      15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_left,  TrapExt_AO, 10,     15,   TrapExt_AI,        14,     15,       3,       0,    0,  1000,      0, 1000}
+{TrapExt, STQ12_down,  TrapExt_AO, 9,      15,   TrapExt_AI,        1,      15,       3,       0,    0,  1000,      0, 1000}
+ 
+}
+
+                                                   
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO_asym.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, AI_MIN, AI_MAX}
+{Trap, Cooler:Diff,     Trap_AO,   5,      15,     Trap_AI,         12,      15,       2,       2,    0,  100,    0, 300,     -300, 0}
+}

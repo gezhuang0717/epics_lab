@@ -1,0 +1,4 @@
+file "local_templates/calcPressureCapacitive.template"{pattern
+{P,  R,    INPVALUE}
+{Pressure:,     Offline:He,   "Pressure:Offline:HeRaw"}
+}

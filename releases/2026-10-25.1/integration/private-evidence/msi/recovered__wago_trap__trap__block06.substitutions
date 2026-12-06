@@ -1,0 +1,4 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO_asym.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, AI_MIN, AI_MAX}
+{Trap, Cooler:Diff,     Trap_AO,   5,      15,     Trap_AI,         12,      15,       2,       2,    0,  100,    0, 300,     -300, 0}
+}

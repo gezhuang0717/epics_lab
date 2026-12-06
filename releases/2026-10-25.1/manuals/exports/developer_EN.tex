@@ -1,0 +1,323 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Developer  reproduction and release guide},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Developer reproduction and release guide}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. This is a simulator learning and reference
+manual. Actual IOC/client checks, document rendering and physical
+commissioning have separate evidence; consult the current handoff and
+validation records. Synthetic model observations and ACK values are not
+independent physical measurements.
+
+\section{Change one behavior and keep the
+evidence}\label{change-one-behavior-and-keep-the-evidence}
+
+Work in a named release inside this project. Preserve Downloads, earlier
+releases, failed receipts and original instrument formats. Read the
+release README and handoff before editing. Never import a legacy device
+module or run its startup file merely to inspect it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2735}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3027}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4238}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Intended change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Maintained source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required check
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kit controls and expected observations & \texttt{\seqsplit{epics\_lab/recipes.py}},
+\texttt{model.py}, \texttt{catalogue.py} & Relevant model tests and
+named case on the real localhost IOC \\
+Vacuum, supply or thermal equations & \texttt{\seqsplit{epics\_lab/lab\_models.py}}
+& Units, limits, dynamics and affected LAB/Studio native workflow \\
+Guided experiment phases & \texttt{\seqsplit{epics\_lab/projects.py}} & Command/ACK
+ordering, fresh source hold, finite STOP and saved-run verification \\
+Desktop controls or monitoring & \texttt{lab\_ui.py},
+\texttt{lab\_client.py}, \texttt{studio.py} & Responsive UI,
+\seqsplit{disconnect/reconnect,} bounded reads, save/reopen and native
+view \\
+Future server mapping or repair & \texttt{integration/} audit, profiles
+and repair register & Source hash, explicit \seqsplit{model/protocol,}
+offline fixture, native driver test, then physical acceptance \\
+Manual wording or tables & Maintained generators and
+\texttt{\seqsplit{manuals/overrides/}} & EN/ZH parity, actual Pandoc table
+structure, all rendered PDF/Word pages \\
+\end{longtable}
+
+The LAB client subscribes once to each PV instead of issuing 62 reads
+every display poll. It rejects a stopped heartbeat, while intentional
+STALE/INVALID fault values remain inspectable. Plant time uses measured
+elapsed time. A long scheduler pause latches a disabled stale state.
+Guided phases require both wall time and observed source-time coverage.
+These prevent a fast-looking plot or cached value from completing an
+experiment incorrectly.
+
+\section{Reproduce the software
+checks}\label{reproduce-the-software-checks}
+
+Stop the training simulation before native tests. Use the existing owner
+runtime below, or the installed \texttt{.venv/bin/python} from the
+Installation manual.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_lab\_controls.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_studio.py }\AttributeTok{{-}{-}project}\NormalTok{ supply\_sweep}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_studio.py }\AttributeTok{{-}{-}project}\NormalTok{ vacuum\_cycle}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_studio.py }\AttributeTok{{-}{-}project}\NormalTok{ thermal\_response}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/preflight\_servers.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/validate\_zero1.py}
+\end{Highlighting}
+\end{Shaded}
+
+Native validators use real loopback Channel Access and the desktop.
+Their saved CSV/JSON, manifests, screenshots and receipts establish
+their named synthetic scope. The server preflight tests disconnected
+contracts; the zero-to-one example tests native EPICS Base soft records.
+Neither starts an imported legacy IOC or proves a connected instrument.
+Reuse the hash-bound inherited 41-case kit receipt when its production
+sources have not changed; do not repeat unrelated long tests just to
+increase counts.
+
+\section{Rebuild the complete manual
+library}\label{rebuild-the-complete-manual-library}
+
+Run from this release folder with the configured authoring tools. Keep
+at least 4 GiB free. These commands generate the 75 topic manuals and
+one complete book in separate EN/ZH Markdown, HTML, TeX, PDF and Word
+editions. The authoring runtime, Pandoc, XeLaTeX, fonts and bundled
+LibreOffice are separate from the four locked control dependencies.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/manual\_content.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/build\_server\_manuals.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/build\_system\_manuals.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/merge\_manual\_catalogues.py}
+\VariableTok{EPICS\_DOCS\_PENDING\_EXPORTS}\OperatorTok{=}\NormalTok{1 }\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/build\_docs.py }\AttributeTok{{-}{-}formats}\NormalTok{ md,html}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/build\_manual\_library.py }\AttributeTok{{-}{-}ids} \StringTok{\textquotesingle{}*\textquotesingle{}} \AttributeTok{{-}{-}languages}\NormalTok{ en,zh }\AttributeTok{{-}{-}formats}\NormalTok{ md,html,tex,pdf,docx }\AttributeTok{{-}{-}render}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/build\_docs.py }\AttributeTok{{-}{-}formats}\NormalTok{ md,html}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_manual\_library.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ tools/validate\_docs.py}
+\end{Highlighting}
+\end{Shaded}
+
+The intermediate website build prepares stable dependencies; it is not a
+release acceptance. A render remains pending until every latest PDF and
+Word page is reviewed. Record that review with the exact export and page
+hashes in
+\texttt{evidence/manual-library/editions/\textless{}ID\textgreater{}\_\textless{}LANG\textgreater{}/VISUAL\_REVIEW.json}.
+Identical rendered page hashes can carry an explicitly recorded prior
+inspection; changed pages need inspection. The validator rejects stale
+inputs, missing formats, broken links, incomplete page reviews and wrong
+language switches.
+
+Use
+\texttt{\seqsplit{tools/build\_manual\_library.py\ -\/-ids\ kit-29\ -\/-languages\ en,zh\ -\/-formats\ md,html,tex,pdf,docx\ -\/-render}}
+for a bounded repair after regenerating the affected
+\seqsplit{source/catalogue.} This fixes a manual, not the physical
+device. The preserved older Studio-only exporter and earlier book
+editions retain their historical scope.
+
+\section{Release and future driver
+gates}\label{release-and-future-driver-gates}
+
+Keep one physical transport owner. Replace inherited endpoints and
+production PV names; do not reuse initialization writes, interlock
+bypasses, or output states from snapshots. Distinguish demand, accepted
+command, register echo and independent measurement. Record source, exact
+\seqsplit{model/firmware,} interface, cable, supply, terminal order,
+transfer equation, uncertainty and acceptance procedure before
+connecting a device.
+
+Consult \href{../../integration/SOURCE_REPAIRS.json}{the server repair
+register}, \href{../../integration/SERVER_TEST_COVERAGE.csv}{test
+coverage}, \href{commissioning_EN.pdf}{commissioning manual} and
+\href{system-build_EN.pdf}{system build guide}. Update README, handoff
+and output index with what passed, what failed and what remains
+untested. Fresh-user timings, clean installation, other operating
+systems and connected hardware need their own records. A source scan,
+build, simulation, or document render cannot establish them.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{developer}. Source hashes are recorded with this ID
+in \href{../CATALOGUE.json}{the catalogue}. Edit the listed maintained
+sources or code metadata and rebuild; generated manuals are not the
+authority for changing device behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\seqsplit{docs/REPRODUCTION\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/REPRODUCTION\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/UPDATE\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/UPDATE\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/HANDBOOK\_ZH.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_EN.md}}
+\item
+  \texttt{\seqsplit{docs/content/STUDIO\_SETUP\_ZH.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/developer\_EN.md}}
+\item
+  \texttt{\seqsplit{manuals/overrides/developer\_ZH.md}}
+\item
+  \texttt{\seqsplit{tools/manual\_content.py}}
+\item
+  \texttt{\seqsplit{tools/merge\_manual\_catalogues.py}}
+\end{itemize}
+
+\end{document}

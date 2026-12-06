@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>STUDIO_SETUP_EN</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<style>body{max-width:950px;margin:2rem auto;padding:1rem;font:17px/1.65 Arial,"Songti SC",sans-serif;color:#142c36}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f8;padding:1rem}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{border:1px solid #d9d9d9;padding:8px;text-align:left;vertical-align:top}h1,h2,h3{color:black}a{color:#15566b}</style></head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#epics-laboratory-studio-setup-and-experiment-manual"
+id="toc-epics-laboratory-studio-setup-and-experiment-manual">EPICS
+Laboratory Studio Setup and Experiment Manual</a>
+<ul>
+<li><a href="#make-your-first-saved-experiment"
+id="toc-make-your-first-saved-experiment">Make your first saved
+experiment</a></li>
+<li><a href="#files-and-software-you-need"
+id="toc-files-and-software-you-need">Files and software you
+need</a></li>
+<li><a href="#use-the-installed-mac-environment"
+id="toc-use-the-installed-mac-environment">Use the installed Mac
+environment</a></li>
+<li><a href="#set-up-a-clean-python-environment"
+id="toc-set-up-a-clean-python-environment">Set up a clean Python
+environment</a></li>
+<li><a href="#understand-the-studio-controls"
+id="toc-understand-the-studio-controls">Understand the Studio
+controls</a></li>
+<li><a href="#follow-the-software-connection"
+id="toc-follow-the-software-connection">Follow the software
+connection</a></li>
+<li><a href="#vacuum-cycle-pump-leak-gas-and-recovery"
+id="toc-vacuum-cycle-pump-leak-gas-and-recovery">Vacuum cycle pump leak
+gas and recovery</a></li>
+<li><a href="#voltage-and-current-sweep-with-measured-plateaus"
+id="toc-voltage-and-current-sweep-with-measured-plateaus">Voltage and
+current sweep with measured plateaus</a></li>
+<li><a href="#thermal-step-cooling-disturbance-and-recovery"
+id="toc-thermal-step-cooling-disturbance-and-recovery">Thermal step
+cooling disturbance and recovery</a></li>
+<li><a href="#save-and-interpret-the-complete-result"
+id="toc-save-and-interpret-the-complete-result">Save and interpret the
+complete result</a></li>
+<li><a href="#troubleshoot-one-failure-at-a-time"
+id="toc-troubleshoot-one-failure-at-a-time">Troubleshoot one failure at
+a time</a></li>
+<li><a href="#reproduce-and-change-the-program"
+id="toc-reproduce-and-change-the-program">Reproduce and change the
+program</a></li>
+<li><a href="#prepare-a-separately-verified-physical-experiment"
+id="toc-prepare-a-separately-verified-physical-experiment">Prepare a
+separately verified physical experiment</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="epics-laboratory-studio-setup-and-experiment-manual">EPICS
+Laboratory Studio Setup and Experiment Manual</h1>
+<p>Release 2026-10-23.3. Use this manual to set up the local simulator,
+run three complete experiments, inspect their numerical results, and
+reproduce the software and documents. Start with one saved vacuum
+experiment below. The program serves synthetic laboratory processes
+through actual localhost Channel Access. Physical equipment
+commissioning remains a separate, unverified task.</p>
+<h2 id="make-your-first-saved-experiment">Make your first saved
+experiment</h2>
+<ol type="1">
+<li><p>On this Mac, keep PSSD connected. In Finder press Command Shift G
+and open the following directory. Double-click
+<strong>Start_Lab_Studio.command</strong> and keep its Terminal window
+open.</p>
+<pre class="text"><code>/Volumes/PSSD/codex/epics/releases/2026-10-23.3</code></pre></li>
+<li><p>In the Studio sidebar select the vacuum project. Choose
+<strong>Quick preview</strong> for the first run. Read its purpose and
+initial-state note. Quick preview shortens observation time; it uses the
+same plant equations and gains as Full experiment.</p></li>
+<li><p>Click <strong>Start simulation</strong>. Wait for
+<strong>SIM</strong>, connected data, and fresh source values. Opening
+the program alone does not start the IOC.</p></li>
+<li><p>Click <strong>Enable outputs</strong>, then <strong>Run
+experiment</strong>. Follow the current phase and plot: pump down, leak,
+leak recovery, admitted gas, gas recovery. Do not edit Manual controls
+during a guided run.</p></li>
+<li><p>Wait for the experiment to reach its terminal state. Read any
+failed phase or stop acknowledgement before calling the run complete.
+The nominal holds exclude connection, acknowledgement, and settling
+time.</p></li>
+<li><p>Click <strong>Save experiment</strong>, then <strong>Open
+report</strong>. Record the exact saved directory displayed by the
+program. In the report find project ID, profile, phase observations,
+plots, measured simulator samples, and final state. A save error is not
+a saved result.</p></li>
+<li><p>Click <strong>STOP all</strong>, wait for disabled outputs and
+stop acknowledgement, then stop the simulation from the program. Open
+the saved report again. The report is a read-only record and sends no
+commands.</p></li>
+</ol>
+<p>If data is already stale, a second instance owns the ports, or a
+phase reports a failure, use Troubleshooting below. Preserve the failure
+record. Try Full experiment only after you can find and reopen your
+first result.</p>
+<h2 id="files-and-software-you-need">Files and software you need</h2>
+<p>Keep a complete release folder together. Do not launch a single
+copied Python file. Preserve the earlier .1 and .2 releases, original
+notebooks, and existing result folders.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Start_Lab_Studio.command</code></td>
+<td>Opens the new Studio using the chosen Python runtime</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/studio.py</code></td>
+<td>Studio interface over the existing laboratory window and CA
+client</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/projects.py</code></td>
+<td>Three project definitions, phases, profiles, runner, and project
+result logic</td>
+</tr>
+<tr class="even">
+<td><code>epics_lab/lab_models.py</code></td>
+<td>Bounded vacuum, supply, and thermal models, PV metadata and
+equations</td>
+</tr>
+<tr class="odd">
+<td><code>epics_lab/lab_ioc.py</code> and
+<code>lab_client.py</code></td>
+<td>Local CA service and client</td>
+</tr>
+<tr class="even">
+<td><code>examples/lab_sim.json</code></td>
+<td>Localhost-only laboratory simulator configuration</td>
+</tr>
+<tr class="odd">
+<td><code>requirements.lock</code></td>
+<td>Pinned runtime package versions</td>
+</tr>
+<tr class="even">
+<td><code>outputs/</code></td>
+<td>New experiment folders and reports; use the displayed exact
+path</td>
+</tr>
+<tr class="odd">
+<td><code>docs/exports/STUDIO_SETUP_EN.*</code></td>
+<td>New English MD, HTML, TeX, PDF and Word editions</td>
+</tr>
+<tr class="even">
+<td><code>evidence/studio-manuals/</code></td>
+<td>Document build logs, hashes and rendered-page review material</td>
+</tr>
+</tbody>
+</table>
+<p>The runtime lock contains caproto 1.2.0, NumPy 2.2.6, PySide6
+Essentials 6.8.3 and shiboken6 6.8.3. It does not install a physical
+driver, WAGO register map, compiler, or document-rendering suite.</p>
+<h2 id="use-the-installed-mac-environment">Use the installed Mac
+environment</h2>
+<p>The existing owner runtime is inside this project. Start from the
+release directory:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&#39;/Volumes/PSSD/codex/epics/releases/2026-10-23.3&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">--version</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<p>Look for Python 3.12 and the Studio window. The doctor command checks
+the installed software environment; the subsequent actual experiment
+establishes its own IOC/client and GUI evidence. Keep at least 4 GiB
+free on PSSD before dependencies, tests, copying or rendering:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> /Volumes/PSSD</span></code></pre></div>
+<p>The program deliberately starts with outputs disabled. After STOP, a
+fault, a family change or a fresh simulation, explicitly enable again
+when the program permits it. Do not start another laboratory IOC while
+Studio owns its ports.</p>
+<h2 id="set-up-a-clean-python-environment">Set up a clean Python
+environment</h2>
+<p>These are setup instructions, separate from evidence that a clean
+installation has been tested. Use a complete release copy in a writable
+folder with space above the 4 GiB reserve. Use Python 3.12 of the
+correct architecture for your computer. If <code>python3.12</code> is
+absent, obtain Python through the official Python distribution or your
+approved local installation procedure before continuing.</p>
+<ol type="1">
+<li>Open Terminal in the chosen release folder. Confirm its contents
+before installing:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> requirements.lock epics_lab/studio.py examples/lab_sim.json</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">--version</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>If <code>.venv</code> already exists, inspect it before reusing it;
+keep another project’s environment separate. Create this release’s
+environment and install its lock file:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip install <span class="at">--no-cache-dir</span> <span class="at">-r</span> requirements.lock</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip check</span></code></pre></div>
+<ol start="3" type="1">
+<li>Check imports, then open the program with that exact
+interpreter:</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-c</span> <span class="st">&#39;import caproto, numpy, PySide6; print(&quot;Runtime imports OK&quot;)&#39;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab doctor</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> epics_lab.studio</span></code></pre></div>
+<ol start="4" type="1">
+<li>To use the shell launcher with the same environment, from the
+release folder run:</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">EPICS_LAB_PYTHON</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/.venv/bin/python&quot;</span> <span class="ex">./Start_Lab_Studio.command</span></span></code></pre></div>
+<p>Do not copy a virtual environment from another computer. Recreate it
+from the lock file at its new location. The command patterns follow the
+<a href="https://docs.python.org/3.12/library/venv.html">Python 3.12
+venv documentation</a> and <a
+href="https://pip.pypa.io/en/stable/reference/requirements-file-format/">pip
+requirements documentation</a>.</p>
+<p>The application is first verified on this Mac. Clean installation,
+Windows, Linux and Raspberry Pi acceptance each need their own recorded
+run. Document exports use an additional authoring toolchain described
+later; they are not prerequisites for running Studio.</p>
+<h2 id="understand-the-studio-controls">Understand the Studio
+controls</h2>
+<p>Use <strong>English / 中文</strong> to switch primary help and
+project titles. Controls remain bilingual so the same button can be
+identified in either manual. Project cards select a complete guided
+experiment; <strong>Manual controls</strong> opens the preserved
+individual device controls for separate experiments.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Action and observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start simulation</td>
+<td>Starts the owned local IOC and client; inspect connection, mode,
+quality and source age</td>
+</tr>
+<tr class="even">
+<td>Enable outputs</td>
+<td>Explicitly permits simulated actuators; it does not run a
+project</td>
+</tr>
+<tr class="odd">
+<td>Run experiment</td>
+<td>Starts the selected project and profile after its initial-state
+checks</td>
+</tr>
+<tr class="even">
+<td>STOP all</td>
+<td>Sends the priority stop path; check acknowledgements rather than
+assuming the click succeeded</td>
+</tr>
+<tr class="odd">
+<td>Save experiment</td>
+<td>Saves actual recorded simulator samples, project state and
+supporting files to a new directory</td>
+</tr>
+<tr class="even">
+<td>Open report</td>
+<td>Opens the saved HTML report; it does not write PVs</td>
+</tr>
+<tr class="odd">
+<td>Reopen</td>
+<td>Stops live work and shows a saved record read only; it does not
+replay requests</td>
+</tr>
+<tr class="even">
+<td>Manual controls</td>
+<td>Opens device-level named fields and presets; use outside a guided
+sequence</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Quick preview</strong> to learn phase transitions.
+Select <strong>Full experiment</strong> for the longer observation
+windows and stated near-equilibrium comparisons. Quick preview does not
+accelerate model time or change controller gains. Project switching,
+cancellation, failure, STOP, and restart are distinct states; read the
+visible state and retain an incomplete run instead of labelling it
+successful.</p>
+<h2 id="follow-the-software-connection">Follow the software
+connection</h2>
+<figure>
+<img src="../diagrams/studio-software_en.png" style="width:5.8in"
+alt="Studio software connection diagram" />
+<figcaption aria-hidden="true">Studio software connection
+diagram</figcaption>
+</figure>
+<p>Studio owns one client/IOC session. A bounded command queue
+serializes requests and gives STOP priority. The IOC serves
+<code>TRAIN:SIM:LAB:</code> namespaces on <code>127.0.0.1</code>, using
+CA server port 6074 and repeater port 6075. The independent kit
+workbench uses 6064/6065. Start only one owner per port pair. These are
+local software endpoints, not addresses of physical equipment.</p>
+<p>Requested values, simulated driver acknowledgements, and calculated
+plant readbacks have different meanings. For example, supply
+<code>VOLTAGE:ACK</code> can acknowledge a 10 V request while current
+limiting keeps <code>VOLTAGE:RB</code> near 4 V. Quality and source
+timestamps accompany those values. A connected client alone does not
+make an old sample fresh.</p>
+<figure>
+<img src="../diagrams/studio-flow_en.png" style="width:5.8in"
+alt="Experiment phase flow" />
+<figcaption aria-hidden="true">Experiment phase flow</figcaption>
+</figure>
+<p>The editable originals are
+<code>docs/diagrams/studio-software_en.svg</code> and
+<code>studio-flow_en.svg</code>. They describe software ownership and
+experiment flow. They are not physical wiring drawings.</p>
+<!-- PROJECTS BEGIN -->
+<h2 id="vacuum-cycle-pump-leak-gas-and-recovery">Vacuum cycle pump leak
+gas and recovery</h2>
+<p>Record a complete pressure response and show how a leak differs from
+a controlled gas load.</p>
+<p>Select project <strong>Vacuum cycle: pump, leak, gas and
+recovery</strong> and the required profile. Project ID is
+<code>vacuum_cycle</code>; family is <code>VACUUM</code>. Nominal holds
+total <strong>QUICK 17 s / FULL 34 s</strong>, plus acknowledgements,
+settling and final STOP confirmation.</p>
+<p><strong>Initial state.</strong> Start a fresh simulation for the
+reference 0.001 mbar starting pressure; the recorded actual starting
+value is retained.</p>
+<ol type="1">
+<li>Start the simulation and select this project/profile. Confirm
+connected, fresh SIM data and its initial condition.</li>
+<li>Click <strong>Enable outputs → Run experiment</strong>. The project
+never enables outputs on your behalf. It sends each phase’s settings,
+waits for acknowledgement and records unique source samples.</li>
+<li>Observe the phases below without changing manual controls. Compare
+the curve, units, phase state and numerical observations.</li>
+<li>A terminal <strong>COMPLETED</strong> state requires disabled
+outputs and a new STOP acknowledgement. A fault/cancel enters
+<strong>STOPPING</strong>, then <strong>FAILED</strong> or
+<strong>CANCELLED</strong> after confirmation. Save the actual terminal
+or partial state.</li>
+<li>Click <strong>Save experiment → Open report</strong> and find this
+project’s phase table, CSV, SVG and integrity manifest.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Named PV suffix and request</th>
+<th>Hold QUICK FULL in s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Pump down</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+<tr class="even">
+<td>2 Inject a leak</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0.003 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>3 Recover from leak</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="even">
+<td>4 Admit 2 sccm gas</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=1 ;
+<code>FLOW:CMD</code>=2 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>3 / 6</td>
+</tr>
+<tr class="odd">
+<td>5 Close valve and recover</td>
+<td><code>PUMP:CMD</code>=1 ; <code>VALVE:CMD</code>=0 ;
+<code>FLOW:CMD</code>=0 sccm; <code>LEAK:CMD</code>=0 mbar</td>
+<td>4 / 8</td>
+</tr>
+</tbody>
+</table>
+<p>Pumping approaches 1e-6 mbar. A 0.003 mbar leak approaches 0.003001
+mbar; 2 sccm admitted gas approaches 0.002001 mbar. Recovery closes the
+valve and removes the leak while pumping.</p>
+<p>PV prefix is <code>TRAIN:SIM:LAB:VACUUM:</code>. The following
+suffixes are the recorded observables.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>PV suffix</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pressure</td>
+<td><code>PRESSURE:RB</code></td>
+<td>mbar</td>
+</tr>
+<tr class="even">
+<td>Accepted flow</td>
+<td><code>FLOW:ACK</code></td>
+<td>sccm</td>
+</tr>
+<tr class="odd">
+<td>Pump state</td>
+<td><code>PUMP:ACK</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Valve state</td>
+<td><code>VALVE:ACK</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The pressure model has a 1 s time constant. With pump on, the base
+equilibrium is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+mbar. Valve state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is 0 or 1;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is flow in sccm and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is the added leak pressure in mbar.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>∞</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>∞</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><mi>τ</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mi>F</mi><mi>v</mi><mo>+</mo><mi>L</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P(t)=P_{\infty}+[P(0)-P_{\infty}]e^{-t/\tau},\qquad P_{\infty}=P_{\mathrm{base}}+10^{-3}Fv+L.</annotation></semantics></math></p>
+<p>Synthetic 1 s time constant; flow 0..10 sccm; leak 0..0.01 mbar is an
+added equilibrium-pressure disturbance. No chamber volume, real pumping
+speed or WAGO register map is inferred.</p>
+<p>Synthetic readbacks from Studio’s localhost CA worker; no physical
+device validation. The controller itself receives snapshots and does not
+create a transport.</p>
+<h2 id="voltage-and-current-sweep-with-measured-plateaus">Voltage and
+current sweep with measured plateaus</h2>
+<p>Sweep a 10 ohm load through CV and CC regulation, average actual
+readbacks at each stable plateau, then compare a higher current
+limit.</p>
+<p>Select project <strong>Voltage and current sweep with measured
+plateaus</strong> and the required profile. Project ID is
+<code>supply_sweep</code>; family is <code>SUPPLY</code>. Nominal holds
+total <strong>QUICK 9 s / FULL 27 s</strong>, plus acknowledgements,
+settling and final STOP confirmation.</p>
+<p><strong>Initial state.</strong> The first phase commands zero volts.
+The simulated ramp stays 10 V/s; no model time acceleration is used.</p>
+<ol type="1">
+<li>Start the simulation and select this project/profile. Confirm
+connected, fresh SIM data and its initial condition.</li>
+<li>Click <strong>Enable outputs → Run experiment</strong>. The project
+never enables outputs on your behalf. It sends each phase’s settings,
+waits for acknowledgement and records unique source samples.</li>
+<li>Observe the phases below without changing manual controls. Compare
+the curve, units, phase state and numerical observations.</li>
+<li>A terminal <strong>COMPLETED</strong> state requires disabled
+outputs and a new STOP acknowledgement. A fault/cancel enters
+<strong>STOPPING</strong>, then <strong>FAILED</strong> or
+<strong>CANCELLED</strong> after confirmation. Save the actual terminal
+or partial state.</li>
+<li>Click <strong>Save experiment → Open report</strong> and find this
+project’s phase table, CSV, SVG and integrity manifest.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Named PV suffix and request</th>
+<th>Hold QUICK FULL in s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Zero-volt baseline</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=0 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>2 Request 2 V at 0.4 A limit</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=2 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>3 Request 4 V at 0.4 A limit</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=4 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>4 Request 6 V at 0.4 A limit</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=6 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>5 Request 8 V at 0.4 A limit</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=8 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>6 Request 10 V at 0.4 A limit</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.4 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=10 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>7 Raise limit to 0.8 A</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=10 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="even">
+<td>8 Return to 6 V in CV</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=6 V</td>
+<td>1 / 3</td>
+</tr>
+<tr class="odd">
+<td>9 Return to zero</td>
+<td><code>LOAD:OHM</code>=10 ohm; <code>CURRENT:LIMIT</code>=0.8 A;
+<code>RAMP:RATE</code>=10 V/s; <code>VOLTAGE:CMD</code>=0 V</td>
+<td>1 / 3</td>
+</tr>
+</tbody>
+</table>
+<p>At 0.4 A limit and 10 ohm, 2 V gives 0.2 A; requests above 4 V
+plateau at about 4 V/0.4 A. Raising the limit to 0.8 A permits about 8
+V/0.8 A for a 10 V request. Accepted request and calculated readback
+remain separate.</p>
+<p>PV prefix is <code>TRAIN:SIM:LAB:SUPPLY:</code>. The following
+suffixes are the recorded observables.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>PV suffix</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accepted voltage request</td>
+<td><code>VOLTAGE:ACK</code></td>
+<td>V</td>
+</tr>
+<tr class="even">
+<td>Voltage readback</td>
+<td><code>VOLTAGE:RB</code></td>
+<td>V</td>
+</tr>
+<tr class="odd">
+<td>Current readback</td>
+<td><code>CURRENT:RB</code></td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Power readback</td>
+<td><code>POWER:RB</code></td>
+<td>W</td>
+</tr>
+<tr class="odd">
+<td>Regulation</td>
+<td><code>REGULATION</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Supply plateaus use actual samples after the ramp settles within 0.03
+V and 0.003 A of the calculated target for 0.4 s. Then the phase holds
+for QUICK 1 s or FULL 3 s and collects at least three unique source
+samples. Thus nine one-second QUICK holds do not imply a nine-second
+total run.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>,</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mi>V</mi><mi>/</mi><mi>R</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>Δ</mi><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>r</mi><mi>Δ</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_{\mathrm{target}}=\min(V_{\mathrm{set}},I_{\mathrm{limit}}R),\qquad I=V/R,\qquad P=VI,\qquad |\Delta V|\le r\Delta t.</annotation></semantics></math></p>
+<p>For 10 ohm at 0.4 A, the clamp is 4 V and 1.6 W. At 0.8 A it becomes
+8 V and 6.4 W. These are calculated model expectations; the report’s
+plateau means are obtained from samples. CV/CC indicate model
+regulation, not verification of a physical supply.</p>
+<p>Ideal resistive load 1..1000 ohm, 0..30 V, 0.01..3 A; slew 0.05..30
+V/s. Lower current limits clamp immediately. CV/CC are calculated model
+states. No high voltage, inductance, SCPI model or hardware readback is
+represented.</p>
+<p>Synthetic readbacks from Studio’s localhost CA worker; no physical
+device validation. The controller itself receives snapshots and does not
+create a transport.</p>
+<h2 id="thermal-step-cooling-disturbance-and-recovery">Thermal step
+cooling disturbance and recovery</h2>
+<p>Record temperature, setpoint and heater response, compare cooling
+disturbance, then lower the setpoint using passive cooling.</p>
+<p>Select project <strong>Thermal step, cooling disturbance and
+recovery</strong> and the required profile. Project ID is
+<code>thermal_response</code>; family is <code>THERMAL</code>. Nominal
+holds total <strong>QUICK 56 s / FULL 245 s</strong>, plus
+acknowledgements, settling and final STOP confirmation.</p>
+<p><strong>Initial state.</strong> Restart the simulation before this
+project: starting temperature must be 21.5..22.5 degC. Explicitly enable
+outputs before Run experiment.</p>
+<ol type="1">
+<li>Start the simulation and select this project/profile. Confirm
+connected, fresh SIM data and its initial condition.</li>
+<li>Click <strong>Enable outputs → Run experiment</strong>. The project
+never enables outputs on your behalf. It sends each phase’s settings,
+waits for acknowledgement and records unique source samples.</li>
+<li>Observe the phases below without changing manual controls. Compare
+the curve, units, phase state and numerical observations.</li>
+<li>A terminal <strong>COMPLETED</strong> state requires disabled
+outputs and a new STOP acknowledgement. A fault/cancel enters
+<strong>STOPPING</strong>, then <strong>FAILED</strong> or
+<strong>CANCELLED</strong> after confirmation. Save the actual terminal
+or partial state.</li>
+<li>Click <strong>Save experiment → Open report</strong> and find this
+project’s phase table, CSV, SVG and integrity manifest.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Named PV suffix and request</th>
+<th>Hold QUICK FULL in s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Record ambient baseline</td>
+<td><code>SETPOINT:CMD</code>=22 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>2 / 5</td>
+</tr>
+<tr class="even">
+<td>2 Step to 40 degC</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+<tr class="odd">
+<td>3 Apply cooling disturbance</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=-0.3
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="even">
+<td>4 Remove cooling disturbance</td>
+<td><code>SETPOINT:CMD</code>=40 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>12 / 60</td>
+</tr>
+<tr class="odd">
+<td>5 Lower setpoint to 30 degC</td>
+<td><code>SETPOINT:CMD</code>=30 degC; <code>DISTURBANCE:CMD</code>=0
+degC/s; <code>KP:CMD</code>=8 %/degC; <code>KI:CMD</code>=0.6
+%/(degC*s)</td>
+<td>15 / 60</td>
+</tr>
+</tbody>
+</table>
+<p>FULL holds each response for 60 s: the 40 degC equilibrium uses about
+36% heater; -0.3 degC/s cooling needs about 51%; removing it returns
+toward 36%; 30 degC uses about 16%. QUICK records transient responses
+and does not claim equilibrium.</p>
+<p>PV prefix is <code>TRAIN:SIM:LAB:THERMAL:</code>. The following
+suffixes are the recorded observables.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>PV suffix</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accepted setpoint</td>
+<td><code>SETPOINT:ACK</code></td>
+<td>degC</td>
+</tr>
+<tr class="even">
+<td>Temperature</td>
+<td><code>TEMP:RB</code></td>
+<td>degC</td>
+</tr>
+<tr class="odd">
+<td>Heater output</td>
+<td><code>HEATER:RB</code></td>
+<td>%</td>
+</tr>
+<tr class="even">
+<td>Temperature error</td>
+<td><code>ERROR:RB</code></td>
+<td>degC</td>
+</tr>
+</tbody>
+</table>
+<p>Start a new model near 22 degC. The plant only heats; a lower
+setpoint uses passive cooling. With heater effort
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+in percent and disturbance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+in degC/s, the continuous model represented by the exact discrete update
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mn>22</mn></mrow><mn>25</mn></mfrac><mo>+</mo><mn>2</mn><mfrac><mi>u</mi><mn>100</mn></mfrac><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mo>clip</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mi>P</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>J</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dT}{dt}=-\frac{T-22}{25}+2\frac{u}{100}+d,\qquad u=\operatorname{clip}(K_p(SP-T)+J,0,100).</annotation></semantics></math></p>
+<p>PI integral
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+updates only when unsaturated or when the error drives inward, with
+bounds 0 to 100 percent. At equilibrium
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>22</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>50</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">u=2(T-22)-50d</annotation></semantics></math>
+percent: 40 degC needs 36%; adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>−</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">d=-0.3</annotation></semantics></math>
+needs 51%, a 15 percentage-point increase; 30 degC needs 16%. QUICK’s
+transient trace is not an equilibrium test.</p>
+<p>Ambient 22 degC, time constant 25 s, full-heater gain 2 degC/s,
+heater only (no active cooling), setpoint 22..65 degC; disturbance
+-0.5..0.5 degC/s. Temperature is clipped to -20..90 degC as a simulation
+bound. PI defaults Kp=8 percent/degC, Ki=0.6 percent/(degC*s). No tuning
+or safety claim applies to hardware.</p>
+<p>Synthetic readbacks from Studio’s localhost CA worker; no physical
+device validation. The controller itself receives snapshots and does not
+create a transport.</p>
+<!-- PROJECTS END -->
+<h2 id="save-and-interpret-the-complete-result">Save and interpret the
+complete result</h2>
+<p>Save before changing the project or restarting the simulation. Always
+use the exact directory displayed by Studio under
+<code>outputs/studio-&lt;project-id&gt;-YYYYMMDD-HHMMSS-microseconds/</code>.
+Keep the whole folder together so its configuration, recorded samples,
+command/event records, phase summary, plots and integrity hashes remain
+associated.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Saved file</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project-report.html</code></td>
+<td>Main Studio report opened by Open report</td>
+</tr>
+<tr class="even">
+<td><code>project-results.json</code></td>
+<td>Project state, profile, phase observations and stop
+confirmation</td>
+</tr>
+<tr class="odd">
+<td><code>project-points.csv</code></td>
+<td>Phase or plateau sample means and actual final values</td>
+</tr>
+<tr class="even">
+<td><code>project-trace.csv</code></td>
+<td>Full unique source samples with time, quality and units</td>
+</tr>
+<tr class="odd">
+<td><code>project-trend.svg</code></td>
+<td>Editable plots derived from recorded samples</td>
+</tr>
+<tr class="even">
+<td><code>project-events.jsonl</code></td>
+<td>Project transition and failure events</td>
+</tr>
+<tr class="odd">
+<td><code>project-manifest.json</code></td>
+<td>Derived file hashes bound to the raw bundle manifest and project
+definition</td>
+</tr>
+<tr class="even">
+<td><code>manifest.json</code> and <code>report.html</code></td>
+<td>Raw bundle integrity manifest and general scalar report</td>
+</tr>
+</tbody>
+</table>
+<p>CSV supports numerical inspection and SVG supports editable plots.
+Retain the raw JSONL files and their manifest alongside these derived
+project files.</p>
+<p>Record project ID, QUICK or FULL profile, actual initial values,
+completed phases, duration, quality and final status. Reported plateau
+means must come from recorded simulator samples after the phase’s
+settling/hold conditions; nominal setpoints are not measured plateaus. A
+cancelled, failed or stopped partial run must retain that state in its
+report.</p>
+<p>A completed sequence may stop outputs before saving. Its final
+voltage, heater, pump or valve acknowledgement can therefore be zero.
+Compare the earlier phase samples, recorded ranges and phase results,
+not only the final card. Stopped thermal models retain temperature and
+cool passively; STOP does not instantly reset them to 22 degC.</p>
+<p>Use <strong>Reopen</strong> to inspect a previous result. Reopening
+must not enable outputs, run a sequence, or replay commands. Read-only
+records cannot be saved as if they were new live experiments. Start a
+new simulation for a new experiment. Keep the original result
+unchanged.</p>
+<h2 id="troubleshoot-one-failure-at-a-time">Troubleshoot one failure at
+a time</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Next action and expected recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No window</td>
+<td>Run the exact interpreter command above and retain Terminal error
+text; confirm current folder and imports</td>
+</tr>
+<tr class="even">
+<td>Address already in use</td>
+<td>Close the laboratory instance you started; one owner is allowed on
+6074/6075. Do not kill an unidentified process</td>
+</tr>
+<tr class="odd">
+<td>Disconnected or stale source</td>
+<td>Preserve the failure text, STOP all, check the connection and
+restart the owned simulation; re-enable explicitly</td>
+</tr>
+<tr class="even">
+<td>Run refuses to start</td>
+<td>Read the initial-state condition, output permission, profile and
+quality; thermal projects need a fresh ambient start</td>
+</tr>
+<tr class="odd">
+<td>Request differs from readback</td>
+<td>Check ACK, units, current limit, ramp rate and elapsed phase time; a
+supply in CC can correctly read below the voltage request</td>
+</tr>
+<tr class="even">
+<td>A phase times out</td>
+<td>Save the failed/partial record, inspect its command acknowledgement
+and source samples, then stop and retry from documented initial
+conditions</td>
+</tr>
+<tr class="odd">
+<td>Save fails</td>
+<td>Check mounted PSSD, writable directory and free space; retain the
+error and retry to a new directory</td>
+</tr>
+<tr class="even">
+<td>Report does not open</td>
+<td>Use the displayed saved directory in Finder and open
+<code>project-report.html</code>; the raw scalar report is
+<code>report.html</code>. Do not assume a missing report was saved</td>
+</tr>
+<tr class="odd">
+<td>Chinese glyphs missing in an export</td>
+<td>Use the project’s font configuration and bundled renderer; preserve
+the failed render and review the new file’s final pages</td>
+</tr>
+</tbody>
+</table>
+<p>Do not clear an injected fault and assume that old requests should
+replay. The recovery path leaves outputs disabled until explicit enable.
+Do not replace a failure with an unqualified PASS because a later
+independent run succeeded.</p>
+<h2 id="reproduce-and-change-the-program">Reproduce and change the
+program</h2>
+<p>Keep edits inside a later named release copy. Read this release’s
+README, handoff, output index, project definitions, and validation
+records first. Change a project phase in <code>projects.py</code>, a
+numerical process in <code>lab_models.py</code>, or the Studio interface
+in <code>studio.py</code> according to the behavior you intend to
+change. Keep case-specific kit recipes and the earlier first lesson
+intact.</p>
+<p>Use the project runtime for software tests:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span></code></pre></div>
+<p>Model tests, offline Qt/fake-client tests, actual localhost CA
+checks, visible GUI workflows, fresh-user timing and physical acceptance
+are separate evidence classes. Re-run affected checks after changing
+source, then repeat the complete saved experiment and read-only reopen.
+Preserve failure receipts, source hashes, exact commands, outputs and
+limitations. Update the release README, output index and handoff.</p>
+<p>To rebuild only these new manual editions on the configured owner
+machine:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_studio_manuals.py</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> tools/build_studio_manuals.py <span class="at">--render</span> <span class="at">--dpi</span> 96</span></code></pre></div>
+<p>The builder uses the configured Codex document Python/Node
+dependencies, installed Pandoc and XeLaTeX, existing macOS fonts and the
+preserved project renderer. It does not install those authoring
+dependencies or start an IOC. Rendered PNGs and build logs stay under
+<code>evidence/studio-manuals/</code>. <code>BUILD.json</code> binds the
+manual bytes to source hashes; an explicit visual review of the latest
+PDF and Word page images is required before claiming layout acceptance.
+The new exports do not replace the earlier handbook editions.</p>
+<h2 id="prepare-a-separately-verified-physical-experiment">Prepare a
+separately verified physical experiment</h2>
+<p>Studio currently supplies synthetic process models. Before adding a
+physical backend, complete a device-specific commissioning record and
+approve its measured limits. Keep physical mode and PV prefixes separate
+from simulation, preserve one connection owner, and begin with a
+verified low-energy input/output pair.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Required fact or test</th>
+<th>Current status and required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Device manufacturer model revision serial</td>
+<td>UNVERIFIED; record label photographs and exact manuals</td>
+</tr>
+<tr class="even">
+<td>Supply and logic levels protective limits</td>
+<td>UNVERIFIED; verify specifications and measure before connection</td>
+</tr>
+<tr class="odd">
+<td>Connector pin and signal direction</td>
+<td>UNVERIFIED; create an exact-model drawing and wire table; no pins
+are inferred here</td>
+</tr>
+<tr class="even">
+<td>Driver stages grounds isolation interlocks</td>
+<td>UNVERIFIED; review actual circuit and fail-safe behavior</td>
+</tr>
+<tr class="odd">
+<td>WAGO controller ordered terminals process image</td>
+<td>UNVERIFIED; establish register numbering, signedness, scale and
+bit/word order for that stack</td>
+</tr>
+<tr class="even">
+<td>I2C SPI UART bus addresses and conflicts</td>
+<td>UNVERIFIED; inventory every connected device and allocate
+resources</td>
+</tr>
+<tr class="odd">
+<td>Readback meaning and calibration</td>
+<td>UNVERIFIED; distinguish device echo from independent measured
+feedback</td>
+</tr>
+<tr class="even">
+<td>STOP timeout disconnect restart behavior</td>
+<td>UNVERIFIED; observe actual safe states with the operator and retain
+measurements</td>
+</tr>
+</tbody>
+</table>
+<p>The software connection diagrams above cannot authorize wiring or
+establish a safety, medical or high-voltage capability. Archive the
+physical acceptance record separately from simulator runs. The <a
+href="../../site/more-examples_en.html">41 kit practice guides</a>
+remain available for further virtual lessons; use their source-case
+references only after checking exact physical identities.</p>
+</body>
+</html>

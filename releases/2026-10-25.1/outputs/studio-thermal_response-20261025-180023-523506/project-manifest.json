@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "state": "complete",
+  "kind": "derived_project_export",
+  "project_id": "thermal_response",
+  "project_state": "COMPLETED",
+  "base_manifest_sha256": "e64ff54979b918eee27711500b84ee12cd3f0b52988a9dbf42db192b430bebf1",
+  "base_files": {
+    "config.json": "7afeb5ac8d64c59111ce90dd8c7d45eac64b566dd5fbef87d48cc535f578b83e",
+    "scalars.jsonl": "60a876bc19bac94c75bff412fecd7666cb419cfd499b0499410c67c43e7d7b72",
+    "commands.jsonl": "4a1a9c17a5ccf3dee61b4d884e56d249a91f9fbc920e9c547ec830c1896b59f0",
+    "events.jsonl": "960f7acb375e8fafd4a34c829d98f70c7070ace69ea6c50d599254d75362d838"
+  },
+  "base_source_hashes": {
+    "epics_lab/__init__.py": "8d9d67e9f860a484d1451a68442a38c93e44c41db0bb6f20f8b5dd86c85e045f",
+    "epics_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360",
+    "epics_lab/catalogue.py": "ad71891ba5e952d763c1229f9b661b4dfe8e6b38226e38b06facf1f8b92649a8",
+    "epics_lab/cli.py": "87a97ea2507413174cd58b36a29f5a721741d2811be62d164ea3aa135641ffc0",
+    "epics_lab/client.py": "e6637e63d5804381750ddd5c672bd7556c8b0cc3a17eb8a582ecce6936e7f4c2",
+    "epics_lab/config.py": "7f0156d2f173ce9ade2ca4302e925a645ad188a87bdc40dac121f57ae337e413",
+    "epics_lab/ioc.py": "9c8d8682e848d01d0ea3e8be48c42ab9eeeae51b94bcbda3f0a4e183e0708843",
+    "epics_lab/journal.py": "dc7adf34203fb62f5bcdf876f4eb80cc24befe6eac43497a6496597b98545890",
+    "epics_lab/lab_client.py": "7a4cd0ff06bc8619199fcbde60c8647245a5a36a9dc1fff02bfe74abeb065f65",
+    "epics_lab/lab_ioc.py": "1a2e72eae9ff714bff3480d60a87b4a0eb5cf0f40939561bf22c2260e4f763c6",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/lab_ui.py": "e5e0772d1e8e89d568a122157c6a9af3c9f7134892546583cee5aeb1625f7d70",
+    "epics_lab/model.py": "1c387ac6585df50fa3c60dd90b6e5b4f5292d37e04fab2926808f4d62df757c4",
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/recipes.py": "9c4b8de2486a4fb3e50970c302cfaab64b7d2171ce665bab7b6e30aaa9841a12",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a",
+    "epics_lab/studio.py": "591d9f1db23a4d0416d8353a01ebc1e805d4c62d4a44291af5cf85708b512d53",
+    "epics_lab/ui.py": "461d1c08e3c8b3ed4857f6c959e7206adf8849a4b7ac7181cd2c7399f906863d",
+    "epics_lab/workbench.py": "2fcfb83d2c715dd9fc3b450a2ca554a7a27698cf22aa1cf3c15f0e9243d70536"
+  },
+  "definition": {
+    "id": "thermal_response",
+    "family": "THERMAL",
+    "title_en": "Thermal step, cooling disturbance and recovery",
+    "title_zh": "\u6e29\u5ea6\u9636\u8dc3\u3001\u51b7\u5374\u6270\u52a8\u4e0e\u6062\u590d",
+    "purpose_en": "Record temperature, setpoint and heater response, compare cooling disturbance, then lower the setpoint using passive cooling.",
+    "purpose_zh": "\u8bb0\u5f55\u6e29\u5ea6\u3001\u8bbe\u5b9a\u503c\u548c\u52a0\u70ed\u54cd\u5e94\uff0c\u6bd4\u8f83\u51b7\u5374\u6270\u52a8\uff0c\u7136\u540e\u901a\u8fc7\u88ab\u52a8\u51b7\u5374\u964d\u4f4e\u6e29\u5ea6\u3002",
+    "initial_conditions_en": "Restart the simulation before this project: starting temperature must be 21.5..22.5 degC. Explicitly enable outputs before Run experiment.",
+    "initial_conditions_zh": "\u5f00\u59cb\u524d\u91cd\u542f\u6a21\u62df\uff1a\u8d77\u59cb\u6e29\u5ea6\u9700\u4e3a 21.5..22.5 degC\u3002\u70b9\u51fb\u8fd0\u884c\u5b9e\u9a8c\u524d\u5fc5\u987b\u660e\u786e\u542f\u7528\u8f93\u51fa\u3002",
+    "initial_gate": {
+      "suffix": "TEMP:RB",
+      "limits": [
+        21.5,
+        22.5
+      ]
+    },
+    "expected_en": "FULL holds each response for 60 s: the 40 degC equilibrium uses about 36% heater; -0.3 degC/s cooling needs about 51%; removing it returns toward 36%; 30 degC uses about 16%. QUICK records transient responses and does not claim equilibrium.",
+    "expected_zh": "FULL \u6bcf\u6bb5\u54cd\u5e94\u4fdd\u6301 60 s\uff1a40 degC \u5e73\u8861\u7ea6\u9700 36% \u52a0\u70ed\uff1b-0.3 degC/s \u51b7\u5374\u7ea6\u9700 51%\uff1b\u6e05\u9664\u6270\u52a8\u540e\u56de\u5230\u7ea6 36%\uff1b30 degC \u7ea6\u9700 16%\u3002QUICK \u8bb0\u5f55\u77ac\u6001\uff0c\u4e0d\u58f0\u79f0\u8fbe\u5230\u5e73\u8861\u3002",
+    "observables": [
+      {
+        "suffix": "SETPOINT:ACK",
+        "unit": "degC",
+        "label_en": "Accepted setpoint",
+        "label_zh": "\u5df2\u63a5\u53d7\u8bbe\u5b9a\u503c"
+      },
+      {
+        "suffix": "TEMP:RB",
+        "unit": "degC",
+        "label_en": "Temperature",
+        "label_zh": "\u6e29\u5ea6"
+      },
+      {
+        "suffix": "HEATER:RB",
+        "unit": "%",
+        "label_en": "Heater output",
+        "label_zh": "\u52a0\u70ed\u8f93\u51fa"
+      },
+      {
+        "suffix": "ERROR:RB",
+        "unit": "degC",
+        "label_en": "Temperature error",
+        "label_zh": "\u6e29\u5ea6\u8bef\u5dee"
+      }
+    ],
+    "plot_kind": "thermal",
+    "phases": [
+      {
+        "id": "baseline",
+        "title_en": "Record ambient baseline",
+        "title_zh": "\u8bb0\u5f55\u73af\u5883\u57fa\u7ebf",
+        "commands": {
+          "SETPOINT:CMD": 22.0,
+          "DISTURBANCE:CMD": 0.0,
+          "KP:CMD": 8.0,
+          "KI:CMD": 0.6
+        },
+        "hold_s": {
+          "QUICK": 2.0,
+          "FULL": 5.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "heat40",
+        "title_en": "Step to 40 degC",
+        "title_zh": "\u9636\u8dc3\u81f3 40 degC",
+        "commands": {
+          "SETPOINT:CMD": 40.0,
+          "DISTURBANCE:CMD": 0.0,
+          "KP:CMD": 8.0,
+          "KI:CMD": 0.6
+        },
+        "hold_s": {
+          "QUICK": 15.0,
+          "FULL": 60.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "cooling",
+        "title_en": "Apply cooling disturbance",
+        "title_zh": "\u65bd\u52a0\u51b7\u5374\u6270\u52a8",
+        "commands": {
+          "SETPOINT:CMD": 40.0,
+          "DISTURBANCE:CMD": -0.3,
+          "KP:CMD": 8.0,
+          "KI:CMD": 0.6
+        },
+        "hold_s": {
+          "QUICK": 12.0,
+          "FULL": 60.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "recover",
+        "title_en": "Remove cooling disturbance",
+        "title_zh": "\u6e05\u9664\u51b7\u5374\u6270\u52a8",
+        "commands": {
+          "SETPOINT:CMD": 40.0,
+          "DISTURBANCE:CMD": 0.0,
+          "KP:CMD": 8.0,
+          "KI:CMD": 0.6
+        },
+        "hold_s": {
+          "QUICK": 12.0,
+          "FULL": 60.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      },
+      {
+        "id": "cool30",
+        "title_en": "Lower setpoint to 30 degC",
+        "title_zh": "\u8bbe\u5b9a\u503c\u964d\u81f3 30 degC",
+        "commands": {
+          "SETPOINT:CMD": 30.0,
+          "DISTURBANCE:CMD": 0.0,
+          "KP:CMD": 8.0,
+          "KI:CMD": 0.6
+        },
+        "hold_s": {
+          "QUICK": 15.0,
+          "FULL": 60.0
+        },
+        "plateau": false,
+        "minimum_samples": 3
+      }
+    ],
+    "profiles": {
+      "QUICK": {
+        "nominal_hold_s": 56.0,
+        "ack_timeout_s": 5.0,
+        "settle_timeout_s": 10.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      },
+      "FULL": {
+        "nominal_hold_s": 245.0,
+        "ack_timeout_s": 10.0,
+        "settle_timeout_s": 20.0,
+        "stop_timeout_s": 5.0,
+        "max_snapshot_age_s": 3.0,
+        "quick_note_en": "Shorter observation only; unchanged plant equations and controller gains.",
+        "quick_note_zh": "\u4ec5\u7f29\u77ed\u89c2\u5bdf\u65f6\u95f4\uff1b\u8fc7\u7a0b\u65b9\u7a0b\u4e0e\u63a7\u5236\u5668\u589e\u76ca\u4fdd\u6301\u4e0d\u53d8\u3002"
+      }
+    },
+    "model": {
+      "title_en": "Temperature controller",
+      "title_zh": "\u6e29\u5ea6\u63a7\u5236\u5668",
+      "readback": "TEMP:RB",
+      "unit": "degC",
+      "equation": "e=SP-T; u=clip(Kp*e+integral,0,100) percent; integral+=Ki*e*dt only when unsaturated or error drives inward, bounded 0..100; Tnext=22+(T-22)*exp(-dt/25)+(2*u/100+disturbance)*25*(1-exp(-dt/25)).",
+      "assumptions_en": "Ambient 22 degC, time constant 25 s, full-heater gain 2 degC/s, heater only (no active cooling), setpoint 22..65 degC; disturbance -0.5..0.5 degC/s. Temperature is clipped to -20..90 degC as a simulation bound. PI defaults Kp=8 percent/degC, Ki=0.6 percent/(degC*s). No tuning or safety claim applies to hardware.",
+      "assumptions_zh": "\u73af\u5883 22 degC\u3001\u65f6\u95f4\u5e38\u6570 25 s\u3001\u6ee1\u529f\u7387\u5347\u6e29\u9879 2 degC/s\u3001\u4ec5\u52a0\u70ed\u65e0\u4e3b\u52a8\u5236\u51b7\uff1b\u8bbe\u5b9a\u503c 22..65 degC\uff0c\u6270\u52a8 -0.5..0.5 degC/s\u3002\u6a21\u62df\u6e29\u5ea6\u754c\u9650 -20..90 degC\u3002PI \u9ed8\u8ba4 Kp=8 percent/degC\uff0cKi=0.6 percent/(degC*s)\u3002\u4e0d\u4f5c\u4e3a\u5b9e\u7269\u6574\u5b9a\u6216\u5b89\u5168\u7ed3\u8bba\u3002",
+      "reuse": "New deterministic teaching plant; existing kit temperature model remains unchanged",
+      "controls": [
+        "SETPOINT:CMD",
+        "DISTURBANCE:CMD",
+        "KP:CMD",
+        "KI:CMD"
+      ],
+      "readbacks": [
+        "SETPOINT:ACK",
+        "TEMP:RB",
+        "HEATER:RB",
+        "ERROR:RB",
+        "INTEGRAL:RB"
+      ]
+    },
+    "evidence_boundary_en": "Synthetic readbacks from Studio's localhost CA worker; no physical device validation. The controller itself receives snapshots and does not create a transport.",
+    "evidence_boundary_zh": "\u6765\u81ea Studio \u672c\u673a CA \u5ba2\u6237\u7aef\u7684\u5408\u6210\u8bfb\u56de\uff1b\u672a\u9a8c\u8bc1\u5b9e\u7269\u3002\u63a7\u5236\u5668\u53ea\u63a5\u6536\u5feb\u7167\uff0c\u4e0d\u521b\u5efa\u901a\u4fe1\u8fde\u63a5\u3002",
+    "run_state": "COMPLETED"
+  },
+  "definition_sha256": "5a479572dddd5b2fa43f9fe74636c05bb6f8a80115f2d759705795cdd99e12a2",
+  "source_sha256": {
+    "epics_lab/projects.py": "67f829dfc2eddcd7a373e915bed6aafb04d4da1be453e9a9143c825ac4735a09",
+    "epics_lab/lab_models.py": "144a73d6c542da9348c9947e6d2cdd9208b54f4f6f48cb3937192bdcd02b9f7f",
+    "epics_lab/recording.py": "046da34aa2de11578c976a360c03982503d7facf6aa2ee22e258f0b286faff8a"
+  },
+  "files": {
+    "project-results.json": "86ec3fd03fc442dce768df2a5e44a7d04a9f0d22c5182fa38d270d20eba074c7",
+    "project-events.jsonl": "b118c31667a168b52d05cd8b9cd495c15637d602ac60def61a812d851b8d675b",
+    "project-points.csv": "5748bfc9037ee92e9585a6a70a33a2710ac31a40015cb4e53637760f34f0390b",
+    "project-trace.csv": "42ab3cbbcdc55a686d4f33e5dfbfff603a9d7dfcc62682153d20acc75aae5e2c",
+    "project-trend.svg": "e37dcf8cc6aa070cca7c607cd10a6d4c684d6f4b911ccf332106b549b5de32cf",
+    "project-report.html": "e4562de4cb70446da081c811bd9e46f3d0f2a43b9012f66f04ff3d8f2ffb7046"
+  },
+  "created_utc": "2026-10-25T16:00:24.122101+00:00",
+  "physical_hardware": "unverified_not_used",
+  "source_binding_sha256": "ea0d5da5aeadab24a2ae4063bbce5e72b9bb379919ea0e05ff6b8fdb0ec2412b"
+}

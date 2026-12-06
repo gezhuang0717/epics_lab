@@ -1,0 +1,55 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/WAGO_analog_IO.template"{ pattern
+{P     ,   R,     PORT_AO, OFFSET_AO, BITS_AO,     PORT_AI, OFFSET_AI, BITS_AI, PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF}
+{SWYard, KickerL     ,  SWYard_AO, 0,     15,     SWYard_AI,       0,      15,       0,       0,    0,  5000,      0,  5000}
+{SWYard, KickerR     ,  SWYard_AO, 1,     15,     SWYard_AI,       1,      15,       0,       0,    0,  5000,      0,  5000}
+{SWYard, DL-         ,  SWYard_AO, 2,     15,     SWYard_AI,       2,      15,       0,       0,    0,  3000,      0,  3000}
+{SWYard, DL+         ,  SWYard_AO, 3,     15,     SWYard_AI,       3,      15,       0,       0,    0,  3000,      0,  3000}
+{SWYard, DR-         ,  SWYard_AO, 4,     15,     SWYard_AI,       4,      15,       0,       0,    0,  3000,      0,  3000}
+{SWYard, DR+         ,  SWYard_AO, 5,     15,     SWYard_AI,       5,      15,       0,       0,    0,  3000,      0,  3000}
+                                          
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                               
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+                                                                                                                             
+{SWYard, STN1X       ,  SWYard_AO,22,     15,     SWYard_AI,      22,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, STN1Y       ,  SWYard_AO,23,     15,     SWYard_AI,      23,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, QN1A-       ,  SWYard_AO,24,     15,     SWYard_AI,      24,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, QN1A+       ,  SWYard_AO,25,     15,     SWYard_AI,      25,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, QN1B-       ,  SWYard_AO,26,     15,     SWYard_AI,      26,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, QN1B+       ,  SWYard_AO,27,     15,     SWYard_AI,      27,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, STN2X       ,  SWYard_AO,28,     15,     SWYard_AI,      28,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, STN2Y       ,  SWYard_AO,29,     15,     SWYard_AI,      29,      15,       0,       0,    0,  1000,      0,  1000}
+
+{SWYard, STY1X       ,  SWYard_AO,32,     15,     SWYard_AI,      36,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, STY1Y       ,  SWYard_AO,33,     15,     SWYard_AI,      37,      15,       0,       0,    0,  1000,      0,  1000}
+{SWYard, FocY1       ,  SWYard_AO,34,     15,     SWYard_AI,      38,      15,       0,       0,    0, 15000,      0, 15000}
+
+                                                                                                                             
+}
+
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bo_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV}
+                                                              
+                                                              
+                                                              
+                                                              
+{SWYard, STN1X:Polarity, SWYard_DO, 4, "left", "right", 0, 0}
+{SWYard, STN1Y:Polarity, SWYard_DO, 5, "up", "down", 0, 0}
+{SWYard, STN2X:Polarity, SWYard_DO, 6, "left", "right", 0, 0}
+{SWYard, STN2Y:Polarity, SWYard_DO, 7, "up", "down", 0, 0}
+{SWYard, STY1X:Polarity, SWYard_DO, 8, "left", "right", 0, 0}
+{SWYard, STY1Y:Polarity, SWYard_DO, 9, "up", "down", 0, 0}
+}

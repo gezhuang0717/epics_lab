@@ -1,0 +1,9 @@
+# Changes from source
+
+This release translates source lesson requirements into synthetic backends rather than patching or running the vendor notebooks. It replaces blocking loops with bounded sampling and commands, keeps RTC writes behind explicit apply, validates malformed temperature/RFID input, distinguishes acknowledgement from measurement and isolates repeated source GPIO assignments in independent virtual devices.
+
+Regression checks cover invalid finite/range values, inactive startup, debounce, ADC endpoints, malformed/CRC data, finite motion, timed outputs during frozen sampling, delayed-command sequence fencing, reconnect/restart without rearming, configuration schemas, bundle hashes/symlinks and worker cancellation. The original cleanup-variable mistakes cannot occur through importing those notebooks because they are never imported. This does not certify repaired physical GPIO/helper code; physical adapters remain unimplemented.
+
+The source MAX30120 filename is represented by the statically observed MAX30102 helper identity, and case 40 is represented as two HT16K33 16x8 backpacks. Physical module identities are still unverified. Case 41 has explicit low/high bounds and synthetic band indication. The repair register in planning revision 2026-10-23.1 preserves all 22 original findings and their physical follow-up gates.
+
+Validation found and corrected old-command acknowledgement overwrite, output expiry bypass during frozen acquisition, missing configuration/bundle schema checks, incomplete integrity maps, symlink escapes, uncancelled worker polls, startup timer races, synchronous per-write disk logging and slow sequential bulk recording. Document review found and corrected long code/hash wrapping, unstable PDF contents pagination, empty Word contents field and renderer CJK font discovery. Earlier failed receipts and renders remain available.

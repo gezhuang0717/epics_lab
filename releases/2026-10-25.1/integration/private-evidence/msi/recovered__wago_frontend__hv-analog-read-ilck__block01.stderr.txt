@@ -1,0 +1,14 @@
+macLib: macro EPICS_BASE is undefined (expanding string $(EPICS_BASE)/db/asynRecord.db)
+msi: No template file
+Usage: msi [options] [template]
+  stdin is used if neither template nor substitution file is given
+  options:
+    -h        Print this help message
+    -D        Output file dependencies, not substitutions
+    -V        Undefined macros generate an error
+    -g        All macros have global scope
+    -o<FILE>  Send output to <FILE>
+    -I<DIR>   Add <DIR> to include file search path
+    -M<SUBST> Add <SUBST> to (global) macro definitions
+              (<SUBST> takes the form VAR=VALUE,...)
+    -S<FILE>  Expand the substitutions in FILE

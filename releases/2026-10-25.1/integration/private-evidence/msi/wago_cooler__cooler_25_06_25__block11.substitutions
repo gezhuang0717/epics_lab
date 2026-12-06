@@ -1,0 +1,4 @@
+file "../global_wago_templates/bi_bit.template" { pattern
+{P,                                    R,                  PORT,OFFSET,   ZNAM,         ONAM,       ZSV,        OSV,       SCAN}
+{Cooler:Cage,         Status,    valves_fcs_etc1_DI,     2,  "Open",   "Secured",     MINOR,   NO_ALARM, "1 second"}
+}

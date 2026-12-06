@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WAGO MR-TOF I/O、Spellman 模拟控制、温度和继电器选择</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:950px;margin:2rem auto;padding:1rem;color:#182931;background:white;font:17px/1.65 'Times New Roman','Songti SC',serif}h1,h2,h3,h4{color:black;line-height:1.3}h1{font-size:2rem}a{color:#15566b}img,svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4f6f7}code{overflow-wrap:anywhere;font-size:.88em}table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:.9em}th,td{border:1px solid #ccd5d9;padding:.45rem;text-align:left;vertical-align:top}th{background:#edf2f4}nav{padding:1rem;background:#f7f9fa}@media print{body{max-width:none;margin:0;font-size:11pt}nav{break-after:page}table{display:table}a{color:inherit}pre{white-space:pre-wrap}}</style></head>
+<body><nav aria-label="Manual navigation"><a id="language-switch" href="server-wago_mrtof_EN.html">English</a> · <a href="../../site/manuals_zh.html">手册目录</a></nav>
+<header id="title-block-header">
+<h1 class="title">WAGO MR-TOF I/O、Spellman
+模拟控制、温度和继电器选择</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#此集成用于什么" id="toc-此集成用于什么">此集成用于什么</a></li>
+<li><a href="#先获得一个有用结果" id="toc-先获得一个有用结果">先获得一个有用结果</a></li>
+<li><a href="#入口文件和依赖" id="toc-入口文件和依赖">入口文件和依赖</a></li>
+<li><a href="#完整本地源文件列表" id="toc-完整本地源文件列表">完整本地源文件列表</a></li>
+<li><a href="#设备特定解释与修复" id="toc-设备特定解释与修复">设备特定解释与修复</a></li>
+<li><a href="#已就绪缺少或恢复的内容" id="toc-已就绪缺少或恢复的内容">已就绪、缺少或恢复的内容</a></li>
+<li><a href="#设备身份和连接图" id="toc-设备身份和连接图">设备身份和连接图</a></li>
+<li><a href="#观察到的modbus映射不是已批准映射" id="toc-观察到的modbus映射不是已批准映射">观察到的Modbus映射，不是已批准映射</a></li>
+<li><a href="#从零开始构建与离线检查" id="toc-从零开始构建与离线检查">从零开始构建与离线检查</a></li>
+<li><a href="#实物调试验收" id="toc-实物调试验收">实物调试验收</a></li>
+<li><a href="#排障及完成边界" id="toc-排障及完成边界">排障及完成边界</a></li>
+<li><a href="#来源与更新记录" id="toc-来源与更新记录">来源与更新记录</a></li>
+</ul>
+</nav>
+<p>Manual edition 2026-10-25.1.
+本版为源审查后的未来集成指南。实际隔离测试、导出页面审查和实物调试属于不同证据类别。</p>
+<h1 id="此集成用于什么">此集成用于什么</h1>
+<p>把MR-TOF WAGO
+I/O、Spellman模拟比例、温度和继电器选择定义复用为未来适配器规范。</p>
+<p>目标命名空间为 <code>TRAIN:SIM:LEGACY:WAGO_MRTOF:</code>.
+替换命名空间用于未来夹具，不表示该族IOC已实现。</p>
+<h1 id="先获得一个有用结果">先获得一个有用结果</h1>
+<p>使用本版本 <code>Start_Lab_Studio.command</code>
+打开模拟器，运行相关电源/真空/温度项目并打开保存报告，再运行下方静态/宏检查。在实物适配器受关卡限制时，先得到可重复学习结果。</p>
+<p><a href="future-installation_ZH.html">从零开始EPICS安装</a> · <a href="purchasing_ZH.html">设备及供应商指南</a></p>
+<h1 id="入口文件和依赖">入口文件和依赖</h1>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>源码观察值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文件</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>直接记录定义</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>含历史版本的替换行</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>接口</td>
+<td>Modbus TCP</td>
+</tr>
+<tr class="odd">
+<td>所需依赖</td>
+<td>EPICS Base; asyn; modbus</td>
+</tr>
+<tr class="even">
+<td>当前实物证据</td>
+<td>未进行</td>
+</tr>
+</tbody>
+</table>
+<p>只作文字检查，勿执行下列入口：</p>
+<ul>
+<li><code>wago_mrtof/st_original.cmd</code></li>
+<li><code>wago_mrtof/st_wago_mrtof.cmd</code></li>
+</ul>
+<h1 id="完整本地源文件列表">完整本地源文件列表</h1>
+<p>路径相对于指定epics-servers-main源目录。完整哈希见清单，以下短前缀便于比对。源许可证尚未确认，本指南不分发原始旧源码。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>SHA-256 前缀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>wago_mrtof/alias.db</td>
+<td>06844fb9c686781c</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/commands_used_to_start_epics.txt</td>
+<td>e09cb9457731fe36</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/WAGO_analog_IO.template</td>
+<td>f08bc7aec5552993</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai.template</td>
+<td>b5fb6cac3794324f</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aiFloat64.template</td>
+<td>05d948cced715e53</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai_average.template</td>
+<td>b34fb8b4b08d42d3</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/ai_rawvalue.template</td>
+<td>d06069d47bbd96c9</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ai_smooth.template</td>
+<td>60995b6c4e013b26</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/ai_smooth_linear_conversion.template</td>
+<td>fa4267f74c40c8eb</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/ao.template</td>
+<td>66d808731afec513</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aoFloat64.template</td>
+<td>f8bc1a23d1032ecb</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/aoOffline.template</td>
+<td>89356c9641883269</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/aoOfflineIL.template</td>
+<td>687ace7817ab02af</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/asynRecord.template</td>
+<td>294e934f65baec29</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bi_bit.template</td>
+<td>c3f8c825952e9302</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bi_word.template</td>
+<td>9e95ea1e73293e41</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/boOffline.template</td>
+<td>5e97fcfa9d1ac5a6</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bo_bit.template</td>
+<td>167b8191380d20c0</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bo_bit_with_HIGH.template</td>
+<td>b4135c848937ffe9</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/bo_enable.template</td>
+<td>ac965fcacfd4b6a8</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/bo_word.template</td>
+<td>517534a711c28ad5</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcPressure.template</td>
+<td>45b840e86d53cb85</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcPressureCapacitive.template</td>
+<td>47b9c1c8332edec6</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcPressureHighPressureHe.template</td>
+<td>712bda14a04e9db6</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcoutInitOnOffOffline.template</td>
+<td>c09e33a21bbdb4b3</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/calcoutInitValueOffline.template</td>
+<td>4a3faf29ff598b96</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/calcoutOffline.template</td>
+<td>0a744ab32e1e3509</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/dfanoutOffline.template</td>
+<td>fbe17089ae82b65e</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/fanoutOffline.template</td>
+<td>0d4ab9eb215b805a</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/intarray_in.template</td>
+<td>b26106162b9b5267</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/intarray_out.template</td>
+<td>4c43c1d43df9c886</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/longin.template</td>
+<td>53062f9e204aa585</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/longinInt32.template</td>
+<td>62669780185af12d</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/longout.template</td>
+<td>7219bdff44e24204</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/longoutInt32.template</td>
+<td>8e9cd584729c44df</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/mbbiDirect.template</td>
+<td>39f83a108f1e0055</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/mbboDirect.template</td>
+<td>30abc3afb5edd362</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/db/poll_delay.template</td>
+<td>14f80f1391100218</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/db/statistics.template</td>
+<td>fab31858848f7faf</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/dc1_calibration.txt</td>
+<td>e3b0c44298fc1c14</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/mrtof.substitutions</td>
+<td>0d2e0f53342c7f6e</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/spellman_calib.txt</td>
+<td>a3e103ef186e5195</td>
+</tr>
+<tr class="odd">
+<td>wago_mrtof/st_original.cmd</td>
+<td>3758fac9494fc544</td>
+</tr>
+<tr class="even">
+<td>wago_mrtof/st_wago_mrtof.cmd</td>
+<td>64fd2975983df116</td>
+</tr>
+</tbody>
+</table>
+<h1 id="设备特定解释与修复">设备特定解释与修复</h1>
+<ol type="1">
+<li><p>目录有较大的本地db模板库，但部分替换项仍指向外部全局模板。同名本地文件只可作为恢复候选，不能证明原版本等同。</p></li>
+<li><p>st_original.cmd是历史，须明确选用st_wago_mrtof.cmd。校准文本保留作源证据，仅把经型号/序列号核实的系数转录进新配置。</p></li>
+<li><p>aoOffline及初值/初始开关模板说明离线/初始化行为，不能证明加载无影响。任何真实IOC加载前检查所有PINI、前向链接及初始输出。</p></li>
+<li><p>夹具区分请求电压、AO映像回显、电源监测和独立DMM，并测试符号/极性、继电器选择冲突、温度无效/断线、STOP及重启不重放。</p></li>
+</ol>
+<h1 id="已就绪缺少或恢复的内容">已就绪、缺少或恢复的内容</h1>
+<p>原始源：0/1份完整替换文件已展开，1份仍阻塞。宏展开不等于数据库/驱动/实物验证。</p>
+<p>只读恢复模板候选：1/1份完整替换文件已展开，0份仍阻塞。宏展开不等于数据库/驱动/实物验证。</p>
+<p>采用恢复模板及锁定正式asynRecord的新候选：1/1份完整文件宏展开PASS。完整候选集22/22份通过，产生2788条记录定义。这不替代历史19/22凭据，也不证明已安装驱动版本。</p>
+<p>断连配置：<code>integration/profiles/wago_mrtof.json</code> —
+<code>PASS</code>,
+53个未来契约名；断连时读写操作明确拒绝I/O。原生驱动：BLOCKED；实物：未核实。</p>
+<p>本族清单发现5条未解决加载声明（5个唯一目标）及0项解析发现。外部Base/模块路径属于前提，缺少本地模板或启动文件需恢复或独立编写替代。</p>
+<table>
+<thead>
+<tr class="header">
+<th>原始未解决目标</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$(EPICS_BASE)/dbd/modbusApp.dbd</td>
+</tr>
+<tr class="even">
+<td>../global_wago_templates/ai_average.template</td>
+</tr>
+<tr class="odd">
+<td>../global_wago_templates/bo_bit_with_HIGH.template</td>
+</tr>
+<tr class="even">
+<td>&lt;LEGACY_PATH&gt;/modbus.dbd</td>
+</tr>
+<tr class="odd">
+<td>envPaths</td>
+</tr>
+</tbody>
+</table>
+<p>恢复审查找到19个全局模板候选和5个HPRF源码/补丁候选。所选19个全局模板与比较的同级树一致；这是有限文件比较，不是全树身份或已安装版本保证。</p>
+<p>修复后重新检查凭据，不得用笼统通过替代阻塞结果；恢复模板可能不同于历史安装版本。</p>
+<p><a href="../../integration/evidence/SOURCE_MACRO_CHECK.json">SOURCE_MACRO_CHECK</a>
+· <a href="../../integration/evidence/SOURCE_MACRO_RECOVERY_CHECK.json">SOURCE_MACRO_RECOVERY_CHECK</a>
+· <a href="../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json">PINNED_ASYN_CHECK</a>
+· <a href="../../integration/evidence/SERVER_PREFLIGHT.json">SERVER_PREFLIGHT</a></p>
+<h1 id="设备身份和连接图">设备身份和连接图</h1>
+<p>确认WAGO头站/端子、Spellman真实型号/极性/模拟范围、温度传感器/接口、继电器/负载及独立电压/电流反馈。</p>
+<p>下图为逻辑接口路径，不是已批准实物接线；连接前填写准确型号/版本、供电、端子、公共端/屏蔽、方向和核实人。</p>
+<pre class="text"><code>CA client -&gt; isolated IOC -&gt; serialized Modbus TCP owner
+                          -&gt; exact WAGO head -&gt; ordered I/O + field feeds + end
+                          -&gt; low-energy fixture / independent measured feedback</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>接口</th>
+<th>连接</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>以太网</td>
+<td>IOC至准确WAGO头站</td>
+<td>唯一所有者、隔离测试端口、不使用旧端点</td>
+</tr>
+<tr class="even">
+<td>系统/现场电源</td>
+<td>已核实电源域及熔断器</td>
+<td>计算系统/现场/线圈电流及触点连续性</td>
+</tr>
+<tr class="odd">
+<td>AI/DI</td>
+<td>已知电压/电流/开关夹具</td>
+<td>准确端子范围、公共端/屏蔽、极性和状态</td>
+</tr>
+<tr class="even">
+<td>AO/DO</td>
+<td>首次仅DMM/模拟负载</td>
+<td>额定负载、抑制、禁用启动和停止状态</td>
+</tr>
+<tr class="odd">
+<td>独立反馈</td>
+<td>分开的测量监测/限位</td>
+<td>不可把请求/寄存器回显称实物状态</td>
+</tr>
+</tbody>
+</table>
+<p>可编辑记录：<a href="../../integration/reference/CONNECTION_WORKSHEET.csv">CONNECTION_WORKSHEET.csv</a>.
+不从名称推断端子编号或电源轨。</p>
+<h1 id="观察到的modbus映射不是已批准映射">观察到的Modbus映射，不是已批准映射</h1>
+<p>FC/起始/长度为源码字面声明。起始是驱动地址，不是40001显示编号；位功能长度按位，寄存器功能按16位字。数字类型0须按所选modbus版本解释；轮询AO映像回显不是独立实物反馈。</p>
+<table>
+<thead>
+<tr class="header">
+<th>源/行</th>
+<th>逻辑端口</th>
+<th>FC / start / n</th>
+<th>类型/轮询ms</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>st_original.cmd:35</td>
+<td>MRTOF_AI</td>
+<td>FC4 / 0 / 4</td>
+<td>0 / 100</td>
+<td>历史</td>
+</tr>
+<tr class="even">
+<td>st_original.cmd:37</td>
+<td>MRTOF_AO</td>
+<td>FC6 / 0 / 4</td>
+<td>0 / 1</td>
+<td>历史</td>
+</tr>
+<tr class="odd">
+<td>st_original.cmd:39</td>
+<td>MRTOF_DO</td>
+<td>FC5 / 0 / 6</td>
+<td>0 / 1</td>
+<td>历史</td>
+</tr>
+<tr class="even">
+<td>st_original.cmd:41</td>
+<td>MRTOF_DI</td>
+<td>FC2 / 0 / 2</td>
+<td>0 / 100</td>
+<td>历史</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:31</td>
+<td>MRTOF_AI_TEMP</td>
+<td>FC4 / 0 / 8</td>
+<td>4 / 1</td>
+<td>源</td>
+</tr>
+<tr class="even">
+<td>st_wago_mrtof.cmd:32</td>
+<td>MRTOF_AI</td>
+<td>FC4 / 0 / 8</td>
+<td>0 / 100</td>
+<td>源</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:34</td>
+<td>MRTOF_AO</td>
+<td>FC6 / 0 / 4</td>
+<td>0 / 1</td>
+<td>源</td>
+</tr>
+<tr class="even">
+<td>st_wago_mrtof.cmd:36</td>
+<td>MRTOF_DO</td>
+<td>FC5 / 0 / 14</td>
+<td>0 / 1</td>
+<td>源</td>
+</tr>
+<tr class="odd">
+<td>st_wago_mrtof.cmd:38</td>
+<td>MRTOF_DI</td>
+<td>FC2 / 0 / 2</td>
+<td>0 / 100</td>
+<td>源</td>
+</tr>
+</tbody>
+</table>
+<p>核实准确模块顺序、可选状态/控制字节、符号、位/字顺序、比例、看门狗和上电行为。表中任何行均不批准实物写入。</p>
+<h1 id="从零开始构建与离线检查">从零开始构建与离线检查</h1>
+<p>在版本目录运行。下列命令使用已安装正式EPICS <code>msi</code>
+宏展开器，不启动IOC或执行启动文件。原始展开内容保留私有，生成摘要已脱敏。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Volumes/PSSD/codex/epics/releases/2026-10-25.1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/check_sources.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/check_with_asyn_template.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">../../runtime/py312/bin/python</span> <span class="at">-B</span> integration/tools/preflight_servers.py</span></code></pre></div>
+<p>预期：第一项保留原始/恢复的展开及阻塞数量；锁定asyn候选22/22份宏文件通过；预检12个断连契约通过且必须拒绝读写。这些均不代表全部设备PASS。查看本族行，不能转移其他族通过证据；原始源不变。</p>
+<ol type="1">
+<li><p>阅读未来安装指南，确认准确Base/asyn/modbus/StreamDevice或Python依赖链及架构。</p></li>
+<li><p>在本项目新建禁用配置，替换训练命名空间、本地夹具端点和明确有限超时，删除生产路径、启动数值及自动输出恢复。</p></li>
+<li><p>按恢复凭据解决原始缺模板，检查源哈希、宏名、列数及有效展开数据库，仅在新工作副本中修复。</p></li>
+<li><p>仅用所需驱动构建最小IOC，列出注册命令并加载只读数据库；未知命令/字段或未解决宏均为失败。</p></li>
+<li><p>连接本族本地假传输，执行上文正常与故障夹具，记录CA值、来源时间戳、质量、请求ID、确认ID及独立已知夹具值。</p></li>
+<li><p>上述检查后才创建型号特定实物调试配置；接线表及测量验收完成前实物输出保持禁用。</p></li>
+</ol>
+<h1 id="实物调试验收">实物调试验收</h1>
+<p>下表是验收要求，不是已完成结果。运行前按真实设备规格确定数值容差和安全状态期限。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>案例</th>
+<th>所需观察</th>
+<th>实物状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身份和接线</td>
+<td>型号/版本/序列号、端子顺序、固件、电源/极性、电缆图、量程、隔离及核实人</td>
+<td>未核实</td>
+</tr>
+<tr class="even">
+<td>只读已知输入</td>
+<td>至少3个已知夹具点，比较原始/工程值及批准容差</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>无效/过期/断连</td>
+<td>质量无效，禁止依赖的新输出请求，不得缓存GOOD许可</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>显式低能输出</td>
+<td>仅操作使能后执行，独立测量真实输出含钳位/限制</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>STOP/取消/超时</td>
+<td>有限停止、命令队列清空、实测非活动态，明确报告未确认停止</td>
+<td>未运行</td>
+</tr>
+<tr class="even">
+<td>重连/重启/重开</td>
+<td>不自动使能、运动、脉冲或带能重放；结果只读重开</td>
+<td>未运行</td>
+</tr>
+<tr class="odd">
+<td>记录/回退</td>
+<td>配置/源哈希、时间戳、采样/命令日志、独立参考、容差、操作人/日期及旧正常配置</td>
+<td>未运行</td>
+</tr>
+</tbody>
+</table>
+<h1 id="排障及完成边界">排障及完成边界</h1>
+<p>未知IOC命令：检查可执行程序DBD/注册函数/库版本，模板不能生成缺少的驱动。缺少模板：查看源/依赖清单及恢复候选凭据。数值错误：先比较原始字节/寄存器、状态、比例和独立参考，再修改校准。反复超时：停止写入，检查实物传输设置及过期状态，不自动重复上一输出。</p>
+<p>本指南完成表示该族有可追溯集成规范及检查路径，不表示实物支持已完成。保留失败运行、旧正常版本和准确配置。</p>
+<h1 id="来源与更新记录">来源与更新记录</h1>
+<p>Manual ID: <code>server-wago_mrtof</code>.
+完整输入和SHA-256见集成手册目录；源码、依赖或证据变化后重新生成。</p>
+<p><a href="../../integration/MANUAL_CATALOGUE.json">Integration
+catalogue</a> · <a href="../../integration/SERVER_SOURCE_INVENTORY.json">Source
+audit</a></p>
+</body>
+</html>

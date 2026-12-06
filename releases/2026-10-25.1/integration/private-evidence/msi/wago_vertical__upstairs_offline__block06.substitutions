@@ -1,0 +1,5 @@
+file "local_templates/calcPressure.template"{pattern
+{P,  R,    INPVALUE}
+{Pressure:,     Offline:Lower,   "Pressure:Offline:LowerRaw"}
+{Pressure:,     Offline:Upper,   "Pressure:Offline:UpperRaw"}
+}

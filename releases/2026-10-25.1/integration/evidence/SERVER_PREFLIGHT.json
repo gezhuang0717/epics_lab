@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "12 disconnected metadata/adapter contracts; no native legacy IOC or physical device run",
+  "families": 12,
+  "source_record_definitions": 352,
+  "future_contract_names": 359,
+  "legacy_imports": false,
+  "network_contacted": false,
+  "physical_hardware": "not_used",
+  "inputs": {
+    "integration/SERVER_SOURCE_INVENTORY.json": "9c24ad18e02879243551b574ecec7427f72cc2b78894335c33cf46e7da99c9cf",
+    "integration/PYTHON_PV_SCHEMA.json": "3c8e040a5c492b73a54c83577eb7ce5cd95fd29174ce70b8a3868f37e03825e6",
+    "integration/tools/preflight_servers.py": "7e2d38e6a02914da9ecdd11138d226ad326b06dab29f553ffdc5046496aa7b9d",
+    "epics_lab/adapters.py": "5ae289bac04b5acced8f604756e3fb804d1d7ba5ac0fcc7219d788ab38697360"
+  },
+  "outputs": {
+    "integration/profiles/mrtof_pressure.json": "c8cf58b607332fab45d05cc4cd367d124328eac9e6ae15f5c61ab276db9cb798",
+    "integration/profiles/spigrf.json": "4b7837274add07c1b0aaa63b978bf5dd637baddfe915e5ac0209e5be3007c3f9",
+    "integration/profiles/teslameter.json": "cdeb6218de96fcdfd1e9ee540933cd50c5c170919f27a01c272a52b09573e0a6",
+    "integration/profiles/traprf.json": "d6585ba3efa8624fdedb124e1a5d64660b5b7c7a99fe8b47cc54469669769b14",
+    "integration/profiles/wago_collinear.json": "796495715054eef3d3120be956f8a1c784717902d7f391cf9eeafe98ee87622d",
+    "integration/profiles/wago_collinear_hammer.json": "ec4f1ba2e2bfa5c162864e18a259b95a55566cc192eb301b47192636cf017636",
+    "integration/profiles/wago_cooler.json": "ffbaf1115e72ec7fc48425947a3310940156a20de15fba8a00ccd5f735d2180a",
+    "integration/profiles/wago_frontend.json": "6ced51732151b46880caa8c7e9406690eabcbfd36148abf78cbd777127d939e5",
+    "integration/profiles/wago_igisol_gas_recycling.json": "66bb7dec4cb6ebfcf0324bac55f929bd2b78b9e825b1a88adec9c4ea35189215",
+    "integration/profiles/wago_mrtof.json": "41deb28ce0fe8002502d6a77b50ed2a6305c6ab005c00d7d4a1dacd15e5637fa",
+    "integration/profiles/wago_trap.json": "21ccd370833ea1405165894e18aea7b17c83e1117d0444e1b1aa92abea5b6116",
+    "integration/profiles/wago_vertical.json": "e25d05351902b3f5d3618cc5fa007d8c301e4625e7983de8f3079cbba7666306"
+  }
+}

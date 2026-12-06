@@ -1,0 +1,88 @@
+{
+  "evidence_class": "NATIVE_QT_PROGRAMMATIC_FIRST_LESSON",
+  "fresh_user_timing": "not_measured",
+  "physical_hardware": "unverified_not_used",
+  "browser_rendering": "not_tested_by_this_script",
+  "url_dispatch": "QDesktopServices captured at UI module boundary; no browser launched",
+  "config": "examples/first_lesson.json",
+  "config_sha256": "7161dc10c4d448dc6470c967422b6e96b206bbce7d0bfaa15003dff888bfb8a6",
+  "source_sha256": {
+    "epics_lab/ui.py": "560d7fccfd74b48b31261512323e056b3867e3769eb110b061de669e0fb9c1eb",
+    "epics_lab/model.py": "6dee1ad56dfca489093d5d1c4b51af6376f69f768e18da203e4d7656e510d53d",
+    "epics_lab/recording.py": "a6cc68a45ba1ec34274ebccdcc64d204bb5a2b1cb0acd887c0d2ec1cd7687982",
+    "tools/validate_beginner.py": "3180a7013c54026b3cbc1016980054285552aadcf2a1f6f39e00bedc10084a96"
+  },
+  "checks": {
+    "initial_simple_panel_controls_disabled": "pass",
+    "idle_button_zero_stable_1_5_seconds": "pass",
+    "named_buttons_led_ack_25_75": "pass",
+    "press_release_once_two_separate_clicks_count_1_then_2": "pass",
+    "quick_save_two_unique_output_folders_no_dialog": "pass",
+    "open_my_result_actual_handler": "/Volumes/PSSD/codex/epics/releases/2026-10-23.2/outputs/first-lesson-20261023-041614-035277/report.html",
+    "combined_guide_en_zh_actual_handlers": "pass",
+    "advanced_table_toggle": "pass",
+    "stop_button_zero_ack_and_disabled": "pass"
+  },
+  "screenshots": {
+    "startup": {
+      "path": "evidence/beginner-20261023-011538-204749/startup.png",
+      "sha256": "5b484c146f696b2dad7348ad7ec44e6381676f1ec955839a518e6ebe3829e96a",
+      "window_logical_size": [
+        1120,
+        798
+      ]
+    },
+    "completed-lesson": {
+      "path": "evidence/beginner-20261023-011538-204749/completed-lesson.png",
+      "sha256": "7bad6e31421045ee798b24f241432b930e1e165e1896ffae4cba71278cae6553",
+      "window_logical_size": [
+        1120,
+        798
+      ]
+    },
+    "failure": {
+      "path": "evidence/beginner-20261023-011538-204749/failure.png",
+      "sha256": "2265930a39a6968d0c5c0765d80861006011be0e99c416a5f387ad4298a97671",
+      "window_logical_size": [
+        1120,
+        980
+      ]
+    }
+  },
+  "status": "failed",
+  "ports_before": {
+    "ioc_tcp": {
+      "port": 6064,
+      "available": true
+    },
+    "ioc_udp": {
+      "port": 6064,
+      "available": true
+    },
+    "repeater_udp": {
+      "port": 6065,
+      "available": true
+    }
+  },
+  "bundles": [
+    "outputs/first-lesson-20261023-041613-417654",
+    "outputs/first-lesson-20261023-041614-035277"
+  ],
+  "error": "AssertionError: ",
+  "traceback": "Traceback (most recent call last):\n  File \"/Volumes/PSSD/codex/epics/releases/2026-10-23.2/tools/validate_beginner.py\", line 213, in main\n    assert displayed_values() == saved_display\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "ports_after_cleanup": {
+    "ioc_tcp": {
+      "port": 6064,
+      "available": true
+    },
+    "ioc_udp": {
+      "port": 6064,
+      "available": true
+    },
+    "repeater_udp": {
+      "port": 6065,
+      "available": true
+    }
+  },
+  "finished_utc": "2026-10-23T01:16:23.214387+00:00"
+}

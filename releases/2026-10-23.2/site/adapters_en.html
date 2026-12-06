@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratory adapters | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-23.2 · Simulator documentation</small></a>
+<a id="language-switch" href="adapters_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="first-steps_en.html">First experiment</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="current" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><h1 id="laboratory-adapter-foundations">Laboratory adapter
+foundations</h1>
+<p>Release 2026-10-23.1. This guide describes
+<code>epics_lab/adapters.py</code> and
+<code>examples/adapters.json</code>.</p>
+<h2 id="what-is-included">What is included</h2>
+<p>These APIs provide working offline models and data boundaries for the
+B9 families. They use only the Python standard library. Importing the
+module opens no socket, imports no vendor IOC, starts no thread or
+subprocess, and contacts no instrument. The native EPICS, CAN and SNMP
+entries describe outstanding integration gates. They do not provide a
+live transport.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>Available behavior</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>OwnedSession</code></td>
+<td>Explicit connection, one in-process owner, one outstanding
+operation, deadline and generation tokens</td>
+<td>Offline session logic; cross-process ownership is not implemented
+here</td>
+</tr>
+<tr class="even">
+<td><code>SimulatedProcessIO</code></td>
+<td>Virtual process image, valve/pump/flow requests and pressure
+response</td>
+<td>Teaching model; addresses are not a WAGO process image</td>
+</tr>
+<tr class="odd">
+<td><code>SimulatedSCPI</code></td>
+<td>One-channel 33120A and two-channel 33500 capabilities, channel
+settings and reset</td>
+<td>Function-generator model; SCPI command transport is absent</td>
+</tr>
+<tr class="even">
+<td><code>NativeEPICSContract</code></td>
+<td>Immutable profile identifier and explicit PV list; always
+disconnected</td>
+<td>Reads and writes raise <code>CapabilityError</code></td>
+</tr>
+<tr class="odd">
+<td><code>AcquisitionService</code></td>
+<td>Bounded event collection, binary save and checksum-verified
+reopen</td>
+<td>Offline data service; no TDC or timing driver</td>
+</tr>
+<tr class="even">
+<td><code>SimulatedMotionCamera</code></td>
+<td>Bounded axis movement, stop/reconnect behavior and deterministic PGM
+frames</td>
+<td>Simulated position/image; no homing or camera driver</td>
+</tr>
+<tr class="odd">
+<td><code>RunBundleReference</code></td>
+<td>Read-only, checksum-verified references to existing
+manifests/files</td>
+<td>No modifications to existing scanner or analysis applications</td>
+</tr>
+<tr class="even">
+<td><code>NumericalJob</code></td>
+<td>Explicitly stepped decay-model progress, completion and
+cancellation</td>
+<td>No external solver, shell command or arbitrary program
+execution</td>
+</tr>
+</tbody>
+</table>
+<p><code>integration_status()</code> exposes these distinctions as
+structured data. CAN and SNMP remain
+<code>BLOCKED_PHYSICAL_PROFILE</code>; the native EPICS entry is
+<code>DISCONNECTED_CONTRACT</code>.</p>
+<h2 id="how-to-use-it">How to use it</h2>
+<p>From <code>2026-10-23.1</code>, use the release’s selected Python
+interpreter. The following script writes only a new example run inside
+the release. Choose a different output name if it already exists.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">from epics_lab.adapters import AcquisitionEvent, AcquisitionService, SimulatedProcessIO</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">plant = SimulatedProcessIO(&quot;SIM:EXAMPLE:VACUUM&quot;)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">plant.connect()</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">plant.write(&quot;PUMP&quot;, True)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(plant.step(1.0))</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">plant.disconnect()</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition = AcquisitionService(max_events=2)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.start()</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.append(AcquisitionEvent(9007199254740993, 1000000001, 0))</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.append(AcquisitionEvent(9007199254740994, 1000000002, 1))</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">acquisition.stop()</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="st">output = Path(&quot;outputs/adapter-example&quot;)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">print(acquisition.save(output))</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="st">assert AcquisitionService.reopen(output) == acquisition.events</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>Reproduce the focused tests:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONDONTWRITEBYTECODE</span><span class="op">=</span>1 <span class="ex">python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-p</span> test_adapters.py <span class="at">-v</span></span></code></pre></div>
+<p>Tests create temporary files beneath the release’s <code>tests</code>
+directory and remove those temporary directories on completion. They
+exercise duplicate ownership, command serialization, stale replies,
+reconnect, limits, model differences, exact uint64 persistence,
+corruption, recording failure, stop, immutable file access and job
+cancellation. The first development pass found a macOS <code>/var</code>
+versus <code>/private/var</code> test-path comparison and corrected the
+assertion to compare resolved paths. The root validation record states
+the final interpreter and observed result; this guide makes no hardware
+claim.</p>
+<h3 id="connection-and-command-lifecycle">Connection and command
+lifecycle</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> epics_lab.adapters <span class="im">import</span> OwnedSession, StaleReplyError</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>session <span class="op">=</span> OwnedSession(<span class="st">&quot;SIM:SHARED:DEVICE&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>session.<span class="ex">connect</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>token <span class="op">=</span> session.begin(<span class="st">&quot;set-frequency&quot;</span>, timeout<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>session.complete(token)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>session.disconnect()</span></code></pre></div>
+<p><code>begin()</code> accepts 0.001–60 seconds and fails while another
+operation is pending. After a deadline expires, a new command may start;
+the previous token can no longer acknowledge it. Disconnect invalidates
+pending tokens and increments the generation. Reconnect clears
+acknowledgements and carries no command queue. Call the adapter’s
+<code>connect()</code>/<code>disconnect()</code> methods so its
+simulated output reset is also applied.</p>
+<p>Ownership is limited to this process. A physical driver will need an
+operating-system or service ownership mechanism, bounded I/O, explicit
+cancellation and the relevant transport tests. <code>OwnedSession</code>
+does not interrupt a blocking third-party function and does not
+establish real-time timing.</p>
+<h3 id="virtual-process-io-and-vacuumgas">Virtual process I/O and
+vacuum/gas</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Virtual address</th>
+<th>Name</th>
+<th>Direction</th>
+<th>Unit and range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td><code>PRESSURE</code></td>
+<td>Model input</td>
+<td>mbar, 0–1000</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><code>VALVE</code></td>
+<td>Request</td>
+<td>Boolean</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><code>PUMP</code></td>
+<td>Request</td>
+<td>Boolean</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><code>FLOW</code></td>
+<td>Request</td>
+<td>sccm, 0–10</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><code>TEMPERATURE</code></td>
+<td>Model input</td>
+<td>degC, fixed 22 in this fixture</td>
+</tr>
+</tbody>
+</table>
+<p>These invented addresses demonstrate process-image concepts only. The
+model uses</p>
+<p><code>p_next = p + (p_target - p) * (1 - exp(-dt / 1 s))</code>.</p>
+<p>The base target is <code>1e-6 mbar</code> with the pump active and
+<code>0.001 mbar</code> otherwise. An open valve adds
+<code>0.001 mbar/sccm × flow</code>. <code>step()</code> accepts 0–10
+seconds. This lumped response is an illustrative fixture, with no
+conductance, gas load, pump curve or calibration claim. All output
+requests reset on disconnect and reconnect.</p>
+<p>Before physical WAGO work, record the exact controller and firmware,
+ordered terminal models, process-image offsets, bit/word packing,
+endianness, scaling, supply, grounding, input/output electrical levels
+and independent protection. Replace this virtual map with a separately
+reviewed model-specific map. Do not upload it to a controller.</p>
+<h3 id="instrument-model-capabilities">Instrument model
+capabilities</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> epics_lab.adapters <span class="im">import</span> SimulatedSCPI</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> SimulatedSCPI(<span class="st">&quot;33500&quot;</span>, <span class="st">&quot;SIM:BENCH:GENERATOR&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>generator.<span class="ex">connect</span>()</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">1</span>, <span class="st">&quot;frequency_hz&quot;</span>, <span class="fl">1200.0</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">2</span>, <span class="st">&quot;amplitude_vpp&quot;</span>, <span class="fl">0.5</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>generator.set_value(<span class="dv">2</span>, <span class="st">&quot;output_enabled&quot;</span>, <span class="va">True</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generator.snapshot(<span class="dv">2</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>generator.disconnect()</span></code></pre></div>
+<p>The 33500 model has two logical channels with one shared session
+owner. The 33120A model has one channel and no output-enable operation;
+<code>output_enabled</code> is <code>None</code>. Attempting that
+operation raises <code>CapabilityError</code>. A zero amplitude request
+does not establish physical isolation.</p>
+<p>Both profiles deliberately use teaching limits of 0.001–1,000,000 Hz
+and 0–10 Vpp; these are not complete manufacturer operating ranges.
+Disconnect/reconnect restores the initial simulated settings and never
+replays enable requests. Magnet supplies and other SCPI instruments need
+their own models and capabilities rather than inheriting
+function-generator controls.</p>
+<h3 id="acquisition-and-original-data-formats">Acquisition and original
+data formats</h3>
+<p><code>AcquisitionEvent</code> accepts exact integers: event ID and
+timestamp are unsigned 64-bit; channel is unsigned 32-bit. Booleans and
+floating-point substitutes are rejected. IDs increase strictly and
+timestamps do not decrease. Each service starts once, holds at most
+100,000 events and stops when capacity is exceeded. Save requires a
+stopped run and a new directory; existing output is never
+overwritten.</p>
+<p><code>events.bin</code> is a new format: little-endian
+<code>&lt;QQI</code>, 20 bytes per event. <code>acquisition.json</code>
+records schema <code>epics-lab-acquisition/1</code>, count, byte size
+and SHA-256. The last event ID is also represented as a decimal string
+to avoid JavaScript’s integer precision limit. Reopen checks count,
+size, hash and ordering. Saving errors propagate to the caller; a
+partial directory remains evidence of an interrupted save and is not a
+valid accepted run.</p>
+<p>This service does not convert GSI/MCS/RoentDek/Swabian data. Preserve
+original raw files and their native integer/timing semantics; add a
+format-specific, separately tested reader later. EPICS should publish
+controls, status, count and file references rather than every event.</p>
+<h3 id="motion-and-images">Motion and images</h3>
+<p>The simulated axis accepts targets −10 to +10 mm, speeds 0.01–5 mm/s
+and update intervals 0–1 s. <code>stop()</code> holds the present
+simulated position. Reconnection holds that position and does not resume
+the previous target. <code>capture()</code> returns a PGM-P5 byte
+string, at most 256×256 pixels; save it explicitly if needed. Image
+intensity is a deterministic Gaussian spot whose horizontal centre
+follows the simulated axis. It is not an optical calibration.</p>
+<p>Physical motion requires verified travel limits, homing, limit
+switches, drive mode, stopping distance and ownership. Physical camera
+integration requires device identity, exposure/trigger semantics and a
+separate image pipeline.</p>
+<h3 id="existing-scanners-analysis-and-numerical-jobs">Existing
+scanners, analysis and numerical jobs</h3>
+<p>Open an existing result with
+<code>RunBundleReference.open(directory, manifest_name="manifest.json")</code>;
+applications using <code>run.json</code> can pass that filename
+explicitly. The manifest must be a JSON object no larger than 1 MB. The
+reference freezes its SHA-256. <code>manifest()</code> rejects later
+changes. <code>file(relative_path, expected_sha256)</code> permits only
+contained files and checks their bytes. Relative paths and resolved
+symlinks cannot escape the bundle. The API returns paths and fresh
+manifest data; it never imports or edits Mulberry, PyMassScanner,
+TrapLab, Cloudberry or the GSI studios.</p>
+<p><code>NumericalJob</code> is a small lifecycle example, solving
+<code>N/N0 = exp(-rate × t)</code> analytically. Parameters are steps
+1–100,000, timestep 1 µs–10 s and decay rate 0–1000 s⁻¹. Each
+<code>advance()</code> call requests 1–1000 steps. A completed/cancelled
+job cannot restart. SIMION and other licensed/external solvers need
+separately bounded runners with their own resource ownership and
+evidence.</p>
+<h2 id="why-these-boundaries-exist">Why these boundaries exist</h2>
+<p>The existing sources show useful separation between facility
+metadata, simulated plants, IOC publication and user interfaces. The new
+models retain those architectural ideas with distinct <code>SIM:</code>
+resource identifiers. They do not import production PV databases,
+hostnames, startup scripts or source code. Licence review remains
+necessary before copying source implementation into future adapters.</p>
+<p>Selected sources were read statically on 2026-10-23; no source module
+was executed. Hashes identify only these files, not whole-tree
+equivalence.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source file</th>
+<th>Inspected pattern</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>facility.py</code></td>
+<td>Device units/limits, backend boundary, separate set/read fields</td>
+<td><code>4f26dc2d030525c4b2fe67f59a76716f7aefc111eaea738fe2bc783f282f79a4</code></td>
+</tr>
+<tr class="even">
+<td><code>sim_ioc.py</code></td>
+<td>Facility-driven simulated PV publication</td>
+<td><code>dc2c0d25dca55e3c237c0e02bf0a24833f33618c22db094572c7078206dd18d5</code></td>
+</tr>
+<tr class="odd">
+<td><code>sim_ioc.py</code></td>
+<td>Plant model separate from IOC; production-name and discovery
+hazards</td>
+<td><code>04b492b8eee0603d1fa7ce3d4d63044deecc0233bfb89f52c8953b868941e695</code></td>
+</tr>
+<tr class="even">
+<td><code>rf_gen_driver.py</code></td>
+<td>Shared physical session for dual logical channels; model-specific
+output support</td>
+<td><code>0a4995018e6080b7c502928488bed0824a6fc76ef5d80060ed4c3453f5c7a787</code></td>
+</tr>
+<tr class="odd">
+<td><code>sm6000_ioc.py</code></td>
+<td>Single worker owns connection; queued writes and measured/setpoint
+separation</td>
+<td><code>53875ff49c8b8ae45d2e10976740fceb0b9af8440f763f8b28706b2db4784e0b</code></td>
+</tr>
+</tbody>
+</table>
+<p>These source observations guide a new offline implementation.
+Historical source comments about tested instruments remain historical
+claims. Real protocol acceptance, measured readbacks, operator usability
+and hardware commissioning are outstanding independently.</p>
+</main></div><footer>2026-10-23.2 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>

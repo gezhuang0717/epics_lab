@@ -1,0 +1,6 @@
+test_wire_units_fit_and_ki_alias_preserves_the_integral_equation (test_lab_units.LabUnitContractTest.test_wire_units_fit_and_ki_alias_preserves_the_integral_equation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

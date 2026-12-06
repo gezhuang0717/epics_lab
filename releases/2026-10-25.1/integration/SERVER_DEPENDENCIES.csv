@@ -1,0 +1,149 @@
+source,family,line,kind,target,exists_relative_to_source_file,external_runtime_path,headers,instance_rows
+mrtof_pressure/moxa-mrtof-pressure_start.cmd,mrtof_pressure,18,dbLoadRecords,moxa-mrtof-pressure.db,True,False,,
+mrtof_pressure/moxa-mrtof-pressure_start.cmd,mrtof_pressure,7,dbLoadDatabase,<LEGACY_PATH>/streamApp.dbd,False,True,,
+spigrf/rf.substitutions,spigrf,1,template,hprf.template,True,False,"[""P"", ""R"", ""PORT"", ""ADDR"", ""MINFREQ"", ""MAXFREQ"", ""MINAMPL"", ""MAXAMPL"", ""TIMEOUT""]",1
+spigrf/st.cmd,spigrf,18,dbLoadTemplate,rf.substitutions,True,False,,
+spigrf/st.cmd,spigrf,11,dbLoadDatabase,<LEGACY_PATH>/hprf_driver.dbd,False,True,,
+spigrf/st.cmd,spigrf,7,ioc_shell_include,envPaths-linux,False,False,,
+traprf/bak/rf.substitutions,traprf,1,template,hprf.template,True,False,"[""P"", ""R"", ""PORT"", ""ADDR"", ""MINFREQ"", ""MAXFREQ"", ""MINAMPL"", ""MAXAMPL"", ""TIMEOUT""]",9
+traprf/bak/st.cmd,traprf,42,dbLoadTemplate,rf.substitutions,True,False,,
+traprf/bak/st.cmd,traprf,10,dbLoadDatabase,/usr/lib/epics/dbd/hprf_driver.dbd,False,True,,
+traprf/bak/st.cmd,traprf,7,ioc_shell_include,envPaths-linux,False,False,,
+traprf/rf.substitutions,traprf,1,template,hprf.template,True,False,"[""P"", ""R"", ""PORT"", ""ADDR"", ""MINFREQ"", ""MAXFREQ"", ""MINAMPL"", ""MAXAMPL"", ""TIMEOUT""]",8
+traprf/st.cmd,traprf,62,dbLoadTemplate,rf.substitutions,True,False,,
+traprf/st.cmd,traprf,12,dbLoadDatabase,<LEGACY_PATH>/hprf_driver.dbd,False,True,,
+traprf/st.cmd,traprf,8,ioc_shell_include,envPaths-linux,True,False,,
+wago_collinear/laser.substitutions,wago_collinear,1,template,../global_wago_templates/WAGO_analog_IO.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF""]",9
+wago_collinear/laser.substitutions,wago_collinear,15,template,local_templates/ai_smooth.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",4
+wago_collinear/st_collinear.cmd,wago_collinear,40,dbLoadTemplate,laser.substitutions,True,False,,
+wago_collinear/st_collinear.cmd,wago_collinear,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_collinear/st_collinear_calc_pressures.cmd,wago_collinear,18,dbLoadRecords,calc.db,True,False,,
+wago_collinear/st_collinear_calc_pressures.cmd,wago_collinear,3,dbLoadDatabase,<LEGACY_PATH>/modbus.dbd,False,True,,
+wago_collinear_hammer/collinear_hammer.substitutions,wago_collinear_hammer,2,template,../global_wago_templates/bo_bit_with_HIGH.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",2
+wago_collinear_hammer/collinear_hammer.substitutions,wago_collinear_hammer,8,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",7
+wago_collinear_hammer/collinear_hammer.substitutions,wago_collinear_hammer,20,template,../global_wago_templates/wago_DO_control_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""ILK1_PV""]",3
+wago_collinear_hammer/st_wago_collinear_hammer.cmd,wago_collinear_hammer,27,dbLoadTemplate,collinear_hammer.substitutions,True,False,,
+wago_collinear_hammer/st_wago_collinear_hammer.cmd,wago_collinear_hammer,24,dbLoadRecords,collinear_hammer.db,True,False,,
+wago_collinear_hammer/st_wago_collinear_hammer.cmd,wago_collinear_hammer,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_cooler/cooler.substitutions,wago_cooler,3,template,../global_wago_templates/ai_FR_calib.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""SCAN""]",1
+wago_cooler/cooler.substitutions,wago_cooler,19,template,templates/bo_bit_with_HIGH.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",9
+wago_cooler/cooler.substitutions,wago_cooler,37,template,templates/ai_average.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",4
+wago_cooler/cooler.substitutions,wago_cooler,50,template,templates/ai_average.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",4
+wago_cooler/cooler.substitutions,wago_cooler,65,template,templates/ao.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""DRVH""]",0
+wago_cooler/cooler.substitutions,wago_cooler,71,template,../global_wago_templates/spellman_MPS_series_io_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""PORT_AI"", ""OFFSET_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""ILK_PV1"", ""ILK_PV2"", ""ILK_PV3""]",13
+wago_cooler/cooler.substitutions,wago_cooler,90,template,../global_wago_templates/spellman_manual_relay.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM""]",4
+wago_cooler/cooler.substitutions,wago_cooler,100,template,<LEGACY_PATH>/WAGO_analog_IO.template,False,True,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF""]",44
+wago_cooler/cooler.substitutions,wago_cooler,180,template,../global_wago_templates/ai_average.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",5
+wago_cooler/cooler.substitutions,wago_cooler,190,template,templates/current_to_voltage_converter.template,True,False,"[""PV_inV"", ""PV_outI""]",4
+wago_cooler/cooler.substitutions,wago_cooler,198,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",1
+wago_cooler/cooler.substitutions,wago_cooler,203,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",11
+wago_cooler/cooler.substitutions,wago_cooler,224,template,../global_wago_templates/ai_smooth.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",3
+wago_cooler/cooler.substitutions,wago_cooler,231,template,../global_wago_templates/ai_slope.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ESLO"", ""EOFF"", ""PREC"", ""HIGH"", ""LOW"", ""SCAN"", ""MDEL"", ""UNIT""]",1
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,3,template,../global_wago_templates/ai_FR_calib.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""SCAN""]",1
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,19,template,templates/bo_bit_with_HIGH.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",9
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,37,template,templates/ai_average.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",4
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,50,template,templates/ai_average.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",1
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,65,template,templates/ao.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""DRVH""]",0
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,71,template,../global_wago_templates/spellman_MPS_series_io_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""PORT_AI"", ""OFFSET_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""ILK_PV1"", ""ILK_PV2"", ""ILK_PV3""]",13
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,90,template,../global_wago_templates/spellman_manual_relay.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM""]",4
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,100,template,<LEGACY_PATH>/WAGO_analog_IO.template,False,True,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF""]",44
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,178,template,../global_wago_templates/ai_average.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",5
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,188,template,templates/current_to_voltage_converter.template,True,False,"[""PV_inV"", ""PV_outI""]",4
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,196,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",1
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,201,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",11
+wago_cooler/cooler_25_06_25.substitutions,wago_cooler,222,template,../global_wago_templates/ai_smooth.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",3
+wago_cooler/st_cooler.cmd,wago_cooler,63,dbLoadTemplate,cooler.substitutions,True,False,,
+wago_cooler/st_cooler.cmd,wago_cooler,62,dbLoadRecords,rfqbend.db,True,False,,
+wago_cooler/st_cooler.cmd,wago_cooler,64,dbLoadRecords,alias.db,True,False,,
+wago_cooler/st_cooler.cmd,wago_cooler,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_cooler/st_cooler.cmd,wago_cooler,69,ioc_shell_include,adel-values.txt,True,False,,
+wago_frontend/cave.substitutions,wago_frontend,21,template,../global_wago_templates/spellman_MPS_series_io_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""PORT_AI"", ""OFFSET_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""ILK_PV1"", ""ILK_PV2"", ""ILK_PV3""]",16
+wago_frontend/cave.substitutions,wago_frontend,42,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",4
+wago_frontend/hv-analog-read-ilck.substitutions,wago_frontend,1,template,$(EPICS_BASE)/db/asynRecord.db,False,True,"[""P"", ""R"", ""PORT"", ""ADDR"", ""IMAX"", ""OMAX""]",1
+wago_frontend/hv-analog-read-ilck.substitutions,wago_frontend,6,template,../global_wago_templates/ai_smooth.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",3
+wago_frontend/hv-analog-read-ilck.substitutions,wago_frontend,16,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",5
+wago_frontend/hv-analog-read-ilck.substitutions,wago_frontend,26,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",1
+wago_frontend/pressure.substitutions,wago_frontend,8,template,local_templates/ai_smooth.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",24
+wago_frontend/pressure.substitutions,wago_frontend,40,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",4
+wago_frontend/pressure.substitutions,wago_frontend,50,template,local_templates/ai_smooth_for_keithley.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""SCAN""]",1
+wago_frontend/safety.substitutions,wago_frontend,1,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",1
+wago_frontend/spig.substitutions,wago_frontend,1,template,../global_wago_templates/spellman_MPS_series_io_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""PORT_AI"", ""OFFSET_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""ILK_PV1"", ""ILK_PV2"", ""ILK_PV3""]",9
+wago_frontend/spig.substitutions,wago_frontend,21,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",7
+wago_frontend/spig.substitutions,wago_frontend,32,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",3
+wago_frontend/spig.substitutions,wago_frontend,40,template,../global_wago_templates/ai_average.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",18
+wago_frontend/spig.substitutions,wago_frontend,63,template,../global_wago_templates/ao.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""DRVH""]",5
+wago_frontend/st_frontend.cmd,wago_frontend,71,dbLoadTemplate,spig.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,83,dbLoadTemplate,cave.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,96,dbLoadTemplate,swyard.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,109,dbLoadTemplate,swyard2.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,120,dbLoadTemplate,valves_actuators_etc.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,152,dbLoadTemplate,pressure.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,153,dbLoadTemplate,hv-analog-read-ilck.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,155,dbLoadTemplate,valve_interlocks.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,161,dbLoadTemplate,vacuum.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,164,dbLoadTemplate,safety.substitutions,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,110,dbLoadRecords,swyard2.db,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,154,dbLoadRecords,dump-valve-ilck.db,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,156,dbLoadRecords,ilck.db,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,163,dbLoadRecords,safety.db,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,167,dbLoadRecords,alias.db,True,False,,
+wago_frontend/st_frontend.cmd,wago_frontend,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_frontend/st_frontend.cmd,wago_frontend,173,ioc_shell_include,adel-values.txt,True,False,,
+wago_frontend/st_just_calc_for_pressures.cmd,wago_frontend,18,dbLoadRecords,calc.db,True,False,,
+wago_frontend/st_just_calc_for_pressures.cmd,wago_frontend,3,dbLoadDatabase,<LEGACY_PATH>/modbus.dbd,False,True,,
+wago_frontend/swyard.substitutions,wago_frontend,1,template,../global_wago_templates/WAGO_analog_IO.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF""]",17
+wago_frontend/swyard.substitutions,wago_frontend,43,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",6
+wago_frontend/swyard2.substitutions,wago_frontend,1,template,$(EPICS_BASE)/db/asynRecord.db,False,True,"[""P"", ""R"", ""PORT"", ""ADDR"", ""IMAX"", ""OMAX""]",1
+wago_frontend/swyard2.substitutions,wago_frontend,6,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",2
+wago_frontend/swyard2.substitutions,wago_frontend,12,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",2
+wago_frontend/swyard2.substitutions,wago_frontend,18,template,../global_wago_templates/ai_average.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",2
+wago_frontend/swyard2.substitutions,wago_frontend,24,template,../global_wago_templates/ao.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""DRVH""]",0
+wago_frontend/vacuum.substitutions,wago_frontend,1,template,$(EPICS_BASE)/db/asynRecord.db,False,True,"[""P"", ""R"", ""PORT"", ""ADDR"", ""IMAX"", ""OMAX""]",1
+wago_frontend/vacuum.substitutions,wago_frontend,6,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",41
+wago_frontend/vacuum.substitutions,wago_frontend,51,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",15
+wago_frontend/valve_interlocks.substitutions,wago_frontend,1,template,local_templates/valve_interlock.template,True,False,"[""ILK_PV"", ""SIDE1_P"", ""SIDE1_P_LIM"", ""SIDE2_P"", ""SIDE2_P_LIM"", ""SCAN""]",11
+wago_frontend/valves_actuators_etc.substitutions,wago_frontend,1,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",10
+wago_frontend/valves_actuators_etc.substitutions,wago_frontend,22,template,../global_wago_templates/bo_bit_with_HIGH.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",1
+wago_frontend/valves_actuators_etc.substitutions,wago_frontend,28,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",8
+wago_igisol_gas_recycling/igisol_gas_recycling.substitutions,wago_igisol_gas_recycling,4,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",1
+wago_igisol_gas_recycling/igisol_gas_recycling.substitutions,wago_igisol_gas_recycling,9,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",1
+wago_igisol_gas_recycling/igisol_gas_recycling.substitutions,wago_igisol_gas_recycling,16,template,../global_wago_templates/wago_DO_control_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""ILK1_PV""]",1
+wago_igisol_gas_recycling/st_igisol_gas_recycling.cmd,wago_igisol_gas_recycling,43,dbLoadTemplate,igisol_gas_recycling.substitutions,True,False,,
+wago_igisol_gas_recycling/st_igisol_gas_recycling.cmd,wago_igisol_gas_recycling,41,dbLoadRecords,igisol_gas_recycling.db,True,False,,
+wago_igisol_gas_recycling/st_igisol_gas_recycling.cmd,wago_igisol_gas_recycling,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_mrtof/mrtof.substitutions,wago_mrtof,4,template,db/WAGO_analog_IO.template,True,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""LOW_WARNING"", ""HIGH_WARNING"", ""LOW_ALARM"", ""HIGH_ALARM""]",3
+wago_mrtof/mrtof.substitutions,wago_mrtof,16,template,../global_wago_templates/bo_bit_with_HIGH.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",10
+wago_mrtof/mrtof.substitutions,wago_mrtof,33,template,db/bi_bit.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",2
+wago_mrtof/mrtof.substitutions,wago_mrtof,39,template,db/ai_rawvalue.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""PREC"", ""SCAN"", ""MDEL"", ""ASLO""]",2
+wago_mrtof/mrtof.substitutions,wago_mrtof,48,template,../global_wago_templates/ai_average.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN""]",1
+wago_mrtof/st_original.cmd,wago_mrtof,44,dbLoadTemplate,mrtof.substitutions,True,False,,
+wago_mrtof/st_original.cmd,wago_mrtof,46,dbLoadRecords,alias.db,True,False,,
+wago_mrtof/st_original.cmd,wago_mrtof,5,dbLoadDatabase,<LEGACY_PATH>/modbus.dbd,False,True,,
+wago_mrtof/st_original.cmd,wago_mrtof,3,ioc_shell_include,envPaths,False,False,,
+wago_mrtof/st_wago_mrtof.cmd,wago_mrtof,41,dbLoadTemplate,mrtof.substitutions,True,False,,
+wago_mrtof/st_wago_mrtof.cmd,wago_mrtof,43,dbLoadRecords,alias.db,True,False,,
+wago_mrtof/st_wago_mrtof.cmd,wago_mrtof,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_trap/st.cmd,wago_trap,43,dbLoadTemplate,trap.substitutions,True,False,,
+wago_trap/st.cmd,wago_trap,44,dbLoadRecords,trapbend.db,True,False,,
+wago_trap/st.cmd,wago_trap,45,dbLoadRecords,pressure_calib.db,True,False,,
+wago_trap/st.cmd,wago_trap,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_trap/st_bk.cmd,wago_trap,43,dbLoadTemplate,trap.substitutions,True,False,,
+wago_trap/st_bk.cmd,wago_trap,44,dbLoadRecords,trapbend.db,True,False,,
+wago_trap/st_bk.cmd,wago_trap,45,dbLoadRecords,pressure_calib.db,True,False,,
+wago_trap/st_bk.cmd,wago_trap,3,dbLoadDatabase,$(EPICS_BASE)/dbd/modbusApp.dbd,False,True,,
+wago_trap/trap.substitutions,wago_trap,2,template,templates/bi_bit.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",0
+wago_trap/trap.substitutions,wago_trap,11,template,templates/bo_bit.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",14
+wago_trap/trap.substitutions,wago_trap,38,template,../global_wago_templates/bo_bit_with_HIGH.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""HIGH""]",1
+wago_trap/trap.substitutions,wago_trap,44,template,../global_wago_templates/ai_average_v2.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""LOPR"", ""HOPR"", ""PREC"", ""SCAN"", ""MDEL"", ""ADEL""]",7
+wago_trap/trap.substitutions,wago_trap,62,template,../global_wago_templates/WAGO_analog_IO.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF""]",21
+wago_trap/trap.substitutions,wago_trap,102,template,../global_wago_templates/WAGO_analog_IO_asym.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""BITS_AO"", ""PORT_AI"", ""OFFSET_AI"", ""BITS_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""AI_MIN"", ""AI_MAX""]",1
+wago_vertical/upstairs_offline.substitutions,wago_vertical,7,template,../global_wago_templates/bo_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV""]",4
+wago_vertical/upstairs_offline.substitutions,wago_vertical,15,template,../global_wago_templates/ao.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""DRVH""]",1
+wago_vertical/upstairs_offline.substitutions,wago_vertical,20,template,../global_wago_templates/ai.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""SCAN"", ""MDEL"", ""UNIT""]",3
+wago_vertical/upstairs_offline.substitutions,wago_vertical,28,template,local_templates/bo_enable.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""PINI"", ""OMSL"", ""DOL"", ""SCAN""]",1
+wago_vertical/upstairs_offline.substitutions,wago_vertical,34,template,../global_wago_templates/spellman_MPS_series_io_with_interlocks.template,False,False,"[""P"", ""R"", ""PORT_AO"", ""OFFSET_AO"", ""PORT_AI"", ""OFFSET_AI"", ""PREC_AO"", ""PREC_AI"", ""DRVL"", ""DRVH"", ""EGUL"", ""EGUF"", ""ILK_PV1"", ""ILK_PV2"", ""ILK_PV3""]",24
+wago_vertical/upstairs_offline.substitutions,wago_vertical,67,template,local_templates/calcPressure.template,True,False,"[""P"", ""R"", ""INPVALUE""]",2
+wago_vertical/upstairs_offline.substitutions,wago_vertical,73,template,local_templates/calcPressureHighPressureHe.template,True,False,"[""P"", ""R"", ""INPVALUE""]",1
+wago_vertical/upstairs_offline.substitutions,wago_vertical,79,template,local_templates/calcPressureCapacitive.template,True,False,"[""P"", ""R"", ""INPVALUE""]",1
+wago_vertical/upstairs_offline.substitutions,wago_vertical,86,template,local_templates/ai_smooth.template,True,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""BITS"", ""EGUL"", ""EGUF"", ""PREC"", ""SCAN"", ""FLNK""]",4
+wago_vertical/upstairs_offline.substitutions,wago_vertical,95,template,../global_wago_templates/bi_bit.template,False,False,"[""P"", ""R"", ""PORT"", ""OFFSET"", ""ZNAM"", ""ONAM"", ""ZSV"", ""OSV"", ""SCAN""]",2

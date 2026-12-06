@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "four conceptual drawings inspected full-size in browser, labels inside1200px and pairwise text overlap absent; not a physical wiring acceptance",
+  "source_sha256": {
+    "integration/diagrams/system-overview.svg": "2a3caee894ed6adee9e6feb291d918a34f8de019f8f1d52559dfa1b42e38d2e8",
+    "integration/diagrams/wago-bench.svg": "813edc9fd85996a9ccf30da3bb00c261ed354b0315670de1f3fd314a8f8450e5",
+    "integration/diagrams/gas-line.svg": "fafb42f1d430c5cc477c81fa29e7629b6bd52d631b98f78bcee71bef79ba8abb",
+    "integration/diagrams/iseg-paths.svg": "6cec5cc92d46d468a82f901937258ea12405d01117fe43edfdb4e7af51ecd508"
+  },
+  "screenshots": {
+    "integration/evidence/wago-bench-browser.png": "31d6a0b4daca8a4509a806b7bba0ebd289aed4f899c15b57fd1bfe334c6c3a05",
+    "integration/evidence/system-overview-browser.png": "45c882022de451f9262efb11b5c8f4b4b14e4238fff733b0feae9e1ed56bad36",
+    "integration/evidence/iseg-paths-browser.png": "b50a630f5145e42e254edeeb3b46442a0f0095eaae7ec37a940d10e2eadaa0d3",
+    "integration/evidence/gas-line-browser.png": "35826f92e1455463737388e914280bcf78d83577e6b10a36c5ca07b687150f2e"
+  },
+  "geometry_sha256": "46cd58f968a9823101b7b638f765c4f63e0c76774ceecace6b609484736636ff"
+}

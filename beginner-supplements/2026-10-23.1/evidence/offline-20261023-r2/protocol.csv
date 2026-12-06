@@ -1,0 +1,25 @@
+request,reply
+"ID?
+","OFFLINE_TRAINER,1.0"
+"LED 1
+",OK
+"LED?
+",1
+"BUTTON?
+",0
+"COUNT?
+",0
+"COUNT RESET
+",OK
+"LED 2
+",ERR UNKNOWN_COMMAND
+"BOGUS
+",ERR UNKNOWN_COMMAND
+LED 0,ERR FRAME
+"LED 0
+LED 1
+",ERR FRAME
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+",ERR LENGTH
+"灯
+",ERR ENCODING

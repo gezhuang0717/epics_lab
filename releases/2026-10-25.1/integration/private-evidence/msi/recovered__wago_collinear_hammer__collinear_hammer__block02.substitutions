@@ -1,0 +1,11 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/bi_bit.template" { 
+pattern {     P,                    R,                     PORT, OFFSET,        ZNAM,             ONAM,       ZSV,        OSV,            SCAN}
+        {Laser,           HammerDown,	         collinear_hammer_DI,      0,  "no",        "yes",     MINOR,   NO_ALARM,    ".1 second"}             			
+	{Laser,           HammerNotDown,         collinear_hammer_DI,      1,  "no",        "yes",     MINOR,   NO_ALARM,    ".1 second"}
+        {Laser,           HammerUp, 	         collinear_hammer_DI,      2,  "no",        "yes",     MINOR,   NO_ALARM,    ".1 second"}
+        {Laser,           HammerNotUp, 	         collinear_hammer_DI,      3,  "no",        "yes",     MINOR,   NO_ALARM,    ".1 second"}
+
+        {Laser,    DoorLatch:Status,          collinear_hammer_DI,      4,      "Open",         "Closed",     MINOR,   NO_ALARM,    ".1 second"}
+        {Laser,    DoorLocked:Status,         collinear_hammer_DI,      5,  "Unlocked",         "Locked",     MINOR,   NO_ALARM,    ".1 second"}
+        {Laser,    EmergencyStop:Status,      collinear_hammer_DI,      6,      "Safe",      "Activated",   NO_ALARM,  MAJOR   ,   ".1 second"}
+}

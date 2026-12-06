@@ -1,0 +1,7 @@
+file "../global_wago_templates/bi_bit.template" { pattern
+{P, R, PORT, OFFSET, ZNAM, ONAM, ZSV, OSV, SCAN}
+                            
+{EA_PSU, Remote_status, SPIG_DI, 2, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{EA_PSU, Remote_SB_status, SPIG_DI, 3, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+{LAMBDA_PSU, Remote_on_off_status, SPIG_DI, 3, "Off", "On", NO_ALARM, NO_ALARM, ".5 second"}
+}

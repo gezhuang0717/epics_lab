@@ -1,0 +1,6 @@
+file "../global_wago_templates/ai_smooth.template" { pattern
+{P, R, PORT, OFFSET, BITS, EGUL, EGUF, 	LOPR, HOPR, PREC, SCAN}
+{Cooler, HV:VMon_ana, Prog3_FB_AI,		1, 15, 0.0, 60000.0, 0.0, 60000.0, 2, ".5 second"}
+{Cooler,  HV:IMon_ana:Max, Prog3_FB_AI,	4, 15, 0.0, 1000.0, 0.0, 1.0, 4, ".5 second"}
+{Cooler,  HV:IMon_ana:Min, Prog3_FB_AI,	5, 15, 0.0, 1000.0, 0.0, 1.0, 4, ".5 second"}
+}

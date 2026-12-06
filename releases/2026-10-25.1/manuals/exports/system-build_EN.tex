@@ -1,0 +1,600 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setmonofont[]{Courier New}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Songti SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Songti SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Build your first complete EPICS laboratory bench},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Build your first complete EPICS laboratory bench}
+\author{}
+\date{}
+
+\usepackage{fvextra}\usepackage{seqsplit}\usepackage{float}\usepackage{etoolbox}\AtBeginDocument{\raggedright}\AtBeginEnvironment{longtable}{\small}\fvset{breaklines=true,breakanywhere=true,fontsize=\small}\ifcsname Highlighting\endcsname\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\small}\fi\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+Manual edition 2026-10-25.1. Begin with the available simulator
+exercise. Exact owned hardware and physical acceptance remain
+unverified.
+
+\section{Your first complete bench}\label{your-first-complete-bench}
+
+The first goal is simple and observable: a switch changes an input, a
+low-energy indicator follows an explicit request, an analog output is
+read by an independent meter, and a saved run can be reopened. Do this
+in simulation first. A complete future laboratory is assembled by
+repeating the same identity, connection, protocol, feedback and
+acceptance record for each device.
+
+\section{First working exercise: exact
+controls}\label{first-working-exercise-exact-controls}
+
+This is a real available software exercise through localhost Channel
+Access. It is not a physical \seqsplit{WAGO/iseg/valve/gauge/MFC}
+driver. Start with it so that the \seqsplit{request→ACK→trend→saved}
+result workflow is understood before wiring.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Open \texttt{\seqsplit{Start\_Lab\_Controls.command}} in the release folder.
+  Opening the window does not start the IOC.
+\item
+  Select \textbf{DC supply and current limit} and \textbf{S2 · Current
+  limit}.
+\item
+  Click \textbf{Start simulation / 开始模拟}, wait for connected fresh
+  GOOD data, then \textbf{Enable outputs / 启用输出}.
+\item
+  Click \textbf{Apply preset / 应用预设}. Settings are: 12 V request,
+  0.2 A current limit, 10 ohm load, 5 V/s ramp.
+\item
+  After about 2 s the model reaches 2 V, 0.2 A, 0.4 W and CC, while the
+  requested voltage remains 12 V.
+\item
+  Click \textbf{Save my run / 保存本次}, then \textbf{Open my result /
+  打开结果}. Copy the actual displayed output path into your notebook.
+\item
+  Finish with \textbf{STOP outputs / 停止输出 → Stop simulation /
+  结束模拟}. Use \textbf{Reopen saved run / 重开记录} to inspect saved
+  data without replay.
+\end{enumerate}
+
+Fault practice: select \textbf{Freeze sample / 冻结采样 → Apply fault /
+应用故障} and observe STALE. Select \textbf{Normal / 正常 → Apply
+fault}, wait for fresh data and explicitly enable outputs again. A
+reconnect is never an automatic enable. Save the fault run separately
+and compare \seqsplit{quality/timestamps,} not just numbers.
+
+\section{Understand each box before
+buying}\label{understand-each-box-before-buying}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2477}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3628}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3895}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Box
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First bench condition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Host/主机 & Runs IOC/client and saves results & Existing Mac first; new
+Linux separately validated \\
+Supply/电源 & Provides approved DC \seqsplit{voltage/current} &
+Enclosed, current limited; exact rating verified \\
+Head/头站 & Ethernet Modbus link to modular I/O & Coupler versus PLC
+identified \\
+DI/数字输入 & Reads a rated switch/sensor & 24 V DI is not Pi 3.3 V
+GPIO \\
+DO/数字输出 & Requests a rated \seqsplit{indicator/driver} & Load and
+coil suppression verified \\
+AI/模拟输入 & Reads \seqsplit{voltage/current/RTD} matching terminal &
+No voltage/RTD \seqsplit{interchangeability} \\
+AO/模拟输出 & Sends low-level setpoint & Independent DMM first; no HV
+input initially \\
+End module/端站 & Completes the required I/O bus & Correct full article
+and placement \\
+Switch/cable/交换机电缆 & Carries Ethernet frames & Separate isolated
+bench network \\
+\end{longtable}
+
+\section{Draw the whole system}\label{draw-the-whole-system}
+
+Make two drawings: one for \seqsplit{power/earth/field} wiring and one
+for \seqsplit{data/protocols.} A network cable cannot replace a power
+return, and an EPICS record cannot replace a feedback switch. The
+diagram here defines roles only; the physical terminal order is filled
+from the chosen WAGO head and module manuals.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Host GUI/client {-}{-}Channel Access{-}{-}\textgreater{} IOC {-}{-}Modbus TCP{-}{-}\textgreater{} WAGO head}
+\NormalTok{                                                         |}
+\NormalTok{         approved DC supply {-}\textgreater{} system/field feeds {-}\textgreater{} ordered I/O {-}\textgreater{} end}
+\NormalTok{                                                         |}
+\NormalTok{           switch {-}\textgreater{} DI      DO {-}\textgreater{} rated indicator/driver}
+\NormalTok{    known reference {-}\textgreater{} AI    AO {-}\textgreater{} independent DMM first}
+
+\NormalTok{Other device paths: IOC {-}\textgreater{} serial/TCP/SNMP/CAN {-}\textgreater{} exact instrument}
+\NormalTok{                    instrument status/independent feedback {-}\textgreater{} recorder}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Prepare and assemble with power
+off}\label{prepare-and-assemble-with-power-off}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Photograph every label and match the full
+  \seqsplit{model/suffix/revision} to its manual. Write an ordered
+  module list, including field-feed modules and the end module. Do not
+  count a library folder as equipment.
+\item
+  Make a terminal/power budget: head/system current, field electronics
+  and each output load are separate. Verify the external supply, fuses,
+  cable ratings, protective bonding and enclosure. A field-feed terminal
+  distributes supply; it does not create DC power.
+\item
+  Mount the approved components on a suitable DIN rail with end stops
+  and labels. Follow the exact manuals for assembly, spacing,
+  power-jumper continuity and bonding. The example does not prescribe a
+  universal analog/digital order.
+\item
+  With power removed, check wire continuity, polarity, shorts, shield
+  termination and that no 24 V feed reaches a signal-only input.
+  Disconnect all actual valves, magnets, heaters and HV outputs from
+  this first fixture.
+\item
+  Apply only the verified system/field supply and check the
+  head/terminal status. Unexpected heating, fault LED or wrong measured
+  voltage means stop and inspect the \seqsplit{wiring/profile,} not try
+  a different register.
+\end{enumerate}
+
+\section{IP addressing and communication
+layers}\label{ip-addressing-and-communication-layers}
+
+The addresses below are a fictional isolated teaching bench, not this
+owner's network. Use a separate Ethernet adapter/switch and leave the
+\seqsplit{office/laboratory} control LAN disconnected during this
+exercise. Do not apply these addresses to an existing laboratory. Assign
+real addresses only after the device identities and an unused local
+subnet are verified.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4160}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2920}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mask
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Host / 主机 & 192.168.50.10 & 255.255.255.0 \\
+WAGO example / 示例 & 192.168.50.20 & 255.255.255.0 \\
+iseg controller example / 示例 & 192.168.50.30 & 255.255.255.0 \\
+Gauge bridge example / 规管桥示例 & 192.168.50.40 & 255.255.255.0 \\
+Ethernet MFC option / 选装MFC & 192.168.50.50 & 255.255.255.0 \\
+\end{longtable}
+
+In this isolated example leave gateway/DNS blank; a serial-only device
+has no IP address. USB and CAN also do not acquire an IP merely because
+the computer has Ethernet. Use the selected device's supported address
+tool or web configuration after identifying it. Record MAC, model,
+firmware, IP, mask and ownership; a link LED or ping reply proves
+neither the instrument protocol nor correct channels.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2803}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3401}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3795}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Protocol/service}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Port
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modbus TCP & 502/TCP & IOC to verified WAGO/process device \\
+Channel Access default & 5064 TCP/UDP;5065 \seqsplit{beacons/repeater} &
+Client to IOC, not direct Modbus \\
+Kit simulator & 6064/6065 loopback & Current first-lesson config \\
+LAB/Studio simulator & 6074/6075 loopback & Current lab\_sim.json \\
+Native ZERO1 & 6264/6265 loopback & Bounded authored check; owned
+children stop \\
+SNMP default & 161/UDP & Only when selected controller supports SNMP \\
+Serial bridge TCP & Configured, not universal & Old source 4001 is not a
+new default \\
+\end{longtable}
+
+Inspect the chosen adapter in macOS System Settings → Network or the
+Linux network settings. Set only the isolated adapter, not Wi-Fi or a
+shared control interface. On macOS
+\texttt{\seqsplit{networksetup\ -listallhardwareports}} lists adapters; on Linux
+\texttt{ip\ -br\ addr} displays configured interfaces. These are
+diagnostic commands, not an instruction to reconfigure a production
+network.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Only after assigning this example to an isolated bench:}
+\FunctionTok{ping} \AttributeTok{{-}c}\NormalTok{ 2 192.168.50.20}
+\ExtensionTok{nc} \AttributeTok{{-}vz} \AttributeTok{{-}w}\NormalTok{ 2 192.168.50.20 502}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: a reachable verified bench node may answer ping and accept TCP
+502. Some devices disable ping. A timeout is a
+\seqsplit{network/service} diagnostic, not permission to try random
+registers, reset firmware or enable outputs. No physical network command
+was executed for this guide.
+
+\section{Install software and verify the
+boundary}\label{install-software-and-verify-the-boundary}
+
+The following commands run authored software checks and source
+processing only. They do not execute the imported server startup scripts
+and do not contact hardware. Run them from the current release,
+preserving the earlier receipts.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Volumes/PSSD/codex/epics/releases/2026{-}10{-}25.1}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B} \AttributeTok{{-}m}\NormalTok{ epics\_lab doctor}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/validate\_zero1.py}
+\ExtensionTok{../../runtime/py312/bin/python} \AttributeTok{{-}B}\NormalTok{ integration/tools/preflight\_servers.py}
+\end{Highlighting}
+\end{Shaded}
+
+Expected evidence: native ZERO1 PASS covers disabled startup, explicit
+enable, calculated echo, native ao limit, STOP, restart without replay,
+CSV reopen and owned-process cleanup. The 12 profile preflight passes
+disconnected contracts and explicitly rejects physical I/O. The 22/22
+pinned-asyn macro result is database macro expansion only. None of these
+is a \seqsplit{physical-device} pass.
+
+\href{../../integration/evidence/ZERO1_IOC_CHECK.json}{ZERO1 receipt} ·
+\href{../../integration/evidence/SERVER_PREFLIGHT.json}{12 profile
+receipt} ·
+\href{../../integration/evidence/SOURCE_PINNED_ASYN_CHECK.json}{Macro
+receipt}
+
+\href{future-installation_EN.pdf}{Traditional EPICS software
+installation, pinned source build and first IOC}
+
+\section{Commission one input/output
+loop}\label{commission-one-inputoutput-loop}
+
+Read-only comes first. Use the verified device
+\seqsplit{identity/status} view and one known DI or AI fixture. For a
+switch, record \seqsplit{released/pressed} values and the input
+polarity; a display label ON is not a contact-state measurement. For
+analog input, compare at least three known points within the approved
+range and record raw count, status, engineering units and meter reading.
+
+Only then connect the rated low-energy indicator through its approved
+DO/driver circuit. Keep the output disabled on startup; enable
+explicitly, make one bounded request, verify its measured state, then
+STOP and measure the inactive state.
+
+For AO, use a high-impedance meter/dummy input within the module load
+limit. Start at zero, then an approved small value and midrange,
+checking request, register echo and independent meter separately. An
+AO-to AI loop is useful but shares \seqsplit{hardware/common}
+calibration; it does not replace the independent meter. Never connect an
+\seqsplit{analog-setpoint} cable to an unknown HV or magnet supply as
+the first load.
+
+\section{Editable cable and pin
+worksheet}\label{editable-cable-and-pin-worksheet}
+
+Use the actual connector mating-face drawing, not cable colour alone. A
+plug viewed from the wire side may mirror the device view. Record both
+cable ends and continuity before applying power. The UNVERIFIED fields
+below are intentional; no source-family pin is approved for an
+unidentified owned device.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2071}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2071}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1984}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1846}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2028}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From connector/pin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+To connector/pin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signal/supply
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Evidence/reviewer}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+DC supply to head & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Field feed & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Switch to DI & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+DO to indicator & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+AO to meter & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+AI from reference & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Ethernet & UNVERIFIED & UNVERIFIED & UNVERIFIED & UNVERIFIED \\
+Instrument adapter & UNVERIFIED & UNVERIFIED & UNVERIFIED &
+UNVERIFIED \\
+\end{longtable}
+
+\href{../../integration/worksheets/system-build.csv}{Download the
+editable CSV}.
+
+\section{Record and grow the lab}\label{record-and-grow-the-lab}
+
+Each accepted device adds a small as-built folder:
+\seqsplit{identity/photos,} ordered map, wiring revision,
+\seqsplit{address/protocol,} locked software,
+\seqsplit{request/ACK/measured} contract, limits, tests, calibration and
+one saved run. Add the next family only when ownership and failure
+handling remain clear. Use separate namespaces and process ownership for
+the purchased kit, WAGO, iseg, valves, gauges and flow control.
+
+Keep bulk \seqsplit{waveforms/images/events} in files or dedicated
+acquisition services; publish \seqsplit{control/status/summary/file}
+references through EPICS. A mass-flow or pressure value carries units,
+gas/reference conditions, status and source timestamp, not just a
+number.
+
+\section{Measured acceptance and
+rollback}\label{measured-acceptance-and-rollback}
+
+The rows below are the physical acceptance sheet for the whole learning
+bench. Define numerical tolerances and a maximum stop deadline from the
+exact equipment before the run. A software ACK or register echo cannot
+fill the \seqsplit{independent-measurement} column.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2186}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5146}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current physical status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Identity & Model/suffix, serial, firmware, photo, manual revision,
+approved range & UNVERIFIED \\
+Wiring & Both connector views, pins, polarity, continuity, supply,
+isolation, driver/load & UNVERIFIED \\
+Initial state & Inactive output; actual feedback checked before explicit
+enable & NOT RUN \\
+Read-only & \seqsplit{Identity/status} plus known reference; units and
+quality checked & NOT RUN \\
+Normal request & Only one approved low energy request; independent
+feedback compared & NOT RUN \\
+Fault & \seqsplit{Invalid/stale/disconnect/partial} reply/late
+\seqsplit{acknowledgement;} new dependent requests inhibited & NOT
+RUN \\
+STOP & Bounded cancel/stop confirmed independently; unconfirmed stop
+reported & NOT RUN \\
+Restart & No automatic enable or output replay; file reopening read-only
+& NOT RUN \\
+Evidence & Raw data, commands, \seqsplit{quality/timestamps,}
+\seqsplit{source/configuration} hashes, operator, date, tolerance & NOT
+RUN \\
+\end{longtable}
+
+Do not erase a failed trial or relabel a model test as measured
+hardware. Preserve the previous working profile, correct only the
+affected working copy, rerun the affected cases and add a new dated
+receipt.
+
+\section{Whole-system concept
+drawing}\label{whole-system-concept-drawing}
+
+These editable concept diagrams show interface roles. They are not
+pinout, supply, pressure or safety approval; the exact owned-device
+worksheet governs physical wiring.
+
+\begin{figure}[H]
+\centering
+\includegraphics{../../evidence/manual-library/editions/system-build_EN/system-overview-2a3caee894ed.png}
+\caption{Concept only - physical connections unverified}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics{../../evidence/manual-library/editions/system-build_EN/wago-bench-813edc9fd859.png}
+\caption{Concept only - physical connections unverified}
+\end{figure}
+
+\section{Save, reopen and hand off}\label{save-reopen-and-hand-off}
+
+Record the actual saved result folder, \seqsplit{source/configuration}
+versions, requests, \seqsplit{acknowledgements,} measured feedback,
+units, quality and source UTC. In Studio, \seqsplit{Save/Open/Reopen}
+controls may be below the plots: scroll the main content when necessary.
+Reopening an existing run is read-only and must not write hardware or
+replay outputs. Keep the original and failed receipts together with a
+new dated acceptance sheet.
+
+\section{Source and update record}\label{source-and-update-record}
+
+Manual ID: \texttt{system-build}.
+\href{../../integration/SYSTEM_MANUAL_CATALOGUE.json}{System catalogue}
+· \href{../../integration/SYSTEM_PRODUCTS.json}{Product verification}
+
+Source hashes bind the current \seqsplit{model/UI/configuration,} check
+receipts and diagrams. Conceptual diagrams, source inspection,
+simulation, native softIOC and physical measurements have separate
+status. The previous 14 integration guides remain unchanged.
+
+\end{document}

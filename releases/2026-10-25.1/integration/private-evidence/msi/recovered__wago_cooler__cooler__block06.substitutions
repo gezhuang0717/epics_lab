@@ -1,0 +1,17 @@
+file "/Volumes/PSSD/codex/1_codes_IGISOL_control-gitlab/epics-servers-main/global_wago_templates/spellman_MPS_series_io_with_interlocks.template"{ pattern
+{P     ,   R,              PORT_AO, OFFSET_AO,   PORT_AI, OFFSET_AI,PREC_AO, PREC_AI, DRVL,  DRVH,   EGUL,  EGUF, ILK_PV1,                            ILK_PV2,                   ILK_PV3}
+{SWYard, STS5X       ,  SWYard_AO,          6,  SWYard_AI,        6,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STS5Y       ,  SWYard_AO,          7,  SWYard_AI,        7,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3A-       ,  SWYard_AO,          8,  SWYard_AI,        8,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3A+       ,  SWYard_AO,          9,  SWYard_AI,        9,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3B-       ,  SWYard_AO,         10,  SWYard_AI,       10,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, QS3B+       ,  SWYard_AO,         11,  SWYard_AI,       11,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, FocS1       ,  SWYard_AO,         12,  SWYard_AI,       12,      0,       0,    0, 12000,      0, 20000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STQ1X       ,  SWYard_AO,         13,  SWYard_AI,       13,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, STQ1Y       ,  SWYard_AO,         14,  SWYard_AI,       14,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DU2+       ,  SWYard_AO,         16,  SWYard_AI,       16,      0,       0,    0,  5000,      0,  5000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DD2-       ,  SWYard_AO,         17,  SWYard_AI,       17,      0,       0,    0, 5000,      0, 5000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DR2+       ,  SWYard_AO,         18,  SWYard_AI,       18,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+{SWYard, DL2-       ,  SWYard_AO,         19,  SWYard_AI,       19,      0,       0,    0,  1000,      0,  1000, Vacuum:VQ10:ILK:do_ilck,IGISOL:MASTER:INTERLOCK, IGISOL:MASTER:INTERLOCK}
+
+}

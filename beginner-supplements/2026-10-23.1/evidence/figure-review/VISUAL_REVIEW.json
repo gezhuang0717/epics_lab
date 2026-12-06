@@ -1,0 +1,18 @@
+{
+  "reviewed_on": "2026-10-23",
+  "method": "Opened all four saved PNG renders using the image viewer at readable resolution; also viewed the existing native simulator screenshot",
+  "manifest": "RENDER_MANIFEST.json",
+  "result": "passed for figure readability and scope labelling",
+  "observations": [
+    "EPICS conceptual diagram: EN/ZH labels readable, software chain and separate power path visible; no pinout claimed",
+    "Voltage/UART conceptual diagram: crossed TX/RX and verified reference visible; supply and logic limits separated",
+    "Debounce plot: raw and filtered traces distinguishable; synthetic data and sample-index axis explicitly labelled",
+    "Synthetic frame: clearly says it is not a camera photograph",
+    "Existing native screenshot: SIM/localhost/hardware-unverified banner, LED acknowledgement, count, controls and result location readable"
+  ],
+  "limits": [
+    "This is figure review, not a complete rendered-browser/mobile page review",
+    "No new hardware photograph, Arduino IDE screenshot or Raspberry Pi capture was acquired",
+    "Qt reported a fallback for the SVG font-family string; reviewed PNGs show readable English and Chinese glyphs"
+  ]
+}

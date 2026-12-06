@@ -1,0 +1,7 @@
+{
+  "launch": "Finder opened Start_First_Lesson.command",
+  "pid": 63288,
+  "mode": "desktop_ready_no_IOC_started",
+  "duplicate_test_window_stopped": 63390,
+  "note": "Finder default launcher was verified to start this same module; close the learner window when finished."
+}

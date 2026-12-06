@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMP280 pressure/temperature | EPICS Laboratory Learning</title><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="home_en.html"><strong>EPICS Laboratory Learning</strong><small>2026-10-25.1 · Simulator documentation</small></a>
+<a id="language-switch" href="lesson-30_zh.html" lang="zh">中文</a></header>
+<div class="layout"><nav aria-label="Main navigation"><a class="" href="home_en.html">Start Here</a><a class="" href="manuals_en.html">All manuals</a><a class="" href="studio-setup_en.html">Studio setup</a><a class="" href="more-examples_en.html">More experiments</a><a class="" href="lessons_en.html">Lessons</a><a class="" href="devices_en.html">Devices and protocols</a><a class="" href="pv_en.html">PV search</a><a class="" href="connections_en.html">Connections</a><a class="" href="adapters_en.html">Laboratory adapters</a><a class="" href="troubleshooting_en.html">Troubleshooting</a><a class="" href="developer_en.html">Developer updates</a><a class="" href="downloads_en.html">Downloads</a><a class="" href="evidence_en.html">Evidence status</a></nav>
+<main id="main"><!-- EPICS .3 PRACTICE LINK START --><aside class="card"><a href="practice_30_en.html"><strong>Do a named-control experiment</strong></a><p>Current .3 controls, exact examples, saving and STOP.</p></aside><!-- EPICS .3 PRACTICE LINK END --><h1 id="case-30-bmp280-pressuretemperature">Case 30 BMP280
+pressure/temperature</h1>
+<p>B5 · I2C BMP280</p>
+<h2 id="learning-goal">Learning goal</h2>
+<p>Explain hPa conversion, reference atmosphere and altitude
+assumptions.</p>
+<h2 id="principle-and-worked-example">Principle and worked example</h2>
+<p>BMP280 uses device calibration coefficients to compensate pressure
+and temperature. A common derived-altitude approximation is h = 44330 ×
+[1 − (p/p0)^0.1903] metres. It assumes a reference atmosphere and p0;
+weather changes can shift derived altitude without motion. Pressure and
+derived altitude must remain distinct.</p>
+<h2 id="prerequisites-and-equipment">Prerequisites and equipment</h2>
+<p>For simulation, use this release and its compatible Python
+environment; no board or source notebook is required. The later physical
+equipment is an identified BMP280 pressure/temperature module, a
+suitable controller/interface, verified power and any required
+driver/level translation. Exact part numbers and ratings remain
+unverified.</p>
+<h2 id="source-and-inspection">Source and inspection</h2>
+<p>Source reference: <code>30.BMP280气压传感器实验.ipynb</code>.
+Original source SHA256:</p>
+<p><code>445c62172c316e03faa8b25ef67d6b1b3c7717ee0739be717718189e15983e7e</code></p>
+<p>board.I2C(),explicit0x76; sea_level_pressure1013.25hPa;2s
+samples.</p>
+<ul>
+<li>No additional defect established in this static pass; this is not a
+correctness certificate.</li>
+</ul>
+<h2 id="connections-and-resource-allocation">Connections and resource
+allocation</h2>
+<p>Physical wiring draft Exact equipment not verified. These values were
+observed in the supplied source. They are not an approved wire table.
+Verify both BCM and physical-pin numbering against the exact board. Do
+not connect simultaneous lessons until shared pins, addresses, power and
+interface ownership have been allocated.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Source reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BCM GPIO observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+<tr class="even">
+<td>I2C addresses observed in source</td>
+<td>0x76</td>
+</tr>
+<tr class="odd">
+<td>ADC channels observed in source</td>
+<td>Not explicitly recorded</td>
+</tr>
+</tbody>
+</table>
+<p>Verify BMP280 rather than BME280, address strap, bus voltage and
+pressure-port condition.</p>
+<h2 id="pv-reference">PV reference</h2>
+<p>SIM: <code>TRAIN:SIM:KIT:30:</code> HW:
+<code>TRAIN:HW:KIT:30:</code></p>
+<p>Common device/output metadata and simulator controls are listed in
+the handbook and PV search. The table below gives this case’s catalogue
+channels. The hardware namespace is reserved for later verified
+backends.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Suffix</th>
+<th>Type</th>
+<th>Access</th>
+<th>Unit</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TEMP</code></td>
+<td>float</td>
+<td>ro</td>
+<td>degC</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>PRESSURE</code></td>
+<td>float</td>
+<td>ro</td>
+<td>hPa</td>
+<td>sample</td>
+</tr>
+<tr class="odd">
+<td><code>ALTITUDE:DERIVED</code></td>
+<td>float</td>
+<td>ro</td>
+<td>m</td>
+<td>sample</td>
+</tr>
+<tr class="even">
+<td><code>SEA_LEVEL_PRESSURE</code></td>
+<td>float</td>
+<td>rw</td>
+<td>hPa</td>
+<td>configured parameter 800 .. 1200</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guided-simulation">Guided simulation</h2>
+<ol type="1">
+<li>Run <code>doctor</code>, validate <code>examples/sim.json</code>,
+then start <code>python -m epics_lab run --desktop</code>.</li>
+<li>Select case 30. Confirm SIM mode, connection, quality and the age of
+the last valid sample.</li>
+<li>Observe the baseline. Use the synthetic input or press control for
+input cases. For outputs, explicitly enable, change a permitted request
+and compare the acknowledgement. Use the table for types and
+limits.</li>
+<li>Exercise the normal scenario below. Save a run with
+<code>record</code> or the desktop action, reopen it with
+<code>report</code> and verify configuration, quality, samples and
+output location.</li>
+<li>Restore normal fault mode, request STOP for outputs, stop recording
+and close the owned simulator.</li>
+</ol>
+<h2 id="fault-exercises-and-cleanup">Fault exercises and cleanup</h2>
+<p>Use <code>SIM:FAULT</code> with <code>freeze</code>,
+<code>disconnect</code> or <code>malformed</code>, and restore
+<code>normal</code> afterwards. <code>freeze</code> retains the last
+successful timestamp and becomes stale after the configured threshold.
+<code>disconnect</code> must be visible as disconnected quality. Reject
+invalid values without treating an old acknowledgement as a fresh
+acceptance. <code>SIM:DELAY</code> demonstrates bounded latency.
+Reconnection requires explicit re-enable for outputs. A scenario listed
+here is a procedure to verify, not a pre-existing pass certificate.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normal</td>
+<td>Pressure changes with recalculated altitude and configurable
+reference pressure.</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>Invalid pressure/reference, NACK and stale samples invalidate
+derived altitude.</td>
+</tr>
+<tr class="odd">
+<td>stale</td>
+<td>Freeze successful samples; QUALITY becomes STALE after configured
+age and timestamp does not advance.</td>
+</tr>
+<tr class="even">
+<td>disconnect</td>
+<td>Inject adapter loss; mark DISCONNECTED, stop publishing fresh valid
+samples, then test bounded retry/reconnect.</td>
+</tr>
+<tr class="odd">
+<td>limits</td>
+<td>Reject invalid acquisition settings; no actuator limit test for this
+input-only lesson.</td>
+</tr>
+<tr class="even">
+<td>stop</td>
+<td>Not an actuator lesson; pausing acquisition marks quality PAUSED and
+preserves the last sample timestamp.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceptance-records">Acceptance records</h2>
+<p>Record separately: simulator input/expected value/observed value; IOC
+get-put-monitor result and timestamps; desktop task/save/reopen result;
+EN/ZH content and each rendered format. Link the actual validation file
+and mark unexecuted scenarios untested.</p>
+<p>Physical record remains open. Record exact device and firmware,
+approved wire table, supply, operator/date, reference instrument,
+tolerance, measured result and evidence path. Compare
+pressure/temperature with a suitable reference at stable conditions;
+altitude remains derived.</p>
+</main></div><footer>2026-10-25.1 · Source inspection, software evidence and physical acceptance are independent.</footer></body></html>
