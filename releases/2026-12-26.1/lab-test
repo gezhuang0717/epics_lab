@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs all tests (about ten minutes). Uses its own ports and folders.
+here=$(cd "$(dirname "$0")" && pwd)
+py="$here/.venv/bin/python"; [ -x "$py" ] || py=python3
+cd "$here" && PYTHONPATH="$here" exec "$py" -m pytest -q tests "$@"

@@ -1,0 +1,14 @@
+# iseg_status.template - the channel status word and its "is on" bit (bit 3, value 8)
+record(longin, "$(N):Word") {
+    field(DESC, "iseg channel status word")
+    field(DTYP, "stream")
+    field(INP,  "@iseg.proto status($(CH)) $(PORT)")
+    field(SCAN, ".5 second")
+}
+record(calc, "$(N):IsOn") {
+    field(DESC, "1 = channel is on")
+    field(SCAN, ".5 second")
+    field(INPA, "$(N):Word NPP MS")
+    field(CALC, "(A&8)>0")
+    field(ASG,  "INTERNAL")
+}

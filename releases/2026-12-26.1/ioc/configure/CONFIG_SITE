@@ -1,0 +1,4 @@
+CHECK_RELEASE = YES
+# Link the EPICS libraries into the IOC program so one file can be copied to another Linux PC.
+STATIC_BUILD = YES
+-include $(TOP)/configure/CONFIG_SITE.local

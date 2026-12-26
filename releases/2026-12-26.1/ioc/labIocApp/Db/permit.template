@@ -1,0 +1,26 @@
+# permit.template - "may this output be on?"
+#
+# $(N):Permit is 1 only when every condition is met, every value used is valid
+# (gauge on, IOC running, network up) and nobody has pressed STOP on this IOC.
+# A value that is missing or INVALID counts as NOT permitted.
+#
+# Macros: N name, S0..S5 condition record names (or constants), STOP stop PV
+
+record(calc, "$(N):Permit") {
+    field(DESC, "1 = output may be on")
+    field(SCAN, ".2 second")
+    field(INPA, "$(C0=1)")
+    field(INPB, "$(C1=1)")
+    field(INPC, "$(C2=1)")
+    field(INPD, "$(C3=1)")
+    field(INPE, "$(C4=1)")
+    field(INPF, "$(S0=0)")
+    field(INPG, "$(S1=0)")
+    field(INPH, "$(S2=0)")
+    field(INPI, "$(S3=0)")
+    field(INPJ, "$(S4=0)")
+    field(INPK, "$(STOP)")
+    field(CALC, "A&&B&&C&&D&&E&&(MAX(F,G,H,I,J)<3)&&!K")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Trip:Latch")
+}

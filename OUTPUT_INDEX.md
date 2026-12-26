@@ -1,5 +1,13 @@
 # Current file and output index — 23 October 2026
 
+## Added 26 December 2026
+
+| File | Purpose |
+|---|---|
+| [releases/2026-12-26.1/README.md](releases/2026-12-26.1/README.md) | laboratory control system, start here |
+| [releases/2026-12-26.1/AGENT_HANDOFF.md](releases/2026-12-26.1/AGENT_HANDOFF.md) | state, rules, next steps |
+| [releases/2026-12-26.1/finished-books/](releases/2026-12-26.1/finished-books/) | EPICS manual and basics book, EN and ZH, md tex pdf docx html |
+
 Active workspace: `/Volumes/PSSD/codex/epics`. Current beginner continuation: `releases/2026-10-23.2`; the preserved full package is `.1`. Scope is synthetic training. Physical commissioning and fresh-user acceptance remain open.
 
 | Updated learning entry | Purpose |

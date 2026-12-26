@@ -1,0 +1,22 @@
+# watch.template - is another IOC still alive?
+#
+# If an IOC hangs, EPICS keeps showing its last values for about 30 s. This record
+# watches the other IOC's Uptime counter and counts the seconds since it last moved.
+# condition.template blocks when that exceeds 3 s.
+# Macros: W name of this watch, OTHER the other IOC's info prefix
+record(calc, "$(W)") {
+    field(DESC, "Seconds without heartbeat")
+    field(SCAN, ".5 second")
+    field(INPA, "$(OTHER):Uptime CA NMS")
+    field(INPB, "$(W):Seen")
+    field(CALC, "A#B?0:VAL+.5")
+    field(EGU,  "s")
+    field(HIHI, "3")  field(HHSV, "MAJOR")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(W):Seen")
+}
+record(calc, "$(W):Seen") {
+    field(INPA, "$(W).A")
+    field(CALC, "A")
+    field(ASG,  "INTERNAL")
+}

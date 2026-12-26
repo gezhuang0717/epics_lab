@@ -1,0 +1,10 @@
+# tpg.template - pressure from a TPG gauge controller
+record(ai, "$(N)") {
+    field(DESC, "$(DESC)")
+    field(DTYP, "stream")
+    field(INP,  "@tpg.proto read_pressure($(CH)) $(PORT)")
+    field(SCAN, "1 second")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "2")
+    field(HIGH, "$(WARN=0)")  field(HSV,  "$(WSEV=NO_ALARM)")
+}

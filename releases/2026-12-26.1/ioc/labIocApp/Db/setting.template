@@ -1,0 +1,62 @@
+# setting.template - a number the instrument stores (frequency, amplitude, ...)
+# It is sent only when an operator changes it. If the instrument is changed on its
+# front panel or restarts, $(N) follows the instrument after about 2 s.
+# Macros: N DESC UNIT PREC MIN MAX TOL OUT INP ISCAN
+record(ao, "$(N)") {
+    field(DESC, "$(DESC)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+    field(DRVL, "$(MIN)")
+    field(DRVH, "$(MAX)")
+    field(LOPR, "$(MIN)")
+    field(HOPR, "$(MAX)")
+    field(FLNK, "$(N):Send")
+}
+record(ai, "$(N):RBV") {
+    field(DESC, "Value read from instrument")
+    field(DTYP, "stream")
+    field(INP,  "$(INP)")
+    field(SCAN, "$(ISCAN)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+}
+record(calcout, "$(N):Send") {
+    field(INPA, "$(N)")
+    field(INPB, "$(N):RBV")
+    field(INPC, "$(N):Out")
+    field(CALC, "ABS(A-B)>$(TOL)||ABS(A-C)>$(TOL)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "A")
+    field(OUT,  "$(N):Out PP")
+    field(ASG,  "INTERNAL")
+}
+record(ao, "$(N):Out") {
+    field(DTYP, "stream")
+    field(OUT,  "$(OUT)")
+    field(PREC, "$(PREC)")
+    field(ASG,  "INTERNAL")
+}
+record(calc, "$(N):Differs") {
+    field(SCAN, ".5 second")
+    field(INPA, "$(N)")
+    field(INPB, "$(N):RBV")
+    field(INPC, "$(N):RBV.SEVR")
+    field(CALC, "C<3&&ABS(A-B)>$(TOL)?VAL+1:0")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Found")
+}
+record(calcout, "$(N):Found") {
+    field(INPA, "$(N):Differs")
+    field(CALC, "A>4")
+    field(OOPT, "When Non-zero")
+    field(OUT,  "$(N):Adopt.PROC")
+    field(ASG,  "INTERNAL")
+}
+record(seq, "$(N):Adopt") {
+    field(DOL1, "$(N):RBV")
+    field(LNK1, "$(N):Out.VAL NPP")
+    field(DOL2, "$(N):RBV")
+    field(LNK2, "$(N) PP")
+    field(ASG,  "INTERNAL")
+}

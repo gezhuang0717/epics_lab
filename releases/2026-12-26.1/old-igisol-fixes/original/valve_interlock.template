@@ -1,0 +1,61 @@
+# side 1 ok?
+record(bo, "$(ILK_PV):side1") {
+    field(ZNAM,"too high")
+    field(ONAM,"Ok")
+    field(ZSV, "MAJOR")
+    field(OSV, "NO_ALARM")
+    field(VAL, 1)
+    field(SCAN, "$(SCAN)")
+}
+
+record(bo, "$(ILK_PV):side2") {
+    field(ZNAM,"too high")
+    field(ONAM,"Ok")
+    field(ZSV, "MAJOR")
+    field(OSV, "NO_ALARM")
+    field(VAL, 1)
+    field(SCAN, "$(SCAN)")
+}
+
+# Limits
+record(ai, $(ILK_PV):limit_side1) {
+    field(VAL, "$(SIDE1_P_LIM)" )
+}
+record(ai, $(ILK_PV):limit_side2) {
+    field(VAL, "$(SIDE2_P_LIM)" )
+}
+
+record(calcout, "$(ILK_PV):side1:calc") {
+   field(CALC, "A < B ")
+   field(INPA, "$(SIDE1_P)")
+   field(INPB, "$(ILK_PV):limit_side1")
+   field(OUT, "$(ILK_PV):side1 .PP")
+   field(OOPT, "Every Time")
+   field(DOPT, "Use CALC")
+   field(SCAN, "$(SCAN)")
+}
+
+record(calcout, "$(ILK_PV):side2:calc") {
+   field(CALC, "A < B ")
+   field(INPA, "$(SIDE2_P)")
+   field(INPB, "$(ILK_PV):limit_side2")
+   field(OUT, "$(ILK_PV):side2 .PP")
+   field(OOPT, "Every Time")
+   field(DOPT, "Use CALC")
+   field(SCAN, "$(SCAN)")
+}
+
+# Allow valve opening only when both sides are fine AND
+# respect any previous interlock
+record(calcout, "$(ILK_PV):do_ilck") {
+   field(CALC, "A && B = 1 ? C : 0")
+   field(INPA, "$(ILK_PV):side1")
+   field(INPB, "$(ILK_PV):side2")
+   field(INPC, "$(ILK_PV)")
+   field(OUT, "$(ILK_PV) .PP")
+   field(OOPT, "Every Time")
+   field(DOPT, "Use CALC")
+   field(IVOV, 0)
+   field(IVOA, "Set output to IVOV")
+   field(SCAN, ".5 second")
+}

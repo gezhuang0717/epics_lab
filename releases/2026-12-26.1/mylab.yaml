@@ -1,0 +1,158 @@
+# mylab.yaml - the one file that describes your lab.
+#
+# Change this file, then run   ./lab check   and   ./lab restart
+# Everything else (EPICS databases, start-up scripts, the operator screen, the web page,
+# the data logger, the simulator) is generated from here. Never edit files inside build/.
+#
+# THE ADDRESSES, CHANNEL NUMBERS, RANGES AND LIMITS BELOW ARE EXAMPLES.
+# Replace them with your own before connecting anything.
+
+lab: Example MR-TOF beamline
+prefix: "LAB:"            # every PV name starts with this
+web: 8080                 # read-only status page for phones and other PCs; 0 = none
+
+# IP addresses of the PCs allowed to change values. Empty list = any PC may.
+control_hosts: []
+
+# ---------------------------------------------------------------- the boxes ----
+# type      wago   WAGO 750 Modbus-TCP coupler; ai/ao/di/do = channels fitted
+#           scpi   instrument with text commands (supply, generator, meter, Arduino)
+#           iseg   iseg high-voltage supply with SCPI (SHR, NHR, NHS, iCS crate)
+#           tpg    Pfeiffer TPG 361/362 vacuum gauge controller
+#           vacom  VACOM ATMIGRAF 100 gauge
+#           pfeiffer  Pfeiffer turbo pump drives (TC 110, TC 400 ...) on RS-485
+# address   "IP:port", or "/dev/ttyUSB0@9600" for a serial port of this PC
+# ioc       which EPICS server talks to it (one box belongs to exactly one)
+# verified  set to yes after you have checked address, wiring and ranges on the real
+#           box. "./lab start --hardware" refuses to run while any box says no.
+devices:
+  WAGO1:  {type: wago,  address: "192.168.50.11:502",   ioc: vacuum, ai: 8, di: 8, do: 8, verified: no}
+  GAUGE1: {type: vacom, address: "192.168.50.21:4001",  ioc: vacuum, verified: no}
+  GAUGE2: {type: tpg,   address: "192.168.50.22:4001",  ioc: vacuum, verified: no}
+  WAGO2:  {type: wago,  address: "192.168.50.12:502",   ioc: hv, ai: 12, ao: 8, do: 4, verified: no}
+  HVPS1:  {type: scpi,  address: "192.168.50.31:5025",  ioc: hv, verified: no}
+  ISEG1:  {type: iseg,  address: "192.168.50.32:10001", ioc: hv, verified: no}
+  RFGEN1: {type: scpi,  address: "192.168.50.41:5025",  ioc: rf, verified: no}
+  COUNT1: {type: scpi,  address: "192.168.50.42:5025",  ioc: rf, verified: no}
+  TURBO1: {type: pfeiffer, address: "192.168.50.23:4001", ioc: vacuum, verified: no}   # RS-485 through a serial server
+  DELAY1: {type: scpi,  address: "192.168.50.43:5025",  ioc: rf, ending: crlf, verified: no}
+
+# ------------------------------------------------------------- the channels ----
+# Grouped the way they appear on the operator screen.
+# interlock  every line must be true, or the output is switched off and stays off.
+#            If a value is missing (gauge off, server down) that also counts as false.
+groups:
+
+  Vacuum:
+    Pressure:Source:   {kind: pressure, device: WAGO1, ai: 0, gauge: pkr251, warn: 1e-5, sim: 4e-7}
+    Pressure:RFQ:      {kind: pressure, device: GAUGE2, channel: 1, warn: 1e-2, sim: 3e-3}
+    Pressure:Trap:     {kind: pressure, device: GAUGE1, warn: 5e-6, sim: 8e-8}
+    Pressure:Foreline: {kind: pressure, device: WAGO1, ai: 1, gauge: tpr280, warn: 1e-1, sim: 2e-2}
+    Pump:Source:
+      kind: switch
+      device: WAGO1
+      do: 0
+      on_stop: keep             # STOP ALL leaves the pump running (default: off)
+      interlock: &pump_ok ["Pressure:Foreline < 0.5", "Cooling:Water == 1"]
+    Pump:Trap: {kind: switch, device: WAGO1, do: 1, on_stop: keep, interlock: *pump_ok}
+    # The turbo pump itself, over its serial line. channel = RS-485 address of the drive.
+    Turbo:Trap:        {kind: switch, device: TURBO1, channel: 1, on_stop: keep, interlock: ["Pressure:Foreline < 0.1", "Cooling:Water == 1"]}
+    Turbo:Trap:Speed:  {kind: analog, device: TURBO1, channel: 1, read: speed, high: 1520}
+    Turbo:Trap:Power:  {kind: analog, device: TURBO1, channel: 1, read: power}
+    Valve:Gate:
+      kind: valve
+      device: WAGO1
+      do: 2
+      opened: 0                 # digital inputs of the two end switches
+      closed: 1
+      travel: 5                 # seconds allowed to move
+      interlock: ["Pressure:Source < 1e-4", "Pressure:Trap < 1e-4"]
+
+  High voltage:
+    HV:Source:    {kind: supply, device: ISEG1, channel: 0, range: 3000, max: 2500, ramp: 200, interlock: ["Pressure:Source < 1e-4", "Cage:Closed == 1"]}
+    HV:Einzel:    {kind: supply, device: WAGO2, ao: 2, ai: 2, range: 3000, max: 2500, ramp: 200, interlock: &hv_ok ["Pressure:Trap < 1e-5", "Cage:Closed == 1"]}
+    HV:Mirror1:   {kind: supply, device: WAGO2, ao: 0, ai: 0, range: 5000, max: 4200, ramp: 200, interlock: *hv_ok}
+    HV:Mirror2:   {kind: supply, device: WAGO2, ao: 1, ai: 1, range: 5000, max: 4200, ramp: 200, interlock: *hv_ok}
+    HV:DriftTube:
+      kind: supply
+      device: HVPS1
+      set: "VOLT"               # sends "VOLT 1000.0", reads back with "VOLT?"
+      read: "MEAS:VOLT?"
+      current: "MEAS:CURR?"
+      output: "OUTP"            # the supply's own output switch
+      range: 3000
+      max: 2800
+      ramp: 200
+      interlock: *hv_ok
+    HV:MCP:       {kind: supply, device: ISEG1, channel: 1, polarity: negative, range: 3000, max: 2100, ramp: 100, interlock: ["Pressure:Trap < 2e-6", "Cage:Closed == 1"]}
+
+  RF:
+    RF:Buncher:Frequency: {kind: setting, device: RFGEN1, set: "SOUR1:FREQ", unit: Hz, min: 1000, max: 5e6, decimals: 1, sim: 650000}
+    RF:Buncher:Amplitude: {kind: setting, device: RFGEN1, set: "SOUR1:VOLT", unit: Vpp, min: 0.01, max: 2.0, decimals: 3, sim: 0.1}
+    RF:Buncher:Output:
+      kind: switch
+      device: RFGEN1
+      set: "OUTP1"
+      interlock: ["Pressure:RFQ < 5e-2"]
+
+  Timing:
+    # A delay generator with its own way of asking and answering: send, ask and answer are
+    # complete texts, {} is the place of the number.
+    Delay:Capture: {kind: setting, device: DELAY1, send: "DLAY 2,0,{}", ask: "DLAY?2", answer: "0,{}", unit: s, min: 0, max: 0.01, decimals: 9, sim: 0.0000125}
+
+  Monitoring:
+    Detector:Counts: {kind: analog, device: COUNT1, read: "COUNT?", unit: "1/s", decimals: 0, sim: {follows: HV:Einzel, best: 850, width: 60, height: 5000, also: {HV:Source: [2000, 120]}}}
+    Cooling:Water:   {kind: digital, device: WAGO1, di: 2, labels: ["No flow", "Flowing"], alarm_when: 0, sim: 1}
+    Cage:Closed:     {kind: digital, device: WAGO1, di: 3, labels: ["Open", "Closed"], alarm_when: 0, sim: 1}
+    Temp:DriftTube:  {kind: analog, device: WAGO1, ai: 2, scale: 0.1, unit: degC, decimals: 1, high: 35, hihi: 45, sim: 23.5}
+
+# ------------------------------------------------------------- procedures ----
+# Fixed lists of steps, started on the Procedures page or with ./lab procedure "Vacuum start".
+# Limits, ramps and interlocks apply as for an operator. A failed step stops everything.
+procedures:
+  Vacuum start:
+    steps:
+      - ask: "Are all flanges closed and is the vent valve shut?"
+      - wait: "Pressure:Foreline < 0.05"
+        within: 1800
+      - on: [Pump:Source, Pump:Trap, Turbo:Trap]
+      - wait: "Turbo:Trap:Speed > 1400"
+        within: 900
+      - wait: "Pressure:Trap < 1e-6"
+        within: 7200
+      - on: [Valve:Gate]
+  High voltage up:
+    steps:
+      - ask: "Is nobody inside the cage, and is the door closed?"
+      - wait: "Pressure:Trap < 1e-6"
+        within: 600
+      - set: {HV:MCP: 0}        # a supply remembers its last value, so start the slow climb from 0
+      - on: [HV:Source, HV:Einzel, HV:Mirror1, HV:Mirror2, HV:DriftTube, HV:MCP]
+      - set: {HV:Source: 2000, HV:Einzel: 850, HV:Mirror1: 3200, HV:Mirror2: 2100, HV:DriftTube: 1200}
+      - climb: {channel: HV:MCP, to: 1500, step: 500, hold: 5}
+    if_it_fails:
+      - off: [HV:MCP, HV:Source, HV:Einzel, HV:Mirror1, HV:Mirror2, HV:DriftTube]
+  High voltage down:
+    steps:
+      - off: [HV:MCP, HV:Source, HV:Einzel, HV:Mirror1, HV:Mirror2, HV:DriftTube]
+
+# ------------------------------------------------------------- alerts --------
+# Messages for alarms that last. Private addresses and passwords go into the file
+# secrets.env next to this one (NAME=value), never into this file. Test: ./lab alert-test
+alerts:
+  after: 10                 # seconds a problem must last
+  repeat: 60                # minutes until a reminder, 0 = no reminders
+  # webhook: $LAB_WEBHOOK   # e.g. an ntfy topic; for Slack or Mattermost add  format: slack
+  # email: {to: ["you@example.org"], from: "lab@example.org", server: "smtp.example.org:587", user: "lab", password: $LAB_MAIL_PASSWORD}
+
+keep_days: 60               # recorded values in full detail; older ones as extremes per minute
+
+# ------------------------------------------- the drawing on the Overview page ----
+# Parts from left to right along the beam. draw: source, chamber, lens, valve or detector.
+beamline:
+  - {draw: source,   name: "Ion source",  pressure: Pressure:Source, pump: Pump:Source, inside: [HV:Source]}
+  - {draw: lens,     name: "Einzel lens", channel: HV:Einzel}
+  - {draw: chamber,  name: "RFQ buncher", pressure: Pressure:RFQ, inside: [RF:Buncher:Output]}
+  - {draw: valve,    name: "Gate valve",  channel: Valve:Gate}
+  - {draw: chamber,  name: "MR-TOF",      pressure: Pressure:Trap, pump: Turbo:Trap, inside: [HV:Mirror1, HV:DriftTube, HV:Mirror2]}
+  - {draw: detector, name: "MCP",         channel: HV:MCP, signal: Detector:Counts}

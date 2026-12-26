@@ -4,6 +4,7 @@
 
 Active workspace: `/Volumes/PSSD/codex/epics`. Implementation resumed on 23 October 2026 after the owner's explicit request to implement the comprehensive plan.
 
+- **[Laboratory control system and books, 26 December 2026](releases/2026-12-26.1/README.md)** / [中文](releases/2026-12-26.1/README_ZH.md): one file describes the lab; EPICS servers, screen, recorder and simulator come from it. With the EPICS manual and "The laboratory from 0 to 1" in [five formats](releases/2026-12-26.1/finished-books/). Tested with simulated devices only.
 - **[Start the updated first lesson](releases/2026-10-23.2/Start_First_Lesson.command)**: named LED/button controls, yellow next-step prompts and automatic saving.
 - [Short English guide](releases/2026-10-23.2/site/first-steps_en.html) / [中文入门指南](releases/2026-10-23.2/site/first-steps_zh.html)
 - [Current learning version](releases/2026-10-23.2/README.md)

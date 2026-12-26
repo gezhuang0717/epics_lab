@@ -1,0 +1,262 @@
+# supply.template - a voltage (or current) supply with ramp and interlock
+#
+# Same three rules as switch.template: adopt at start, never push an old value
+# back, and a lost permit sets 0 at once and latches $(N):Trip.
+# Turning OFF normally ramps down; only a trip or STOP jumps to 0.
+#
+# Operator PVs
+#   $(N):VSet   wanted value        $(N):OnOff  on/off
+#   $(N):Ramp   speed, unit per s   $(N):VMon   measured value
+#   $(N):Status readable state      $(N):Trip   latched interlock trip
+# Macros: N DESC UNIT PREC MAX RAMP THR (below this = off) LSB (smallest step)
+#         ODTYP OUT OSLO, IDTYP RBVINP ISLO, MDTYP MONINP MSLO MOFF, ISCAN, EFF, UP, TOL
+
+record(ao, "$(N):VSet") {
+    field(DESC, "$(DESC)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+    field(DRVL, "0")
+    field(DRVH, "$(MAX)")
+    field(LOPR, "0")
+    field(HOPR, "$(MAX)")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
+record(ao, "$(N):Ramp") {
+    field(DESC, "Ramp speed")
+    field(EGU,  "$(UNIT)/s")
+    field(PREC, "$(PREC)")
+    field(DRVL, "$(LSB)")
+    field(DRVH, "$(RAMPMAX)")
+    field(VAL,  "$(RAMP)")
+    field(PINI, "YES")
+}
+record(bo, "$(N):OnOff") {
+    field(DESC, "$(DESC)")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    field(FLNK, "$(N):Trip:Latch")
+}
+record(ai, "$(N):VMon") {
+    field(DESC, "Measured value")
+    field(DTYP, "$(MDTYP)")
+    field(INP,  "$(MONINP)")
+    field(SCAN, "$(ISCAN)")
+    field(ASLO, "$(MSLO)")
+    field(AOFF, "$(MOFF)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+    field(LOPR, "0")
+    field(HOPR, "$(MAX)")
+}
+record(ai, "$(N):Out:RBV") {
+    field(DESC, "Set value held by hardware")
+    field(DTYP, "$(IDTYP)")
+    field(INP,  "$(RBVINP)")
+    field(SCAN, "$(ISCAN)")
+    field(ASLO, "$(ISLO)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+}
+record(ao, "$(N):Out") {
+    field(DESC, "Last value sent to hardware")
+    field(DTYP, "$(ODTYP)")
+    field(OUT,  "$(OUT)")
+    field(ASLO, "$(OSLO)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "$(PREC)")
+    field(DRVL, "0")
+    field(DRVH, "$(MAX)")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(N):Ready") {
+    field(DESC, "0 = no connection to hardware")
+    field(ZNAM, "Offline")
+    field(ONAM, "Online")
+    field(ZSV,  "MAJOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(N):Trip") {
+    field(DESC, "Switched off by interlock")
+    field(ZNAM, "OK")
+    field(ONAM, "TRIPPED")
+    field(OSV,  "MAJOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
+
+# --- interlock chain, run every .2 s and on every change ----------------------
+record(calcout, "$(N):Trip:Latch") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Ready")
+    field(CALC, "A&&!B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "1")
+    field(OUT,  "$(N):Trip PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Trip:Drop")
+}
+record(calcout, "$(N):Trip:Drop") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Ready")
+    field(CALC, "A&&!B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):OnOff PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Trip:Clear")
+}
+record(calcout, "$(N):Trip:Clear") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Trip")
+    field(CALC, "A&&B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):Trip PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Zero")
+}
+# No permit: straight to 0 without a ramp.
+record(calcout, "$(N):Zero") {
+    field(INPA, "$(N):Out")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Ready")
+    field(CALC, "C&&!B&&(A#0)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):Out PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(AFTER=)")
+}
+# Ramp: every .2 s move by at most Ramp*.2 towards VSet (On) or 0 (Off).
+# A present output, B VSet, C OnOff, D permit, E ready, F ramp, G seconds per step
+record(calcout, "$(N):Step") {
+    field(SCAN, ".2 second")
+    field(INPA, "$(N):Out")
+    field(INPB, "$(N):VSet")
+    field(INPC, "$(N):OnOff")
+    field(INPD, "$(N):Permit")
+    field(INPE, "$(N):Ready")
+    field(INPF, "$(N):Ramp")
+    field(INPG, ".2")
+    field(CALC, "D&&E?MIN(MAX((C?B:0)-A,-F*G),F*G):0")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "A+MIN(MAX((C?B:0)-A,-F*G),F*G)")
+    field(OUT,  "$(N):Out PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(AFTER=)")
+}
+
+# --- connection handling (see switch.template) --------------------------------
+record(calc, "$(N):Differs") {
+    field(DESC, "Half seconds hardware has disagreed")
+    field(SCAN, ".5 second")
+    field(INPA, "$(EFF)")
+    field(INPB, "$(N):Out")
+    field(INPC, "$(N):Ready")
+    field(INPD, "$(N):Step")
+    field(INPE, "$(N):Ramp")
+    # While ramping (Step not 0) the readback lags; allow 1.5 s of movement.
+    field(CALC, "C&&(ABS(A-B)>2*$(LSB)+((D#0)?E*1.5:0))?VAL+1:0")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Lost")
+}
+record(calcout, "$(N):Lost") {
+    field(INPA, "$(EFF).SEVR")
+    field(INPB, "$(N):Ready")
+    field(INPC, "$(N):Differs")
+    field(CALC, "B&&(A>=3||C>4)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):Ready PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Found")
+}
+record(calcout, "$(N):Found") {
+    field(INPA, "$(EFF).SEVR")
+    field(INPB, "$(N):Ready")
+    field(INPC, "$(N):Permit")
+    field(INPD, "$(UP)")
+    field(CALC, "A<3&&!B&&(C||D>10)")
+    field(OOPT, "When Non-zero")
+    field(OUT,  "$(N):Adopt:VSet.PROC")
+    field(ASG,  "INTERNAL")
+}
+# Hardware is on: VSet follows it (kept as typed when it is the same DAC step).
+# Hardware is off: VSet stays as the operator left it.
+record(calcout, "$(N):Adopt:VSet") {
+    field(INPA, "$(EFF)")
+    field(INPB, "$(N):VSet")
+    field(CALC, "A>$(THR)?(ABS(A-B)<2*$(LSB)?B:A):B")
+    field(OUT,  "$(N):VSet PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Adopt:Out")
+}
+record(calc, "$(N):Adopt:Out") {
+    field(INPA, "$(EFF)")
+    field(INPB, "$(N):VSet")
+    field(CALC, "A>$(THR)?B:0")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Adopt")
+}
+record(seq, "$(N):Adopt") {
+    field(DOL1, "$(N):Adopt:Out")
+    field(LNK1, "$(N):Out.VAL NPP")
+    field(DOL2, "$(N):Adopt:Out")
+    field(LNK2, "$(N):Adopt:On.A PP")
+    field(DOL3, "1")
+    field(LNK3, "$(N):Ready PP")
+    field(ASG,  "INTERNAL")
+}
+record(calcout, "$(N):Adopt:On") {
+    field(CALC, "A>0")
+    field(OUT,  "$(N):OnOff PP")
+    field(ASG,  "INTERNAL")
+}
+
+# --- what the operator reads ----------------------------------------------------
+record(calc, "$(N):Status:Calc") {
+    field(SCAN, ".5 second")
+    field(INPA, "$(N):Ready")
+    field(INPB, "$(N):Trip")
+    field(INPC, "$(N):OnOff")
+    field(INPD, "$(N):Out")
+    field(INPE, "$(N):VSet")
+    field(CALC, "!A?4:(B?3:(ABS(D-(C?E:0))>$(LSB)?1:(C?2:0)))")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Status")
+}
+record(mbbi, "$(N):Status") {
+    field(INP,  "$(N):Status:Calc")
+    field(ZRVL, "0")  field(ZRST, "Off")
+    field(ONVL, "1")  field(ONST, "Ramping")
+    field(TWVL, "2")  field(TWST, "On")
+    field(THVL, "3")  field(THST, "Tripped")  field(THSV, "MAJOR")
+    field(FRVL, "4")  field(FRST, "Offline")  field(FRSV, "INVALID")
+}
+# Measured value is wrong for more than 3 s (spark, current limit, cable off).
+record(calc, "$(N):Deviation") {
+    field(DESC, "Seconds VMon has been off target")
+    field(EGU,  "s")
+    field(SCAN, ".5 second")
+    field(INPA, "$(N):VMon")
+    field(INPB, "$(N):Out")
+    field(INPC, "$(N):Status:Calc")
+    field(CALC, "(C=0||C=2)&&ABS(A-B)>$(TOL)?VAL+.5:0")
+    field(HIGH, "3")
+    field(HSV,  "MAJOR")
+    field(ASG,  "INTERNAL")
+}

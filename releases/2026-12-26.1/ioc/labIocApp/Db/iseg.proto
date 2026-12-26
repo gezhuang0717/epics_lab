@@ -1,0 +1,15 @@
+# iseg.proto - iseg high-voltage supplies with SCPI (SHR, NHR, NHS, EHS in iCS crates)
+# From "iseg SCPI general instruction set" v3.3. Lines end with CR LF. Replies carry a
+# unit ("1.23400E3V"), which ExtraInput = Ignore skips. $1 = channel, counted from 0.
+Terminator   = CR LF;
+ReplyTimeout = 1000;
+ReadTimeout  = 200;
+LockTimeout  = 5000;
+ExtraInput   = Ignore;
+
+get_set  { out ":READ:VOLT? (@\$1)";  in "%f"; }
+get_mon  { out ":MEAS:VOLT? (@\$1)";  in "%f"; }
+get_cur  { out ":MEAS:CURR? (@\$1)";  in "%f"; }
+set      { out ":VOLT %.\$2f,(@\$1)"; }
+switch   { out ":VOLT %{OFF|ON},(@\$1)"; }
+status   { out ":READ:CHAN:STATUS? (@\$1)"; in "%d"; }

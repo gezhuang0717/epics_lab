@@ -1,0 +1,40 @@
+# supply_output.template - extra records for a supply with its own output switch
+# (SCPI "OUTP ON", or a relay). The switch closes after the first ramp step has been
+# sent and opens once the value is back at 0. A stored voltage on a switched-off
+# supply counts as 0, so an IOC start can never switch it on.
+# Macros: N ODTYP OUT IDTYP INP ISCAN
+record(bi, "$(N):Output:RBV") {
+    field(DESC, "Output switch read from hardware")
+    field(DTYP, "$(IDTYP)")
+    field(INP,  "$(INP)")
+    field(SCAN, "$(ISCAN)")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+    field(FLNK, "$(N):Eff")
+}
+record(calc, "$(N):Eff") {
+    field(DESC, "Value really applied: set x switch")
+    field(INPA, "$(N):Out:RBV NPP MS")
+    field(INPB, "$(N):Output:RBV NPP MS")
+    field(CALC, "A*B")
+    field(ASG,  "INTERNAL")
+}
+record(calcout, "$(N):Output:Step") {
+    field(INPA, "$(N):Out")
+    field(INPB, "$(N):Output:RBV")
+    field(INPC, "$(N):Ready")
+    field(INPD, "$(N):Permit")
+    field(CALC, "C&&(((A>0)&&D)#B)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "(A>0)&&D")
+    field(OUT,  "$(N):Output:Out PP")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(N):Output:Out") {
+    field(DTYP, "$(ODTYP)")
+    field(OUT,  "$(OUT)")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+    field(ASG,  "INTERNAL")
+}

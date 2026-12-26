@@ -1,0 +1,18 @@
+# tpg.proto - Pfeiffer TPG 361 / 362 (and similar) gauge controllers, mnemonics protocol
+#   PC: PR1<CR>      controller: <ACK><CR><LF>
+#   PC: <ENQ>        controller: 0,+1.2300E-07<CR><LF>
+# The first digit is the status: 0 good, 1 under range, 2 over range, 3 sensor error,
+# 4 sensor off, 5 no sensor, 6 identification error. Only 0 is accepted here; any other
+# status is a protocol mismatch, so the PV turns INVALID and interlocks block.
+OutTerminator = "";
+InTerminator  = CR LF;
+ReplyTimeout  = 1000;
+ReadTimeout   = 300;
+ExtraInput    = Ignore;
+
+read_pressure {
+    out "PR\$1\r";
+    in  "\x06";
+    out "\x05";
+    in  "0,%f";
+}

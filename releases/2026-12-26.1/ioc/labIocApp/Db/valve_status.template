@@ -1,0 +1,32 @@
+# valve_status.template - state from the two end switches
+# Macros: N, OPENED and CLOSED (end-switch PVs), TRAVEL allowed travel time in s
+record(calc, "$(N):Travel") {
+    field(DESC, "Seconds valve has not matched command")
+    field(EGU,  "s")
+    field(SCAN, ".5 second")
+    field(INPA, "$(N):RBV")
+    field(INPB, "$(OPENED)")
+    field(INPC, "$(CLOSED)")
+    field(CALC, "(A#B)||(A=C)?VAL+.5:0")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Status:Calc")
+}
+record(calc, "$(N):Status:Calc") {
+    field(INPA, "$(N):Ready")
+    field(INPB, "$(OPENED)")
+    field(INPC, "$(CLOSED)")
+    field(INPD, "$(N):Trip")
+    field(INPE, "$(N):Travel")
+    field(CALC, "!A?5:((B&&C)||E>$(TRAVEL)?3:(D&&C?4:(B?1:(C?0:2))))")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Status")
+}
+record(mbbi, "$(N):Status") {
+    field(INP,  "$(N):Status:Calc")
+    field(ZRVL, "0")  field(ZRST, "Closed")
+    field(ONVL, "1")  field(ONST, "Open")
+    field(TWVL, "2")  field(TWST, "Moving")
+    field(THVL, "3")  field(THST, "Fault")    field(THSV, "MAJOR")
+    field(FRVL, "4")  field(FRST, "Tripped")  field(FRSV, "MAJOR")
+    field(FVVL, "5")  field(FVST, "Offline")  field(FVSV, "INVALID")
+}

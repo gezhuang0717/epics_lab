@@ -1,0 +1,10 @@
+# current.template - measured output current of a supply
+record(ai, "$(N):IMon") {
+    field(DESC, "Measured current")
+    field(DTYP, "stream")
+    field(INP,  "$(INP)")
+    field(SCAN, ".5 second")
+    field(ASLO, "$(SLO)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "3")
+}

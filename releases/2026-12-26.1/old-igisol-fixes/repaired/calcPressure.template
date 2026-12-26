@@ -1,0 +1,12 @@
+# REPAIRED: a signal outside the gauge's valid range makes the pressure INVALID.
+# PKR 251 manual: below 0.5 V = no supply, above 9.5 V = Pirani filament broken.
+# 0 V would otherwise read as 4.7e-12 mbar, a "perfect vacuum".
+# LOLO 5e-9 mbar is 1.8 V, the lower end of the PKR 251 range.
+record(calc,"$(P)$(R)") {
+  field(INPA,"$(INPVALUE) MS")
+  field(CALC,"10^(1.667*A-11.33)")
+  field(PINI, "YES")
+  field(EGU, "mbar")
+  field(LOLO, "4.7e-9") field(LLSV, "INVALID")
+  field(HIHI, "2000")   field(HHSV, "INVALID")
+}

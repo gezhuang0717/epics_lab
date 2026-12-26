@@ -1,0 +1,124 @@
+record(calc, "Trap:BendToTrapRB") {
+	field(CALC, " A && (!B) ")
+	field(INPA, "Trap:Switchbox:MSB")
+	field(INPB, "Trap:Switchbox:LSB")
+	field(SCAN, "1 second")
+}
+record(calc, "Trap:BendToStraightRB") {
+	field(CALC, " (!A) && (!B) ")
+	field(INPA, "Trap:Switchbox:MSB")
+	field(INPB, "Trap:Switchbox:LSB")
+	field(SCAN, "1 second")
+}
+record(calc, "Trap:BendToRightRB") {
+	field(CALC, " (!A) && B ")
+	field(INPA, "Trap:Switchbox:MSB")
+	field(INPB, "Trap:Switchbox:LSB")
+	field(SCAN, "1 second")
+}
+
+# REPAIRED: 1 = the bender must not be switched.
+# - reads the four supplies by their present names (QPR+ QPR- QPS+ QPS-) and the line;
+# - ABS() also catches a supply that reads negative;
+# - each input's severity is read too (F..J). 3 = INVALID, for example a missing PV or a
+#   disconnected WAGO. Not knowing the voltage now blocks, exactly like a high voltage.
+record(calc, "Trap:InhibitBendChange") {
+    field(CALC, "MAX(ABS(A),ABS(B),ABS(C),ABS(D),ABS(E))>50||MAX(F,G,H,I,J)>=3")
+    field(INPA, "Trap:QPR+:VMon CPP NMS")
+    field(INPB, "Trap:QPR-:VMon CPP NMS")
+    field(INPC, "Trap:QPS+:VMon CPP NMS")
+    field(INPD, "Trap:QPS-:VMon CPP NMS")
+    field(INPE, "Trap:Line:VMon CPP NMS")
+    field(INPF, "Trap:QPR+:VMon.SEVR CPP NMS")
+    field(INPG, "Trap:QPR-:VMon.SEVR CPP NMS")
+    field(INPH, "Trap:QPS+:VMon.SEVR CPP NMS")
+    field(INPI, "Trap:QPS-:VMon.SEVR CPP NMS")
+    field(INPJ, "Trap:Line:VMon.SEVR CPP NMS")
+    field(SCAN, "1 second")
+    # Blocked until the first complete reading.
+    field(VAL,  "1")
+}
+
+
+record(ao, "Trap:SetBenderToStraight") {
+    field(FLNK, "Trap:BendToStraightCalc")
+	field(PINI, "NO")
+	field(SCAN, "Passive")
+}
+record(ao, "Trap:SetBenderToRight") {
+    field(FLNK, "Trap:BendToRightCalc")
+	field(PINI, "NO")
+	field(SCAN, "Passive")
+}
+record(ao, "Trap:SetBenderToTrap") {
+    field(FLNK, "Trap:BendToTrapCalc")
+	field(PINI, "NO")
+	field(SCAN, "Passive")
+}
+
+
+
+record(calcout, "Trap:BendToTrapCalc") {
+    # REPAIRED: B is the severity of the lockout; INVALID (3) blocks
+    field(CALC, "(!A&&B<3)?3:0")
+	field(INPA, "Trap:InhibitBendChange NPP NMS")
+	field(INPB, "Trap:InhibitBendChange.SEVR NPP NMS")
+	field(OUT, "Trap:SetBenderToTrap-IL.SELN")
+	field(OOPT, "Every Time")
+	field(DOPT, "Use CALC")
+	field(IVOV, 0)
+	field(IVOA, "Continue normally")
+    field(SCAN, "Passive")
+	field(FLNK, "Trap:SetBenderToTrap-IL")
+}
+record(calcout, "Trap:BendToStraightCalc") {
+    # REPAIRED: B is the severity of the lockout; INVALID (3) blocks
+    field(CALC, "(!A&&B<3)?3:0")
+	field(INPA, "Trap:InhibitBendChange NPP NMS")
+	field(INPB, "Trap:InhibitBendChange.SEVR NPP NMS")
+	field(OUT, "Trap:SetBenderToStraight-IL.SELN")
+	field(OOPT, "Every Time")
+	field(DOPT, "Use CALC")
+	field(IVOV, 0)
+	field(IVOA, "Continue normally")
+    field(SCAN, "Passive")
+	field(FLNK, "Trap:SetBenderToStraight-IL")
+}
+record(calcout, "Trap:BendToRightCalc") {
+    # REPAIRED: B is the severity of the lockout; INVALID (3) blocks
+    field(CALC, "(!A&&B<3)?3:0")
+	field(INPA, "Trap:InhibitBendChange NPP NMS")
+	field(INPB, "Trap:InhibitBendChange.SEVR NPP NMS")
+	field(OUT, "Trap:SetBenderToRight-IL.SELN")
+	field(OOPT, "Every Time")
+	field(DOPT, "Use CALC")
+	field(IVOV, 0)
+	field(IVOA, "Continue normally")
+    field(SCAN, "Passive")
+	field(FLNK, "Trap:SetBenderToRight-IL")
+}
+
+record(seq, "Trap:SetBenderToTrap-IL") {
+    field(DOL1, "1")
+	field(DOL2, "0")
+	field(LNK1, "Trap:Switchbox:MSB .PP")
+	field(LNK2, "Trap:Switchbox:LSB .PP")
+    field(SCAN, "Passive")
+	field(SELM, "Mask")
+}
+record(seq, "Trap:SetBenderToStraight-IL") {
+    field(DOL1, "0")
+	field(DOL2, "0")
+	field(LNK1, "Trap:Switchbox:MSB .PP")
+	field(LNK2, "Trap:Switchbox:LSB .PP")
+    field(SCAN, "Passive")
+	field(SELM, "Mask")
+}
+record(seq, "Trap:SetBenderToRight-IL") {
+    field(DOL1, "0")
+	field(DOL2, "1")
+	field(LNK1, "Trap:Switchbox:MSB .PP")
+	field(LNK2, "Trap:Switchbox:LSB .PP")
+    field(SCAN, "Passive")
+	field(SELM, "Mask")
+}

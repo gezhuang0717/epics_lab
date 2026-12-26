@@ -1,0 +1,5 @@
+# Module locations. install.sh writes RELEASE.local next to the module folders, so
+# nothing here needs editing unless EPICS is already installed elsewhere on this machine.
+EPICS_BASE=$(TOP)/../support/base
+-include $(TOP)/../support/RELEASE.local
+-include $(TOP)/configure/RELEASE.local

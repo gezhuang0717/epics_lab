@@ -1,0 +1,2799 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\newcommand{\booktitle}{从零搭建 EPICS 实验室}
+\newcommand{\booksub}{从空实验台到运行中的 MR-TOF 束线：采购、接线、安装、操作与扩展}
+\newcommand{\bookby}{lab-epics 手册，为葛壮编写}
+\newcommand{\bookdate}{2026 年 12 月 25 日版}
+\newcommand{\bookcover}{screens/overview.png}
+
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\nouppercase{\leftmark}}\fancyhead[R]{\small\sffamily\thepage}
+\usepackage{titlesec}
+\definecolor{deep}{HTML}{1B4F72}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{deep}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{deep}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{\thesubsubsection}{0.6em}{}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\usepackage{caption}\captionsetup{font={small,sf},labelfont=bf,skip=5pt}
+\usepackage{float}\floatplacement{figure}{H}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}\AtBeginEnvironment{longtable}{\small\sffamily\raggedright}
+\usepackage{needspace}\AtBeginDocument{\pretocmd{\section}{\clearpage}{}{}\pretocmd{\subsection}{\Needspace{10\baselineskip}}{}{}}
+\renewcommand{\labelitemi}{$\bullet$}
+\usepackage{graphicx}
+\AtBeginDocument{\renewcommand{\maketitle}{\begin{titlepage}\sffamily\raggedright\vspace*{20mm}
+{\fontsize{32}{40}\selectfont\bfseries\color{deep}\booktitle\par}\vspace{6mm}{\Large\booksub\par}\vspace{14mm}
+\includegraphics[width=\linewidth]{\bookcover}\par\vfill{\large\bookby\par}\vspace{2mm}{\large\bookdate\par}\end{titlepage}}}
+
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Sans CJK SC Bold,ItalicFont=Noto Serif CJK SC,BoldItalicFont=Noto Sans CJK SC Bold]
+\setsansfont{Noto Sans CJK SC}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Sans CJK SC Bold,ItalicFont=Noto Serif CJK SC]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\renewcommand{\contentsname}{目录}
+\AtBeginDocument{\renewcommand{\contentsname}{目录}\renewcommand{\figurename}{图}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={从零搭建 EPICS 实验室},
+  pdfauthor={lab-epics 手册，为葛壮编写},
+  colorlinks=true,
+  linkcolor={deep},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={deep},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{从零搭建 EPICS 实验室}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{从空实验台到运行中的 MR-TOF
+束线：采购、接线、安装、操作与扩展}
+\author{lab-epics 手册，为葛壮编写}
+\date{2026 年 12 月 25 日版}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{ux4eceux8fd9ux91ccux5f00ux59cb}{%
+\section{从这里开始}\label{ux4eceux8fd9ux91ccux5f00ux59cb}}
+
+本书带您从零开始，为一个小型核物理实验室搭建可运行的控制系统，涵盖真空、高压、射频和探测器。您不需要了解
+EPICS，只需会在 Linux 电脑上输入命令。
+
+\textbf{如果您只有十分钟}，请做第 2
+章。不需要任何硬件，就能操作一条模拟束线。
+
+\textbf{如果您正在建实验室}，请按顺序阅读第 3 至第 10
+章。它们按实际工作的顺序编排：规划、采购、接线、联网、安装、配置、测试。
+
+\textbf{如果系统已在运行}，第 11 章是操作指南，第 15 章用于排除故障。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6653}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3347}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+您想要
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+请看
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+看到系统运行 & 第 2 章 \\
+知道买什么（附链接） & 第 4 章 \\
+给设备接线 & 第 6 章 \\
+安装 EPICS & 第 7 章 \\
+了解 EPICS 的内部原理 & 第 8 章 \\
+在 \texttt{mylab.yaml} 中描述实验室 & 第 9 章 \\
+第一次通电 & 第 10 章 \\
+添加新仪器 & 第 13 章 \\
+查找故障 & 第 15 章 \\
+\end{longtable}
+
+\hypertarget{ux4e24ux672cux914dux5957ux7684ux4e66}{%
+\subsection{两本配套的书}\label{ux4e24ux672cux914dux5957ux7684ux4e66}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4664}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5336}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+书
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+回答的问题
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{EPICS 手册}（本书） &
+控制系统如何采购、接线、安装、使用和扩展？ \\
+\textbf{实验室从 0 到 1}（\texttt{Lab\_basics\_0\_to\_1\_ZH}） &
+各种设备做什么、为什么？真空、高压、射频、离子阱、MR-TOF、探测器、电子学 \\
+\end{longtable}
+
+\hypertarget{ux54eaux4e9bux5df2ux7ecfux6d4bux8bd5ux54eaux4e9bux6ca1ux6709}{%
+\subsection{哪些已经测试，哪些没有}\label{ux54eaux4e9bux5df2ux7ecfux6d4bux8bd5ux54eaux4e9bux6ca1ux6709}}
+
+请先读一遍。它说明每一部分的可信程度。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6695}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3305}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部分
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+状态
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+真实 EPICS 服务器配合模拟设备：71 项自动测试，包括崩溃、卡死、断电和拔线
+& \textbf{已做软件测试} \\
+在 Ubuntu 24.04 上全新安装，界面使用 PyQt6 & \textbf{已做软件测试} \\
+通过电脑串口读取 TPG 真空规（虚拟串口） & \textbf{已做软件测试} \\
+通过网络钩子和邮件发送通知（对本机测试服务器） &
+\textbf{已做软件测试} \\
+任何真实的 WAGO、电源、真空规、泵、信号发生器或阀门 & \textbf{未测试} \\
+设备命令和端子编号 & 取自厂家手册，使用处附有链接 \\
+macOS、PyQt5、systemd 自动启动、Arduino 程序 & \textbf{未测试} \\
+\end{longtable}
+
+书中的设备图大多是为本书绘制的示意图，少数来自开放文档，许可写在图下。示意图表示各部分的位置，并非精确外形。每种设备都附有厂家链接，可在那里查看照片、数据手册和经销商。
+
+\hypertarget{safety}{%
+\subsection{安全第一}\label{safety}}
+
+\textbf{高压可以致命。}
+本书涉及的电源可达数千伏。关机之后，带电的电极或电缆仍然危险。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  本书中的软件联锁保护的是\textbf{设备}，不保护\textbf{人身安全}。
+\item
+  人身安全靠不依赖任何电脑的硬件：封闭的高压笼、门开关、急停按钮、安全继电器和可靠接地（第
+  6.7 节）。
+\item
+  接触任何部件之前：关机，断开市电，等待，然后把接地棒接到电极上，并在工作期间一直保持。
+\item
+  市电（230 V）接线必须由有资质的电工完成。
+\item
+  真空中约 5 kV 以上的电压可能产生 X 射线。使用前请咨询辐射安全负责人。
+\item
+  绝不单独进行高压作业。请遵守所在单位的规定，单位规定优先于本书。
+\end{enumerate}
+
+\hypertarget{ux4e0dux63a5ux786cux4ef6ux7684ux5341ux5206ux949f}{%
+\section{不接硬件的十分钟}\label{ux4e0dux63a5ux786cux4ef6ux7684ux5341ux5206ux949f}}
+
+您需要一台装有 Ubuntu 或 Debian Linux 的电脑、约 1.5 GB
+空闲磁盘和互联网连接。
+
+解压 \texttt{lab-epics.zip}，在该文件夹中打开终端，运行：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ apt install git build{-}essential perl python3{-}venv libreadline{-}dev }\DataTypeTok{\textbackslash{}}
+\NormalTok{     libtirpc{-}dev rpcsvc{-}proto libxcb{-}cursor0}
+\ExtensionTok{./install.sh}
+\ExtensionTok{./lab}\NormalTok{ demo}
+\end{Highlighting}
+\end{Shaded}
+
+在双核电脑上，安装用了 6 到 9 分钟。脚本会自动下载并编译
+EPICS。所有内容都在这一个文件夹内；要卸载，删除该文件夹即可。
+
+\texttt{./lab\ demo} 会启动模拟器、三个 EPICS 服务器和操作界面。
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/overview.png}
+\caption{Overview（总览）页面。蓝色表示工作中，灰色表示关闭。点击任一部件可查看详情。}
+\end{figure}
+
+现在做您的第一个实验：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{等待约 20 秒。} 模拟泵把压强从 10\textsuperscript{-3} mbar
+  降下来。
+\item
+  点左侧的 \textbf{Control}。在 \emph{HV Einzel} 旁输入
+  \texttt{850}，按回车，再点 \textbf{On}。电压按设定速率上升。
+\item
+  点 \emph{Valve Gate} 旁的 \textbf{Open}。Overview
+  页面上的束流线变为实线。
+\item
+  在同一文件夹打开第二个终端，破坏真空：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ simulate set Pressure:Trap 1e{-}3}
+\end{Highlighting}
+\end{Shaded}
+\item
+  高压降到 0，阀门关闭。Alarms 页面会说明原因。
+\item
+  恢复真空：\texttt{./lab\ simulate\ free\ Pressure:Trap}。电压保持关闭，直到\textbf{您}点
+  On。这是有意的设计。
+\item
+  重新打开透镜，进入 \textbf{Scan}，点 \textbf{Start
+  scan}。程序会寻找最佳透镜电压。模拟的答案是 850 V。
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/scan.png}
+\caption{模拟单透镜的扫描结果。每个点同时保存到 CSV 文件。}
+\end{figure}
+
+关闭窗口，所有程序随之停止。
+
+\hypertarget{ux89c4ux5212ux5b9eux9a8cux5ba4}{%
+\section{规划实验室}\label{ux89c4ux5212ux5b9eux9a8cux5ba4}}
+
+\hypertarget{ux56dbux4e2aux5c42ux6b21}{%
+\subsection{四个层次}\label{ux56dbux4e2aux5c42ux6b21}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/system_zh.png}
+\caption{每个请求都经过同样的四层。}
+\end{figure}
+
+EPICS（实验物理与工业控制系统）是许多加速器和望远镜使用的免费软件。它的思想很简单：\textbf{实验室里的每个数值都有一个名字}，例如
+\texttt{LAB:HV:Mirror1:VMon}，网络上的任何程序都可以按名字查询。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4518}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5482}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+术语
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{PV}（过程变量） & 一个有名字的数值：压强、电压或开关命令 \\
+\textbf{IOC}（输入输出控制器） & 与设备通信并提供 PV 的小程序 \\
+\textbf{Channel Access} & IOC 与界面之间的网络语言 \\
+\textbf{记录}（record） & IOC 内部对一个 PV 的描述 \\
+\textbf{联锁}（interlock） & 条件不满足时关闭某个输出的规则 \\
+\end{longtable}
+
+\hypertarget{ux91c7ux8d2dux524dux7684ux4e03ux4e2aux95eeux9898}{%
+\subsection{采购前的七个问题}\label{ux91c7ux8d2dux524dux7684ux4e03ux4e2aux95eeux9898}}
+
+请写下答案。它们将成为第 9 章的 \texttt{mylab.yaml}。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  有哪些真空室？每个的预期压强是多少？
+\item
+  哪些电极需要电压？多少伏，什么极性，多大电流？
+\item
+  电压需要变化多快？本书的控制每秒更新输出五次。MR-TOF
+  反射镜脉冲等快速切换需要脉冲发生器和高压开关，EPICS 只设定它们的参数。
+\item
+  需要哪些射频频率和幅度？
+\item
+  出现故障时，哪些东西必须关闭？列表：\emph{输出、条件、限值}。
+\item
+  您已有哪些仪器？记下准确型号和接口（网口、RS-232、RS-485、USB、GPIB、0
+  至 10 V）。
+\item
+  谁可以修改数值？在哪些电脑上？
+\end{enumerate}
+
+\hypertarget{ux7ed9ux6bcfux6837ux4e1cux897fux8d77ux540d}{%
+\subsection{给每样东西起名}\label{ux7ed9ux6bcfux6837ux4e1cux897fux8d77ux540d}}
+
+好名字是控制系统最宝贵的部分。请使用
+\texttt{类别:位置:内容}，顺序始终一致：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3707}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3064}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3229}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+好
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+不太好
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原因
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Pressure:Trap} & \texttt{Gauge3} & 真空规会更换，位置不变 \\
+\texttt{HV:Mirror1:VMon} & \texttt{voltage\_new} &
+说明了是什么、测的是什么 \\
+\texttt{Valve:Gate} & \texttt{VE20} & 访客也能看懂 \\
+\end{longtable}
+
+名字可以包含字母、数字、\texttt{\_}、\texttt{-}、\texttt{+} 和
+\texttt{:}。后缀 \texttt{VSet}、\texttt{VMon}、\texttt{OnOff} 与原
+IGISOL 文件相同，因此现有脚本只需更换前缀。
+
+\hypertarget{ux673aux67dc}{%
+\subsection{机柜}\label{ux673aux67dc}}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,height=\textheight]{figures/rack_zh.png}
+\caption{信号与高压分开，所有部分接到同一接地点。}
+\end{figure}
+
+\hypertarget{buy}{%
+\section{买什么，在哪里买}\label{buy}}
+
+\hypertarget{ux5982ux4f55ux4f7fux7528ux672cux6e05ux5355}{%
+\subsection{如何使用本清单}\label{ux5982ux4f55ux4f7fux7528ux672cux6e05ux5355}}
+
+所列型号是\textbf{与本书配套的示例}，不是唯一选择。订购前请核对三点：含后缀的准确订货号、所需接口、量程。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{厂家链接}：可查看照片、数据手册、说明书和您所在国家的经销商。
+\item
+  \textbf{价格}：仅列出我于 2026 年 12 月 25
+  日在商店页面看到的价格，不含税，可能变动。其他产品请询价。
+\item
+  \textbf{在芬兰}：RS 等分销商供应 WAGO、Moxa
+  和安全元件。真空与高压厂家通过自己的办事处销售。
+\item
+  \textbf{在中国}：请使用厂家中文网站或授权经销商，例如
+  \href{https://www.moxa.com.cn/}{Moxa
+  中国}、\href{https://www.keysight.com.cn/}{是德科技中国} 或
+  \href{https://hkcn.rs-online.com/web/p/plcs-programmable-logic-controllers/2885276}{RS
+  香港}。对电商平台上的安全元件和真空规请格外谨慎。
+\end{itemize}
+
+\hypertarget{ux7b2cux4e00ux9636ux6bb5ux6ca1ux6709ux5371ux9669ux7684ux5b66ux4e60ux53f0}{%
+\subsection{第一阶段：没有危险的学习台}\label{ux7b2cux4e00ux9636ux6bb5ux6ca1ux6709ux5371ux9669ux7684ux5b66ux4e60ux53f0}}
+
+用这些部件，您可以在 24 V 下完成第 5 至第 9
+章，不涉及高压和真空。推荐先做这一步：在这里犯错没有代价。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1659}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4606}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1970}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+示例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+链接
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+带两个网口的电脑 & 运行 EPICS & 任何装有 Ubuntu 24.04 的电脑 &
+所在单位 \\
+8 口网络交换机 & 实验室网络 & 任何非网管型交换机 & 所在单位 \\
+Modbus 耦合器 & WAGO 站的头部 & WAGO 750-362 &
+\href{https://www.wago.com/global/i-o-systems/fieldbus-coupler-modbus-tcp/p/750-362}{厂家}、\href{https://ie.rs-online.com/web/p/plcs-programmable-logic-controllers/2885276}{RS，320
+欧元} \\
+24 V 现场馈电 & 为阀门和触点供电 & WAGO 750-602 &
+\href{https://www.wago.com/750-602}{厂家} \\
+8 路数字输入 & 到位开关、门、水流 & WAGO 750-430 &
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-input/p/750-430}{厂家} \\
+8 路数字输出 & 阀门、泵 & WAGO 750-530 &
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530}{厂家} \\
+4 路模拟输入 & 真空规、监测信号 & WAGO 750-457（±10 V） &
+\href{https://www.wago.com/750-457}{厂家}、\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{手册} \\
+4 路模拟输出 & 设定值 & WAGO 750-559（0 至 10 V） &
+\href{https://www.wago.com/global/i-o-systems/4-channel-analog-output/p/750-559}{厂家}、\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500559_00xx0000_0en.pdf}{手册} \\
+末端模块 & 导轨末端必需 & WAGO 750-600 &
+\href{https://www.wago.com/us/controllers-bus-couplers-i-o/end-module/p/750-600}{厂家} \\
+24 V 电源 & 供电 & WAGO 787-722，5 A &
+\href{https://www.wago.com/global/power-supply-modules/power-supply/p/787-722}{厂家} \\
+小件 & & DIN 导轨、0.5 至 1.5 mm²
+导线、线鼻子、保险丝端子、指示灯、按钮、万用表 & 任何电子元件商 \\
+\end{longtable}
+
+\hypertarget{ux7b2cux4e8cux9636ux6bb5ux771fux7a7a}{%
+\subsection{第二阶段：真空}\label{ux7b2cux4e8cux9636ux6bb5ux771fux7a7a}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2689}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2117}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+示例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+链接
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+全量程真空规 & 10\textsuperscript{-9} 至 1000 mbar & Pfeiffer PKR 361 &
+\href{https://www.ajvs.com/library/PKR361_KF25_PTT03140010.en.pdf}{数据手册}、\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{说明书}、\href{https://www.pfeiffer-vacuum.com/}{厂家} \\
+皮拉尼规 & 前级管路 & Pfeiffer TPR 280 系列 &
+\href{https://www.pfeiffer-vacuum.com/}{厂家} \\
+真空规控制器（代替 WAGO 输入） & 显示并提供串口输出 & TPG 361 / 362 &
+\href{https://www.oir.caltech.edu/twiki_oir/pub/Palomar/ZTF/PressureGauge/TPG_361_Communications_Protocol_Manual.pdf}{协议}、\href{https://www.inficon.com/en/products/vacuum-gauge-and-controller/tpg36x}{Inficon
+版本} \\
+带驱动器的涡轮泵 & 高真空 & HiPace 80 配 TC 110 &
+\href{https://www.idealvac.com/files/brochures/Pfeiffer_TC_110_Operating_Instructions.pdf}{驱动器手册} \\
+带位置指示的气动闸阀 & 隔离真空室 & VAT 01.0 系列 &
+\href{https://www.vatgroup.com/series/mini-uhv-gate-valve}{厂家} \\
+电磁阀 & 小型气路（不能代替闸阀） & Bürkert 6011 &
+\href{https://www.burkert-usa.com/en/products/134111}{厂家} \\
+串口转网口服务器 & RS-232 或 RS-485 仪器 & Moxa NPort 5150 &
+\href{https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100-series/nport-5150}{厂家}、\href{https://www.moxa.com/getmedia/52728e78-d95c-468d-9cd7-7dfc478dad88/moxa-nport-5100-series-qig-v4.3.pdf}{快速指南} \\
+\end{longtable}
+
+\hypertarget{ux7b2cux4e09ux9636ux6bb5ux9ad8ux538bux4e0eux5c04ux9891}{%
+\subsection{第三阶段：高压与射频}\label{ux7b2cux4e09ux9636ux6bb5ux9ad8ux538bux4e0eux5c04ux9891}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1774}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1774}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2729}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+示例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+链接
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+安全继电器 & 切断高压 & Pilz PNOZ s4 &
+\href{https://www.pilz.com/en-INT/products/relay-modules/safety-relays-protection-relays/pnozsigma-safety-relays}{厂家}、\href{https://www.pilz.com/download/open/OM_PNOZ_s4_21396-EN-23.pdf}{手册} \\
+多通道高压电源 & 电极、MCP & iseg SHR、NHR、EHS &
+\href{https://iseg-hv.com/en/products/detail/EHS}{厂家}、\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{命令集} \\
+高压机箱 & 通道较多时 & WIENER MPOD &
+\href{https://www.wiener-d.com/product/mpod-full-size-crate/}{厂家} \\
+高压馈通 SHV-5 & 进入真空室，5 kV & MDC 9232005（DN 16 CF） &
+\href{https://www.mdcprecision.com/9232005-shv-5-coaxial-feedthrough-1-pin-exposed-grounded-shield-1-33-inch-conflat-flange-dn16cf}{商店，184
+美元}、\href{https://www.accuglassproducts.com/coaxial/shv-5-coaxial}{其他} \\
+带网口的函数发生器 & RFQ、激发 & Keysight FG33530 或 Rigol DG1000Z &
+\href{https://www.keysight.com/us/en/assets/9925-01347/programming-guides/FG33530-Series-Arbitrary-Waveform-Generator-Programming-Guide.pdf}{Keysight
+指南}、\href{https://intranet.ee.ucl.ac.uk/facilities/teaching-lab/dg1000z-programming-guide.pdf}{Rigol
+指南} \\
+皮安表 & 法拉第杯束流 & RBD 9103 &
+\href{https://www.rbdinstruments.com/products/picoammeter.html}{厂家} \\
+自制传感器 & 温度、湿度、光 & Arduino UNO R4 WiFi &
+\href{https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet}{指南} \\
+\end{longtable}
+
+\hypertarget{ux9700ux8981ux591aux5c11ux6a21ux5757}{%
+\subsection{需要多少模块？}\label{ux9700ux8981ux591aux5c11ux6a21ux5757}}
+
+数出通道数，加 20 \% 备用，再向上取整到整块模块。以示例束线为例：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3838}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1469}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1469}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3224}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+信号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+需要
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+含备用
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+模块
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+数字输入（2 个到位开关、水流、门） & 4 & 5 & 1 × 750-430（8 路） \\
+数字输出（2 台泵、阀门） & 3 & 4 & 1 × 750-530（8 路） \\
+WAGO1 模拟输入（2 只真空规、温度） & 3 & 4 & 1 × 750-457（4 路） \\
+WAGO2 模拟输入（3 路监测） & 3 & 4 & 1 × 750-457（4 路） \\
+WAGO2 模拟输出（3 路设定） & 3 & 4 & 1 × 750-559（4 路） \\
+\end{longtable}
+
+示例文件中的数字更大，因为它假定导轨上有更多模块。您的文件必须写实际安装的数量，\texttt{./lab\ probe}
+会核对。
+
+\hypertarget{ux8ba4ux8bc6ux8bbeux5907}{%
+\section{认识设备}\label{ux8ba4ux8bc6ux8bbeux5907}}
+
+\hypertarget{wagoux8bb8ux591aux5c0fux4fe1ux53f7ux4e00ux4e2aux7f51ux7edcux5730ux5740}{%
+\subsection{WAGO：许多小信号，一个网络地址}\label{wagoux8bb8ux591aux5c0fux4fe1ux53f7ux4e00ux4e2aux7f51ux7edcux5730ux5740}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/wago_zh.png}
+\caption{一个 WAGO 750 站。}
+\end{figure}
+
+耦合器会自动识别模块，并把它们的数值排成一张表。电脑通过网络用 Modbus
+TCP 读写这张表。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{系统供电与现场供电是分开的。} 耦合器直接接 24
+  V；模块的现场侧通过 750-602 等馈电模块取得 24 V。
+\item
+  \textbf{顺序很重要。}
+  同类模块从左到右编号。若在中间插入一块模块，后面的通道编号都会改变。
+\item
+  \textbf{本书从 0 开始计数}：\texttt{ai:\ 0} 是第一路模拟输入。
+\item
+  \textbf{末端模块是必需的。} 没有它，整个站不会运行。
+\end{itemize}
+
+数值的含义（取自 750-457 手册）：+10 V 为 32752，0 V 为 0，−10 V 为
+−32768。分辨率为 12 位加符号位，约 2.4 mV。对 5000 V 电源，这相当于 1.2
+V，不要期望更高的精度。
+
+\textbf{看门狗。} 如果电脑或网线出现故障，WAGO
+会保持最后的输出。耦合器带有可发现此情况的看门狗，但\href{https://www.manualslib.com/manual/1609840/Wago-750-341.html?page=152}{默认没有启用}（该手册针对
+750-341，请查阅您型号的手册）。请在耦合器网页中启用并测试：拔掉网线，看输出是否归零。
+
+\hypertarget{ux771fux7a7aux89c4}{%
+\subsection{真空规}\label{ux771fux7a7aux89c4}}
+
+多数现代真空规输出 0 至 10
+V。电压每增加相同的量，压强就乘以相同的\emph{倍数}：
+
+\[p = 10^{\,1.667\,U - 11.33}\ \text{mbar} \qquad \text{(PKR 251, PKR 361; } U \text{ in V)}\]
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2594}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3782}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3623}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+信号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+压强
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 V & （4.7 × 10\textsuperscript{-12}） & \textbf{真空规已关闭。}
+这不是压强！ \\
+2.6 V & 1.0 × 10\textsuperscript{-7} mbar & 良好的高真空 \\
+5.0 V & 1.0 × 10\textsuperscript{-3} mbar & 泵有问题 \\
+8.6 V & 1.0 × 10\textsuperscript{3} mbar & 大气 \\
+高于 9.5 V & 无 & 传感器损坏 \\
+\end{longtable}
+
+第一行是个陷阱：没有供电的真空规会报告''世界上最好的真空''。因此，本系统把有效范围以外的信号都标为\emph{无效}，而无效数值会阻止联锁放行。原
+IGISOL 文件没有这样做（第 14 章）。
+
+\hypertarget{ux9ad8ux538bux7535ux6e90}{%
+\subsection{高压电源}\label{ux9ad8ux538bux7535ux6e90}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/supply_zh.png}
+\caption{模拟控制或网络控制。}
+\end{figure}
+
+\textbf{模拟控制的模块}简单可靠，但您只能看到监测输出提供的信息。\textbf{网络电源}还能报告电流和状态，并自行控制升降速率。预算允许时，新设备请选网络型。
+
+\hypertarget{ux5e26ux6587ux672cux63a5ux53e3ux7684ux4eeaux5668}{%
+\subsection{带文本接口的仪器}\label{ux5e26ux6587ux672cux63a5ux53e3ux7684ux4eeaux5668}}
+
+信号发生器、万用表、计数器和许多电源都懂 SCPI，即 \texttt{FREQ\ 650000}
+或 \texttt{MEAS:VOLT?} 这样的短文本。Keysight
+仪器\href{https://www.keysight.com/hk/en/lib/resources/user-manuals/direct-instrument-connection-using-lan-572739.html}{使用
+TCP 端口 5025}，每行以换行符结束。
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/generator_zh.png}
+\caption{从信号发生器到离子。}
+\end{figure}
+
+\hypertarget{ux9010ux6b65ux63a5ux7ebf}{%
+\section{逐步接线}\label{ux9010ux6b65ux63a5ux7ebf}}
+
+全程断电作业。\textbf{接线之前}先给每根线的两端贴标签。每完成一节，用万用表检查，再打勾。
+
+\hypertarget{v-ux4f9bux7535}{%
+\subsection{24 V 供电}\label{v-ux4f9bux7535}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/power_zh.png}
+\caption{一台电源，四条带保险丝的支路。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  把电源、保险丝端子和 WAGO 装到 DIN 导轨上。
+\item
+  请电工接市电侧。
+\item
+  接四条支路：红线为 +24 V，黑线为 0 V。
+\item
+  \textbf{不接任何}支路，通电并测量 24 V，然后断电。
+\item
+  逐条接上支路，每次都重新测量。
+\end{enumerate}
+
+图中保险丝规格仅为示例，请按各支路电流和导线截面选择。
+
+\hypertarget{ux771fux7a7aux89c4ux63a5ux5230-wago}{%
+\subsection{真空规接到 WAGO}\label{ux771fux7a7aux89c4ux63a5ux5230-wago}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/gauge_zh.png}
+\caption{PKR 361 接到 750-457 输入。}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2033}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3668}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4298}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+真空规针脚
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+功能
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+接到
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 识别 & 不接 \\
+2 & 信号 + & 750-457 端子 1（AI 1） \\
+3 & 信号 − & 750-457 端子 2（地） \\
+4 & 供电 14.5 至 30 V & +24 V，保险丝不大于 1 A \\
+5 & 供电 0 V & 0 V \\
+6 & 屏蔽 & 接地，仅在机柜一端 \\
+\end{longtable}
+
+来源：\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{PKR
+361 手册}。750-457 的其他通道：AI 2 为端子 5 和 6，AI 3 为 3 和 4，AI 4
+为 7 和
+8（\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{WAGO
+手册}）。
+
+\textbf{检查：} 在大气中，信号约为 8.6 V。
+
+\hypertarget{ux4e32ux53e3ux4eeaux5668ux63a5ux5165ux7f51ux7edc}{%
+\subsection{串口仪器接入网络}\label{ux4e32ux53e3ux4eeaux5668ux63a5ux5165ux7f51ux7edc}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/serial_zh.png}
+\caption{TPG 361 经串口服务器接入。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  把串口服务器直接连到电脑。Moxa NPort 出厂地址为
+  \texttt{192.168.127.254}，密码为 \texttt{moxa}。请修改此密码。
+\item
+  在其网页中设定新地址（如 \texttt{192.168.50.22}）、模式 \textbf{TCP
+  Server} 和数据端口 \textbf{4001}。
+\item
+  设定串口参数：TPG 361 的 RS-485 为 9600 波特、8 数据位、无校验、1
+  停止位。
+\item
+  接上仪器。若 RS-232 完全没有回应，对调 2、3 线。
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth,height=\textheight]{pictures/arduino_uart.png}
+\caption{串口线上传送的内容：一个起始位、数据、可选的校验位、停止位。两端的设置必须完全一致。图片：Arduino
+文档，CC BY-SA 4.0。}
+\end{figure}
+
+\textbf{RS-485 接多台设备。} A 接 A，B 接
+B，地接地，像链条一样逐台相连，不要接成星形。两端各接 120 Ω。有些厂家把
+A 和 B 的名称对调：若没有回应，交换这两根线。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{pictures/arduino_opta_rs485.png}
+\caption{两台小型工业控制器之间的 RS-485，以及 24 V 供电。这种控制器与
+WAGO 一样使用 Modbus。图片：Arduino 文档，CC BY-SA 4.0。}
+\end{figure}
+
+也可以使用电脑自带的串口，此时 \texttt{mylab.yaml} 中的地址写为
+\texttt{"/dev/ttyUSB0@9600"}。
+
+\hypertarget{ux6a21ux62dfux63a7ux5236ux7684ux9ad8ux538bux7535ux6e90}{%
+\subsection{模拟控制的高压电源}\label{ux6a21ux62dfux63a7ux5236ux7684ux9ad8ux538bux7535ux6e90}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3044}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3734}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+WAGO
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+电源
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+说明
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+750-559 输出 & V set，0 至 10 V & 端子编号以模块印字为准 \\
+750-457 输入 & V mon，0 至 10 V & \\
+\textbf{两块}模块的地 & 信号地 & 不是外壳 \\
+\end{longtable}
+
+\textbf{连接电极之前先检查。} 设定量程的 1
+\%，用合适的高压探头核对电源自身的显示。
+
+\hypertarget{ux95f8ux9600}{%
+\subsection{闸阀}\label{ux95f8ux9600}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/valve_zh.png}
+\caption{输出、电磁阀、压缩空气、到位开关。}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  线圈两端的\textbf{二极管}吸收断电时的电压脉冲，带色环的一端接 +24
+  V。许多插头已内置。
+\item
+  每个到位开关把 +24 V 接到一路数字输入。
+\item
+  \textbf{选择安全位置。}
+  先决定断电或断气时阀门应处于什么状态，再按此订购。多数束线应选常闭。
+\end{itemize}
+
+\textbf{检查：} 手动或用气驱动阀门，每个位置都应有对应的输入指示灯亮起。
+
+\hypertarget{ux6cf5}{%
+\subsection{泵}\label{ux6cf5}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/pump_zh.png}
+\caption{抽气系统。}
+\end{figure}
+
+HiPace 的 TC 110 驱动器有一个 15 针接口，使用 24 V
+信号：启动和待机输入，以及在达到额定转速 80 \%
+时变为有效的输出。针号因版本而异，请使用\emph{您的}手册中的表格。
+
+\textbf{通过串口}可以得到更多信息：转速、功率、电流、温度，并可开关。驱动器在
+RS-485 上使用
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=31}{Pfeiffer
+Vacuum 协议}。
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/turbo_zh.png}
+\caption{涡轮泵经串口服务器接入网络。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  D+ 接 D+，D− 接 D−。针号见您的驱动器手册。
+\item
+  把串口服务器设为两线制 RS-485。波特率请查驱动器手册。
+\item
+  同一条线上的每个驱动器需要各自的地址，1 到 255，在驱动器中设定。
+\item
+  驱动器必须允许来自串口的命令，并且其 \emph{motor pump}
+  参数必须为开。两者都在参数表中。
+\end{enumerate}
+
+在 \texttt{mylab.yaml} 中写 \texttt{type:\ pfeiffer}，\texttt{channel}
+就是地址。
+
+在示例文件中，STOP ALL
+不会停泵（\texttt{on\_stop:\ keep}）。紧急情况下失去抽气只会让情况更糟。
+
+\hypertarget{hardware-safety}{%
+\subsection{安全电路}\label{hardware-safety}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/safety_zh.png}
+\caption{此电路在电脑关机时也必须起作用。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  急停按钮和门开关各有\textbf{两个}触点，按下或开门时断开。
+\item
+  它们串联接入安全继电器的两个通道（PNOZ s4 上为 S11--S12 和
+  S21--S22）。
+\item
+  继电器的安全触点切断高压机架的市电接触器和电源的联锁输入。
+\item
+  一个备用触点告诉 WAGO 笼门已关，仅供显示。
+\item
+  急停之后，必须有人按\textbf{复位}。
+\end{enumerate}
+
+请由负责机械安全的人员设计或审查此电路。每月测试一次，并记录日期。
+
+\hypertarget{ux7f51ux7edcux4e0eux5b89ux88c5}{%
+\section{网络与安装}\label{ux7f51ux7edcux4e0eux5b89ux88c5}}
+
+\hypertarget{ux4e3aux5b9eux9a8cux5ba4ux5355ux72ecux5efaux4e00ux4e2aux5c0fux7f51ux7edc}{%
+\subsection{为实验室单独建一个小网络}\label{ux4e3aux5b9eux9a8cux5ba4ux5355ux72ecux5efaux4e00ux4e2aux5c0fux7f51ux7edc}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/network_zh.png}
+\caption{实验室网络与单位网络分开。}
+\end{figure}
+
+控制设备的密码很弱，甚至没有密码。请把它们放在独立的交换机上，绝不要接入互联网或单位网络。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  制作地址表。本书使用 \texttt{192.168.50.x}：电脑从 .2 起，WAGO 从 .11
+  起，串口服务器从 .21 起，电源从 .31 起，仪器从 .41 起。
+\item
+  给电脑的第二块网卡设固定地址：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{nmcli}\NormalTok{ device                     }\CommentTok{\# 查看网卡名称，例如 enp3s0}
+\FunctionTok{sudo}\NormalTok{ nmcli connection add type ethernet ifname enp3s0 con{-}name lab }\DataTypeTok{\textbackslash{}}
+\NormalTok{     ipv4.method manual ipv4.addresses 192.168.50.2/24}
+\FunctionTok{sudo}\NormalTok{ nmcli connection up lab}
+\end{Highlighting}
+\end{Shaded}
+\item
+  \textbf{逐台}给设备设定地址：
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2931}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7069}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+设备
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+WAGO 750-362 & 正面的地址开关：1 至 254
+设定地址最后一段。然后在耦合器网页中设定其余各段。\href{https://support.gridx.ai/en/articles/626047-wago-750-362-fieldbus-coupler}{首次登录}为
+\texttt{admin} / \texttt{wago}，请修改。拨动开关后需断电重启。 \\
+Moxa NPort & 网页 \texttt{192.168.127.254} \\
+iseg & 出厂地址 \texttt{192.168.16.221}；HPS 300/800 W 为
+\texttt{192.168.16.13}；数据端口 10001 \\
+信号发生器 & 面板菜单 \emph{Utility}、\emph{LAN} 或 \emph{I/O} \\
+\end{longtable}
+
+若设备仍是其他网段的地址，可给电脑临时加一个同网段地址，例如
+\texttt{sudo\ ip\ address\ add\ 192.168.127.1/24\ dev\ enp3s0}。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  用 \texttt{ping\ 192.168.50.11} 逐台测试。
+\end{enumerate}
+
+\hypertarget{ux4e00ux6761ux547dux4ee4ux5b8cux6210ux5b89ux88c5}{%
+\subsection{一条命令完成安装}\label{ux4e00ux6761ux547dux4ee4ux5b8cux6210ux5b89ux88c5}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./install.sh}
+\end{Highlighting}
+\end{Shaded}
+
+脚本会检查工具、下载固定版本、编译，并建立独立的 Python
+环境。可以随时重复运行。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3232}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2169}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4599}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+组件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+版本
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+作用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://github.com/epics-base/epics-base}{EPICS Base} & 7.0.10 &
+核心：记录、IOC、\texttt{caget}、\texttt{caput} \\
+\href{https://github.com/epics-modules/asyn}{asyn} & R4-46 &
+网络和串口连接 \\
+\href{https://epics-modbus.readthedocs.io/}{modbus} & R3-5 & WAGO 及其他
+Modbus 设备 \\
+\href{https://github.com/paulscherrerinstitute/StreamDevice}{StreamDevice}
+& 2.8.26 & 使用文本或字节消息的仪器 \\
+\href{https://github.com/epics-modules/autosave}{autosave} & R6-0 &
+记住设定值 \\
+\end{longtable}
+
+\hypertarget{ux6216ux8005ux624bux52a8ux5b89ux88c5-epics}{%
+\subsection{或者手动安装
+EPICS}\label{ux6216ux8005ux624bux52a8ux5b89ux88c5-epics}}
+
+如果想理解原理，请做一次。步骤与 \texttt{install.sh}
+相同。官方指南在\href{https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html}{这里}。
+
+\textbf{1. EPICS Base}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ \textasciitilde{}/epics }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ \textasciitilde{}/epics}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}{-}recurse{-}submodules} \AttributeTok{{-}b}\NormalTok{ R7.0.10 https://github.com/epics{-}base/epics{-}base base}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ base }\AttributeTok{{-}j4}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{2. 告诉终端它的位置。} 把以下几行加入
+\texttt{\textasciitilde{}/.bashrc}，然后打开新终端：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{EPICS\_BASE}\OperatorTok{=}\NormalTok{\textasciitilde{}/epics/base}
+\BuiltInTok{export} \VariableTok{EPICS\_HOST\_ARCH}\OperatorTok{=}\VariableTok{$($EPICS\_BASE}\ExtensionTok{/startup/EpicsHostArch}\VariableTok{)}
+\BuiltInTok{export} \VariableTok{PATH}\OperatorTok{=}\VariableTok{$EPICS\_BASE}\NormalTok{/bin/}\VariableTok{$EPICS\_HOST\_ARCH}\NormalTok{:}\VariableTok{$PATH}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{3. 测试。} \texttt{softIoc} 是现成的 IOC。应看到提示符
+\texttt{epics\textgreater{}}，输入 \texttt{exit} 退出。
+
+\textbf{4. 驱动模块}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/epics}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ R4{-}46  https://github.com/epics{-}modules/asyn}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ R3{-}5   https://github.com/epics{-}modules/modbus}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ 2.8.26 https://github.com/paulscherrerinstitute/StreamDevice stream}
+\FunctionTok{cat} \OperatorTok{\textgreater{}}\NormalTok{ RELEASE.local }\OperatorTok{\textless{}\textless{}EOF}
+\StringTok{EPICS\_BASE=}\VariableTok{$HOME}\StringTok{/epics/base}
+\StringTok{SUPPORT=}\VariableTok{$HOME}\StringTok{/epics}
+\StringTok{ASYN=}\VariableTok{$HOME}\StringTok{/epics/asyn}
+\StringTok{MODBUS=}\VariableTok{$HOME}\StringTok{/epics/modbus}
+\StringTok{CALC=}
+\StringTok{PCRE=}
+\StringTok{SNCSEQ=}
+\StringTok{IPAC=}
+\StringTok{SSCAN=}
+\OperatorTok{EOF}
+\BuiltInTok{echo} \StringTok{"TIRPC=YES"} \OperatorTok{\textgreater{}}\NormalTok{ asyn/configure/CONFIG\_SITE.local}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ asyn }\AttributeTok{{-}j4} \KeywordTok{\&\&} \FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ modbus }\AttributeTok{{-}j4}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ stream configure.install src.install}
+\end{Highlighting}
+\end{Shaded}
+
+空白项用于关闭不需要的附加功能。没有它们，编译会因''找不到''而停止。
+
+\hypertarget{ux4e00ux5c0fux65f6ux5b66ux4f1a-epics}{%
+\section{一小时学会 EPICS}\label{ux4e00ux5c0fux65f6ux5b66ux4f1a-epics}}
+
+如果只想使用系统，可跳过本章。如果想修改系统，请阅读。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth,height=\textheight]{pictures/epics_system.png}
+\caption{同一网络上的服务器（IOC）与操作界面（CWS）。图片：EPICS
+文档，EPICS Open License。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.6\textwidth,height=\textheight]{pictures/epics_ioc.png}
+\caption{IOC
+内部。数据库保存记录，扫描器按时间运行它们，驱动程序与硬件通信。图片：EPICS
+文档，EPICS Open License。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/pv_zh.png}
+\caption{PV 不只是一个数字。}
+\end{figure}
+
+\hypertarget{ux60a8ux7684ux7b2cux4e00ux4e2a-ioc}{%
+\subsection{您的第一个 IOC}\label{ux60a8ux7684ux7b2cux4e00ux4e2a-ioc}}
+
+编写文件 \texttt{first.db}：
+
+\begin{verbatim}
+record(ao, "DEMO:Set") {
+    field(DESC, "Wanted voltage")
+    field(EGU,  "V")
+    field(DRVL, "0")
+    field(DRVH, "100")
+    field(FLNK, "DEMO:Double")
+}
+record(calc, "DEMO:Double") {
+    field(INPA, "DEMO:Set")
+    field(CALC, "A*2")
+    field(HIGH, "150")
+    field(HSV,  "MINOR")
+}
+\end{verbatim}
+
+如果您是用 \texttt{./install.sh} 安装的，请先在 lab-epics
+文件夹中（两个终端都要）运行：\texttt{export\ PATH=\$PWD/support/base/bin/linux-x86\_64:\$PATH}。
+
+用 \texttt{softIoc\ -d\ first.db} 启动。在第二个终端中：
+
+\begin{verbatim}
+$ caput DEMO:Set 80
+Old : DEMO:Set                       0
+New : DEMO:Set                       80
+$ caget -a DEMO:Double
+DEMO:Double                    2026-12-25 03:56:47.233944 160 HIGH MINOR
+$ caput DEMO:Set 500
+Old : DEMO:Set                       80
+New : DEMO:Set                       100
+\end{verbatim}
+
+您刚刚看到了四个最重要的概念：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{限值在 IOC 内部}（\texttt{DRVH}）。您要求 500，得到
+  100。任何界面都无法绕过。
+\item
+  \textbf{记录可以相互链接。} 因为有 \texttt{FLNK}，写入
+  \texttt{DEMO:Set} 就会处理 \texttt{DEMO:Double}。
+\item
+  \textbf{每个数值都带有报警状态。} \texttt{HIGH\ MINOR} 自动出现。
+\item
+  \textbf{每个数值都带有时间。}
+\end{itemize}
+
+\hypertarget{ux672cux7cfbux7edfux4f7fux7528ux7684ux8bb0ux5f55}{%
+\subsection{本系统使用的记录}\label{ux672cux7cfbux7edfux4f7fux7528ux7684ux8bb0ux5f55}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2032}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2191}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5778}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+记录
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+重要字段
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ai}、\texttt{ao} & 数值输入、输出 &
+\texttt{EGU}、\texttt{PREC}、\texttt{HIHI}、\texttt{HIGH}、\texttt{LOW}、\texttt{LOLO}、\texttt{DRVH}、\texttt{DRVL} \\
+\texttt{bi}、\texttt{bo} & 是/否输入、输出 &
+\texttt{ZNAM}、\texttt{ONAM}（两个状态的文字） \\
+\texttt{mbbi} & 多种状态之一 & \texttt{ZRST}、\texttt{ONST} 等 \\
+\texttt{calc} & 公式 & \texttt{INPA} 至 \texttt{INPL}、\texttt{CALC} \\
+\texttt{calcout} & 带输出的公式 &
+\texttt{OOPT}（何时写出）、\texttt{OCAL}、\texttt{OUT} \\
+\texttt{seq} & 按顺序多次写入 & \texttt{DOL1}、\texttt{LNK1} 等 \\
+\end{longtable}
+
+\texttt{SCAN}
+决定记录何时工作：\texttt{".2\ second"}（定时）、\texttt{"I/O\ Intr"}（数据到达时）或
+\texttt{"Passive"}（被请求时）。
+
+\hypertarget{ux4e25ux91cdux7a0bux5ea6ux6700ux91cdux8981ux7684ux5b57ux6bb5}{%
+\subsection{严重程度：最重要的字段}\label{ux4e25ux91cdux7a0bux5ea6ux6700ux91cdux8981ux7684ux5b57ux6bb5}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2828}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1956}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2189}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3026}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+严重程度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+数值
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+在本系统中
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NO\_ALARM & 0 & 正常 & \\
+MINOR & 1 & 请留意 & 琥珀色 \\
+MAJOR & 2 & 请处理 & 红色 \\
+INVALID & 3 & \textbf{数值不可信} & 紫色，阻止联锁放行 \\
+\end{longtable}
+
+今后做任何 EPICS
+工作都请遵守一条规则：\emph{联锁必须同时检查严重程度和数值。}
+当链接断开时，\texttt{calc} 记录会保留\textbf{旧值}，只是变为
+INVALID。只比较数值，就是在比较过去。
+
+\hypertarget{ux7535ux8111ux5982ux4f55ux4e0eux8bbeux5907ux5bf9ux8bdd}{%
+\subsection{电脑如何与设备对话}\label{ux7535ux8111ux5982ux4f55ux4e0eux8bbeux5907ux5bf9ux8bdd}}
+
+\hypertarget{modbus-tcpwago}{%
+\subsubsection{Modbus TCP（WAGO）}\label{modbus-tcpwago}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/modbus_zh.png}
+\caption{网线上实际传输的字节。}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1998}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2462}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5540}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+功能码
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+作用
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用于
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 读输出（位） & 数字输出回读，从地址 512 起 \\
+2 & 读输入（位） & 数字输入，从 0 起 \\
+4 & 读寄存器 & 模拟输入从 0 起，模拟输出回读从 512 起 \\
+5 & 写一位 & 一路数字输出 \\
+6 & 写一个寄存器 & 一路模拟输出 \\
+\end{longtable}
+
+偏移 512（十六进制 200）是
+\href{https://epics.anl.gov/tech-talk/2012/msg00183.php}{WAGO
+特有的}。当 EPICS 驱动的最后一个参数包含 \texttt{Wago}
+时，驱动会自动处理。
+
+\hypertarget{ux7f51ux7edcux6587ux672cscpi}{%
+\subsubsection{网络文本（SCPI）}\label{ux7f51ux7edcux6587ux672cscpi}}
+
+可以手动与仪器对话，这是最好的初步测试。安装 \texttt{netcat-openbsd}
+后输入：
+
+\begin{verbatim}
+$ nc 192.168.50.41 5025
+*IDN?
+FREQ?
+\end{verbatim}
+
+在 EPICS 中，由 StreamDevice 完成同样的事。以下就是一个完整的协议：
+
+\begin{verbatim}
+Terminator = LF;
+get { out "\$1"; in "%f"; }
+set { out "\$1 %.\$2f"; }
+\end{verbatim}
+
+\hypertarget{iseg}{%
+\subsubsection{iseg}\label{iseg}}
+
+取自
+\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{iseg
+SCPI 指南} 3.3 版。通道从 0 计数，每行以 CR LF 结束。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3458}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2052}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4489}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+您发送
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+它回答
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{:VOLT\ 1000,(@0)} & & 通道 0 设为 1000 V \\
+\texttt{:VOLT\ ON,(@0)} & & 打开 \\
+\texttt{:READ:VOLT?\ (@0)} & \texttt{1.00000E3V} & 设定值 \\
+\texttt{:MEAS:VOLT?\ (@0)} & \texttt{0.99987E3V} & 测量值 \\
+\texttt{:READ:CHAN:STATUS?\ (@0)} & 一个整数 & 本系统从第 3 位（数值
+8）读取''已打开''。请用您的设备核对一次。 \\
+\end{longtable}
+
+\hypertarget{tpg-ux771fux7a7aux89c4ux63a7ux5236ux5668}{%
+\subsubsection{TPG
+真空规控制器}\label{tpg-ux771fux7a7aux89c4ux63a7ux5236ux5668}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4285}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5715}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+电脑发送
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+控制器回答
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{PR1} 和 CR & ACK、CR LF \\
+ENQ（一个字节，05） & \texttt{0,+8.1000E-08} CR LF \\
+\end{longtable}
+
+第一位数字是状态：0 正常，1 低于量程，2 高于量程，3 传感器错误，4
+传感器关闭，5 无传感器，6 识别错误。本系统只接受
+0。\textbf{因此低于量程同样会阻止联锁放行}，尽管这通常表示真空非常好。这是有意选择安全的一侧。
+
+\hypertarget{vacom-atmigraf}{%
+\subsubsection{VACOM ATMIGRAF}\label{vacom-atmigraf}}
+
+24 字节的数据帧，带 CRC-16 校验。IOC 会拒收校验错误的数据帧。
+
+\hypertarget{ux63cfux8ff0ux60a8ux7684ux5b9eux9a8cux5ba4}{%
+\section{描述您的实验室}\label{ux63cfux8ff0ux60a8ux7684ux5b9eux9a8cux5ba4}}
+
+实验室的一切都在\textbf{一个文件} \texttt{mylab.yaml} 中。程序由它生成
+EPICS 数据库、启动脚本、联锁、界面、网页、数据记录和模拟器。不要编辑
+\texttt{build/} 中的文件。
+
+\hypertarget{ux8bbeux5907}{%
+\subsection{设备}\label{ux8bbeux5907}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{devices}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{WAGO1}\KeywordTok{:}\AttributeTok{  }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ wago}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.11:502"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ vacuum}\KeywordTok{,}
+\AttributeTok{           }\FunctionTok{ai}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{di}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{do}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\AttributeTok{  }\FunctionTok{GAUGE2}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ tpg}\KeywordTok{,}\AttributeTok{  }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.22:4001"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ vacuum}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3023}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6977}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+键
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{type} &
+\texttt{wago}、\texttt{scpi}、\texttt{iseg}、\texttt{tpg}、\texttt{vacom}
+或 \texttt{pfeiffer} \\
+\texttt{address} & \texttt{"IP:端口"}，串口写
+\texttt{"/dev/ttyUSB0@9600"}（WAGO 除外） \\
+\texttt{ioc} & 由哪个服务器与它通信。一台设备只属于一个服务器。 \\
+\texttt{ai}、\texttt{ao}、\texttt{di}、\texttt{do} &
+实际安装的通道数（仅 WAGO） \\
+\texttt{ending} & \texttt{scpi}
+的行结束符：\texttt{lf}（省略时）、\texttt{cr} 或 \texttt{crlf} \\
+\texttt{counts} & 模拟满量程对应的计数，省略则为 32767 \\
+\texttt{verified} & 只有在您检查过该设备之后（第 10 章）才写
+\texttt{yes} \\
+\end{longtable}
+
+\textbf{需要几个 IOC？} 每个子系统一个。这样重启高压时不会影响真空。
+
+\hypertarget{ux901aux9053}{%
+\subsection{通道}\label{ux901aux9053}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{groups}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{High voltage}\KeywordTok{:}
+\AttributeTok{    HV}\FunctionTok{:Mirror1}\KeywordTok{:}
+\AttributeTok{      }\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ supply}
+\AttributeTok{      }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ WAGO2}
+\AttributeTok{      }\FunctionTok{ao}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\CommentTok{                 \# 设定电压的输出}
+\AttributeTok{      }\FunctionTok{ai}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\CommentTok{                 \# 测量电压的输入}
+\AttributeTok{      }\FunctionTok{range}\KeywordTok{:}\AttributeTok{ }\DecValTok{5000}\CommentTok{           \# 10 V 信号对应的电压}
+\AttributeTok{      }\FunctionTok{max}\KeywordTok{:}\AttributeTok{ }\DecValTok{4200}\CommentTok{             \# 操作者不能超过此值}
+\AttributeTok{      }\FunctionTok{ramp}\KeywordTok{:}\AttributeTok{ }\DecValTok{200}\CommentTok{             \# 每秒变化的伏数}
+\AttributeTok{      }\FunctionTok{interlock}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\StringTok{"Pressure:Trap \textless{} 1e{-}5"}\KeywordTok{,}\AttributeTok{ }\StringTok{"Cage:Closed == 1"}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1435}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1823}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2348}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4395}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+kind
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+设备类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+设置
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{supply} & 带升降速率的电压或电流 & wago、scpi、iseg &
+\texttt{range}、\texttt{max}、\texttt{ramp}；wago：\texttt{ao}、\texttt{ai}；iseg：\texttt{channel}；scpi：\texttt{set}、\texttt{read}、\texttt{output}、\texttt{current} \\
+\texttt{valve} & 阀门，可带或不带到位开关 & wago &
+\texttt{do}、\texttt{opened}、\texttt{closed}、\texttt{travel} \\
+\texttt{switch} & 继电器、泵、射频输出 & wago、scpi、pfeiffer &
+\texttt{do}、\texttt{set} 或
+\texttt{channel}；\texttt{on\_stop:\ keep}；\texttt{pulse:\ 5} 表示 5
+秒后自动关闭 \\
+\texttt{pressure} & 真空规 & wago、tpg、vacom &
+wago：\texttt{ai}、\texttt{gauge}（\texttt{pkr251}、\texttt{pkr361}、\texttt{tpr280}）；tpg：\texttt{channel}
+1 或 2；\texttt{warn} \\
+\texttt{analog} & 温度、流量、计数 & wago、scpi、pfeiffer &
+\texttt{from} 和 \texttt{to}，或
+\texttt{scale}；\texttt{low}、\texttt{lolo}、\texttt{high}、\texttt{hihi}；pfeiffer：\texttt{read}
+= \texttt{speed}、\texttt{power}、\texttt{current} 或
+\texttt{temperature} \\
+\texttt{digital} & 触点 & wago &
+\texttt{di}、\texttt{labels}、\texttt{alarm\_when} \\
+\texttt{setting} & 仪器内保存的数值 & scpi &
+\texttt{set}、\texttt{min}、\texttt{max}、\texttt{decimals} \\
+\end{longtable}
+
+电源的其他有用设置：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{polarity:\ negative}：您输入和看到的都是正数，由程序发送负号（iseg
+  和 scpi）。
+\item
+  \texttt{tolerance}：测量值允许偏差多少才报警（省略则为量程的 2 \%）。
+\item
+  \texttt{ramp\_max}：操作者可选的最快速率（省略则为 \texttt{ramp}
+  的五倍）。
+\item
+  \texttt{resolution}：若电源会取整，填写其实际最小步长。
+\item
+  WAGO 电源若不写 \texttt{ai}，就没有测量：\texttt{VMon}
+  只是重复输出值。仅在确实没有电压监测时使用。
+\end{itemize}
+
+\hypertarget{ux8054ux9501}{%
+\subsection{联锁}\label{ux8054ux9501}}
+
+\texttt{interlock} 是最多五个条件的列表，必须\textbf{全部}满足。
+
+\begin{itemize}
+\tightlist
+\item
+  写成 \texttt{名字\ \textless{}\ 数字}，也可用
+  \texttt{\textgreater{}}、\texttt{\textless{}=}、\texttt{\textgreater{}=}、\texttt{==}。符号两侧留空格。
+\item
+  名字必须在文件中存在。拼写错误会被 \texttt{./lab\ check} 拒绝。
+\item
+  缺失或无效的数值按\textbf{不满足}处理。
+\item
+  如果另一个服务器超过 3 秒没有消息，该条件即为不满足。
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/states_zh.png}
+\caption{一个输出可能的状态。}
+\end{figure}
+
+系统内置三条规则：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{启动 IOC 不改变任何东西。} 程序先读取硬件，再从该状态继续。
+\item
+  \textbf{绝不重发旧命令。} WAGO
+  断电后，其输出保持关闭，直到有人重新打开。
+\item
+  \textbf{触发后会锁定。} 输出立即归零，必须由人重新打开。
+\end{enumerate}
+
+\hypertarget{overview-ux9875ux9762ux4e0aux7684ux56fe}{%
+\subsection{Overview
+页面上的图}\label{overview-ux9875ux9762ux4e0aux7684ux56fe}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{beamline}\KeywordTok{:}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ source}\KeywordTok{,}\AttributeTok{   }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Ion source"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pressure}\KeywordTok{:}\AttributeTok{ Pressure:Source}\KeywordTok{,}\AttributeTok{ }\FunctionTok{inside}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Source}\KeywordTok{]\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ lens}\KeywordTok{,}\AttributeTok{     }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Einzel lens"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:Einzel}\KeywordTok{\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ valve}\KeywordTok{,}\AttributeTok{    }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Gate valve"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ Valve:Gate}\KeywordTok{\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ chamber}\KeywordTok{,}\AttributeTok{  }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"MR{-}TOF"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pressure}\KeywordTok{:}\AttributeTok{ Pressure:Trap}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pump}\KeywordTok{:}\AttributeTok{ Pump:Trap}\KeywordTok{,}
+\AttributeTok{                     }\FunctionTok{inside}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Mirror1}\KeywordTok{,}\AttributeTok{ HV:DriftTube}\KeywordTok{,}\AttributeTok{ HV:Mirror2}\KeywordTok{]\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ detector}\KeywordTok{,}\AttributeTok{ }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"MCP"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:MCP}\KeywordTok{,}\AttributeTok{ }\FunctionTok{signal}\KeywordTok{:}\AttributeTok{ Detector:Counts}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+各部件从左到右显示。省略这一节时，程序会自动画一张简图。
+
+\hypertarget{ux64cdux4f5cux6d41ux7a0b}{%
+\subsection{操作流程}\label{ux64cdux4f5cux6d41ux7a0b}}
+
+操作流程是固定的步骤列表，使每次启动都按同样的方式进行。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{procedures}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{High voltage up}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{steps}\KeywordTok{:}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{ask}\KeywordTok{:}\AttributeTok{ }\StringTok{"高压笼内没有人，门已关好？"}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{wait}\KeywordTok{:}\AttributeTok{ }\StringTok{"Pressure:Trap \textless{} 1e{-}6"}
+\AttributeTok{        }\FunctionTok{within}\KeywordTok{:}\AttributeTok{ }\DecValTok{600}\CommentTok{                       \# 秒，超时则放弃}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{set}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{HV}\FunctionTok{:MCP}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\KeywordTok{\}}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{on}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Source}\KeywordTok{,}\AttributeTok{ HV:MCP}\KeywordTok{]}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{set}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{HV}\FunctionTok{:Source}\KeywordTok{:}\AttributeTok{ }\DecValTok{2000}\KeywordTok{\}}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{climb}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:MCP}\KeywordTok{,}\AttributeTok{ }\FunctionTok{to}\KeywordTok{:}\AttributeTok{ }\DecValTok{1500}\KeywordTok{,}\AttributeTok{ }\FunctionTok{step}\KeywordTok{:}\AttributeTok{ }\DecValTok{100}\KeywordTok{,}\AttributeTok{ }\FunctionTok{hold}\KeywordTok{:}\AttributeTok{ }\DecValTok{30}\KeywordTok{\}}
+\AttributeTok{    }\FunctionTok{if\_it\_fails}\KeywordTok{:}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{off}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:MCP}\KeywordTok{,}\AttributeTok{ HV:Source}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2806}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7194}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+步骤
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+作用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ask} & 显示问题并等待人回答 \\
+\texttt{wait} & 等待条件满足，最多 \texttt{within} 秒（省略则为 600） \\
+\texttt{on}、\texttt{off} & 开关，然后检查是否真的动作 \\
+\texttt{set} & 设定数值，然后等待到达 \\
+\texttt{climb} & 缓慢升高一台电源；\texttt{hold} 为每一步的停留时间 \\
+\texttt{pause} & 等待若干秒 \\
+\end{longtable}
+
+操作流程的权限不超过操作者：限值、升降速率和联锁仍然有效。如果某一步失败，或它打开的某个输出又关闭了，流程就停止，然后执行
+\texttt{if\_it\_fails}。
+
+\textbf{电源会记住上一次的数值。} 缓慢 \texttt{climb}
+之前，要像上面那样先设为 0。否则一打开就会直接升到旧电压。
+
+\hypertarget{ux5411ux624bux673aux6216ux90aeux7bb1ux53d1ux9001ux901aux77e5}{%
+\subsection{向手机或邮箱发送通知}\label{ux5411ux624bux673aux6216ux90aeux7bb1ux53d1ux9001ux901aux77e5}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/watch_zh.png}
+\caption{监视程序。}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{alerts}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{after}\KeywordTok{:}\AttributeTok{ }\DecValTok{10}\CommentTok{                 \# 问题须持续的秒数}
+\AttributeTok{  }\FunctionTok{repeat}\KeywordTok{:}\AttributeTok{ }\DecValTok{60}\CommentTok{                \# 多少分钟后再次提醒，0 = 不提醒}
+\AttributeTok{  }\FunctionTok{webhook}\KeywordTok{:}\AttributeTok{ $LAB\_WEBHOOK}
+\end{Highlighting}
+\end{Shaded}
+
+示例使用
+\href{https://docs.ntfy.sh/publish}{ntfy}，这是一项带手机应用的免费服务：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  安装应用，订阅一个又长又随机的主题名。知道名字的人都能读到内容，所以要像密码一样保管。
+\item
+  在 \texttt{mylab.yaml} 旁边新建文件
+  \texttt{secrets.env}，写一行：\texttt{LAB\_WEBHOOK=https://ntfy.sh/您的长随机名称}
+\item
+  运行 \texttt{./lab\ alert-test}。
+\item
+  运行 \texttt{./lab\ restart}。
+\end{enumerate}
+
+使用 Slack 或 Mattermost 时，加上 \texttt{format:\ slack}，并填写其
+incoming web hook 地址。使用邮件时，参考示例文件中的写法；密码同样放在
+\texttt{secrets.env} 中。
+
+通知内容会离开您的单位，请先确认单位是否允许。实验室网络需要有对外出口；若没有，请使用单位的邮件服务器。
+
+只发送红色和紫色状态，不发送警告。模拟模式下不会真的发送，但日志中会写明本应发送的内容。\textbf{通知只是辅助，不是安全装置：}电脑或网络失效时，什么都不会发出。
+
+\hypertarget{ux68c0ux67e5ux5e76ux542fux52a8}{%
+\subsection{检查并启动}\label{ux68c0ux67e5ux5e76ux542fux52a8}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ check          }\CommentTok{\# 查找错误并说明}
+\ExtensionTok{./lab}\NormalTok{ restart        }\CommentTok{\# 使用新文件，仍为模拟}
+\ExtensionTok{./lab}\NormalTok{ gui}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{check} 能发现的错误示例：
+
+\begin{verbatim}
+Please fix mylab.yaml:
+  - HV:Mirror1: interlock uses 'Pressure:Tarp', which is not a channel in this file.
+  - HV:Mirror2: WAGO2 ao 0 is already used by HV:Mirror1.
+\end{verbatim}
+
+意思是：联锁用到的 \texttt{Pressure:Tarp} 在文件中不存在；WAGO2 的 ao 0
+已被 HV:Mirror1 使用。
+
+\hypertarget{ux7b2cux4e00ux6b21ux901aux7535}{%
+\section{第一次通电}\label{ux7b2cux4e00ux6b21ux901aux7535}}
+
+慢慢来，一次一台设备，并且\textbf{不要}把高压接到电极。请打印本章并填写表格。
+
+\hypertarget{ux7b2cux4e00ux6b65ux7535ux8111ux80fdux627eux5230ux8bbeux5907ux5417}{%
+\subsection{第一步：电脑能找到设备吗？}\label{ux7b2cux4e00ux6b65ux7535ux8111ux80fdux627eux5230ux8bbeux5907ux5417}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ probe }\AttributeTok{{-}{-}hardware}
+\end{Highlighting}
+\end{Shaded}
+
+此命令只读取，从不改变输出，因此在设备标为 \texttt{verified}
+之前就可以使用。
+
+\begin{verbatim}
+  WAGO1      ok    coupler 750-362, fitted: 0 ao, 8 ai, 8 do, 8 di
+  WAGO2      FAIL  ... CHECK: ai is 16 in mylab.yaml but 12 on the rail
+  HVPS1      FAIL  no answer in 2 s. Wrong address, box off, cable, or already in use by an IOC?
+\end{verbatim}
+
+（前几行来自模拟器。模块数量取自耦合器的状态寄存器，尚未在真实 WAGO
+上试过。如果数量看起来不对而导轨是对的，请以导轨为准。）
+
+\hypertarget{ux7b2cux4e8cux6b65ux6bcfux4e2aux8f93ux5165ux90fdux6b63ux786eux5417}{%
+\subsection{第二步：每个输入都正确吗？}\label{ux7b2cux4e8cux6b65ux6bcfux4e2aux8f93ux5165ux90fdux6b63ux786eux5417}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  将该设备设为
+  \texttt{verified:\ yes}。其他设备及其通道暂时从文件中移除，或先完成所有设备的探测。
+\item
+  运行 \texttt{./lab\ start\ -\/-hardware}，再打开
+  \texttt{./lab\ gui\ -\/-hardware}。标志必须显示 \textbf{REAL
+  HARDWARE}。
+\item
+  真实地改变每个输入，并与独立仪表比较。
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2924}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1697}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2346}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1516}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1516}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+输入
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+我做了什么
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+独立仪表
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+界面
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+正确？
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pressure:Trap & 大气中 & 万用表 8.6 V & & \\
+Cage:Closed & 打开门 & & & \\
+& & & & \\
+\end{longtable}
+
+\hypertarget{ux7b2cux4e09ux6b65ux6bcfux4e2aux8f93ux51faux90fdux6b63ux786eux5417}{%
+\subsection{第三步：每个输出都正确吗？}\label{ux7b2cux4e09ux6b65ux6bcfux4e2aux8f93ux51faux90fdux6b63ux786eux5417}}
+
+从量程的 1 \% 开始，然后 10 \%，再到 50 \%。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2650}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1802}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1610}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2328}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1610}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+输出
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+设定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+电源显示
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+界面（VMon）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+正确？
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+HV:Mirror1 & 50 V & & & \\
+HV:Mirror1 & 500 V & & & \\
+\end{longtable}
+
+如果处处都差同一倍数，说明 \texttt{range}
+有误。如果只有测量值不对，请检查电源的监测输出。
+
+\hypertarget{ux7b2cux56dbux6b65ux6bcfux4e2aux8054ux9501ux771fux7684ux6709ux6548ux5417}{%
+\subsection{第四步：每个联锁真的有效吗？}\label{ux7b2cux56dbux6b65ux6bcfux4e2aux8054ux9501ux771fux7684ux6709ux6548ux5417}}
+
+\textbf{真实地}制造每种故障。只在脑中想象的测试不算测试。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4568}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2990}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1221}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1221}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+测试
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+预期
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+实际
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+日期
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+让压强超过限值（微量漏气） & 输出为 0，\emph{Tripped} & & \\
+关闭真空规 & \emph{no valid data}，输出为 0 & & \\
+打开高压笼门 & 硬件切断高压；界面显示 \emph{Tripped} & & \\
+\textbf{在电脑关机时}按急停 & 高压关闭 & & \\
+停止真空服务器：\texttt{./lab\ stop\ vacuum\ -\/-hardware} &
+数秒内高压为 0 & & \\
+拔掉 WAGO 网线 & 若已设看门狗，输出为 0 & & \\
+关闭阀门气源 & 超过行程时间后显示 \emph{Fault} & & \\
+\end{longtable}
+
+\hypertarget{ux7b2cux4e94ux6b65ux53eaux5141ux8bb8ux60a8ux7684ux63a7ux5236ux7535ux8111ux64cdux4f5c}{%
+\subsection{第五步：只允许您的控制电脑操作}\label{ux7b2cux4e94ux6b65ux53eaux5141ux8bb8ux60a8ux7684ux63a7ux5236ux7535ux8111ux64cdux4f5c}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{control\_hosts}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\StringTok{"192.168.50.2"}\KeywordTok{,}\AttributeTok{ }\StringTok{"192.168.50.3"}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+其他电脑就只能读取，不能写入。EPICS 比较的是真实 IP
+地址，而不是电脑自称的名字。
+
+\hypertarget{ux7b2cux516dux6b65ux5f00ux673aux81eaux52a8ux542fux52a8}{%
+\subsection{第六步：开机自动启动}\label{ux7b2cux516dux6b65ux5f00ux673aux81eaux52a8ux542fux52a8}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ services }\AttributeTok{{-}{-}hardware}
+\end{Highlighting}
+\end{Shaded}
+
+该命令为每个 IOC 生成一个服务文件，并显示安装它们的三条命令。IOC
+崩溃后会自动重启，重启不会改变您的电压。
+
+\hypertarget{ux65e5ux5e38ux64cdux4f5c}{%
+\section{日常操作}\label{ux65e5ux5e38ux64cdux4f5c}}
+
+\hypertarget{ux754cux9762}{%
+\subsection{界面}\label{ux754cux9762}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3683}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2068}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4249}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+页面
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+快捷键
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Overview（总览） & Ctrl+1 & 一眼看清全局；点击部件看详情 \\
+Control（控制） & Ctrl+2 & 设定数值、开关 \\
+Trends（趋势） & Ctrl+3 & 回看最多 7 天，保存为 CSV \\
+Alarms（报警） & Ctrl+4 & 看哪里有问题，\textbf{以及该怎么办} \\
+Interlocks（联锁） & Ctrl+5 & 看哪个条件阻止了哪个输出 \\
+Procedures（操作流程） & Ctrl+6 & 启动固定的步骤列表 \\
+Scan（扫描） & Ctrl+7 & 逐步改变一个数值并记录信号 \\
+Tune（调节） & Ctrl+8 & 寻找多个数值的最佳组合 \\
+Snapshots（快照） & Ctrl+9 & 保存和恢复一组设定值 \\
+Logbook（日志） & & 查看发生了什么，并写笔记 \\
+Devices（设备） & & 看哪台设备没有应答 \\
+Setup（设置） & & 修改 \texttt{mylab.yaml}，边输入边检查 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/control_trip.png}
+\caption{出现两个故障后的 Control 页面。右侧文字说明每个输出需要什么。}
+\end{figure}
+
+\textbf{设定数值。}
+输入后按\textbf{回车}。琥珀色边框表示\emph{已输入但未发送}。不按回车离开输入框，则放弃输入。
+
+\textbf{颜色。}
+灰色为空闲，蓝色为工作中；琥珀色为警告，红色为报警，紫色表示数值不可信。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.52\textwidth,height=\textheight]{screens/faceplate.png}
+\caption{点击名字打开详情窗口。}
+\end{figure}
+
+\textbf{通道很多？} 在 Control 页面顶部的输入框中输入几个字母，例如
+\texttt{mirror}。
+
+\textbf{STOP ALL} 把所有电源设为 0 并关闭各输出，标有
+\texttt{on\_stop:\ keep} 的除外。之后点 \emph{Release
+STOP}，再逐个重新打开。它只是软件按钮，墙上的红色蘑菇头按钮才是真正的急停。
+
+\hypertarget{ux62a5ux8b66}{%
+\subsection{报警}\label{ux62a5ux8b66}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/alarms.png}
+\caption{每条报警都附有建议。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/interlocks.png}
+\caption{联锁表：叉号表示该条件阻止了这一行的输出。}
+\end{figure}
+
+\hypertarget{ux8d8bux52bf}{%
+\subsection{趋势}\label{ux8d8bux52bf}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/trends.png}
+\caption{不同单位分别作图。曲线中断表示当时没有有效数据。}
+\end{figure}
+
+\hypertarget{ux626bux63cf}{%
+\subsection{扫描}\label{ux626bux63cf}}
+
+选择要步进的量、范围、点数和信号。扫描会等电压到位，再多等一会儿，对读数取平均，然后继续。如果电源触发联锁或数据丢失，扫描会自动停止；无论如何都会恢复原来的设定值。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ scan HV:Einzel 600 1100 26 Detector:Counts }\AttributeTok{{-}{-}settle}\NormalTok{ 1 }\AttributeTok{{-}{-}average}\NormalTok{ 5}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{该等多久？}
+要比系统中最慢的部分更久，包括电源、电极和探测器。如果向上扫描和向下扫描的曲线不同，请延长等待时间。
+
+误差棒是每个点读数的标准误差，只包含噪声，不包含漂移或校准误差。
+
+\hypertarget{ux5728ux754cux9762ux4e0aux8fd0ux884cux64cdux4f5cux6d41ux7a0b}{%
+\subsection{在界面上运行操作流程}\label{ux5728ux754cux9762ux4e0aux8fd0ux884cux64cdux4f5cux6d41ux7a0b}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/procedure_ask.png}
+\caption{操作流程开始前先提问。}
+\end{figure}
+
+在左侧选择流程，点 \emph{Start
+procedure}。表格显示当前步骤。末尾的灰色行只在失败时执行，点 \emph{Stop
+procedure}
+时也会执行。在终端中：\texttt{./lab\ procedure\ "High\ voltage\ up"}。
+
+\hypertarget{ux540cux65f6ux8c03ux8282ux591aux4e2aux6570ux503c}{%
+\subsection{同时调节多个数值}\label{ux540cux65f6ux8c03ux8282ux591aux4e2aux6570ux503c}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/tune.png}
+\caption{在模拟器中自动调节两个电压。圆点为测量值，折线为目前最佳值。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  先打开电源，并获得一些信号。没有信号就无从判断方向。
+\item
+  最多选择四个数值，并为每个数值填写范围。程序不会超出这些范围。
+\item
+  选择信号，点 \emph{Start}。
+\end{enumerate}
+
+程序尝试一些点，向更好的方向移动，接近峰顶时减小步长（Nelder-Mead
+方法）。最后，它用更多读数重新测量起点和最佳点。\textbf{只有当改善超过不确定度的两倍时，才保留新数值。}
+否则恢复原来的数值。
+
+它找到的是起点附近的峰，未必是最高的峰。请换一个起点再试，或先做一张二维图。
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/map.png}
+\caption{两个电压的二维图：测量每一种组合。}
+\end{figure}
+
+二维图很费时间：20 × 20 个点、每点 4 秒，需要 27 分钟。在终端中：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ tune Detector:Counts HV:Einzel=600..1100 HV:Source=1700..2300 }\AttributeTok{{-}{-}points}\NormalTok{ 60}
+\ExtensionTok{./lab}\NormalTok{ map HV:Einzel 700 1000 7 HV:Source 1800 2200 5 Detector:Counts}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux5febux7167}{%
+\subsection{快照}\label{ux5febux7167}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/snapshots.png}
+\caption{加载之前先比较。}
+\end{figure}
+
+束流状态良好时保存一份快照。快照包含设定值和升降速率，\textbf{绝不会打开任何东西}。文件在
+\texttt{data/snapshots/}，是可读文本。
+
+\hypertarget{ux65e5ux5fd7}{%
+\subsection{日志}\label{ux65e5ux5fd7}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/logbook.png}
+\caption{报警、命令和您的笔记都在同一张列表中。}
+\end{figure}
+
+监视程序记录每次跳闸和状态变化，夜间不开界面时也一样。界面记录谁设定了什么。您来写原因，例如：\emph{更换了
+MCP}。条目不能删除或修改；写错了就再写一条更正。
+
+由您自己的脚本改变的数值会出现在记录数据（Trends）中，但日志里没有操作者姓名。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ note }\StringTok{"Beam time starts, 85Rb"}
+\ExtensionTok{./lab}\NormalTok{ logbook }\AttributeTok{{-}{-}hours}\NormalTok{ 48 tripped }\OperatorTok{\textgreater{}}\NormalTok{ trips.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{setup-ux9875ux9762}{%
+\subsection{Setup 页面}\label{setup-ux9875ux9762}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/setup_error.png}
+\caption{联锁中的拼写错误立即被发现。}
+\end{figure}
+
+您可以用任何编辑器或在此页面修改
+\texttt{mylab.yaml}。输入时即进行检查，只有没有错误的文件才能保存。\emph{Insert
+an example} 可插入一行示例。旧版本保存在 \texttt{data/config/}。修改在
+\texttt{./lab\ restart} 之后生效。
+
+\hypertarget{ux7528ux624bux673aux67e5ux770b}{%
+\subsection{用手机查看}\label{ux7528ux624bux673aux67e5ux770b}}
+
+\texttt{mylab.yaml} 中的 \texttt{web:\ 8080} 会在
+\texttt{http://192.168.50.2:8080}
+提供一个网页，显示所有数值，但不能修改任何内容。它没有密码，请只在实验室网络内使用。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.62\textwidth,height=\textheight]{screens/web.png}
+\caption{网页。}
+\end{figure}
+
+\hypertarget{ux5168ux90e8ux547dux4ee4}{%
+\subsection{全部命令}\label{ux5168ux90e8ux547dux4ee4}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5895}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+命令
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+作用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{./lab\ check} & 读取 \texttt{mylab.yaml} 并报告错误 \\
+\texttt{./lab\ start}、\texttt{stop}、\texttt{restart}、\texttt{status}
+& 全部，或只操作一部分：\texttt{./lab\ restart\ hv} \\
+\texttt{./lab\ gui} & 打开界面，可同时打开多个 \\
+\texttt{./lab\ demo} & 模拟器和界面一起启动 \\
+\texttt{./lab\ probe} & 测试与每台设备的连接 \\
+\texttt{./lab\ history\ HV:Mirror1:VMon\ -\/-hours\ 8\ \textgreater{}\ data.csv}
+& 导出已记录的数据 \\
+\texttt{./lab\ snapshot\ save\ 名称}、\texttt{list}、\texttt{compare\ 名称}、\texttt{load\ 名称}
+& 设定值快照 \\
+\texttt{./lab\ scan\ ...} & 在终端中扫描 \\
+\texttt{./lab\ simulate\ ...} & 在模拟器中制造故障 \\
+\texttt{./lab\ tune\ ...}、\texttt{./lab\ map\ ...} &
+在终端中调节和绘制二维图 \\
+\texttt{./lab\ procedure\ "名称"} & 运行操作流程；不写名称则列出全部 \\
+\texttt{./lab\ note\ "文字"}、\texttt{./lab\ logbook} &
+写笔记，导出日志 \\
+\texttt{./lab\ sheets} & 可打印的接线表和测试记录，中英文 \\
+\texttt{./lab\ backup\ 文件夹} & 打包配置、数据和日志 \\
+\texttt{./lab\ alert-test} & 发送一条测试通知 \\
+\texttt{./lab\ import\ 文件夹\ -\/-out\ new.yaml} & 转换旧的 WAGO
+文件（第 14 章） \\
+\texttt{./lab\ services\ -\/-hardware} & 生成开机启动文件 \\
+\texttt{./lab-test} & 全部 71 项测试，约 10 分钟 \\
+\end{longtable}
+
+操作真实设备时加上 \texttt{-\/-hardware}。不加则所有命令都使用模拟器。
+
+\hypertarget{ux6570ux636eux811aux672cux4e0eux5907ux4efd}{%
+\section{数据、脚本与备份}\label{ux6570ux636eux811aux672cux4e0eux5907ux4efd}}
+
+\hypertarget{ux6570ux636eux5728ux54eaux91cc}{%
+\subsection{数据在哪里}\label{ux6570ux636eux5728ux54eaux91cc}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5551}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4449}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+文件夹
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{data/hardware.sqlite} & 所有测量值和命令 \\
+\texttt{data/hardware\_logbook.sqlite} & 日志 \\
+\texttt{data/scans/} & 每次扫描、二维图或调节一个 CSV 文件 \\
+\texttt{data/snapshots/} & 已保存的设定值 \\
+\texttt{data/exports/} & 从 Trends 保存的 CSV 文件 \\
+\end{longtable}
+
+数值变化时记录，每秒最多一次，每分钟至少一次。连接中断会记录为
+\emph{disconnected}，因此旧数据不会看起来像新数据。
+
+\textbf{旧数据会被精简。} 超过 \texttt{keep\_days}（示例为 60
+天）之后，每分钟只保留最低值、最高值和最严重的状态，因此短暂的尖峰多年后仍然可见。若要永久保留全部细节，请填一个很大的数字，并准备大容量硬盘。可用空间低于
+2 GB 时，日志会发出警告。
+
+\hypertarget{ux60a8ux81eaux5df1ux7684-python-ux811aux672c}{%
+\subsection{您自己的 Python
+脚本}\label{ux60a8ux81eaux5df1ux7684-python-ux811aux672c}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ epics                                  }\CommentTok{\# 本文件夹中使用 .venv/bin/python}
+
+\NormalTok{pressure }\OperatorTok{=}\NormalTok{ epics.caget(}\StringTok{"LAB:Pressure:Trap"}\NormalTok{)}
+\ControlFlowTok{if}\NormalTok{ pressure }\KeywordTok{is} \KeywordTok{not} \VariableTok{None} \KeywordTok{and}\NormalTok{ pressure }\OperatorTok{\textless{}} \FloatTok{1e{-}6}\NormalTok{:}
+\NormalTok{    epics.caput(}\StringTok{"LAB:HV:Einzel:VSet"}\NormalTok{, }\DecValTok{850}\NormalTok{, wait}\OperatorTok{=}\VariableTok{True}\NormalTok{)}
+
+\KeywordTok{def}\NormalTok{ changed(pvname}\OperatorTok{=}\VariableTok{None}\NormalTok{, value}\OperatorTok{=}\VariableTok{None}\NormalTok{, severity}\OperatorTok{=}\DecValTok{0}\NormalTok{, }\OperatorTok{**}\NormalTok{more):}
+    \BuiltInTok{print}\NormalTok{(pvname, value, }\StringTok{"INVALID"} \ControlFlowTok{if}\NormalTok{ severity }\OperatorTok{==} \DecValTok{3} \ControlFlowTok{else} \StringTok{""}\NormalTok{)}
+
+\NormalTok{pv }\OperatorTok{=}\NormalTok{ epics.PV(}\StringTok{"LAB:Detector:Counts"}\NormalTok{, callback}\OperatorTok{=}\NormalTok{changed, form}\OperatorTok{=}\StringTok{"time"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+限值和联锁对脚本同样有效，因为它们在 IOC 内部。
+
+在模拟模式下，要告诉脚本模拟服务器在哪里：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{EPICS\_CA\_AUTO\_ADDR\_LIST}\OperatorTok{=}\NormalTok{NO}
+\BuiltInTok{export} \VariableTok{EPICS\_CA\_ADDR\_LIST}\OperatorTok{=}\StringTok{"127.0.0.1:5100 127.0.0.1:5102 127.0.0.1:5104"}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux5907ux4efd}{%
+\subsection{备份}\label{ux5907ux4efd}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ backup /media/backup}
+\end{Highlighting}
+\end{Shaded}
+
+该命令生成一个文件，包含
+\texttt{mylab.yaml}、全部记录数据、日志、快照和扫描结果。系统运行时也可以执行，并会先检查数据库。\texttt{secrets.env}
+有意不包含在内，请存放在密码管理器中。
+
+备份文件夹应在\textbf{另一台机器}上，每周备份一次。若要每周日 03:00
+自动运行，输入 \texttt{crontab\ -e} 并加入下面一行，路径改成您自己的：
+
+\begin{verbatim}
+0 3 * * 0  /home/lab/lab-epics/lab backup /mnt/other-pc/lab
+\end{verbatim}
+
+\textbf{恢复：} 安装
+lab-epics，停止运行，在其文件夹中解压备份（\texttt{tar\ xzf\ lab\_backup\_....tar.gz}），再启动。请在真正需要之前先演练一次。
+
+\hypertarget{ux5b9eux9a8cux5ba4ux6269ux5927ux4ee5ux540e}{%
+\subsection{实验室扩大以后}\label{ux5b9eux9a8cux5ba4ux6269ux5927ux4ee5ux540e}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3482}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6518}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+需求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+工具
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+多年数据、大量 PV &
+\href{https://epicsarchiver.readthedocs.io/en/stable/sysadmin/quickstart.html}{EPICS
+Archiver Appliance}；\texttt{build/hardware/channels.csv} 就是它的 PV
+列表 \\
+用鼠标绘制界面、电子日志、报警服务器 &
+\href{https://control-system-studio.readthedocs.io/en/latest/}{Phoebus /
+CS-Studio} \\
+\end{longtable}
+
+两者使用相同的 PV，本系统无需任何改动。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\textwidth,height=\textheight]{pictures/phoebus_databrowser.png}
+\caption{Phoebus Data Browser，显示两个数值。图片：Phoebus 文档，Eclipse
+Public License 1.0。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.32\textwidth,height=\textheight]{pictures/phoebus_alarm.png}
+\caption{Phoebus 的报警系统：由服务器监视 PV 并通知所有界面。它需要
+Kafka，只有大型实验室才值得投入。图片：Phoebus 文档，Eclipse Public
+License 1.0。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.72\textwidth,height=\textheight]{pictures/phoebus_log.png}
+\caption{带图片和表格的电子日志。图片：Phoebus 文档，Eclipse Public
+License 1.0。}
+\end{figure}
+
+\hypertarget{ux6269ux5c55ux7cfbux7edf}{%
+\section{扩展系统}\label{ux6269ux5c55ux7cfbux7edf}}
+
+\hypertarget{ux60c5ux5f62ux4e00ux5df2ux77e5ux7c7bux578bux7684ux8bbeux5907}{%
+\subsection{情形一：已知类型的设备}\label{ux60c5ux5f62ux4e00ux5df2ux77e5ux7c7bux578bux7684ux8bbeux5907}}
+
+只需编辑 \texttt{mylab.yaml}。多数仪器属于这一类，因为 \texttt{scpi}
+适用于任何通过网络或串口应答文本的设备。
+
+\textbf{示例：自制温度计}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/arduino_zh.png}
+\caption{Arduino UNO R4 WiFi 与 TMP36 传感器。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.45\textwidth,height=\textheight]{pictures/arduino_unor4.png}
+\caption{开发板实物图。电源和模拟引脚在下方，数字引脚在上方。图片：Arduino
+文档，CC BY-SA 4.0。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,height=\textheight]{pictures/arduino_pinout.png}
+\caption{Uno R4 WiFi 的全部引脚。图片：Arduino 文档，CC BY-SA 4.0。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  按图接线。TMP36 接反会发烫，请立即断电。
+\item
+  在
+  \href{https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet}{Arduino
+  软件}中打开
+  \texttt{extras/arduino\_thermometer/arduino\_thermometer.ino}，填写
+  Wi-Fi 名称和密码并上传。（此程序尚未在真实开发板上试过。）
+\item
+  手动测试：\texttt{nc\ 192.168.50.61\ 5025}，然后输入 \texttt{TEMP?}。
+\item
+  加入以下几行并重启：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 在 devices 下：}
+\AttributeTok{  }\FunctionTok{ARD1}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ scpi}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.61:5025"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ rf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\CommentTok{\# 在 groups 的 Monitoring 下：}
+\AttributeTok{    Temp}\FunctionTok{:Room}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ analog}\KeywordTok{,}\AttributeTok{ }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ ARD1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{read}\KeywordTok{:}\AttributeTok{ }\StringTok{"TEMP?"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{unit}\KeywordTok{:}\AttributeTok{ degC}\KeywordTok{,}
+\AttributeTok{                }\FunctionTok{decimals}\KeywordTok{:}\AttributeTok{ }\DecValTok{1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{high}\KeywordTok{:}\AttributeTok{ }\DecValTok{28}\KeywordTok{,}\AttributeTok{ }\FunctionTok{sim}\KeywordTok{:}\AttributeTok{ }\DecValTok{22}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{enumerate}
+
+新数值随即出现在界面、趋势、记录和网页中，也可用于联锁。
+
+\textbf{使用自己语言的仪器。}
+有些仪器查询时不是重复命令。这时写出完整文本，\texttt{\{\}}
+是数字的位置。下例用于 SRS DG645
+\href{https://epics-modules.github.io/delaygen/dg645}{延时发生器}：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{devices}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{DELAY1}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ scpi}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.43:5025"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ rf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ending}\KeywordTok{:}\AttributeTok{ crlf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\FunctionTok{groups}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{Timing}\KeywordTok{:}
+\AttributeTok{    Delay}\FunctionTok{:Capture}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ setting}\KeywordTok{,}\AttributeTok{ }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ DELAY1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{send}\KeywordTok{:}\AttributeTok{ }\StringTok{"DLAY 2,0,\{\}"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ask}\KeywordTok{:}\AttributeTok{ }\StringTok{"DLAY?2"}\KeywordTok{,}
+\AttributeTok{                    }\FunctionTok{answer}\KeywordTok{:}\AttributeTok{ }\StringTok{"0,\{\}"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{unit}\KeywordTok{:}\AttributeTok{ s}\KeywordTok{,}\AttributeTok{ }\FunctionTok{min}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\KeywordTok{,}\AttributeTok{ }\FunctionTok{max}\KeywordTok{:}\AttributeTok{ }\FloatTok{0.01}\KeywordTok{,}\AttributeTok{ }\FunctionTok{decimals}\KeywordTok{:}\AttributeTok{ }\DecValTok{9}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+含义：把通道 2（输出 A）设为通道 0（T0）之后若干秒。
+
+\hypertarget{ux60c5ux5f62ux4e8cux65b0ux7684ux771fux7a7aux89c4ux66f2ux7ebf}{%
+\subsection{情形二：新的真空规曲线}\label{ux60c5ux5f62ux4e8cux65b0ux7684ux771fux7a7aux89c4ux66f2ux7ebf}}
+
+在 \texttt{labepics/model.py} 的 \texttt{GAUGES} 中加一行：公式（A
+为电压）、单位、最低和最高有效电压。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{"mygauge"}\NormalTok{: (}\StringTok{"10**(A{-}5.5)"}\NormalTok{, }\StringTok{"mbar"}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{8.55}\NormalTok{),}
+\end{Highlighting}
+\end{Shaded}
+
+绝不要省略有效范围。正是它能发现真空规已关闭。
+
+\hypertarget{ux60c5ux5f62ux4e09ux65b0ux7684ux901aux4fe1ux534fux8bae}{%
+\subsection{情形三：新的通信协议}\label{ux60c5ux5f62ux4e09ux65b0ux7684ux901aux4fe1ux534fux8bae}}
+
+对于使用自有协议的设备，请以 \texttt{tpg} 为样板，需要五处小修改：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5531}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4469}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+文件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+修改
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ioc/labIocApp/Db/NEW.proto} & 发送什么、返回什么 \\
+\texttt{ioc/labIocApp/Db/NEW.template} & 记录及其单位和报警 \\
+\texttt{labepics/model.py} & \texttt{DEVICE\_TYPES} 中的类型及其设置 \\
+\texttt{labepics/generate.py} & \texttt{\_records} 中的一个分支 \\
+\texttt{labepics/sim.py} & 一个像设备那样应答的类 \\
+\end{longtable}
+
+然后在 \texttt{tests/test\_system.py}
+中加一项测试。\textbf{在设备到货之前先写模拟器}，这样大多数错误在书桌前就能发现。
+
+\hypertarget{ux60c5ux5f62ux56dbux754cux9762ux4e0aux7684ux65b0ux9875ux9762}{%
+\subsection{情形四：界面上的新页面}\label{ux60c5ux5f62ux56dbux754cux9762ux4e0aux7684ux65b0ux9875ux9762}}
+
+在 \texttt{labepics/gui/pages.py} 中写一个类，并加入文件末尾的
+\texttt{PAGES} 列表。页面可见时，\texttt{refresh()}
+每秒调用五次。\texttt{self.hub.value("Pressure:Trap")} 可取得任意数值。
+
+\hypertarget{ux60c5ux5f62ux4e94ux7535ux673a}{%
+\subsection{情形五：电机}\label{ux60c5ux5f62ux4e94ux7535ux673a}}
+
+电机需要三样东西：带独立电源的\textbf{驱动器}；不依赖任何程序就能让电机停下的\textbf{限位开关}；任何时候都有效的\textbf{停止命令}。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.48\textwidth,height=\textheight]{pictures/arduino_stepper.png}
+\caption{步进电机、驱动器与独立电源。各处的地相连，电机电流不经过
+Arduino。图片：Arduino 文档，CC BY-SA 4.0。}
+\end{figure}
+
+在 \texttt{mylab.yaml} 中，电机是一个 \texttt{scpi} 设备：一个
+\texttt{setting} 设定位置，一个 \texttt{analog}
+读实际位置，一个命令用于停止。限位由 Arduino
+自己检查。轴数很多时，请使用
+\href{https://github.com/epics-modules/motor}{EPICS motor
+模块}，本系统未包含它。
+
+\hypertarget{ux60c5ux5f62ux516dux7528-raspberry-pi-ux4f5cux52a9ux624b}{%
+\subsection{情形六：用 Raspberry Pi
+作助手}\label{ux60c5ux5f62ux516dux7528-raspberry-pi-ux4f5cux52a9ux624b}}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.52\textwidth,height=\textheight]{pictures/raspberry_4b.jpg}
+\caption{Raspberry Pi 4 Model B。图片：Raspberry Pi 文档，CC BY-SA
+4.0。}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\textwidth,height=\textheight]{pictures/raspberry_gpio.png}
+\caption{Raspberry Pi 的引脚，只能承受 3.3 V。图片：Raspberry Pi
+文档，CC BY-SA 4.0。}
+\end{figure}
+
+这是一台小型 Linux
+计算机，适合作墙上显示屏、远处角落的串口网关，或观察束斑的相机。EPICS
+Base 可在 ARM 处理器的 Linux
+上编译，因此服务器应该也能运行。\textbf{我没有测试过。}
+第一次编译会比在电脑上慢得多。凡是整天写数据的用途，请用固态硬盘代替存储卡。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth,height=\textheight]{pictures/raspberry_camera.jpg}
+\caption{可更换镜头的相机模块。图片：Raspberry Pi 文档，CC BY-SA 4.0。}
+\end{figure}
+
+\hypertarget{ux540eux7eedux8bbeux60f3}{%
+\subsection{后续设想}\label{ux540eux7eedux8bbeux60f3}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3198}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6802}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+设想
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+飞行时间谱 & 高速数据采集保持独立，只把计数率、运行编号和状态发布为
+PV \\
+磁场、NMR 探头 & 通过串口使用 \texttt{scpi} \\
+气体流量控制器 & \texttt{scpi}，或 WAGO 的 \texttt{ao} 和 \texttt{ai} \\
+WIENER MPOD 机箱 & 配 iseg 控制器时可自行提供 EPICS；否则需要 SNMP
+驱动，本系统\textbf{不含}该驱动 \\
+GPIB 仪器 & 驱动（VXI-11）已编译在内，但 \texttt{mylab.yaml} 尚不支持 \\
+中文界面 & 所有文字都在 \texttt{labepics/gui/} 中；手册已有中文版 \\
+束斑、相机 & 使用 EPICS 模块 areaDetector，作为独立服务器 \\
+\end{longtable}
+
+每次修改后请运行 \texttt{./lab-test}。
+
+\hypertarget{old}{%
+\section{原 IGISOL 文件}\label{old}}
+
+仓库 \texttt{epics\_bk}
+中有较早的服务器文件。我把原始数据库不加修改地载入独立的 EPICS 7.0.10
+服务器并进行了测试，其中两个存在涉及安全的缺陷。\textbf{实验室正在使用的文件可能不同，请先在现场核对。}
+
+修复后的版本在 \texttt{old-igisol-fixes/repaired/}。脚本
+\texttt{old-igisol-fixes/run\_test.sh} 会对比新旧两版：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6334}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1833}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阱偏转器：继电器会动作吗？
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原版
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+修复后
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+所有电源为 0 V（应当切换） & 切换 & 切换 \\
+所有电源为 5000 V & \textbf{切换} & 不动 \\
+仅 QPR+、QPR−、QPS+、QPS− 之一为 5000 V & \textbf{切换} & 不动 \\
+仅 Line 为 5000 V & \textbf{切换} & 不动 \\
+0 V，但有一台电源读不到 & \textbf{切换} & 不动 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3884}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3058}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3058}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阀门联锁：这一侧正常吗？
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原版
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+修复后
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10\textsuperscript{-7} mbar & Ok & Ok \\
+大气 & too high & too high \\
+真空规关闭（0 V） & \textbf{Ok} & too high \\
+灯丝断裂（10 V） & too high & too high \\
+\end{longtable}
+
+\textbf{偏转器锁定失效的原因。} 它读取 \texttt{Trap:QPR:VMon} 和
+\texttt{Trap:QPS:VMon}，而电源现在的名字是
+\texttt{QPR+}、\texttt{QPR-}、\texttt{QPS+} 和
+\texttt{QPS-}。只要有一个链接断开，\texttt{calc}
+记录就完全不计算，因此连 \texttt{Line}
+电压也被忽略。如果另有服务器仍提供旧名字，锁定可能有效。
+
+\hypertarget{ux60a8ux7684ux5b9eux9a8cux5ba4ux8349ux7a3f}{%
+\subsection{您的实验室草稿}\label{ux60a8ux7684ux5b9eux9a8cux5ba4ux8349ux7a3f}}
+
+\texttt{./lab\ import} 读取旧的 WAGO 文件（\texttt{.substitutions}
+和启动脚本），并写出 \texttt{mylab.yaml}。我把它用于
+\texttt{epics\_bk}，结果含有真实的网络名称，因此不放在这个公开版本中。您可以重新生成：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6220}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3780}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+数量
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+已转换的通道 & 400 \\
+WAGO 站 & 18 \\
+草稿中没有联锁的输出 & 243 \\
+需要您决定的事项 & 104 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ import epics\_bk }\AttributeTok{{-}{-}out}\NormalTok{ igisol.yaml       }
+\ExtensionTok{./lab} \AttributeTok{{-}{-}config}\NormalTok{ igisol.yaml demo                }\CommentTok{\# 在模拟器中运行整个草稿}
+\end{Highlighting}
+\end{Shaded}
+
+请先阅读
+\texttt{igisol\_report\_ZH.md}。程序只转换确定的内容，其余列入报告。许多旧联锁写在带有自身逻辑的单独文件中，因此草稿里\textbf{没有}这些联锁，并标有
+\texttt{NO\ INTERLOCK}。所有设备保持
+\texttt{verified:\ no}，所以草稿不能在真实硬件上启动。\texttt{ramp}
+数值是我的估计（每秒量程的 5 \%），因为旧文件中没有。
+
+\textbf{有一处需要核对。} 在 \texttt{cooler.substitutions}
+中，两个输出使用同一个继电器触点（\texttt{Cooler\_platform\_DO}，编号
+0）：\texttt{RFQ:BendToTrapRelaySet} 和
+\texttt{Cooler:PlatformISEG:Power}。如果两者都在使用，切换其中一个也会切换另一个。
+
+\hypertarget{ux4feeux590dux6b63ux5728ux8fd0ux884cux7684ux7cfbux7edf}{%
+\subsection{修复正在运行的系统}\label{ux4feeux590dux6b63ux5728ux8fd0ux884cux7684ux7cfbux7edf}}
+
+\textbf{步骤：} 复制现场文件，与 \texttt{original/} 比较，采用标有
+\texttt{REPAIRED} 的行，在没有束流时重启服务器，并用略高于 50 V
+的低电压测试。
+
+\hypertarget{ux51faux73b0ux95eeux9898ux65f6}{%
+\section{出现问题时}\label{ux51faux73b0ux95eeux9898ux65f6}}
+
+先运行 \texttt{./lab\ status}，再看 \textbf{Alarms}
+页面，那里对每个问题都有建议。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4106}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1788}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4106}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+现象
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+可能原因
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+处理方法
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+服务器名旁显示 \emph{no connection} & IOC 未运行 &
+\texttt{./lab\ start}，然后查看 \texttt{build/sim/run/名称.log}（或
+\texttt{build/hardware/run/}） \\
+某只真空规显示 \emph{no valid data} & 真空规关闭、超量程、插头 &
+测量信号：低于 0.5 V 表示没有供电 \\
+一台设备的所有通道都无数据 & 网络、供电、地址错误 & \texttt{ping}，然后
+\texttt{./lab\ probe\ 名称\ -\/-hardware} \\
+probe 提示 ``already in use'' & IOC 占用了唯一的连接 & 先停止该 IOC \\
+\emph{Tripped} 且无法打开 & 某个条件不满足 & 在 Interlocks 页面找叉号 \\
+阀门显示 \emph{Fault} & 未到达到位开关 &
+压缩空气、到位开关、\texttt{travel} \\
+电压跳回旧数值 & 电源没有接受该值 & 电源自身限值；是否处于远程控制？ \\
+VMon 差一个固定倍数 & \texttt{range} & 核对电源量程 \\
+VMon 噪声大 & 接地、电缆 & 屏蔽只在一端接地；远离高压电缆 \\
+压强略有偏差，且随阀门或泵的开关变化 & 信号以 24 V 地为参考 & 用真空规 3
+脚，不是 5 脚 \\
+\texttt{caget} 找不到 PV，但 IOC 在运行 & 程序在错误的网络上查询 & 见第
+12.2 节的变量；检查防火墙端口 5064 和 5065 \\
+``Identical process variable names on multiple servers'' & 同一 IOC
+运行了两份 & 在每台电脑上运行 \texttt{./lab\ status} \\
+界面打不开，提示含 ``xcb'' & 缺少库 &
+\texttt{sudo\ apt\ install\ libxcb-cursor0} \\
+编译停在 ``rpc.h'' & 缺少 libtirpc & 重新运行第 2 章的 \texttt{apt}
+命令 \\
+\end{longtable}
+
+\textbf{直接询问 IOC。} 在前台运行 IOC，并在提示符下输入：
+
+\begin{verbatim}
+$ ./lab stop hv
+$ ioc/bin/linux-x86_64/labIoc build/sim/hv/st.cmd
+hv> dbpr LAB:HV:Mirror1:Out 3
+hv> asynReport 1
+hv> asynSetTraceMask HVPS1 0 9
+hv> asynSetTraceIOMask HVPS1 0 2
+\end{verbatim}
+
+\texttt{dbpr} 显示一条记录。最后两行会显示与 \texttt{HVPS1}
+交换的每个字节，能解答大多数仪器问题。用
+\texttt{asynSetTraceMask\ HVPS1\ 0\ 1} 停止显示。
+
+\textbf{向谁请教：} EPICS 邮件列表
+\href{https://epics.anl.gov/tech-talk/}{tech-talk}
+有二十年的问答，那里的人也很友善。
+
+\hypertarget{ux53c2ux8003ux8d44ux6599}{%
+\section{参考资料}\label{ux53c2ux8003ux8d44ux6599}}
+
+\hypertarget{ux68c0ux67e5ux6e05ux5355}{%
+\subsection{检查清单}\label{ux68c0ux67e5ux6e05ux5355}}
+
+\textbf{每天：} 压强正常吗？有报警吗？磁盘空间够吗？
+
+\textbf{每月：}
+按一次急停。在低电压下打开门。关闭一只真空规，确认联锁触发。复制数据。
+
+\textbf{每次改动接线或 \texttt{mylab.yaml} 之后：} 运行
+\texttt{./lab\ check}，再对改动过的部分重做第 10 章的测试。
+
+\hypertarget{ux672fux8bed}{%
+\subsection{术语}\label{ux672fux8bed}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4076}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5924}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+术语
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AI、AO、DI、DO & 模拟/数字 输入/输出，以控制系统为参照 \\
+CRC & 用于判断消息是否完整无误的校验数 \\
+DIN 导轨 & 机柜中用来卡装模块的金属导轨 \\
+前级管路 & 涡轮泵与前级泵之间的管道 \\
+MCP & 微通道板，一种离子探测器 \\
+Modbus & 读写数值的简单工业通信语言 \\
+MR-TOF & 多次反射飞行时间质谱仪 \\
+RFQ & 射频四极装置，此处用作冷却聚束器 \\
+SCPI & 仪器的标准文本命令 \\
+SHV & 安全型高压连接器 \\
+看门狗 & 一段时间无人联系时关闭输出的机制 \\
+\end{longtable}
+
+\hypertarget{ux56feux7247ux8bb8ux53ef}{%
+\subsection{图片许可}\label{ux56feux7247ux8bb8ux53ef}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2642}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3032}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4326}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+标记
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+许可
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Arduino & \href{https://github.com/arduino/docs-content}{Arduino 文档} &
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} \\
+Raspberry Pi &
+\href{https://github.com/raspberrypi/documentation}{Raspberry Pi 文档} &
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} \\
+EPICS & \href{https://github.com/epics-docs/epics-docs}{EPICS 文档} &
+EPICS Open License \\
+Phoebus & \href{https://github.com/ControlSystemStudio/phoebus}{Phoebus}
+& Eclipse Public License 1.0 \\
+其余全部 & 为本书绘制的图和截取的界面 & 属于您 \\
+\end{longtable}
+
+有标记的图片只做了缩小。转交他人时请保留许可说明。
+
+\hypertarget{ux6765ux6e90}{%
+\subsection{来源}\label{ux6765ux6e90}}
+
+核对日期：2026 年 12 月 25 日。标 *
+的页面读过部分内容或搜索摘要，其余仅作为链接目标列出。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3632}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6368}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+主题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+EPICS 安装 &
+\href{https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html}{docs.epics-controls.org}* \\
+Modbus 驱动与 WAGO 说明 &
+\href{https://epics-modbus.readthedocs.io/}{epics-modbus.readthedocs.io}\emph{、\href{https://epics.anl.gov/tech-talk/2012/msg01088.php}{tech-talk
+2012}} \\
+StreamDevice &
+\href{https://paulscherrerinstitute.github.io/StreamDevice/}{paulscherrerinstitute.github.io/StreamDevice} \\
+WAGO 750-362 &
+\href{https://www.wago.com/750-362}{产品页}\emph{、\href{https://support.gridx.ai/en/articles/626047-wago-750-362-fieldbus-coupler}{设置指南}} \\
+WAGO 750-457 &
+\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{手册}* \\
+WAGO 看门狗 &
+\href{https://www.manualslib.com/manual/1609840/Wago-750-341.html?page=152}{750-341
+手册第 152 页}* \\
+PKR 361 &
+\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{手册
+BG 5164}* \\
+PKR 251 &
+\href{https://wiki.physics.wisc.edu/yavuz/images/e/ee/PKR251_manual_2008-04.pdf}{手册}* \\
+TPR 280 &
+\href{https://www.scribd.com/document/459795485/PFEIFFER-TPR-280-pdf}{手册}* \\
+TPG 361/362 &
+\href{https://www.oir.caltech.edu/twiki_oir/pub/Palomar/ZTF/PressureGauge/TPG_361_Communications_Protocol_Manual.pdf}{协议
+BG 5510}* \\
+TC 110 驱动器 &
+\href{https://www.idealvac.com/files/brochures/Pfeiffer_TC_110_Operating_Instructions.pdf}{手册}\emph{、\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=17}{信号说明}} \\
+iseg 命令 &
+\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{SCPI
+指南 3.3}* \\
+Moxa NPort &
+\href{https://www.moxa.com/getmedia/52728e78-d95c-468d-9cd7-7dfc478dad88/moxa-nport-5100-series-qig-v4.3.pdf}{快速指南}\emph{、\href{https://www.moxa.com.cn/getmedia/b7cfb9b4-0694-41c0-829e-f078d6c947a1/moxa-tcp-server-mode-for-nport-tech-note-v2.0.pdf}{TCP
+Server 模式}} \\
+端口 5025 &
+\href{https://www.keysight.com/hk/en/lib/resources/user-manuals/direct-instrument-connection-using-lan-572739.html}{Keysight}* \\
+PNOZ s4 &
+\href{https://www.farnell.com/datasheets/1679412.pdf}{数据手册}\emph{、\href{https://www.pilz.com/en-INT/products/relay-modules/safety-relays-protection-relays/pnozsigma-safety-relays}{概览}} \\
+Pfeiffer 协议 &
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=31}{报文}\emph{，\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=21}{参数}} \\
+SRS DG645 & \href{https://epics-modules.github.io/delaygen/dg645}{EPICS
+模块说明}\emph{，\href{https://thinksrs.com/downloads/pdfs/manuals/DG645m.pdf}{手册}，\href{https://thinksrs.com/products/dg645.html}{产品页}} \\
+ntfy & \href{https://docs.ntfy.sh/publish}{发送通知}* \\
+Arduino UNO R4 WiFi &
+\href{https://docs.arduino.cc/tutorials/uno-r4-wifi/wifi-examples}{网络示例}* \\
+\end{longtable}
+
+\end{document}

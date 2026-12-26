@@ -1,0 +1,7 @@
+record(calc,"$(P)$(R)") { 
+  field(INPA,"$(INPVALUE)")
+  field(CALC,"10^(1.667*A-11.33)")
+  field(PINI, "YES")
+  field(EGU, "mbar")
+}
+

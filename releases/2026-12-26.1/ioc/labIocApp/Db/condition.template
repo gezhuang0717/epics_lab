@@ -1,0 +1,18 @@
+# condition.template - one line of an interlock, for example "Pressure:Trap < 1e-5"
+# Macros: N output name, I condition number, PV value to test, TEST, TEXT description,
+#         SILENT seconds since the PV's own IOC was last heard (watch.template)
+#
+# CP makes it react to every new value; the scan is a second route in case an
+# update is lost. If PV cannot be read this record turns INVALID, and
+# permit.template treats INVALID as "not allowed".
+
+record(calc, "$(N):Ilk$(I)") {
+    field(DESC, "$(TEXT)")
+    field(SCAN, ".5 second")
+    field(INPA, "$(PV) CP NMS")
+    field(INPB, "$(PV).SEVR CP NMS")
+    field(INPC, "$(SILENT=0)")
+    field(CALC, "(A$(TEST))&&(B<3)&&(C<=3)")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Permit")
+}

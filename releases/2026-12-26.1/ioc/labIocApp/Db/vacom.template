@@ -1,0 +1,12 @@
+# vacom.template - VACOM ATMIGRAF 100 read over a serial-to-Ethernet converter
+record(ai, "$(N)") {
+    field(DESC, "$(DESC)")
+    field(DTYP, "stream")
+    field(INP,  "@vacom.proto read_pressure $(PORT)")
+    field(SCAN, "1 second")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "2")
+    # The gauge measures 1e-10 to 1000 mbar; anything lower is not a measurement.
+    field(LOLO, "$(PMIN)")    field(LLSV, "INVALID")
+    field(HIGH, "$(WARN=0)")  field(HSV,  "$(WSEV=NO_ALARM)")
+}

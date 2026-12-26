@@ -1,0 +1,27 @@
+# pressure.template - vacuum gauge read as a 0-10 V signal
+#
+# Outside the gauge's valid voltage range the pressure turns INVALID, which blocks
+# every interlock that uses it. This matters: a gauge that is OFF gives 0 V, and
+# 10^(1.667*0-11.33) = 5e-12 mbar would otherwise look like a perfect vacuum.
+#
+# Macros: N DESC UNIT DTYP INP SCAN SLO CURVE VMIN VMAX WARN WSEV
+record(ai, "$(N):Raw") {
+    field(DESC, "Gauge signal")
+    field(DTYP, "$(DTYP)")
+    field(INP,  "$(INP)")
+    field(SCAN, "$(SCAN)")
+    field(ASLO, "$(SLO)")
+    field(EGU,  "V")
+    field(PREC, "3")
+    field(LOLO, "$(VMIN)")  field(LLSV, "INVALID")
+    field(HIHI, "$(VMAX)")  field(HHSV, "INVALID")
+    field(FLNK, "$(N)")
+}
+record(calc, "$(N)") {
+    field(DESC, "$(DESC)")
+    field(INPA, "$(N):Raw NPP MS")
+    field(CALC, "$(CURVE)")
+    field(EGU,  "$(UNIT)")
+    field(PREC, "2")
+    field(HIGH, "$(WARN=0)")  field(HSV, "$(WSEV=NO_ALARM)")
+}

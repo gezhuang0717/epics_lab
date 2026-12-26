@@ -1,0 +1,9 @@
+# digital.template - one contact: water flow, door, pump ready, end switch
+record(bi, "$(N)") {
+    field(DESC, "$(DESC)")
+    field(DTYP, "$(DTYP)")
+    field(INP,  "$(INP)")
+    field(SCAN, "$(SCAN)")
+    field(ZNAM, "$(ZNAM)")  field(ZSV, "$(ZSV=NO_ALARM)")
+    field(ONAM, "$(ONAM)")  field(OSV, "$(OSV=NO_ALARM)")
+}

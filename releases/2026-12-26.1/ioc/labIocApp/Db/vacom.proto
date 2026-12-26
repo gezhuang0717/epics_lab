@@ -1,0 +1,12 @@
+# vacom.proto - VACOM ATMIGRAF 100, manual annex A (24-byte frames, CRC-16 low byte first)
+Terminator   = "";
+ReplyTimeout = 600;         # the manual allows the gauge 500 ms
+ReadTimeout  = 100;
+
+# Command 0x20 0x08: pressure in mbar as a 4-byte number. Reply header 0x70 = answer +
+# acknowledge; the 12 unused bytes are skipped; a wrong CRC makes the PV INVALID.
+# (The older IGISOL file used 0x20 0x10, the same value as text, without a CRC check.)
+read_pressure {
+    out "\xa5\x50\x00\x00\x20\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%#<modbus>";
+    in  "\xa5\x70\x00\x00\x20\x08%#4R\?\?\?\?\?\?\?\?\?\?\?\?%#<modbus>";
+}

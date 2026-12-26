@@ -1,0 +1,16 @@
+Trap bender: does the relay move?                    original     repaired    
+all supplies at 0 V (should switch)                  SWITCHES     SWITCHES    
+all supplies at 5000 V                               SWITCHES     stays       
+only QPR+ at 5000 V                                  SWITCHES     stays       
+only QPR- at 5000 V                                  SWITCHES     stays       
+only QPS+ at 5000 V                                  SWITCHES     stays       
+only QPS- at 5000 V                                  SWITCHES     stays       
+only Line at 5000 V                                  SWITCHES     stays       
+0 V, but QPS- cannot be read                         SWITCHES     stays       
+
+Valve interlock: is this side ok?                    original     repaired    
+good vacuum, 1e-7 mbar (2.6 V)                       Ok           Ok          
+air (8.6 V)                                          toohigh      toohigh     
+gauge switched off (0 V)                             Ok           toohigh     
+broken Pirani filament (10 V)                        toohigh      toohigh     
+other gauge's PV missing, side 2                     toohigh      toohigh     

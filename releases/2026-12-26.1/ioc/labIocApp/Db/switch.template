@@ -1,0 +1,153 @@
+# switch.template - an on/off output: valve, relay, RF output, pump contactor
+#
+# Rules built in
+#   1. Nothing is written when the IOC starts or a connection comes back. The
+#      record first copies what the hardware is doing ("adopt").
+#   2. If the hardware stops agreeing with us for 2 s (it rebooted, or someone
+#      used the front panel) we copy it again. We never push an old command back.
+#   3. ON needs $(N):Permit. Losing the permit switches OFF and latches
+#      $(N):Trip. It never switches back on by itself.
+#
+# Operator PVs: $(N):OnOff (command), $(N):RBV (hardware), $(N):Trip
+# Macros: N, DESC, ZNAM, ONAM, ODTYP, OUT, IDTYP, INP, ISCAN, UP (IOC uptime PV), HIGH (pulse length in s)
+
+record(bo, "$(N):OnOff") {
+    field(DESC, "$(DESC)")
+    field(ZNAM, "$(ZNAM=Off)")
+    field(ONAM, "$(ONAM=On)")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    field(HIGH, "$(HIGH=0)")      # pulse: goes back to off after so many seconds, 0 = stays on
+    field(FLNK, "$(N):Trip:Latch")
+}
+record(bi, "$(N):RBV") {
+    field(DESC, "State read from hardware")
+    field(DTYP, "$(IDTYP)")
+    field(INP,  "$(INP)")
+    field(SCAN, "$(ISCAN)")
+    field(ZNAM, "$(ZNAM=Off)")
+    field(ONAM, "$(ONAM=On)")
+}
+record(bo, "$(N):Out") {
+    field(DESC, "Last value sent to hardware")
+    field(DTYP, "$(ODTYP)")
+    field(OUT,  "$(OUT)")
+    field(ZNAM, "$(ZNAM=Off)")
+    field(ONAM, "$(ONAM=On)")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(N):Ready") {
+    field(DESC, "0 = no connection to hardware")
+    field(ZNAM, "Offline")
+    field(ONAM, "Online")
+    field(ZSV,  "MAJOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(N):Trip") {
+    field(DESC, "Switched off by interlock")
+    field(ZNAM, "OK")
+    field(ONAM, "TRIPPED")
+    field(OSV,  "MAJOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
+
+# --- chain run every .2 s and whenever a command or interlock changes ---------
+# A command, B permit, C ready
+record(calcout, "$(N):Trip:Latch") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Ready")
+    field(CALC, "A&&!B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "1")
+    field(OUT,  "$(N):Trip PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Trip:Drop")
+}
+record(calcout, "$(N):Trip:Drop") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Ready")
+    field(CALC, "A&&!B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):OnOff PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Trip:Clear")
+}
+# Switching ON successfully acknowledges an old trip.
+record(calcout, "$(N):Trip:Clear") {
+    field(INPA, "$(N):OnOff")
+    field(INPB, "$(N):Permit")
+    field(INPC, "$(N):Trip")
+    field(CALC, "A&&B&&C")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):Trip PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Step")
+}
+# Send only when the wanted state differs from the last state sent.
+record(calcout, "$(N):Step") {
+    field(INPA, "$(N):Out")
+    field(INPB, "$(N):OnOff")
+    field(INPC, "$(N):Permit")
+    field(INPD, "$(N):Ready")
+    field(CALC, "D&&((B&&C)#A)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "B&&C")
+    field(OUT,  "$(N):Out PP")
+    field(ASG,  "INTERNAL")
+}
+
+# --- connection handling -------------------------------------------------------
+record(calc, "$(N):Differs") {
+    field(DESC, "Half seconds hardware has disagreed")
+    field(SCAN, ".5 second")
+    field(INPA, "$(N):RBV")
+    field(INPB, "$(N):Out")
+    field(INPC, "$(N):Ready")
+    field(CALC, "C&&(A#B)?VAL+1:0")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Lost")
+}
+record(calcout, "$(N):Lost") {
+    field(INPA, "$(N):RBV.SEVR")
+    field(INPB, "$(N):Ready")
+    field(INPC, "$(N):Differs")
+    field(CALC, "B&&(A>=3||C>4)")
+    field(OOPT, "When Non-zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "0")
+    field(OUT,  "$(N):Ready PP")
+    field(ASG,  "INTERNAL")
+    field(FLNK, "$(N):Found")
+}
+# Adopt once the hardware answers. For the first 10 s after an IOC start, wait for
+# the interlock inputs too, so that restarting an IOC does not switch things off.
+record(calcout, "$(N):Found") {
+    field(INPA, "$(N):RBV.SEVR")
+    field(INPB, "$(N):Ready")
+    field(INPC, "$(N):Permit")
+    field(INPD, "$(UP)")
+    field(CALC, "A<3&&!B&&(C||D>10)")
+    field(OOPT, "When Non-zero")
+    field(OUT,  "$(N):Adopt.PROC")
+    field(ASG,  "INTERNAL")
+}
+record(seq, "$(N):Adopt") {
+    field(DOL1, "$(N):RBV")
+    field(LNK1, "$(N):Out.VAL NPP")
+    field(DOL2, "$(N):RBV")
+    field(LNK2, "$(N):OnOff PP")
+    field(DOL3, "1")
+    field(LNK3, "$(N):Ready PP")
+    field(ASG,  "INTERNAL")
+}

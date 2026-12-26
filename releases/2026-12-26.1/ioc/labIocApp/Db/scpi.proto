@@ -1,0 +1,12 @@
+# scpi.proto - any instrument that speaks SCPI-style text (supplies, generators,
+# meters, an Arduino sketch that answers "TEMP?"). The command text comes from mylab.yaml.
+Terminator   = LF;
+ReplyTimeout = 1000;
+ReadTimeout  = 200;
+LockTimeout  = 5000;
+ExtraInput   = Ignore;      # e.g. a unit after the number
+
+get     { out "\$1"; in "%f"; }
+set     { out "\$1 %.\$2f"; }
+get_bit { out "\$1"; in "%{0|1}"; }
+set_bit { out "\$1 %{0|1}"; }

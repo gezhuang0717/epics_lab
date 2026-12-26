@@ -1,0 +1,3072 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\newcommand{\booktitle}{Build your own EPICS laboratory}
+\newcommand{\booksub}{From an empty bench to a running MR-TOF beamline: buying, wiring, installing, operating and extending}
+\newcommand{\bookby}{lab-epics manual for Zhuang Ge}
+\newcommand{\bookdate}{Edition of 25 December 2026}
+\newcommand{\bookcover}{screens/overview.png}
+
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\nouppercase{\leftmark}}\fancyhead[R]{\small\sffamily\thepage}
+\usepackage{titlesec}
+\definecolor{deep}{HTML}{1B4F72}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{deep}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{deep}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{\thesubsubsection}{0.6em}{}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\usepackage{caption}\captionsetup{font={small,sf},labelfont=bf,skip=5pt}
+\usepackage{float}\floatplacement{figure}{H}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}\AtBeginEnvironment{longtable}{\small\sffamily\raggedright}
+\usepackage{needspace}\AtBeginDocument{\pretocmd{\section}{\clearpage}{}{}\pretocmd{\subsection}{\Needspace{10\baselineskip}}{}{}}
+\renewcommand{\labelitemi}{$\bullet$}
+\usepackage{graphicx}
+\AtBeginDocument{\renewcommand{\maketitle}{\begin{titlepage}\sffamily\raggedright\vspace*{20mm}
+{\fontsize{32}{40}\selectfont\bfseries\color{deep}\booktitle\par}\vspace{6mm}{\Large\booksub\par}\vspace{14mm}
+\includegraphics[width=\linewidth]{\bookcover}\par\vfill{\large\bookby\par}\vspace{2mm}{\large\bookdate\par}\end{titlepage}}}
+
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\renewcommand{\contentsname}{Contents}
+\AtBeginDocument{\renewcommand{\contentsname}{Contents}\renewcommand{\figurename}{Figure}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Build your own EPICS laboratory},
+  pdfauthor={lab-epics manual for Zhuang Ge},
+  colorlinks=true,
+  linkcolor={deep},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={deep},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Build your own EPICS laboratory}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{From an empty bench to a running MR-TOF beamline: buying,
+wiring, installing, operating and extending}
+\author{lab-epics manual for Zhuang Ge}
+\date{Edition of 25 December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{start-here}{%
+\section{Start here}\label{start-here}}
+
+This book takes you from nothing to a working control system for a small
+nuclear-physics laboratory: vacuum, high voltage, RF and detectors. You
+need no knowledge of EPICS. You should be able to type commands on a
+Linux PC.
+
+\textbf{If you have ten minutes}, do chapter 2. You will operate a
+simulated beamline with no hardware at all.
+
+\textbf{If you are building the lab}, read chapters 3 to 10 in order.
+They follow the order of the real work: plan, buy, wire, connect,
+install, configure, test.
+
+\textbf{If the system already runs}, chapter 11 is the operator's guide
+and chapter 15 is for problems.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6727}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3273}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+You want to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Go to
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+see it working & Chapter 2 \\
+know what to buy, with links & Chapter 4 \\
+wire a device & Chapter 6 \\
+install EPICS & Chapter 7 \\
+learn how EPICS works inside & Chapter 8 \\
+describe your lab in \texttt{mylab.yaml} & Chapter 9 \\
+switch on for the first time & Chapter 10 \\
+add a new instrument & Chapter 13 \\
+find a fault & Chapter 15 \\
+\end{longtable}
+
+\hypertarget{two-books-that-belong-together}{%
+\subsection{Two books that belong
+together}\label{two-books-that-belong-together}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Book
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Answers
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{EPICS manual} (this one) & How do I buy, wire, install, use and
+extend the control system? \\
+\textbf{The laboratory from 0 to 1} (\texttt{Lab\_basics\_0\_to\_1\_EN})
+& What do the machines do and why? Vacuum, high voltage, RF, traps,
+MR-TOF, detectors, electronics \\
+\end{longtable}
+
+\hypertarget{what-has-been-tested-and-what-has-not}{%
+\subsection{What has been tested, and what has
+not}\label{what-has-been-tested-and-what-has-not}}
+
+Please read this once. It tells you how far to trust each part.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+State
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Real EPICS servers against simulated devices: 71 automatic tests, with
+crashes, frozen servers, power cuts and pulled cables & \textbf{Software
+tested} \\
+Clean installation on Ubuntu 24.04, screen with PyQt6 & \textbf{Software
+tested} \\
+Reading a TPG gauge through a serial port of the PC (virtual port) &
+\textbf{Software tested} \\
+Alerts by web hook and e-mail, against test servers on the same PC &
+\textbf{Software tested} \\
+Any real WAGO, supply, gauge, pump, generator or valve & \textbf{Not
+tested} \\
+Device commands and terminal numbers & From the manufacturers' manuals,
+linked where used \\
+macOS, PyQt5, automatic start with systemd, the Arduino sketch &
+\textbf{Not tested} \\
+\end{longtable}
+
+Most pictures of devices are drawings made for this book. Some come from
+open documentation; their licence stands below them. They show where
+things are, not exact shapes. Each device has a link to the
+manufacturer, where you find photographs, data sheets and dealers.
+
+\hypertarget{safety}{%
+\subsection{Safety first}\label{safety}}
+
+\textbf{High voltage can kill.} The supplies in this book reach
+thousands of volts, and a charged electrode or cable stays dangerous
+after switching off.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The software interlocks in this book protect \textbf{equipment}. They
+  do not protect \textbf{people}.
+\item
+  People are protected by hardware that works without any computer: a
+  closed cage, door switches, an emergency stop, a safety relay and
+  solid earthing (chapter 6.7).
+\item
+  Before you touch anything: switch off, disconnect the mains, wait,
+  then connect an earthing stick to the electrode and leave it there
+  while you work.
+\item
+  Mains wiring (230 V) is work for a qualified electrician.
+\item
+  Voltages above about 5 kV in vacuum can produce X-rays. Ask your
+  radiation safety officer before you use them.
+\item
+  Never work alone on high voltage. Follow the rules of your institute;
+  they take priority over this book.
+\end{enumerate}
+
+\hypertarget{ten-minutes-without-hardware}{%
+\section{Ten minutes without
+hardware}\label{ten-minutes-without-hardware}}
+
+You need a PC with Ubuntu or Debian Linux, about 1.5 GB of free disk
+space and an internet connection.
+
+Unpack \texttt{lab-epics.zip}, open a terminal in the folder, and run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ apt install git build{-}essential perl python3{-}venv libreadline{-}dev }\DataTypeTok{\textbackslash{}}
+\NormalTok{     libtirpc{-}dev rpcsvc{-}proto libxcb{-}cursor0}
+\ExtensionTok{./install.sh}
+\ExtensionTok{./lab}\NormalTok{ demo}
+\end{Highlighting}
+\end{Shaded}
+
+The installation took 6 to 9 minutes on a two-core machine. It downloads
+and compiles EPICS itself. Everything stays in this one folder; to
+uninstall, delete it.
+
+\texttt{./lab\ demo} starts a simulator, three EPICS servers and the
+operator screen.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/overview.png}
+\caption{The Overview page. Blue means active, grey means off. Click any
+part to open its details.}
+\end{figure}
+
+Now try your first experiment:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Wait about 20 seconds.} The simulated pumps bring the pressure
+  down from 10\textsuperscript{-3} mbar.
+\item
+  Open \textbf{Control} on the left. Next to \emph{HV Einzel}, type
+  \texttt{850}, press Enter, and click \textbf{On}. The voltage climbs
+  at the ramp speed.
+\item
+  Click \textbf{Open} next to \emph{Valve Gate}. On the Overview page
+  the beam line becomes solid.
+\item
+  Open a second terminal in the same folder and spoil the vacuum:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ simulate set Pressure:Trap 1e{-}3}
+\end{Highlighting}
+\end{Shaded}
+\item
+  The high voltage drops to 0 and the valve closes. The Alarms page says
+  why.
+\item
+  Repair the vacuum: \texttt{./lab\ simulate\ free\ Pressure:Trap}. The
+  voltage stays off until \textbf{you} click On. That is intended.
+\item
+  Switch the lens on again, open \textbf{Scan} and click \textbf{Start
+  scan}. The program looks for the best lens voltage. The simulated
+  answer is 850 V.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/scan.png}
+\caption{A scan of the simulated einzel lens. Every point is also saved
+to a CSV file.}
+\end{figure}
+
+Close the window. Everything stops.
+
+\hypertarget{plan-the-laboratory}{%
+\section{Plan the laboratory}\label{plan-the-laboratory}}
+
+\hypertarget{the-four-layers}{%
+\subsection{The four layers}\label{the-four-layers}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/system_en.png}
+\caption{Every request travels through the same four layers.}
+\end{figure}
+
+EPICS (Experimental Physics and Industrial Control System) is free
+software used at many accelerators and telescopes. Its idea is simple:
+\textbf{every value in the lab gets a name}, such as
+\texttt{LAB:HV:Mirror1:VMon}, and any program on the network can ask for
+that name.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4221}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5779}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Word
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{PV} (process variable) & one named value: a pressure, a voltage,
+an on/off command \\
+\textbf{IOC} (input/output controller) & a small program that talks to
+devices and serves PVs \\
+\textbf{Channel Access} & the network language between IOCs and
+screens \\
+\textbf{Record} & the description of one PV inside an IOC \\
+\textbf{Interlock} & a rule that switches something off when a condition
+is lost \\
+\end{longtable}
+
+\hypertarget{before-you-buy-seven-questions}{%
+\subsection{Before you buy: seven
+questions}\label{before-you-buy-seven-questions}}
+
+Write the answers down. They become your \texttt{mylab.yaml} in chapter
+9.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Which vacuum chambers are there, and what pressure do you expect in
+  each?
+\item
+  Which electrodes need voltage: how many volts, which polarity, how
+  much current?
+\item
+  How fast must a voltage change? The control described here updates
+  outputs five times a second. Fast switching, such as MR-TOF mirror
+  pulsing, needs a pulse generator and HV switches; EPICS only sets
+  their parameters.
+\item
+  Which RF frequencies and amplitudes are needed?
+\item
+  What must switch off when something fails? Make a list: \emph{output,
+  condition, limit}.
+\item
+  Which instruments do you already own? Note the exact model and its
+  interface (LAN, RS-232, RS-485, USB, GPIB, 0 to 10 V).
+\item
+  Who may change values, and from which PCs?
+\end{enumerate}
+
+\hypertarget{give-everything-a-name}{%
+\subsection{Give everything a name}\label{give-everything-a-name}}
+
+Good names are the most valuable part of a control system. Use
+\texttt{Group:Place:What}, always in the same order:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2632}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2175}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5193}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Good
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not so good
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Pressure:Trap} & \texttt{Gauge3} & the gauge may be replaced,
+the place stays \\
+\texttt{HV:Mirror1:VMon} & \texttt{voltage\_new} & says what it is and
+what is measured \\
+\texttt{Valve:Gate} & \texttt{VE20} & a visitor understands it \\
+\end{longtable}
+
+Names may contain letters, digits, \texttt{\_}, \texttt{-}, \texttt{+}
+and \texttt{:}. The endings \texttt{VSet}, \texttt{VMon} and
+\texttt{OnOff} are the ones used in the older IGISOL files, so existing
+scripts need only a new prefix.
+
+\hypertarget{cabinet}{%
+\subsection{Cabinet}\label{cabinet}}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,height=\textheight]{figures/rack_en.png}
+\caption{Keep signals and high voltage apart, and connect everything to
+one earth point.}
+\end{figure}
+
+\hypertarget{buy}{%
+\section{What to buy, and where}\label{buy}}
+
+\hypertarget{how-to-use-this-list}{%
+\subsection{How to use this list}\label{how-to-use-this-list}}
+
+The models are \textbf{examples that fit this book}, not the only
+choice. Check three things before ordering: the exact order number
+including the suffix, the interface you need, and the ranges.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Manufacturer link}: photographs, data sheet, manual, and a
+  list of dealers for your country.
+\item
+  \textbf{Prices} are given only where I saw one in a shop, on 25
+  December 2026, without tax. They change. For everything else, ask for
+  a quotation.
+\item
+  \textbf{In Finland}: RS and other distributors deliver WAGO, Moxa and
+  safety parts. Vacuum and high-voltage makers sell through their own
+  offices.
+\item
+  \textbf{In China}: use the manufacturer's Chinese site or its
+  authorised dealer, for example \href{https://www.moxa.com.cn/}{Moxa
+  China}, \href{https://www.keysight.com.cn/}{Keysight China} or
+  \href{https://hkcn.rs-online.com/web/p/plcs-programmable-logic-controllers/2885276}{RS
+  Hong Kong}. Be careful with marketplace offers of safety parts and
+  vacuum gauges.
+\end{itemize}
+
+\hypertarget{stage-1-a-learning-bench-without-danger}{%
+\subsection{Stage 1: a learning bench without
+danger}\label{stage-1-a-learning-bench-without-danger}}
+
+With these parts you can do chapters 5 to 9 at 24 V, without high
+voltage or vacuum. I recommend it: mistakes here cost nothing.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2181}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2518}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3296}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2005}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+For
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Links
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PC with two network ports & runs EPICS & any PC with Ubuntu 24.04 & your
+institute \\
+Network switch, 8 ports & lab network & any unmanaged switch & your
+institute \\
+Modbus coupler & the head of a WAGO station & WAGO 750-362 &
+\href{https://www.wago.com/global/i-o-systems/fieldbus-coupler-modbus-tcp/p/750-362}{maker},
+\href{https://ie.rs-online.com/web/p/plcs-programmable-logic-controllers/2885276}{RS,
+320 EUR} \\
+24 V field feed & power for valves and contacts & WAGO 750-602 &
+\href{https://www.wago.com/750-602}{maker} \\
+8 digital inputs & end switches, door, water & WAGO 750-430 &
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-input/p/750-430}{maker} \\
+8 digital outputs & valves, pumps & WAGO 750-530 &
+\href{https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530}{maker} \\
+4 analog inputs & gauges, monitors & WAGO 750-457 (±10 V) &
+\href{https://www.wago.com/750-457}{maker},
+\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{manual} \\
+4 analog outputs & set values & WAGO 750-559 (0 to 10 V) &
+\href{https://www.wago.com/global/i-o-systems/4-channel-analog-output/p/750-559}{maker},
+\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500559_00xx0000_0en.pdf}{manual} \\
+End module & required at the end of the rail & WAGO 750-600 &
+\href{https://www.wago.com/us/controllers-bus-couplers-i-o/end-module/p/750-600}{maker} \\
+24 V supply & power & WAGO 787-722, 5 A &
+\href{https://www.wago.com/global/power-supply-modules/power-supply/p/787-722}{maker} \\
+Small parts & & DIN rail, 0.5 to 1.5 mm² wire, ferrules, fuse terminals,
+lamp, push button, multimeter & any electronics dealer \\
+\end{longtable}
+
+\hypertarget{stage-2-vacuum}{%
+\subsection{Stage 2: vacuum}\label{stage-2-vacuum}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3070}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2977}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1923}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2031}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+For
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Links
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Full-range gauge & 10\textsuperscript{-9} to 1000 mbar & Pfeiffer PKR
+361 &
+\href{https://www.ajvs.com/library/PKR361_KF25_PTT03140010.en.pdf}{data
+sheet},
+\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{manual},
+\href{https://www.pfeiffer-vacuum.com/}{maker} \\
+Pirani gauge & foreline & Pfeiffer TPR 280 family &
+\href{https://www.pfeiffer-vacuum.com/}{maker} \\
+Gauge controller (instead of WAGO inputs) & display and serial output &
+TPG 361 / 362 &
+\href{https://www.oir.caltech.edu/twiki_oir/pub/Palomar/ZTF/PressureGauge/TPG_361_Communications_Protocol_Manual.pdf}{protocol},
+\href{https://www.inficon.com/en/products/vacuum-gauge-and-controller/tpg36x}{Inficon
+version} \\
+Turbo pump with drive & high vacuum & HiPace 80 with TC 110 &
+\href{https://www.idealvac.com/files/brochures/Pfeiffer_TC_110_Operating_Instructions.pdf}{drive
+manual} \\
+Gate valve, pneumatic, with position indicator & separates chambers &
+VAT series 01.0 &
+\href{https://www.vatgroup.com/series/mini-uhv-gate-valve}{maker} \\
+Solenoid valve & small gas lines (not a gate valve) & Bürkert 6011 &
+\href{https://www.burkert-usa.com/en/products/134111}{maker} \\
+Serial-to-network converter & gauges and instruments with RS-232 or
+RS-485 & Moxa NPort 5150 &
+\href{https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100-series/nport-5150}{maker},
+\href{https://www.moxa.com/getmedia/52728e78-d95c-468d-9cd7-7dfc478dad88/moxa-nport-5100-series-qig-v4.3.pdf}{quick
+guide} \\
+\end{longtable}
+
+\hypertarget{stage-3-high-voltage-and-rf}{%
+\subsection{Stage 3: high voltage and
+RF}\label{stage-3-high-voltage-and-rf}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2385}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2501}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2729}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2385}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+For
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Links
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Safety relay & cuts the high voltage & Pilz PNOZ s4 &
+\href{https://www.pilz.com/en-INT/products/relay-modules/safety-relays-protection-relays/pnozsigma-safety-relays}{maker},
+\href{https://www.pilz.com/download/open/OM_PNOZ_s4_21396-EN-23.pdf}{manual} \\
+Multi-channel HV supply & electrodes, MCP & iseg SHR, NHR, EHS &
+\href{https://iseg-hv.com/en/products/detail/EHS}{maker},
+\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{commands} \\
+HV crate & many channels & WIENER MPOD &
+\href{https://www.wiener-d.com/product/mpod-full-size-crate/}{maker} \\
+HV feedthrough, SHV-5 & into the chamber, 5 kV & MDC 9232005 (DN 16 CF)
+&
+\href{https://www.mdcprecision.com/9232005-shv-5-coaxial-feedthrough-1-pin-exposed-grounded-shield-1-33-inch-conflat-flange-dn16cf}{shop,
+184 USD},
+\href{https://www.accuglassproducts.com/coaxial/shv-5-coaxial}{others} \\
+Function generator with LAN & RFQ, excitation & Keysight FG33530 or
+Rigol DG1000Z &
+\href{https://www.keysight.com/us/en/assets/9925-01347/programming-guides/FG33530-Series-Arbitrary-Waveform-Generator-Programming-Guide.pdf}{Keysight
+guide},
+\href{https://intranet.ee.ucl.ac.uk/facilities/teaching-lab/dg1000z-programming-guide.pdf}{Rigol
+guide} \\
+Picoammeter & beam current on a Faraday cup & RBD 9103 &
+\href{https://www.rbdinstruments.com/products/picoammeter.html}{maker} \\
+Home-made sensors & temperature, humidity, light & Arduino UNO R4 WiFi &
+\href{https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet}{guide} \\
+\end{longtable}
+
+\hypertarget{how-many-modules}{%
+\subsection{How many modules?}\label{how-many-modules}}
+
+Count your channels, add 20 \% spare, and round up to whole modules. For
+the example beamline:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4465}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1368}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1827}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2340}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Signal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+With spare
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Modules
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Digital in (2 end switches, water, door) & 4 & 5 & 1 × 750-430 (8) \\
+Digital out (2 pumps, valve) & 3 & 4 & 1 × 750-530 (8) \\
+Analog in, WAGO1 (2 gauges, temperature) & 3 & 4 & 1 × 750-457 (4) \\
+Analog in, WAGO2 (3 monitors) & 3 & 4 & 1 × 750-457 (4) \\
+Analog out, WAGO2 (3 set values) & 3 & 4 & 1 × 750-559 (4) \\
+\end{longtable}
+
+The numbers in the example file are larger because the example assumes
+more modules on the rail. Your file must state what is really fitted.
+\texttt{./lab\ probe} checks that.
+
+\hypertarget{get-to-know-the-devices}{%
+\section{Get to know the devices}\label{get-to-know-the-devices}}
+
+\hypertarget{wago-many-small-signals-one-network-address}{%
+\subsection{WAGO: many small signals, one network
+address}\label{wago-many-small-signals-one-network-address}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/wago_en.png}
+\caption{A WAGO 750 station.}
+\end{figure}
+
+The coupler finds the modules by itself and makes a table of their
+values. The PC reads and writes this table over the network with Modbus
+TCP.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{System power and field power are separate.} The coupler gets
+  24 V directly; the modules' field side gets 24 V through a feed module
+  such as the 750-602.
+\item
+  \textbf{Order matters.} Modules of the same kind are numbered from
+  left to right. If you add a module in the middle, the channel numbers
+  behind it change.
+\item
+  \textbf{Counting starts at 0} in this book: \texttt{ai:\ 0} is the
+  first analog input.
+\item
+  \textbf{The end module is required.} Without it the station does not
+  run.
+\end{itemize}
+
+What the numbers mean, from the 750-457 manual: +10 V is 32752 counts, 0
+V is 0, and −10 V is −32768. The resolution is 12 bits plus sign, about
+2.4 mV. For a 5000 V supply this is 1.2 V, so do not expect better.
+
+\textbf{Watchdog.} If the PC or the cable fails, a WAGO keeps its last
+outputs. The coupler has a watchdog that notices this, but
+\href{https://www.manualslib.com/manual/1609840/Wago-750-341.html?page=152}{it
+is not enabled by default} (that manual is for the 750-341; check
+yours). Switch it on in the coupler's web page and test it: pull the
+network cable and see whether the outputs go to 0.
+
+\hypertarget{vacuum-gauges}{%
+\subsection{Vacuum gauges}\label{vacuum-gauges}}
+
+Most modern gauges give 0 to 10 V, where equal steps in voltage mean
+equal \emph{factors} in pressure:
+
+\[p = 10^{\,1.667\,U - 11.33}\ \text{mbar} \qquad \text{(PKR 251, PKR 361; } U \text{ in volts)}\]
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2459}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2975}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4565}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Signal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pressure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 V & (4.7 × 10\textsuperscript{-12}) & \textbf{gauge is off.} Not a
+pressure! \\
+2.6 V & 1.0 × 10\textsuperscript{-7} mbar & good high vacuum \\
+5.0 V & 1.0 × 10\textsuperscript{-3} mbar & a pump problem \\
+8.6 V & 1.0 × 10\textsuperscript{3} mbar & air \\
+above 9.5 V & none & sensor broken \\
+\end{longtable}
+
+The first row is a trap. A gauge without power would report the best
+vacuum in the world. This system therefore calls every signal outside
+the valid range \emph{invalid}, and an invalid value blocks interlocks.
+The old IGISOL files did not do this (chapter 14).
+
+\hypertarget{high-voltage-supplies}{%
+\subsection{High-voltage supplies}\label{high-voltage-supplies}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/supply_en.png}
+\caption{Analog control or network control.}
+\end{figure}
+
+\textbf{Analog modules} are simple and robust, but you see only what the
+monitor output tells you. \textbf{Network supplies} also report current
+and status, and they ramp by themselves. Choose network supplies for new
+equipment if the budget allows.
+
+\hypertarget{everything-with-a-text-interface}{%
+\subsection{Everything with a text
+interface}\label{everything-with-a-text-interface}}
+
+Generators, meters, counters and many supplies understand SCPI: short
+text lines such as \texttt{FREQ\ 650000} or \texttt{MEAS:VOLT?}.
+Keysight instruments
+\href{https://www.keysight.com/hk/en/lib/resources/user-manuals/direct-instrument-connection-using-lan-572739.html}{use
+TCP port 5025}, and each line ends with a line feed.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/generator_en.png}
+\caption{From generator to ions.}
+\end{figure}
+
+\hypertarget{wiring-step-by-step}{%
+\section{Wiring, step by step}\label{wiring-step-by-step}}
+
+Work with everything switched off. Label both ends of every wire
+\textbf{before} you connect it. After each section, check with a
+multimeter, then tick it off.
+
+\hypertarget{v-power}{%
+\subsection{24 V power}\label{v-power}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/power_en.png}
+\caption{One supply, four fused branches.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Mount the supply, fuse terminals and WAGO on the DIN rail.
+\item
+  Let an electrician connect the mains side.
+\item
+  Wire the four branches. Red for +24 V, black for 0 V.
+\item
+  With \textbf{no} branch connected, switch on and measure 24 V. Switch
+  off.
+\item
+  Connect one branch at a time, and measure again each time.
+\end{enumerate}
+
+The fuse values are examples. Choose each one from the current of its
+branch and the wire size.
+
+\hypertarget{vacuum-gauge-to-wago}{%
+\subsection{Vacuum gauge to WAGO}\label{vacuum-gauge-to-wago}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/gauge_en.png}
+\caption{PKR 361 to a 750-457 input.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2094}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3427}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4478}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gauge pin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Goes to
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & identification & not connected \\
+2 & signal + & 750-457 terminal 1 (AI 1) \\
+3 & signal − & 750-457 terminal 2 (ground) \\
+4 & supply, 14.5 to 30 V & +24 V, fused at 1 A or less \\
+5 & supply 0 V & 0 V \\
+6 & screen & earth, at the cabinet end only \\
+\end{longtable}
+
+Source:
+\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{PKR
+361 manual}. Other channels of the 750-457: AI 2 = 5 and 6, AI 3 = 3 and
+4, AI 4 = 7 and 8
+(\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{WAGO
+manual}).
+
+\textbf{Check:} in air the signal is about 8.6 V.
+
+\hypertarget{serial-instrument-to-the-network}{%
+\subsection{Serial instrument to the
+network}\label{serial-instrument-to-the-network}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/serial_en.png}
+\caption{TPG 361 through a serial server.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Connect the serial server directly to the PC. The Moxa NPort starts at
+  address \texttt{192.168.127.254}, with the password \texttt{moxa}.
+  Change this password.
+\item
+  In its web page set the new address, for example
+  \texttt{192.168.50.22}, the mode \textbf{TCP Server}, and the data
+  port \textbf{4001}.
+\item
+  Set the serial side: 9600 baud, 8 data bits, no parity, 1 stop bit for
+  a TPG 361 on RS-485.
+\item
+  Connect the instrument. If nothing answers on RS-232, swap wires 2 and
+  3.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth,height=\textheight]{pictures/arduino_uart.png}
+\caption{What travels on a serial line: one start bit, the data, a
+parity bit if chosen, a stop bit. Both ends must agree on all of it.
+Picture: Arduino documentation, CC BY-SA 4.0.}
+\end{figure}
+
+\textbf{RS-485 with several devices.} Connect A to A, B to B and ground
+to ground, from one device to the next like a chain, not like a star.
+Put 120 Ω at both ends. Some makers swap the names A and B: if nothing
+answers, exchange the two wires.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{pictures/arduino_opta_rs485.png}
+\caption{RS-485 between two small industrial controllers, with their 24
+V supply. Such a controller speaks Modbus, like the WAGO. Picture:
+Arduino documentation, CC BY-SA 4.0.}
+\end{figure}
+
+A serial port of the PC works too. Then the address in
+\texttt{mylab.yaml} is \texttt{"/dev/ttyUSB0@9600"}.
+
+\hypertarget{high-voltage-supply-analog}{%
+\subsection{High-voltage supply,
+analog}\label{high-voltage-supply-analog}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2912}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2373}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4715}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+WAGO
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Supply
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Note
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+750-559, output & V set, 0 to 10 V & terminal numbers: see the print on
+the module \\
+750-457, input & V mon, 0 to 10 V & \\
+ground of \textbf{both} modules & signal ground & not the housing \\
+\end{longtable}
+
+\textbf{Check before connecting the electrode.} Set 1 \% of the range
+and compare the supply's own display with a suitable high-voltage probe.
+
+\hypertarget{gate-valve}{%
+\subsection{Gate valve}\label{gate-valve}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/valve_en.png}
+\caption{Output, solenoid, air, end switches.}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{diode} across the coil absorbs the voltage pulse when the
+  coil switches off. The ring side goes to +24 V. Many connectors have
+  it built in.
+\item
+  Each end switch connects +24 V to a digital input.
+\item
+  \textbf{Choose the safe position.} Decide what the valve must do when
+  power or air fails, and order it that way: normally closed for most
+  beamlines.
+\end{itemize}
+
+\textbf{Check:} move the valve by hand control or air; the correct input
+lamp must light in each position.
+
+\hypertarget{pumps}{%
+\subsection{Pumps}\label{pumps}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/pump_en.png}
+\caption{Pumping system.}
+\end{figure}
+
+The HiPace drive unit TC 110 has a 15-pin connector with 24 V signals:
+inputs for start and standby, and an output that becomes active at 80 \%
+of full speed. The pin numbers depend on the version; use the table in
+\emph{your} manual.
+
+\textbf{Over the serial line} you get more: speed, power, current and
+temperature, and on/off. The drive speaks the
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=31}{Pfeiffer
+Vacuum protocol} on RS-485.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/turbo_en.png}
+\caption{A turbo pump through a serial server.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Connect D+ to D+ and D− to D−. The pin numbers are in the manual of
+  your drive.
+\item
+  Set the serial server to two-wire RS-485. Look up the speed of the
+  line in the drive's manual.
+\item
+  Each drive on one line needs its own address, 1 to 255. It is set in
+  the drive.
+\item
+  The drive must allow commands from the serial line, and its
+  \emph{motor pump} setting must be on. Both are in its parameter list.
+\end{enumerate}
+
+In \texttt{mylab.yaml} this is \texttt{type:\ pfeiffer}, and
+\texttt{channel} is the address.
+
+STOP ALL does not stop the pumps in the example file
+(\texttt{on\_stop:\ keep}). Losing the pumps in an emergency would make
+things worse.
+
+\hypertarget{hardware-safety}{%
+\subsection{The safety circuit}\label{hardware-safety}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/safety_en.png}
+\caption{This circuit must work with the computer switched off.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Emergency stop and door switch each have \textbf{two} contacts. They
+  open when pressed or when the door opens.
+\item
+  They are wired in series into both channels of the safety relay
+  (S11--S12 and S21--S22 on a PNOZ s4).
+\item
+  The relay's safety contacts switch off the mains contactor of the HV
+  rack and the interlock input of the supplies.
+\item
+  One spare contact tells the WAGO that the cage is closed. This is for
+  information only.
+\item
+  After an emergency stop, somebody must press \textbf{Reset}.
+\end{enumerate}
+
+Have the circuit designed or checked by a person who is responsible for
+machine safety. Test it every month, and write the date down.
+
+\hypertarget{network-and-installation}{%
+\section{Network and installation}\label{network-and-installation}}
+
+\hypertarget{one-small-network-for-the-lab}{%
+\subsection{One small network for the
+lab}\label{one-small-network-for-the-lab}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/network_en.png}
+\caption{The lab network is separate from the institute network.}
+\end{figure}
+
+Control devices have weak passwords or none. Keep them on their own
+switch, never on the internet or the institute network.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Make a table of addresses. The book uses \texttt{192.168.50.x}: PCs
+  from .2, WAGO from .11, serial servers from .21, supplies from .31,
+  instruments from .41.
+\item
+  Give the PC's second network card a fixed address:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{nmcli}\NormalTok{ device                     }\CommentTok{\# find the name of the card, e.g. enp3s0}
+\FunctionTok{sudo}\NormalTok{ nmcli connection add type ethernet ifname enp3s0 con{-}name lab }\DataTypeTok{\textbackslash{}}
+\NormalTok{     ipv4.method manual ipv4.addresses 192.168.50.2/24}
+\FunctionTok{sudo}\NormalTok{ nmcli connection up lab}
+\end{Highlighting}
+\end{Shaded}
+\item
+  Give each device its address, \textbf{one device at a time}:
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2931}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7069}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Device
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+WAGO 750-362 & Address switch on the front: 1 to 254 sets the last
+number. Then open the coupler's web page to set the other numbers.
+\href{https://support.gridx.ai/en/articles/626047-wago-750-362-fieldbus-coupler}{The
+first login is} \texttt{admin} / \texttt{wago}; change it. Switch the
+coupler off and on after changing the switch. \\
+Moxa NPort & web page at \texttt{192.168.127.254} \\
+iseg & starts at \texttt{192.168.16.221}, or \texttt{192.168.16.13} for
+HPS 300/800 W; data port 10001 \\
+Generator & menu \emph{Utility}, \emph{LAN} or \emph{I/O} on the front
+panel \\
+\end{longtable}
+
+To reach a device that still has a foreign address, give the PC a
+temporary second address in the same range, for example
+\texttt{sudo\ ip\ address\ add\ 192.168.127.1/24\ dev\ enp3s0}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Test each one with \texttt{ping\ 192.168.50.11}.
+\end{enumerate}
+
+\hypertarget{install-everything-with-one-command}{%
+\subsection{Install everything with one
+command}\label{install-everything-with-one-command}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./install.sh}
+\end{Highlighting}
+\end{Shaded}
+
+The script checks the tools, downloads fixed versions, compiles them,
+and makes a private Python environment. You can run it again at any
+time.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2601}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1899}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it does
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://github.com/epics-base/epics-base}{EPICS Base} & 7.0.10 &
+the core: records, IOC, \texttt{caget}, \texttt{caput} \\
+\href{https://github.com/epics-modules/asyn}{asyn} & R4-46 & network and
+serial connections \\
+\href{https://epics-modbus.readthedocs.io/}{modbus} & R3-5 & WAGO and
+other Modbus devices \\
+\href{https://github.com/paulscherrerinstitute/StreamDevice}{StreamDevice}
+& 2.8.26 & instruments with text or byte messages \\
+\href{https://github.com/epics-modules/autosave}{autosave} & R6-0 &
+remembers set values \\
+\end{longtable}
+
+\hypertarget{or-install-epics-by-hand}{%
+\subsection{Or install EPICS by hand}\label{or-install-epics-by-hand}}
+
+Do this once if you want to understand it. These are the same steps that
+\texttt{install.sh} performs. The official guide is
+\href{https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html}{here}.
+
+\textbf{1. EPICS Base}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ \textasciitilde{}/epics }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ \textasciitilde{}/epics}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}{-}recurse{-}submodules} \AttributeTok{{-}b}\NormalTok{ R7.0.10 https://github.com/epics{-}base/epics{-}base base}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ base }\AttributeTok{{-}j4}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{2. Tell your terminal where it is.} Add these lines to
+\texttt{\textasciitilde{}/.bashrc}, then open a new terminal:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{EPICS\_BASE}\OperatorTok{=}\NormalTok{\textasciitilde{}/epics/base}
+\BuiltInTok{export} \VariableTok{EPICS\_HOST\_ARCH}\OperatorTok{=}\VariableTok{$($EPICS\_BASE}\ExtensionTok{/startup/EpicsHostArch}\VariableTok{)}
+\BuiltInTok{export} \VariableTok{PATH}\OperatorTok{=}\VariableTok{$EPICS\_BASE}\NormalTok{/bin/}\VariableTok{$EPICS\_HOST\_ARCH}\NormalTok{:}\VariableTok{$PATH}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{3. Test it.} \texttt{softIoc} is a ready-made IOC. You should
+see the prompt \texttt{epics\textgreater{}}. Leave it with
+\texttt{exit}.
+
+\textbf{4. The driver modules}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/epics}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ R4{-}46  https://github.com/epics{-}modules/asyn}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ R3{-}5   https://github.com/epics{-}modules/modbus}
+\FunctionTok{git}\NormalTok{ clone }\AttributeTok{{-}b}\NormalTok{ 2.8.26 https://github.com/paulscherrerinstitute/StreamDevice stream}
+\FunctionTok{cat} \OperatorTok{\textgreater{}}\NormalTok{ RELEASE.local }\OperatorTok{\textless{}\textless{}EOF}
+\StringTok{EPICS\_BASE=}\VariableTok{$HOME}\StringTok{/epics/base}
+\StringTok{SUPPORT=}\VariableTok{$HOME}\StringTok{/epics}
+\StringTok{ASYN=}\VariableTok{$HOME}\StringTok{/epics/asyn}
+\StringTok{MODBUS=}\VariableTok{$HOME}\StringTok{/epics/modbus}
+\StringTok{CALC=}
+\StringTok{PCRE=}
+\StringTok{SNCSEQ=}
+\StringTok{IPAC=}
+\StringTok{SSCAN=}
+\OperatorTok{EOF}
+\BuiltInTok{echo} \StringTok{"TIRPC=YES"} \OperatorTok{\textgreater{}}\NormalTok{ asyn/configure/CONFIG\_SITE.local}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ asyn }\AttributeTok{{-}j4} \KeywordTok{\&\&} \FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ modbus }\AttributeTok{{-}j4}
+\FunctionTok{make} \AttributeTok{{-}C}\NormalTok{ stream configure.install src.install}
+\end{Highlighting}
+\end{Shaded}
+
+The empty lines switch off extras that are not needed. Without them the
+build stops with ``cannot find''.
+
+\hypertarget{learn-epics-in-one-hour}{%
+\section{Learn EPICS in one hour}\label{learn-epics-in-one-hour}}
+
+Skip this chapter if you only want to use the system. Read it if you
+want to change it.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth,height=\textheight]{pictures/epics_system.png}
+\caption{Servers (IOC) and operator screens (CWS) on one network.
+Picture: EPICS documentation, EPICS Open License.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.6\textwidth,height=\textheight]{pictures/epics_ioc.png}
+\caption{Inside an IOC. The database holds the records, scanners run
+them in time, and drivers talk to the hardware. Picture: EPICS
+documentation, EPICS Open License.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/pv_en.png}
+\caption{A PV is more than a number.}
+\end{figure}
+
+\hypertarget{your-first-ioc}{%
+\subsection{Your first IOC}\label{your-first-ioc}}
+
+Write a file \texttt{first.db}:
+
+\begin{verbatim}
+record(ao, "DEMO:Set") {
+    field(DESC, "Wanted voltage")
+    field(EGU,  "V")
+    field(DRVL, "0")
+    field(DRVH, "100")
+    field(FLNK, "DEMO:Double")
+}
+record(calc, "DEMO:Double") {
+    field(INPA, "DEMO:Set")
+    field(CALC, "A*2")
+    field(HIGH, "150")
+    field(HSV,  "MINOR")
+}
+\end{verbatim}
+
+If you installed with \texttt{./install.sh}, first run this in the
+lab-epics folder, in both terminals:
+\texttt{export\ PATH=\$PWD/support/base/bin/linux-x86\_64:\$PATH}.
+
+Start it with \texttt{softIoc\ -d\ first.db}. In a second terminal:
+
+\begin{verbatim}
+$ caput DEMO:Set 80
+Old : DEMO:Set                       0
+New : DEMO:Set                       80
+$ caget -a DEMO:Double
+DEMO:Double                    2026-12-25 03:56:47.233944 160 HIGH MINOR
+$ caput DEMO:Set 500
+Old : DEMO:Set                       80
+New : DEMO:Set                       100
+\end{verbatim}
+
+You have just seen the four most important ideas:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Limits live in the IOC} (\texttt{DRVH}). You asked for 500 and
+  got 100. No screen can go around this.
+\item
+  \textbf{Records are linked.} Writing \texttt{DEMO:Set} processed
+  \texttt{DEMO:Double}, because of \texttt{FLNK}.
+\item
+  \textbf{Every value carries its alarm state.} \texttt{HIGH\ MINOR}
+  appeared by itself.
+\item
+  \textbf{Every value carries its time.}
+\end{itemize}
+
+\hypertarget{the-records-used-in-this-system}{%
+\subsection{The records used in this
+system}\label{the-records-used-in-this-system}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1580}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3360}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5060}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Record
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Important fields
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ai}, \texttt{ao} & number in, number out & \texttt{EGU},
+\texttt{PREC}, \texttt{HIHI}, \texttt{HIGH}, \texttt{LOW},
+\texttt{LOLO}, \texttt{DRVH}, \texttt{DRVL} \\
+\texttt{bi}, \texttt{bo} & yes/no in, yes/no out & \texttt{ZNAM},
+\texttt{ONAM} (the two words) \\
+\texttt{mbbi} & one of several states & \texttt{ZRST}, \texttt{ONST},
+\ldots{} \\
+\texttt{calc} & formula & \texttt{INPA} to \texttt{INPL},
+\texttt{CALC} \\
+\texttt{calcout} & formula that also writes & \texttt{OOPT} (when to
+write), \texttt{OCAL}, \texttt{OUT} \\
+\texttt{seq} & several writes in order & \texttt{DOL1}, \texttt{LNK1},
+\ldots{} \\
+\end{longtable}
+
+\texttt{SCAN} says when a record works: \texttt{".2\ second"},
+\texttt{"I/O\ Intr"} (when data arrives) or \texttt{"Passive"} (when
+asked).
+
+\hypertarget{severity-the-most-important-field}{%
+\subsection{Severity: the most important
+field}\label{severity-the-most-important-field}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1621}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1382}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3710}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3286}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Effect here
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NO\_ALARM & 0 & fine & \\
+MINOR & 1 & look at it & amber \\
+MAJOR & 2 & act & red \\
+INVALID & 3 & \textbf{the value must not be believed} & purple, blocks
+interlocks \\
+\end{longtable}
+
+A rule for all your future EPICS work: \emph{an interlock must test the
+severity as well as the value.} When a link breaks, a \texttt{calc}
+record keeps its \textbf{old value} and only turns INVALID. Comparing
+the value alone would then compare the past.
+
+\hypertarget{how-the-computer-talks-to-the-devices}{%
+\subsection{How the computer talks to the
+devices}\label{how-the-computer-talks-to-the-devices}}
+
+\hypertarget{modbus-tcp-wago}{%
+\subsubsection{Modbus TCP (WAGO)}\label{modbus-tcp-wago}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/modbus_en.png}
+\caption{Real bytes, as sent on the cable.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1737}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2943}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5320}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Does
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Used for
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & read outputs (bits) & read-back of digital outputs, from address
+512 \\
+2 & read inputs (bits) & digital inputs, from 0 \\
+4 & read registers & analog inputs from 0, read-back of analog outputs
+from 512 \\
+5 & write one bit & one digital output \\
+6 & write one register & one analog output \\
+\end{longtable}
+
+The offset 512 (hexadecimal 200) is
+\href{https://epics.anl.gov/tech-talk/2012/msg00183.php}{special to
+WAGO}. The EPICS driver knows it when its last argument contains the
+word \texttt{Wago}.
+
+\hypertarget{text-over-a-socket-scpi}{%
+\subsubsection{Text over a socket
+(SCPI)}\label{text-over-a-socket-scpi}}
+
+You can talk to an instrument by hand, which is the best first test.
+Install \texttt{netcat-openbsd} and type:
+
+\begin{verbatim}
+$ nc 192.168.50.41 5025
+*IDN?
+FREQ?
+\end{verbatim}
+
+In EPICS, StreamDevice does the same. This is a complete protocol:
+
+\begin{verbatim}
+Terminator = LF;
+get { out "\$1"; in "%f"; }
+set { out "\$1 %.\$2f"; }
+\end{verbatim}
+
+\hypertarget{iseg}{%
+\subsubsection{iseg}\label{iseg}}
+
+From the
+\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{iseg
+SCPI guide}, version 3.3. Channels count from 0, and lines end with CR
+LF.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3008}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2190}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4802}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+You send
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It answers
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{:VOLT\ 1000,(@0)} & & set 1000 V on channel 0 \\
+\texttt{:VOLT\ ON,(@0)} & & switch on \\
+\texttt{:READ:VOLT?\ (@0)} & \texttt{1.00000E3V} & the set value \\
+\texttt{:MEAS:VOLT?\ (@0)} & \texttt{0.99987E3V} & the measured value \\
+\texttt{:READ:CHAN:STATUS?\ (@0)} & a whole number & this system reads
+``is on'' from bit 3 (value 8). Compare it once with your device. \\
+\end{longtable}
+
+\hypertarget{tpg-gauge-controller}{%
+\subsubsection{TPG gauge controller}\label{tpg-gauge-controller}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4913}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5087}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+PC sends
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Controller answers
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{PR1} and CR & ACK, CR LF \\
+ENQ (one byte, 05) & \texttt{0,+8.1000E-08} CR LF \\
+\end{longtable}
+
+The first digit is the status: 0 good, 1 under range, 2 over range, 3
+sensor error, 4 sensor off, 5 no sensor, 6 wrong identification. Only 0
+is accepted here. \textbf{Under range therefore also blocks the
+interlocks}, although it usually means very good vacuum. This is
+deliberate: the safe side.
+
+\hypertarget{vacom-atmigraf}{%
+\subsubsection{VACOM ATMIGRAF}\label{vacom-atmigraf}}
+
+Frames of 24 bytes with a CRC-16 checksum. The IOC rejects every frame
+with a wrong checksum.
+
+\hypertarget{describe-your-lab}{%
+\section{Describe your lab}\label{describe-your-lab}}
+
+Everything about your lab is in \textbf{one file}, \texttt{mylab.yaml}.
+From it the program makes the EPICS databases, start-up scripts,
+interlocks, screen, web page, logger and simulator. Never edit files in
+\texttt{build/}.
+
+\hypertarget{the-boxes}{%
+\subsection{The boxes}\label{the-boxes}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{devices}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{WAGO1}\KeywordTok{:}\AttributeTok{  }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ wago}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.11:502"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ vacuum}\KeywordTok{,}
+\AttributeTok{           }\FunctionTok{ai}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{di}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{do}\KeywordTok{:}\AttributeTok{ }\DecValTok{8}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\AttributeTok{  }\FunctionTok{GAUGE2}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ tpg}\KeywordTok{,}\AttributeTok{  }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.22:4001"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ vacuum}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3132}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6868}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Key
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{type} & \texttt{wago}, \texttt{scpi}, \texttt{iseg},
+\texttt{tpg}, \texttt{vacom} or \texttt{pfeiffer} \\
+\texttt{address} & \texttt{"IP:port"}, or \texttt{"/dev/ttyUSB0@9600"}
+for a serial port (not for WAGO) \\
+\texttt{ioc} & which server talks to it. One box belongs to exactly one
+server. \\
+\texttt{ai}, \texttt{ao}, \texttt{di}, \texttt{do} & how many channels
+are fitted (WAGO only) \\
+\texttt{ending} & end of line for \texttt{scpi}: \texttt{lf} (if left
+out), \texttt{cr} or \texttt{crlf} \\
+\texttt{counts} & counts at full analog signal. Leave it out for
+32767. \\
+\texttt{verified} & \texttt{yes} only after you have checked this box
+(chapter 10) \\
+\end{longtable}
+
+\textbf{How many IOCs?} One per subsystem. Then you can restart high
+voltage without disturbing the vacuum.
+
+\hypertarget{the-channels}{%
+\subsection{The channels}\label{the-channels}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{groups}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{High voltage}\KeywordTok{:}
+\AttributeTok{    HV}\FunctionTok{:Mirror1}\KeywordTok{:}
+\AttributeTok{      }\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ supply}
+\AttributeTok{      }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ WAGO2}
+\AttributeTok{      }\FunctionTok{ao}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\CommentTok{                 \# output that sets the voltage}
+\AttributeTok{      }\FunctionTok{ai}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\CommentTok{                 \# input that measures it}
+\AttributeTok{      }\FunctionTok{range}\KeywordTok{:}\AttributeTok{ }\DecValTok{5000}\CommentTok{           \# volts at 10 V signal}
+\AttributeTok{      }\FunctionTok{max}\KeywordTok{:}\AttributeTok{ }\DecValTok{4200}\CommentTok{             \# the operator cannot go higher}
+\AttributeTok{      }\FunctionTok{ramp}\KeywordTok{:}\AttributeTok{ }\DecValTok{200}\CommentTok{             \# volts per second}
+\AttributeTok{      }\FunctionTok{interlock}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\StringTok{"Pressure:Trap \textless{} 1e{-}5"}\KeywordTok{,}\AttributeTok{ }\StringTok{"Cage:Closed == 1"}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1197}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3040}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2096}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3666}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kind
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it is
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Device types
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Settings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{supply} & voltage or current with ramp & wago, scpi, iseg &
+\texttt{range}, \texttt{max}, \texttt{ramp}; wago: \texttt{ao},
+\texttt{ai}; iseg: \texttt{channel}; scpi: \texttt{set}, \texttt{read},
+\texttt{output}, \texttt{current} \\
+\texttt{valve} & valve, with or without end switches & wago &
+\texttt{do}, \texttt{opened}, \texttt{closed}, \texttt{travel} \\
+\texttt{switch} & relay, pump, RF output & wago, scpi, pfeiffer &
+\texttt{do}, \texttt{set} or \texttt{channel}; \texttt{on\_stop:\ keep};
+\texttt{pulse:\ 5} goes back to off after 5 s \\
+\texttt{pressure} & vacuum gauge & wago, tpg, vacom & wago: \texttt{ai},
+\texttt{gauge} (\texttt{pkr251}, \texttt{pkr361}, \texttt{tpr280}); tpg:
+\texttt{channel} 1 or 2; \texttt{warn} \\
+\texttt{analog} & temperature, flow, counts & wago, scpi, pfeiffer &
+\texttt{from} and \texttt{to}, or \texttt{scale}; \texttt{low},
+\texttt{lolo}, \texttt{high}, \texttt{hihi}; pfeiffer: \texttt{read} =
+\texttt{speed}, \texttt{power}, \texttt{current} or
+\texttt{temperature} \\
+\texttt{digital} & contact & wago & \texttt{di}, \texttt{labels},
+\texttt{alarm\_when} \\
+\texttt{setting} & number kept by an instrument & scpi & \texttt{set},
+\texttt{min}, \texttt{max}, \texttt{decimals} \\
+\end{longtable}
+
+Other useful settings for a supply:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{polarity:\ negative}: you type and read positive numbers, the
+  program sends the minus sign (iseg and scpi).
+\item
+  \texttt{tolerance}: how far the measured value may differ before an
+  alarm (2 \% of the range if left out).
+\item
+  \texttt{ramp\_max}: the fastest ramp an operator may choose (five
+  times \texttt{ramp} if left out).
+\item
+  \texttt{resolution}: the smallest step your supply really makes, if it
+  rounds.
+\item
+  Without \texttt{ai}, a WAGO supply has no measurement: \texttt{VMon}
+  only repeats the output. Use this only when nothing measures the
+  voltage.
+\end{itemize}
+
+\hypertarget{interlocks}{%
+\subsection{Interlocks}\label{interlocks}}
+
+\texttt{interlock} is a list of up to five conditions. \textbf{All} must
+be true.
+
+\begin{itemize}
+\tightlist
+\item
+  Write \texttt{Name\ \textless{}\ number}, \texttt{\textgreater{}},
+  \texttt{\textless{}=}, \texttt{\textgreater{}=} or \texttt{==}. Use
+  spaces around the sign.
+\item
+  The name must exist in the file. \texttt{./lab\ check} refuses a name
+  with a typing error.
+\item
+  A missing or invalid value counts as \textbf{false}.
+\item
+  If the other server is silent for more than 3 seconds, the condition
+  is false.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/states_en.png}
+\caption{What an output can do.}
+\end{figure}
+
+Three rules are built in:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Starting an IOC changes nothing.} The program reads the
+  hardware first and continues from there.
+\item
+  \textbf{An old command is never sent again.} If a WAGO loses power,
+  its outputs stay off until someone switches them on.
+\item
+  \textbf{A trip stays.} The output goes to 0 at once, and a person must
+  switch it on again.
+\end{enumerate}
+
+\hypertarget{the-drawing-on-the-overview-page}{%
+\subsection{The drawing on the Overview
+page}\label{the-drawing-on-the-overview-page}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{beamline}\KeywordTok{:}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ source}\KeywordTok{,}\AttributeTok{   }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Ion source"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pressure}\KeywordTok{:}\AttributeTok{ Pressure:Source}\KeywordTok{,}\AttributeTok{ }\FunctionTok{inside}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Source}\KeywordTok{]\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ lens}\KeywordTok{,}\AttributeTok{     }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Einzel lens"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:Einzel}\KeywordTok{\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ valve}\KeywordTok{,}\AttributeTok{    }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"Gate valve"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ Valve:Gate}\KeywordTok{\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ chamber}\KeywordTok{,}\AttributeTok{  }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"MR{-}TOF"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pressure}\KeywordTok{:}\AttributeTok{ Pressure:Trap}\KeywordTok{,}\AttributeTok{ }\FunctionTok{pump}\KeywordTok{:}\AttributeTok{ Pump:Trap}\KeywordTok{,}
+\AttributeTok{                     }\FunctionTok{inside}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Mirror1}\KeywordTok{,}\AttributeTok{ HV:DriftTube}\KeywordTok{,}\AttributeTok{ HV:Mirror2}\KeywordTok{]\}}
+\AttributeTok{  }\KeywordTok{{-}}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{draw}\KeywordTok{:}\AttributeTok{ detector}\KeywordTok{,}\AttributeTok{ }\FunctionTok{name}\KeywordTok{:}\AttributeTok{ }\StringTok{"MCP"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:MCP}\KeywordTok{,}\AttributeTok{ }\FunctionTok{signal}\KeywordTok{:}\AttributeTok{ Detector:Counts}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The parts appear from left to right. Leave the section out, and the
+program draws a simple picture by itself.
+
+\hypertarget{procedures}{%
+\subsection{Procedures}\label{procedures}}
+
+A procedure is a fixed list of steps, so that a start-up is done the
+same way every time.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{procedures}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{High voltage up}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{steps}\KeywordTok{:}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{ask}\KeywordTok{:}\AttributeTok{ }\StringTok{"Is nobody inside the cage, and is the door closed?"}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{wait}\KeywordTok{:}\AttributeTok{ }\StringTok{"Pressure:Trap \textless{} 1e{-}6"}
+\AttributeTok{        }\FunctionTok{within}\KeywordTok{:}\AttributeTok{ }\DecValTok{600}\CommentTok{                       \# seconds, then it gives up}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{set}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{HV}\FunctionTok{:MCP}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\KeywordTok{\}}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{on}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:Source}\KeywordTok{,}\AttributeTok{ HV:MCP}\KeywordTok{]}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{set}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{HV}\FunctionTok{:Source}\KeywordTok{:}\AttributeTok{ }\DecValTok{2000}\KeywordTok{\}}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{climb}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{channel}\KeywordTok{:}\AttributeTok{ HV:MCP}\KeywordTok{,}\AttributeTok{ }\FunctionTok{to}\KeywordTok{:}\AttributeTok{ }\DecValTok{1500}\KeywordTok{,}\AttributeTok{ }\FunctionTok{step}\KeywordTok{:}\AttributeTok{ }\DecValTok{100}\KeywordTok{,}\AttributeTok{ }\FunctionTok{hold}\KeywordTok{:}\AttributeTok{ }\DecValTok{30}\KeywordTok{\}}
+\AttributeTok{    }\FunctionTok{if\_it\_fails}\KeywordTok{:}
+\AttributeTok{      }\KeywordTok{{-}}\AttributeTok{ }\FunctionTok{off}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{HV:MCP}\KeywordTok{,}\AttributeTok{ HV:Source}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2325}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7675}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Does
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ask} & shows a question and waits for a person \\
+\texttt{wait} & waits for a condition, at most \texttt{within} seconds
+(600 if left out) \\
+\texttt{on}, \texttt{off} & switches, then checks that it happened \\
+\texttt{set} & sets values, then waits until they have arrived \\
+\texttt{climb} & raises one supply slowly; \texttt{hold} is the pause at
+each step \\
+\texttt{pause} & waits some seconds \\
+\end{longtable}
+
+A procedure can do no more than an operator: limits, ramps and
+interlocks still apply. It stops if a step fails or if an output it
+switched on goes off, and then does \texttt{if\_it\_fails}.
+
+\textbf{A supply remembers its last value.} Before a slow
+\texttt{climb}, set it to 0 first, as above. Otherwise it goes straight
+to the old voltage when it is switched on.
+
+\hypertarget{messages-to-your-phone-or-by-e-mail}{%
+\subsection{Messages to your phone or by
+e-mail}\label{messages-to-your-phone-or-by-e-mail}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/watch_en.png}
+\caption{The watcher.}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{alerts}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{after}\KeywordTok{:}\AttributeTok{ }\DecValTok{10}\CommentTok{                 \# seconds a problem must last}
+\AttributeTok{  }\FunctionTok{repeat}\KeywordTok{:}\AttributeTok{ }\DecValTok{60}\CommentTok{                \# minutes until a reminder, 0 = none}
+\AttributeTok{  }\FunctionTok{webhook}\KeywordTok{:}\AttributeTok{ $LAB\_WEBHOOK}
+\end{Highlighting}
+\end{Shaded}
+
+The example uses \href{https://docs.ntfy.sh/publish}{ntfy}, a free
+service with a phone app:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Install the app and subscribe to a topic with a long random name.
+  Anyone who knows the name can read it, so treat it as a password.
+\item
+  Write a file \texttt{secrets.env} next to \texttt{mylab.yaml} with one
+  line: \texttt{LAB\_WEBHOOK=https://ntfy.sh/your-long-random-name}
+\item
+  Run \texttt{./lab\ alert-test}.
+\item
+  Run \texttt{./lab\ restart}.
+\end{enumerate}
+
+For Slack or Mattermost add \texttt{format:\ slack} and use the address
+of an incoming web hook. For e-mail use the lines in the example file;
+the password goes into \texttt{secrets.env} too.
+
+Messages leave your building. Ask your institute whether that is
+allowed. The lab network needs a way out for them; if it has none, use
+the mail server of your institute.
+
+Only red and purple states are sent, not warnings. In simulation nothing
+is sent, but the logbook shows what would have been. \textbf{An alert is
+a help, not a safety device:} a dead PC or network sends nothing.
+
+\hypertarget{check-and-start}{%
+\subsection{Check and start}\label{check-and-start}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ check          }\CommentTok{\# finds mistakes and explains them}
+\ExtensionTok{./lab}\NormalTok{ restart        }\CommentTok{\# uses the new file, still simulated}
+\ExtensionTok{./lab}\NormalTok{ gui}
+\end{Highlighting}
+\end{Shaded}
+
+Example of a mistake that \texttt{check} finds:
+
+\begin{verbatim}
+Please fix mylab.yaml:
+  - HV:Mirror1: interlock uses 'Pressure:Tarp', which is not a channel in this file.
+  - HV:Mirror2: WAGO2 ao 0 is already used by HV:Mirror1.
+\end{verbatim}
+
+\hypertarget{first-switch-on}{%
+\section{First switch-on}\label{first-switch-on}}
+
+Do this slowly, one box at a time, with \textbf{no} high voltage
+connected to electrodes. Print the chapter and fill in the tables.
+
+\hypertarget{step-1-can-the-pc-reach-the-box}{%
+\subsection{Step 1: can the PC reach the
+box?}\label{step-1-can-the-pc-reach-the-box}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ probe }\AttributeTok{{-}{-}hardware}
+\end{Highlighting}
+\end{Shaded}
+
+This only reads. It never changes an output, so it is allowed before a
+box is marked \texttt{verified}.
+
+\begin{verbatim}
+  WAGO1      ok    coupler 750-362, fitted: 0 ao, 8 ai, 8 do, 8 di
+  WAGO2      FAIL  ... CHECK: ai is 16 in mylab.yaml but 12 on the rail
+  HVPS1      FAIL  no answer in 2 s. Wrong address, box off, cable, or already in use by an IOC?
+\end{verbatim}
+
+(The first lines come from the simulator. The module count comes from
+status registers of the coupler, and this has not been tried on a real
+WAGO. If the module counts look wrong but the rail is right, trust the
+rail.)
+
+\hypertarget{step-2-is-every-input-right}{%
+\subsection{Step 2: is every input
+right?}\label{step-2-is-every-input-right}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Set \texttt{verified:\ yes} for this box. Take the other boxes and
+  their channels out of the file for now, or finish all probes first.
+\item
+  Start with \texttt{./lab\ start\ -\/-hardware} and open
+  \texttt{./lab\ gui\ -\/-hardware}. The badge must say \textbf{REAL
+  HARDWARE}.
+\item
+  Change each input for real and compare it with an independent
+  instrument.
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2301}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3027}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1345}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What I did
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Independent instrument
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Screen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Good?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pressure:Trap & in air & 8.6 V on the multimeter & & \\
+Cage:Closed & opened the door & & & \\
+& & & & \\
+\end{longtable}
+
+\hypertarget{step-3-is-every-output-right}{%
+\subsection{Step 3: is every output
+right?}\label{step-3-is-every-output-right}}
+
+Begin with 1 \% of the range, then 10 \%, then 50 \%.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1953}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1328}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3101}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2289}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1328}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Output
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Set
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Display of the supply
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Screen (VMon)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Good?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+HV:Mirror1 & 50 V & & & \\
+HV:Mirror1 & 500 V & & & \\
+\end{longtable}
+
+If the factor is wrong everywhere, \texttt{range} is wrong. If only the
+measured value is wrong, look at the monitor output of the supply.
+
+\hypertarget{step-4-does-every-interlock-really-work}{%
+\subsection{Step 4: does every interlock really
+work?}\label{step-4-does-every-interlock-really-work}}
+
+Cause each fault \textbf{for real}. A test that you only imagine is not
+a test.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4182}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3928}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0945}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Seen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Raise the pressure above the limit (small leak) & output at 0,
+\emph{Tripped} & & \\
+Switch the gauge off & \emph{no valid data}, output at 0 & & \\
+Open the cage door & hardware cuts the HV; screen shows \emph{Tripped} &
+& \\
+Press the emergency stop \textbf{with the PC switched off} & HV is off &
+& \\
+Stop the vacuum server: \texttt{./lab\ stop\ vacuum\ -\/-hardware} & HV
+at 0 within a few seconds & & \\
+Pull the network cable of the WAGO & outputs at 0 if the watchdog is set
+& & \\
+Close the valve's air supply & \emph{Fault} after the travel time & & \\
+\end{longtable}
+
+\hypertarget{step-5-allow-only-your-control-pcs}{%
+\subsection{Step 5: allow only your control
+PCs}\label{step-5-allow-only-your-control-pcs}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{control\_hosts}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\StringTok{"192.168.50.2"}\KeywordTok{,}\AttributeTok{ }\StringTok{"192.168.50.3"}\KeywordTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+All other PCs can then read but not write. EPICS compares the real IP
+address, not the name a PC claims to have.
+
+\hypertarget{step-6-start-at-boot}{%
+\subsection{Step 6: start at boot}\label{step-6-start-at-boot}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ services }\AttributeTok{{-}{-}hardware}
+\end{Highlighting}
+\end{Shaded}
+
+This writes one service file per IOC and prints the three commands that
+install them. Each IOC restarts by itself after a crash. Restarting does
+not change your voltages.
+
+\hypertarget{daily-operation}{%
+\section{Daily operation}\label{daily-operation}}
+
+\hypertarget{the-screen}{%
+\subsection{The screen}\label{the-screen}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2253}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1687}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6060}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Page
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Keys
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use it to
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Overview & Ctrl+1 & see everything at a glance; click a part for
+details \\
+Control & Ctrl+2 & set values, switch on and off \\
+Trends & Ctrl+3 & look back up to 7 days, save as CSV \\
+Alarms & Ctrl+4 & see what is wrong \textbf{and what to do} \\
+Interlocks & Ctrl+5 & see which condition blocks which output \\
+Procedures & Ctrl+6 & start fixed lists of steps \\
+Scan & Ctrl+7 & step one value and record a signal \\
+Tune & Ctrl+8 & find the best combination of several values \\
+Snapshots & Ctrl+9 & save and restore a set of values \\
+Logbook & & see what happened and write notes \\
+Devices & & see which box does not answer \\
+Setup & & change \texttt{mylab.yaml} with a check while you type \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/control_trip.png}
+\caption{Control page after two faults. The text on the right says what
+each output needs.}
+\end{figure}
+
+\textbf{Setting a value.} Type it and press \textbf{Enter}. An amber
+frame means \emph{typed but not yet sent}. Leaving the field without
+Enter discards it.
+
+\textbf{Colours.} Grey is idle, blue is active. Amber is a warning, red
+an alarm, purple means that the value cannot be trusted.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.52\textwidth,height=\textheight]{screens/faceplate.png}
+\caption{Click a name to open its details.}
+\end{figure}
+
+\textbf{Many channels?} Type a few letters in the field at the top of
+the Control page, for example \texttt{mirror}.
+
+\textbf{STOP ALL} sets all supplies to 0 and switches outputs off,
+except those marked \texttt{on\_stop:\ keep}. Afterwards click
+\emph{Release STOP}, then switch each output on again. It is a software
+button; the red mushroom button on the wall is the real one.
+
+\hypertarget{alarms}{%
+\subsection{Alarms}\label{alarms}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/alarms.png}
+\caption{Every active alarm comes with advice.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/interlocks.png}
+\caption{The interlock table: a cross blocks the output in that row.}
+\end{figure}
+
+\hypertarget{trends}{%
+\subsection{Trends}\label{trends}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/trends.png}
+\caption{Different units get separate plots. A gap means that there was
+no valid data.}
+\end{figure}
+
+\hypertarget{scans}{%
+\subsection{Scans}\label{scans}}
+
+Choose what to step, the range, the number of points and the signal. The
+scan waits until the voltage has arrived, waits a little more, averages
+the readings, and goes on. It stops by itself if the supply trips or
+data is lost, and it always puts the old value back.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ scan HV:Einzel 600 1100 26 Detector:Counts }\AttributeTok{{-}{-}settle}\NormalTok{ 1 }\AttributeTok{{-}{-}average}\NormalTok{ 5}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{How long should it wait?} Longer than the slowest part of your
+system: supply, electrode and detector together. If a scan upwards and a
+scan downwards give different curves, wait longer.
+
+The error bars are the standard error of the readings at each point.
+They contain noise, not drifts or calibration errors.
+
+\hypertarget{procedures-on-the-screen}{%
+\subsection{Procedures on the screen}\label{procedures-on-the-screen}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/procedure_ask.png}
+\caption{A procedure asks before it starts.}
+\end{figure}
+
+Choose a procedure on the left and click \emph{Start procedure}. The
+table shows the present step. The grey lines at the end are done only if
+something fails; \emph{Stop procedure} also does them. In a terminal:
+\texttt{./lab\ procedure\ "High\ voltage\ up"}.
+
+\hypertarget{tuning-several-values-together}{%
+\subsection{Tuning several values
+together}\label{tuning-several-values-together}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/tune.png}
+\caption{Automatic tuning of two voltages in the simulator. Dots are
+measurements, the line is the best so far.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Switch the supplies on and get some signal first. Without a signal
+  there is nothing to follow.
+\item
+  Choose up to four values and a range for each. Nothing leaves these
+  ranges.
+\item
+  Choose the signal and click \emph{Start}.
+\end{enumerate}
+
+The program tries points, moves towards the better ones, and takes
+smaller steps near the top (the Nelder-Mead method). At the end it
+measures the start and the best point again with more readings.
+\textbf{It keeps the new values only if they are better by more than
+twice the uncertainty.} Otherwise the old values come back.
+
+It finds a top near your start, which may not be the highest one. Try
+again from another start, or make a map first.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/map.png}
+\caption{A map of two voltages: every combination is measured.}
+\end{figure}
+
+A map takes long: 20 × 20 points at 4 s each are 27 minutes. In a
+terminal:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ tune Detector:Counts HV:Einzel=600..1100 HV:Source=1700..2300 }\AttributeTok{{-}{-}points}\NormalTok{ 60}
+\ExtensionTok{./lab}\NormalTok{ map HV:Einzel 700 1000 7 HV:Source 1800 2200 5 Detector:Counts}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{snapshots}{%
+\subsection{Snapshots}\label{snapshots}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/snapshots.png}
+\caption{Compare before you load.}
+\end{figure}
+
+Save a snapshot when the beam is good. A snapshot contains set values
+and ramp speeds. \textbf{It never switches anything on.} The files are
+in \texttt{data/snapshots/} as readable text.
+
+\hypertarget{the-logbook}{%
+\subsection{The logbook}\label{the-logbook}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/logbook.png}
+\caption{Alarms, commands and your notes in one list.}
+\end{figure}
+
+The watcher writes every trip and state change, also at night with no
+screen open. The screen writes who set what. You write why:
+\emph{Changed the MCP}. Entries cannot be deleted or changed; correct a
+mistake with a second note.
+
+Values changed by your own scripts appear in the recorded data (Trends),
+but without a name in the logbook.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ note }\StringTok{"Beam time starts, 85Rb"}
+\ExtensionTok{./lab}\NormalTok{ logbook }\AttributeTok{{-}{-}hours}\NormalTok{ 48 tripped }\OperatorTok{\textgreater{}}\NormalTok{ trips.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{the-setup-page}{%
+\subsection{The Setup page}\label{the-setup-page}}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{screens/setup_error.png}
+\caption{A typing mistake in an interlock is found at once.}
+\end{figure}
+
+You can edit \texttt{mylab.yaml} in any editor or here. The file is
+checked while you type, and only a file without mistakes can be saved.
+\emph{Insert an example} adds a line to start from. The old version is
+kept in \texttt{data/config/}. Changes take effect after
+\texttt{./lab\ restart}.
+
+\hypertarget{a-look-from-your-phone}{%
+\subsection{A look from your phone}\label{a-look-from-your-phone}}
+
+\texttt{web:\ 8080} in \texttt{mylab.yaml} starts a page at
+\texttt{http://192.168.50.2:8080}. It shows all values and cannot change
+anything. It has no password, so keep it inside the lab network.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.62\textwidth,height=\textheight]{screens/web.png}
+\caption{The web page.}
+\end{figure}
+
+\hypertarget{all-commands}{%
+\subsection{All commands}\label{all-commands}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Does
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{./lab\ check} & reads \texttt{mylab.yaml} and reports
+mistakes \\
+\texttt{./lab\ start}, \texttt{stop}, \texttt{restart}, \texttt{status}
+& all, or one part: \texttt{./lab\ restart\ hv} \\
+\texttt{./lab\ gui} & opens a screen; several can be open \\
+\texttt{./lab\ demo} & simulator and screen together \\
+\texttt{./lab\ probe} & tests the connection to every box \\
+\texttt{./lab\ history\ HV:Mirror1:VMon\ -\/-hours\ 8\ \textgreater{}\ data.csv}
+& exports recorded values \\
+\texttt{./lab\ snapshot\ save\ NAME}, \texttt{list},
+\texttt{compare\ NAME}, \texttt{load\ NAME} & set values \\
+\texttt{./lab\ scan\ ...} & scan from the terminal \\
+\texttt{./lab\ simulate\ ...} & causes faults in the simulator \\
+\texttt{./lab\ tune\ ...}, \texttt{./lab\ map\ ...} & tuning and maps
+from the terminal \\
+\texttt{./lab\ procedure\ "NAME"} & runs a procedure; without a name it
+lists them \\
+\texttt{./lab\ note\ "TEXT"}, \texttt{./lab\ logbook} & writes a note,
+exports the logbook \\
+\texttt{./lab\ sheets} & printable wiring list and test record, English
+and Chinese \\
+\texttt{./lab\ backup\ FOLDER} & packs configuration, data and
+logbook \\
+\texttt{./lab\ alert-test} & sends one test message \\
+\texttt{./lab\ import\ FOLDER\ -\/-out\ new.yaml} & translates older
+WAGO files (chapter 14) \\
+\texttt{./lab\ services\ -\/-hardware} & files for starting at boot \\
+\texttt{./lab-test} & all 71 tests, about 10 minutes \\
+\end{longtable}
+
+Add \texttt{-\/-hardware} to work with the real devices. Without it,
+every command uses the simulator.
+
+\hypertarget{data-scripts-and-backup}{%
+\section{Data, scripts and backup}\label{data-scripts-and-backup}}
+
+\hypertarget{where-the-data-is}{%
+\subsection{Where the data is}\label{where-the-data-is}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4577}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5423}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{data/hardware.sqlite} & all measured values and commands \\
+\texttt{data/hardware\_logbook.sqlite} & the logbook \\
+\texttt{data/scans/} & one CSV file per scan, map or tuning \\
+\texttt{data/snapshots/} & saved set values \\
+\texttt{data/exports/} & CSV files saved from Trends \\
+\end{longtable}
+
+A value is stored when it changes, at most once per second, and at least
+once per minute. Lost connections are stored as \emph{disconnected}, so
+old data never looks new.
+
+\textbf{Old data is thinned.} After \texttt{keep\_days} (60 in the
+example) only the lowest and highest value and the worst state of each
+minute stay. Short spikes therefore remain visible for years. For full
+detail for ever, set a large number and use a large disk. The logbook
+warns when less than 2 GB are free.
+
+\hypertarget{your-own-python-scripts}{%
+\subsection{Your own Python scripts}\label{your-own-python-scripts}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ epics                                  }\CommentTok{\# in this folder: .venv/bin/python}
+
+\NormalTok{pressure }\OperatorTok{=}\NormalTok{ epics.caget(}\StringTok{"LAB:Pressure:Trap"}\NormalTok{)}
+\ControlFlowTok{if}\NormalTok{ pressure }\KeywordTok{is} \KeywordTok{not} \VariableTok{None} \KeywordTok{and}\NormalTok{ pressure }\OperatorTok{\textless{}} \FloatTok{1e{-}6}\NormalTok{:}
+\NormalTok{    epics.caput(}\StringTok{"LAB:HV:Einzel:VSet"}\NormalTok{, }\DecValTok{850}\NormalTok{, wait}\OperatorTok{=}\VariableTok{True}\NormalTok{)}
+
+\KeywordTok{def}\NormalTok{ changed(pvname}\OperatorTok{=}\VariableTok{None}\NormalTok{, value}\OperatorTok{=}\VariableTok{None}\NormalTok{, severity}\OperatorTok{=}\DecValTok{0}\NormalTok{, }\OperatorTok{**}\NormalTok{more):}
+    \BuiltInTok{print}\NormalTok{(pvname, value, }\StringTok{"INVALID"} \ControlFlowTok{if}\NormalTok{ severity }\OperatorTok{==} \DecValTok{3} \ControlFlowTok{else} \StringTok{""}\NormalTok{)}
+
+\NormalTok{pv }\OperatorTok{=}\NormalTok{ epics.PV(}\StringTok{"LAB:Detector:Counts"}\NormalTok{, callback}\OperatorTok{=}\NormalTok{changed, form}\OperatorTok{=}\StringTok{"time"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Limits and interlocks also apply to scripts, because they are inside the
+IOC.
+
+In simulation, tell the script where the simulated servers are:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{EPICS\_CA\_AUTO\_ADDR\_LIST}\OperatorTok{=}\NormalTok{NO}
+\BuiltInTok{export} \VariableTok{EPICS\_CA\_ADDR\_LIST}\OperatorTok{=}\StringTok{"127.0.0.1:5100 127.0.0.1:5102 127.0.0.1:5104"}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{backup}{%
+\subsection{Backup}\label{backup}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ backup /media/backup}
+\end{Highlighting}
+\end{Shaded}
+
+This makes one file with \texttt{mylab.yaml}, all recorded data, the
+logbook, snapshots and scans. It works while the system runs, and checks
+the databases first. \texttt{secrets.env} is left out on purpose; keep
+it in your password manager.
+
+Put the folder on \textbf{another machine}, and do it every week. To run
+it every Sunday at 03:00, type \texttt{crontab\ -e} and add this line
+with your own paths:
+
+\begin{verbatim}
+0 3 * * 0  /home/lab/lab-epics/lab backup /mnt/other-pc/lab
+\end{verbatim}
+
+\textbf{To restore:} install lab-epics, stop it, unpack the file in its
+folder (\texttt{tar\ xzf\ lab\_backup\_....tar.gz}), start it. Try this
+once before you need it.
+
+\hypertarget{when-the-lab-grows}{%
+\subsection{When the lab grows}\label{when-the-lab-grows}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Need
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tool
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+years of data, many PVs &
+\href{https://epicsarchiver.readthedocs.io/en/stable/sysadmin/quickstart.html}{EPICS
+Archiver Appliance}; \texttt{build/hardware/channels.csv} is its PV
+list \\
+screens drawn with a mouse, a logbook, an alarm server &
+\href{https://control-system-studio.readthedocs.io/en/latest/}{Phoebus /
+CS-Studio} \\
+\end{longtable}
+
+Both use the same PVs. Nothing in this system has to change.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\textwidth,height=\textheight]{pictures/phoebus_databrowser.png}
+\caption{Phoebus Data Browser with two values. Picture: Phoebus
+documentation, Eclipse Public License 1.0.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.32\textwidth,height=\textheight]{pictures/phoebus_alarm.png}
+\caption{The alarm system of Phoebus: a server watches the PVs and tells
+all screens. It needs Kafka and is worth the work only for a large lab.
+Picture: Phoebus documentation, Eclipse Public License 1.0.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.72\textwidth,height=\textheight]{pictures/phoebus_log.png}
+\caption{Electronic logbook with pictures and tables. Picture: Phoebus
+documentation, Eclipse Public License 1.0.}
+\end{figure}
+
+\hypertarget{extend-the-system}{%
+\section{Extend the system}\label{extend-the-system}}
+
+\hypertarget{case-1-a-device-of-a-known-type}{%
+\subsection{Case 1: a device of a known
+type}\label{case-1-a-device-of-a-known-type}}
+
+Only edit \texttt{mylab.yaml}. Most instruments fall in this group,
+because \texttt{scpi} fits every device that answers text on a network
+or serial port.
+
+\textbf{Example: a home-made thermometer}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/arduino_en.png}
+\caption{Arduino UNO R4 WiFi with a TMP36 sensor.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.45\textwidth,height=\textheight]{pictures/arduino_unor4.png}
+\caption{The board itself. Power and analog pins are at the bottom,
+digital pins at the top. Picture: Arduino documentation, CC BY-SA 4.0.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,height=\textheight]{pictures/arduino_pinout.png}
+\caption{All pins of the Uno R4 WiFi. Picture: Arduino documentation, CC
+BY-SA 4.0.}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Wire the sensor as shown. Turned around, a TMP36 gets hot: switch off
+  at once.
+\item
+  Open \texttt{extras/arduino\_thermometer/arduino\_thermometer.ino} in
+  the
+  \href{https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet}{Arduino
+  program}, type your Wi-Fi name and password, and upload it. (The
+  sketch has not been tried on a real board.)
+\item
+  Test it by hand: \texttt{nc\ 192.168.50.61\ 5025}, then type
+  \texttt{TEMP?}.
+\item
+  Add four lines and restart:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# under devices:}
+\AttributeTok{  }\FunctionTok{ARD1}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ scpi}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.61:5025"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ rf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\CommentTok{\# under groups, Monitoring:}
+\AttributeTok{    Temp}\FunctionTok{:Room}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ analog}\KeywordTok{,}\AttributeTok{ }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ ARD1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{read}\KeywordTok{:}\AttributeTok{ }\StringTok{"TEMP?"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{unit}\KeywordTok{:}\AttributeTok{ degC}\KeywordTok{,}
+\AttributeTok{                }\FunctionTok{decimals}\KeywordTok{:}\AttributeTok{ }\DecValTok{1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{high}\KeywordTok{:}\AttributeTok{ }\DecValTok{28}\KeywordTok{,}\AttributeTok{ }\FunctionTok{sim}\KeywordTok{:}\AttributeTok{ }\DecValTok{22}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{enumerate}
+
+The new value is now on the screen, in the trends, in the log and on the
+web page. You can use it in interlocks.
+
+\textbf{Instruments with their own language.} Some do not repeat the
+command when you ask. Then write the complete texts; \texttt{\{\}} is
+the place of the number. This example is for an SRS DG645
+\href{https://epics-modules.github.io/delaygen/dg645}{delay generator}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{devices}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{DELAY1}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{type}\KeywordTok{:}\AttributeTok{ scpi}\KeywordTok{,}\AttributeTok{ }\FunctionTok{address}\KeywordTok{:}\AttributeTok{ }\StringTok{"192.168.50.43:5025"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ioc}\KeywordTok{:}\AttributeTok{ rf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ending}\KeywordTok{:}\AttributeTok{ crlf}\KeywordTok{,}\AttributeTok{ }\FunctionTok{verified}\KeywordTok{:}\AttributeTok{ }\CharTok{no}\KeywordTok{\}}
+\FunctionTok{groups}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{Timing}\KeywordTok{:}
+\AttributeTok{    Delay}\FunctionTok{:Capture}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\FunctionTok{kind}\KeywordTok{:}\AttributeTok{ setting}\KeywordTok{,}\AttributeTok{ }\FunctionTok{device}\KeywordTok{:}\AttributeTok{ DELAY1}\KeywordTok{,}\AttributeTok{ }\FunctionTok{send}\KeywordTok{:}\AttributeTok{ }\StringTok{"DLAY 2,0,\{\}"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{ask}\KeywordTok{:}\AttributeTok{ }\StringTok{"DLAY?2"}\KeywordTok{,}
+\AttributeTok{                    }\FunctionTok{answer}\KeywordTok{:}\AttributeTok{ }\StringTok{"0,\{\}"}\KeywordTok{,}\AttributeTok{ }\FunctionTok{unit}\KeywordTok{:}\AttributeTok{ s}\KeywordTok{,}\AttributeTok{ }\FunctionTok{min}\KeywordTok{:}\AttributeTok{ }\DecValTok{0}\KeywordTok{,}\AttributeTok{ }\FunctionTok{max}\KeywordTok{:}\AttributeTok{ }\FloatTok{0.01}\KeywordTok{,}\AttributeTok{ }\FunctionTok{decimals}\KeywordTok{:}\AttributeTok{ }\DecValTok{9}\KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+It reads: set channel 2 (output A) to so many seconds after channel 0
+(T0).
+
+\hypertarget{case-2-a-new-gauge-curve}{%
+\subsection{Case 2: a new gauge curve}\label{case-2-a-new-gauge-curve}}
+
+Add one line to \texttt{GAUGES} in \texttt{labepics/model.py}: the
+formula (A = volts), the unit, and the lowest and highest valid voltage.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{"mygauge"}\NormalTok{: (}\StringTok{"10**(A{-}5.5)"}\NormalTok{, }\StringTok{"mbar"}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{8.55}\NormalTok{),}
+\end{Highlighting}
+\end{Shaded}
+
+Never leave out the valid range. It is what notices a gauge that is
+switched off.
+
+\hypertarget{case-3-a-new-kind-of-conversation}{%
+\subsection{Case 3: a new kind of
+conversation}\label{case-3-a-new-kind-of-conversation}}
+
+For a device with its own protocol, use \texttt{tpg} as the pattern. It
+needs five small changes:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4375}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5625}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ioc/labIocApp/Db/NEW.proto} & what to send, what comes back \\
+\texttt{ioc/labIocApp/Db/NEW.template} & the record, with its unit and
+alarms \\
+\texttt{labepics/model.py} & the type in \texttt{DEVICE\_TYPES}, and its
+settings \\
+\texttt{labepics/generate.py} & one branch in \texttt{\_records} \\
+\texttt{labepics/sim.py} & a class that answers like the device \\
+\end{longtable}
+
+Then add a test in \texttt{tests/test\_system.py}. \textbf{Write the
+simulator before you have the device.} You then find most mistakes at
+your desk.
+
+\hypertarget{case-4-a-new-page-on-the-screen}{%
+\subsection{Case 4: a new page on the
+screen}\label{case-4-a-new-page-on-the-screen}}
+
+Write a class in \texttt{labepics/gui/pages.py} and add it to the list
+\texttt{PAGES} at the end. \texttt{refresh()} is called five times a
+second while the page is visible.
+\texttt{self.hub.value("Pressure:Trap")} gives you any value.
+
+\hypertarget{case-5-motors}{%
+\subsection{Case 5: motors}\label{case-5-motors}}
+
+A motor needs three things: a \textbf{driver} with its own supply,
+\textbf{limit switches} wired so that they stop the motor without any
+program, and a \textbf{stop command} that always works.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.48\textwidth,height=\textheight]{pictures/arduino_stepper.png}
+\caption{Stepper motor, driver and separate supply. The grounds are
+joined; the motor current does not run through the Arduino. Picture:
+Arduino documentation, CC BY-SA 4.0.}
+\end{figure}
+
+In \texttt{mylab.yaml} the motor is an \texttt{scpi} device: one
+\texttt{setting} for the position, one \texttt{analog} for the measured
+position, and one command for stop. The Arduino checks the limits
+itself. For many axes use the
+\href{https://github.com/epics-modules/motor}{EPICS motor module}, which
+is not included here.
+
+\hypertarget{case-6-a-raspberry-pi-as-a-helper}{%
+\subsection{Case 6: a Raspberry Pi as a
+helper}\label{case-6-a-raspberry-pi-as-a-helper}}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.52\textwidth,height=\textheight]{pictures/raspberry_4b.jpg}
+\caption{Raspberry Pi 4 Model B. Picture: Raspberry Pi documentation, CC
+BY-SA 4.0.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\textwidth,height=\textheight]{pictures/raspberry_gpio.png}
+\caption{Pins of the Raspberry Pi. They stand 3.3 V only. Picture:
+Raspberry Pi documentation, CC BY-SA 4.0.}
+\end{figure}
+
+It is a small Linux computer. Good uses: a screen on the wall, a serial
+gateway in a far corner, a camera on a beam spot. Because EPICS Base
+builds on Linux with ARM processors, the servers should run there too.
+\textbf{I have not tested this.} Expect the first build to take much
+longer than on a PC. Use a solid-state disk instead of the memory card
+for anything that writes data all day.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth,height=\textheight]{pictures/raspberry_camera.jpg}
+\caption{The camera module with exchangeable lens. Picture: Raspberry Pi
+documentation, CC BY-SA 4.0.}
+\end{figure}
+
+\hypertarget{ideas-for-the-next-steps}{%
+\subsection{Ideas for the next steps}\label{ideas-for-the-next-steps}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3982}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6018}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Idea
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Way
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+time-of-flight spectra & keep the fast data acquisition separate;
+publish only rate, run number and state as PVs \\
+magnetic field, NMR probe & \texttt{scpi} over serial \\
+gas flow controller & \texttt{scpi}, or WAGO \texttt{ao} and
+\texttt{ai} \\
+WIENER MPOD crate & with an iseg controller it can serve EPICS itself;
+otherwise it needs an SNMP driver, which is \textbf{not} included \\
+GPIB instruments & the driver (VXI-11) is compiled in, but
+\texttt{mylab.yaml} does not support it yet \\
+the screen in Chinese & all texts stand in \texttt{labepics/gui/}; the
+manual already exists in Chinese \\
+beam profile, camera & the EPICS module areaDetector as its own
+server \\
+\end{longtable}
+
+After every change run \texttt{./lab-test}.
+
+\hypertarget{old}{%
+\section{The old IGISOL files}\label{old}}
+
+The repository \texttt{epics\_bk} contains older server files. I loaded
+the original databases, unchanged, into a separate EPICS 7.0.10 server
+and tested them. Two of them have faults that concern safety.
+\textbf{The files in use at the lab may be different. Check there
+first.}
+
+Repaired versions are in \texttt{old-igisol-fixes/repaired/}. The script
+\texttt{old-igisol-fixes/run\_test.sh} compares old and new:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5976}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2012}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2012}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Trap bender: does the relay move?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Original
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Repaired
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+all supplies at 0 V (should switch) & switches & switches \\
+all supplies at 5000 V & \textbf{switches} & stays \\
+only one of QPR+, QPR−, QPS+, QPS− at 5000 V & \textbf{switches} &
+stays \\
+only Line at 5000 V & \textbf{switches} & stays \\
+0 V, but one supply cannot be read & \textbf{switches} & stays \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5594}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2203}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2203}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Valve interlock: is this side good?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Original
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Repaired
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10\textsuperscript{-7} mbar & Ok & Ok \\
+air & too high & too high \\
+gauge switched off (0 V) & \textbf{Ok} & too high \\
+broken filament (10 V) & too high & too high \\
+\end{longtable}
+
+\textbf{Why the bender lockout fails.} It reads \texttt{Trap:QPR:VMon}
+and \texttt{Trap:QPS:VMon}. The supplies are now called \texttt{QPR+},
+\texttt{QPR-}, \texttt{QPS+} and \texttt{QPS-}. A \texttt{calc} record
+with a broken link does not calculate at all, so it even ignores the
+\texttt{Line} voltage. If another server still provides the old names,
+the lockout may work.
+
+\hypertarget{your-lab-as-a-draft}{%
+\subsection{Your lab as a draft}\label{your-lab-as-a-draft}}
+
+\texttt{./lab\ import} reads old WAGO files (\texttt{.substitutions} and
+start scripts) and writes a \texttt{mylab.yaml}. I used it on
+\texttt{epics\_bk}. The result lists real network names, so it is not in
+this public copy. You can make it again:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7685}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2315}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Number
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+channels translated & 400 \\
+WAGO stations & 18 \\
+outputs without an interlock in the draft & 243 \\
+points for you to decide & 104 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./lab}\NormalTok{ import epics\_bk }\AttributeTok{{-}{-}out}\NormalTok{ igisol.yaml}
+\ExtensionTok{./lab} \AttributeTok{{-}{-}config}\NormalTok{ igisol.yaml demo                }\CommentTok{\# the whole draft in the simulator}
+\end{Highlighting}
+\end{Shaded}
+
+Read \texttt{igisol\_report.md} first. The program translates only what
+is certain and lists the rest. Many old interlocks stood in separate
+files with their own logic, so they are \textbf{missing} in the draft
+and marked \texttt{NO\ INTERLOCK}. All boxes stay
+\texttt{verified:\ no}, so the draft cannot start on real hardware. The
+\texttt{ramp} values are my guess (5 \% of the range per second),
+because the old files had none.
+
+\textbf{One finding to check.} In \texttt{cooler.substitutions}, two
+outputs use the same relay contact (\texttt{Cooler\_platform\_DO},
+number 0): \texttt{RFQ:BendToTrapRelaySet} and
+\texttt{Cooler:PlatformISEG:Power}. If both are in use, switching one
+also switches the other.
+
+\hypertarget{repair-the-running-system}{%
+\subsection{Repair the running system}\label{repair-the-running-system}}
+
+\textbf{Step by step:} copy the live file, compare it with
+\texttt{original/}, take over the lines marked \texttt{REPAIRED},
+restart the server at a time without beam, and test it with a low
+voltage above 50 V.
+
+\hypertarget{when-something-does-not-work}{%
+\section{When something does not
+work}\label{when-something-does-not-work}}
+
+First run \texttt{./lab\ status}. Then look at the \textbf{Alarms} page,
+which gives advice for each problem.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3457}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3086}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3457}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+You see
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Likely cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Do this
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\emph{no connection} next to a server name & IOC not running &
+\texttt{./lab\ start}, then read \texttt{build/sim/run/NAME.log} (or
+\texttt{build/hardware/run/}) \\
+\emph{no valid data} for one gauge & gauge off, out of range, plug &
+measure the signal: under 0.5 V means no supply \\
+\emph{no valid data} for all channels of a box & network, power, wrong
+address & \texttt{ping}, then
+\texttt{./lab\ probe\ NAME\ -\/-hardware} \\
+probe says ``already in use'' & the IOC holds the only connection & stop
+that IOC first \\
+\emph{Tripped}, and it will not switch on & a condition is not met &
+Interlocks page: look for the cross \\
+\emph{Fault} on a valve & end switch not reached & compressed air, end
+switches, \texttt{travel} \\
+voltage jumps back to an old number & the supply did not accept the
+value & its own limits; is it set to remote control? \\
+VMon wrong by a constant factor & \texttt{range} & read the range on the
+supply \\
+VMon noisy & grounding, cable & screen connected at one end only; keep
+away from HV cables \\
+pressure slightly wrong, and it changes when valves or pumps switch &
+signal measured against the 24 V ground & gauge pin 3, not pin 5 \\
+\texttt{caget} finds nothing, but the IOC runs & the program asks on the
+wrong network & see the variables in chapter 12.2; check the firewall:
+ports 5064 and 5065 \\
+``Identical process variable names on multiple servers'' & the same IOC
+runs twice & \texttt{./lab\ status} on every PC \\
+screen does not open, ``xcb'' in the message & a library is missing &
+\texttt{sudo\ apt\ install\ libxcb-cursor0} \\
+build stops with ``rpc.h'' & libtirpc is missing & run the \texttt{apt}
+line of chapter 2 again \\
+\end{longtable}
+
+\textbf{Ask the IOC itself.} Run an IOC in the foreground and type at
+its prompt:
+
+\begin{verbatim}
+$ ./lab stop hv
+$ ioc/bin/linux-x86_64/labIoc build/sim/hv/st.cmd
+hv> dbpr LAB:HV:Mirror1:Out 3
+hv> asynReport 1
+hv> asynSetTraceMask HVPS1 0 9
+hv> asynSetTraceIOMask HVPS1 0 2
+\end{verbatim}
+
+\texttt{dbpr} prints a record. The last two lines show every byte
+exchanged with \texttt{HVPS1}. This answers most questions about
+instruments. Use \texttt{asynSetTraceMask\ HVPS1\ 0\ 1} to stop it.
+
+\textbf{Where to ask people:} the EPICS mailing list
+\href{https://epics.anl.gov/tech-talk/}{tech-talk} has answers from
+twenty years, and friendly people.
+
+\hypertarget{reference}{%
+\section{Reference}\label{reference}}
+
+\hypertarget{check-lists}{%
+\subsection{Check lists}\label{check-lists}}
+
+\textbf{Every day:} pressures normal? any alarm? enough space on the
+disk?
+
+\textbf{Every month:} press the emergency stop. Open the door with a low
+voltage on. Switch one gauge off and see the trip. Copy the data.
+
+\textbf{After every change of wiring or \texttt{mylab.yaml}:}
+\texttt{./lab\ check}, then the tests of chapter 10 for everything you
+touched.
+
+\hypertarget{words}{%
+\subsection{Words}\label{words}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3132}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6868}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Word
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AI, AO, DI, DO & analog/digital input/output, seen from the control
+system \\
+CRC & a number that shows whether a message arrived without errors \\
+DIN rail & metal rail in cabinets on which modules are clipped \\
+Foreline & the pipe between turbo pump and backing pump \\
+MCP & microchannel plate, an ion detector \\
+Modbus & a simple industrial language for reading and writing numbers \\
+MR-TOF & multi-reflection time-of-flight mass spectrometer \\
+RFQ & radio-frequency quadrupole; here a cooler and buncher \\
+SCPI & standard text commands for instruments \\
+SHV & safe high-voltage connector \\
+Watchdog & switches outputs off when nobody has called for a while \\
+\end{longtable}
+
+\hypertarget{picture-licences}{%
+\subsection{Picture licences}\label{picture-licences}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2088}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4494}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3419}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Marked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Licence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Arduino & \href{https://github.com/arduino/docs-content}{Arduino
+documentation} &
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} \\
+Raspberry Pi &
+\href{https://github.com/raspberrypi/documentation}{Raspberry Pi
+documentation} &
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} \\
+EPICS & \href{https://github.com/epics-docs/epics-docs}{EPICS
+documentation} & EPICS Open License \\
+Phoebus & \href{https://github.com/ControlSystemStudio/phoebus}{Phoebus}
+& Eclipse Public License 1.0 \\
+all others & drawings and screens made for this book & yours \\
+\end{longtable}
+
+The marked pictures were only made smaller. If you pass them on, keep
+the licence line.
+
+\hypertarget{sources}{%
+\subsection{Sources}\label{sources}}
+
+Checked on 25 December 2026. Pages marked * were read in part or as a
+search summary; the others only as link targets.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3918}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6082}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+EPICS installation &
+\href{https://docs.epics-controls.org/en/latest/getting-started/installation-linux.html}{docs.epics-controls.org}* \\
+Modbus driver, WAGO note &
+\href{https://epics-modbus.readthedocs.io/}{epics-modbus.readthedocs.io}*
+and \href{https://epics.anl.gov/tech-talk/2012/msg01088.php}{tech-talk
+2012}* \\
+StreamDevice &
+\href{https://paulscherrerinstitute.github.io/StreamDevice/}{paulscherrerinstitute.github.io/StreamDevice} \\
+WAGO 750-362 & \href{https://www.wago.com/750-362}{product page}\emph{,
+\href{https://support.gridx.ai/en/articles/626047-wago-750-362-fieldbus-coupler}{set-up
+guide}} \\
+WAGO 750-457 &
+\href{https://www.wago.com/wagoweb/documentation/750/eng_manu/modules/m07500457_00xx0000_0en.pdf}{manual}* \\
+WAGO watchdog &
+\href{https://www.manualslib.com/manual/1609840/Wago-750-341.html?page=152}{750-341
+manual, page 152}* \\
+PKR 361 &
+\href{https://www.ajvs.com/library/Pfeiffer_Vacuum_PKR_361_IKR_361.pdf}{manual
+BG 5164}* \\
+PKR 251 &
+\href{https://wiki.physics.wisc.edu/yavuz/images/e/ee/PKR251_manual_2008-04.pdf}{manual}* \\
+TPR 280 &
+\href{https://www.scribd.com/document/459795485/PFEIFFER-TPR-280-pdf}{manual}* \\
+TPG 361/362 &
+\href{https://www.oir.caltech.edu/twiki_oir/pub/Palomar/ZTF/PressureGauge/TPG_361_Communications_Protocol_Manual.pdf}{protocol
+BG 5510}* \\
+TC 110 drive &
+\href{https://www.idealvac.com/files/brochures/Pfeiffer_TC_110_Operating_Instructions.pdf}{manual}\emph{,
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=17}{signals}} \\
+iseg commands &
+\href{https://iseg-hv.com/download/SOFTWARE/isegSCPI/SCPI_Programmers_Guide_en.pdf}{SCPI
+guide 3.3}* \\
+Moxa NPort &
+\href{https://www.moxa.com/getmedia/52728e78-d95c-468d-9cd7-7dfc478dad88/moxa-nport-5100-series-qig-v4.3.pdf}{quick
+guide}\emph{,
+\href{https://www.moxa.com.cn/getmedia/b7cfb9b4-0694-41c0-829e-f078d6c947a1/moxa-tcp-server-mode-for-nport-tech-note-v2.0.pdf}{TCP
+Server mode}} \\
+Port 5025 &
+\href{https://www.keysight.com/hk/en/lib/resources/user-manuals/direct-instrument-connection-using-lan-572739.html}{Keysight}* \\
+PNOZ s4 & \href{https://www.farnell.com/datasheets/1679412.pdf}{data
+sheet}\emph{,
+\href{https://www.pilz.com/en-INT/products/relay-modules/safety-relays-protection-relays/pnozsigma-safety-relays}{overview}} \\
+Pfeiffer protocol &
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=31}{telegrams}\emph{,
+\href{https://manualshive.com/en/manual/pfeiffer/tc-110-pb/1534855?page=21}{parameters}} \\
+SRS DG645 & \href{https://epics-modules.github.io/delaygen/dg645}{EPICS
+module notes}\emph{,
+\href{https://thinksrs.com/downloads/pdfs/manuals/DG645m.pdf}{manual},
+\href{https://thinksrs.com/products/dg645.html}{product page}} \\
+ntfy & \href{https://docs.ntfy.sh/publish}{sending messages}* \\
+Arduino UNO R4 WiFi &
+\href{https://docs.arduino.cc/tutorials/uno-r4-wifi/wifi-examples}{network
+examples}* \\
+\end{longtable}
+
+\end{document}

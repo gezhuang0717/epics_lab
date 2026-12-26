@@ -1,0 +1,16 @@
+# iocinfo.template - one per IOC: heartbeat and STOP
+record(calc, "$(I):Uptime") {
+    field(DESC, "Seconds since this IOC started")
+    field(SCAN, "1 second")
+    field(CALC, "VAL+1")
+    field(EGU,  "s")
+    field(ASG,  "INTERNAL")
+}
+record(bo, "$(I):Stop") {
+    field(DESC, "STOP: all outputs of this IOC off")
+    field(ZNAM, "Released")
+    field(ONAM, "STOP")
+    field(OSV,  "MAJOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
